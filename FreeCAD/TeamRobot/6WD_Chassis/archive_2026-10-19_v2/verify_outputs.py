@@ -1,0 +1,242 @@
+# -*- coding: utf-8 -*-
+"""build_rover.py 결과물 독립 검사 (새 FreeCAD 프로세스에서 실행, 파일은 저장하지 않음).
+
+  1. TeamRobot_6WD_Chassis.FCStd 열기 -> 재계산 -> 오류 객체 / 주요 객체 / 하판 치수 확인
+  2. 파라메트릭 갱신 확인: Params 의 MotorPitch, PlateW, ProfileX, SplitY 를 바꿔 모터·나사·리브 브래킷·프로파일·
+     하판/벽 구멍·하판 분할 조각이 따라오는지 확인 후 원래 값으로 복원
+  3. TeamRobot_6WD_Chassis.step 을 ImportGui 로 다시 가져와 최상위 부품 이름, 부품별 솔리드 수·부피, 전체 bbox 를
+     build_rover.py 가 기록한 모델 값(build_report.json)과 비교
+
+실행: FREECAD_USER_HOME=<임시> QT_QPA_PLATFORM=offscreen <FreeCAD 1.1.4 AppImage> verify_outputs.py
+결과: verify_outputs.log
+"""
+import os, math, time, traceback
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FC = os.path.join(HERE, 'TeamRobot_6WD_Chassis.FCStd')
+ST = os.path.join(HERE, 'TeamRobot_6WD_Chassis.step')
+logf = open(os.path.join(HERE, 'verify_outputs.log'), 'w', encoding='utf-8')
+RESULT = []
+
+
+def L(*a):
+    logf.write(' '.join(str(x) for x in a) + '\n')
+    logf.flush()
+
+
+def check(name, ok, detail=''):
+    RESULT.append((name, bool(ok)))
+    L(f"  {'OK' if ok else 'NG'}  {name}  {detail}")
+
+
+def fbb(b):
+    return f"X[{b.XMin:.2f},{b.XMax:.2f}] Y[{b.YMin:.2f},{b.YMax:.2f}] Z[{b.ZMin:.2f},{b.ZMax:.2f}]"
+
+
+def holes(shape, d, zlen=None):
+    """Z 축 구멍 중심. zlen 을 주면 깊이(면 높이)가 같은 것만 (Ø5.5 M5 통과 구멍 9 vs 모터 카운터보어 3 구분)"""
+    return sorted({(round(f.Surface.Center.x, 3), round(f.Surface.Center.y, 3)) for f in shape.Faces
+                   if isinstance(f.Surface, Part.Cylinder) and abs(f.Surface.Radius * 2 - d) < 1e-3
+                   and abs(abs(f.Surface.Axis.z) - 1) < 1e-6 and (zlen is None or abs(f.BoundBox.ZLength - zlen) < 1e-3)})
+
+
+def holes_x(shape, d):
+    """축이 X 인 구멍의 (Y, Z) 중심"""
+    return sorted({(round(f.Surface.Center.y, 3), round(f.Surface.Center.z, 3)) for f in shape.Faces
+                   if isinstance(f.Surface, Part.Cylinder) and abs(f.Surface.Radius * 2 - d) < 1e-3
+                   and abs(abs(f.Surface.Axis.x) - 1) < 1e-6})
+
+
+RIBS = [f'WallRib_{s}{k}' for s in 'LR' for k in (1, 2, 3)]
+
+
+def main():
+    L('=== 결과물 독립 검사 ===', time.strftime('%Y-%m-%d %H:%M:%S'))
+    L('FreeCAD', '.'.join(App.Version()[:3]), App.Version()[3])
+    L(f"\n[1] FCStd 열기: {FC} ({os.path.getsize(FC)} bytes)")
+    t = time.time()
+    doc = App.openDocument(FC)
+    L(f"  열기 {time.time() - t:.1f}s, 객체 {len(doc.Objects)}개")
+    doc.recompute()
+    bad = [o.Name for o in doc.Objects if 'Invalid' in o.State or 'Error' in o.State]
+    check('재계산 후 오류 객체 없음', not bad, str(bad))
+    need = ['Params', 'BasePlate', 'Motor_L1', 'Motor_L2', 'Motor_L3', 'Motor_R1', 'Motor_R2', 'Motor_R3', 'OpenCR_Bottom',
+            'TFmini_Front', 'Jetson_Top', 'OpenCR_Top', 'Battery_1', 'Battery_2', 'Mounting_Brackets', 'Fasteners',
+            'SideWall_L', 'SideWall_R', 'Profile_L', 'Profile_R', 'Profile_Clip_L', 'Profile_Clip_R', 'BasePlate_Front',
+            'BasePlate_Rear', 'Profile_Cross', 'Corner_Bracket_L', 'Corner_Bracket_R', 'D435_Front', 'D435_Rear'] + RIBS
+    labels = {o.Label for o in doc.Objects}
+    check('요청 객체 이름 모두 존재', all(n in labels for n in need), str([n for n in need if n not in labels]))
+    plate = doc.getObject('BasePlate')
+    b = plate.Shape.BoundBox
+    check('하판 250 x 270 x 9, 윗면 Z=0', abs(b.XLength - 250) < 1e-6 and abs(b.YLength - 270) < 1e-6 and
+          abs(b.ZLength - 9) < 1e-6 and abs(b.ZMax) < 1e-6, fbb(b))
+    check('하판 단일 유효 솔리드', len(plate.Shape.Solids) == 1 and plate.Shape.isValid())
+    for n in ('SideWall_L', 'SideWall_R'):
+        wb = doc.getObject(n).Shape.BoundBox
+        check(f'{n} 높이 80, 두께 7, 길이 270, 하판 윗면 위', abs(wb.ZLength - 80) < 1e-6 and abs(wb.XLength - 7) < 1e-6 and
+              abs(wb.YLength - 270) < 1e-6 and abs(wb.ZMin) < 1e-6, fbb(wb))
+    for n, sx in (('Profile_L', -1), ('Profile_R', 1)):
+        pb = doc.getObject(n).Shape.BoundBox
+        check(f'{n} 20 x 20 x 450, 하판 윗면에서 수직, 중심 ({sx * 110}, -120.75)',
+              abs(pb.XLength - 20) < 1e-6 and abs(pb.YLength - 20) < 1e-6 and abs(pb.ZLength - 450) < 1e-6 and abs(pb.ZMin) < 1e-6
+              and abs(pb.Center.x - sx * 110) < 1e-6 and abs(pb.Center.y + 120.75) < 1e-6, fbb(pb))
+        fsg = doc.getObject(f'FS_{n}')
+        check(f'{n} 고정 나사 2개 (M5 중심 + 클립 M3)', fsg is not None and len(fsg.Group) == 2,
+              str([o.Label for o in fsg.Group]) if fsg else '그룹 없음')
+    BED = 256.0
+    for n in ('BasePlate_Front', 'BasePlate_Rear'):
+        o = doc.getObject(n)
+        bb = o.Shape.BoundBox
+        check(f'{n} 단일 유효 솔리드, 베드 {BED:g} 안 (X {bb.XLength:.1f}, Y {bb.YLength:.1f}, 두께 {bb.ZLength:.1f})',
+              len(o.Shape.Solids) == 1 and o.Shape.isValid() and max(bb.XLength, bb.YLength, bb.ZLength) <= BED, fbb(bb))
+    check('하판 두 조각이 겹치지 않음', doc.getObject('BasePlate_Front').Shape.common(doc.getObject('BasePlate_Rear').Shape).Volume < 1e-3)
+    xb = doc.getObject('Profile_Cross').Shape.BoundBox
+    check('가로 프로파일 200 x 20 x 20, 세로 프로파일 사이, 윗면 Z 450', abs(xb.XLength - 200) < 1e-6 and abs(xb.ZMax - 450) < 1e-6
+          and abs(xb.Center.y + 120.75) < 1e-6, fbb(xb))
+    mb = doc.getObject('Mounting_Brackets')
+    fs = doc.getObject('Fasteners')
+    L(f"  Mounting_Brackets 하위 {len(mb.Group)}개, Fasteners 하위 그룹 {len(fs.Group)}개 "
+      f"(나사류 {sum(len(g.Group) for g in fs.Group)}개)")
+    for n in ('Motor_L1', 'Motor_R1'):
+        o = doc.getObject(n)
+        d = o.Placement.Rotation.multVec(App.Vector(0, 0, 1))
+        check(f'{n} 출력축 방향 (하판과 평행, 바깥)', abs(d.z) < 1e-9 and d.x * (1 if n.endswith('R1') else -1) > 0.999,
+              f"{tuple(round(c, 4) for c in d)}")
+
+    L('\n[2] 파라메트릭 갱신 (스프레드시트 값 변경 -> 재계산)')
+    sp = doc.getObject('Params')
+    cP, cW = sp.getCellFromAlias('MotorPitch'), sp.getCellFromAlias('PlateW')
+    p0, w0 = float(sp.get(cP)), float(sp.get(cW))
+    mx0 = doc.getObject('Motor_R2').Placement.Base.x
+    th0 = holes(plate.Shape, 3.4)
+    mh0 = holes(plate.Shape, 2.9)
+    m1y0 = doc.getObject('Motor_L1').Placement.Base.y
+    a1y0 = doc.getObject('M25x8_SHCS_L1_1').Placement.Base.y
+    ry0 = {n: doc.getObject(n).Placement.Base.y for n in RIBS}
+    sp.set(cP, str(p0 - 10))
+    doc.recompute()
+    m1y = doc.getObject('Motor_L1').Placement.Base.y
+    a1y = doc.getObject('M25x8_SHCS_L1_1').Placement.Base.y
+    m3y = doc.getObject('Motor_L3').Placement.Base.y
+    th1 = holes(plate.Shape, 3.4)
+    moved = [h for h in th1 if h not in th0]
+    mmoved = [h for h in holes(plate.Shape, 2.9) if h not in mh0]
+    wt = [c for n in ('SideWall_L', 'SideWall_R') for c in holes(doc.getObject(n).Shape, 4.0)]
+    check('MotorPitch 100->90: 앞 모터 Y 90', abs(m1y - (m1y0 - 10)) < 1e-9, f'{m1y0} -> {m1y}')
+    check('MotorPitch 100->90: 뒤 모터 Y -90', abs(m3y + (p0 - 10)) < 1e-9, f'{m3y}')
+    check('MotorPitch 100->90: 모터 고정 나사 함께 이동', abs(a1y - (a1y0 - 10)) < 1e-9, f'{a1y0} -> {a1y}')
+    check('MotorPitch 100->90: 하판 모터 M2.5 구멍 16개 이동 (앞·뒤 모터)', len(mmoved) == 16, f'이동 {len(mmoved)}개')
+    check('MotorPitch 100->90: 벽 고정 M3 구멍 8개가 모터 사이 구간으로 이동하고 벽 탭과 일치',
+          len(moved) == 8 and sorted(wt) == sorted(th1), f'이동 {len(moved)}개, 벽 탭 {len(wt)}개')
+    dy = {n: round(doc.getObject(n).Placement.Base.y - ry0[n], 6) for n in RIBS}
+    exp = {'1': -5.0, '2': -5.0, '3': 5.0}       # 앞 끝 (P+1+L/2)/2, 앞-가운데 (P-32)/2, 가운데-뒤 -P/2
+    check('MotorPitch 100->90: 리브 브래킷 6개가 모터 사이 빈 구간 가운데로 이동', all(abs(dy[n] - exp[n[-1]]) < 1e-9 for n in RIBS), str(dy))
+    rib_wh = sorted({(round(doc.getObject(n).Placement.Base.y + d, 3), 50.0) for n in RIBS for d in (-8.0, 8.0)})
+    wst = sorted(set(c for n in ('SideWall_L', 'SideWall_R') for c in holes_x(doc.getObject(n).Shape, 4.0)))
+    check('MotorPitch 100->90: 벽 바깥 면 탭(좌우 벽 각 6개)이 리브 나사 위치로 이동', wst == rib_wh, f'벽 탭 위치 {len(wst)}개, 리브 나사 위치 {len(rib_wh)}개')
+    bad = [o.Name for o in doc.Objects if 'Invalid' in o.State or 'Error' in o.State]
+    check('변경 후 오류 없음', not bad, str(bad))
+    sp.set(cW, str(w0 + 10))
+    doc.recompute()
+    b2 = plate.Shape.BoundBox
+    mx = doc.getObject('Motor_R2').Placement.Base.x
+    check('PlateW 250->260: 하판 X 260', abs(b2.XLength - 260) < 1e-6, fbb(b2))
+    check('PlateW 250->260: 오른쪽 모터 X +5 이동', abs(mx - (mx0 + 5)) < 1e-6, f'{mx}')
+    sp.set(cP, str(p0)); sp.set(cW, str(w0))
+    doc.recompute()
+    cX = sp.getCellFromAlias('ProfileX')
+    x0 = float(sp.get(cX))
+    m5_0 = holes(plate.Shape, 5.5, 9.0)
+    sp.set(cX, str(x0 - 2))
+    doc.recompute()
+    m5_1 = holes(plate.Shape, 5.5, 9.0)
+    pr = doc.getObject('Profile_R').Placement.Base
+    cr = doc.getObject('Profile_Clip_R').Placement.Base
+    s3r = doc.getObject('M3x30_SHCS_Clip_R').Placement.Base    # 원통 BoundBox 는 OCC 공차만큼 커서 Placement 로 비교
+    check('ProfileX 110->108: 프로파일·클립·M3 나사·하판 M5 구멍 함께 이동',
+          abs(pr.x - 108) < 1e-9 and abs(cr.x - 108) < 1e-9 and abs(s3r.x - 108) < 1e-9 and
+          m5_1 == sorted([(-108.0, -120.75), (108.0, -120.75)]), f'M5 구멍 {m5_0} -> {m5_1}')
+    sp.set(cX, str(x0))
+    doc.recompute()
+    cS = sp.getCellFromAlias('SplitY')
+    s0 = float(sp.get(cS))
+    f0 = doc.getObject('BasePlate_Front').Shape.BoundBox.YMin
+    r0 = doc.getObject('BasePlate_Rear').Shape.BoundBox.YMax
+    sp.set(cS, str(s0 + 1.5))
+    doc.recompute()
+    pf_, pr_ = doc.getObject('BasePlate_Front').Shape, doc.getObject('BasePlate_Rear').Shape
+    check('SplitY 12.5->14: 하판 이음선 이동, 두 조각 모두 단일 솔리드',
+          abs(pf_.BoundBox.YMin - (f0 + 1.5)) < 1e-6 and abs(pr_.BoundBox.YMax - (r0 + 1.5)) < 1e-6 and
+          len(pf_.Solids) == 1 and len(pr_.Solids) == 1, f'앞 YMin {f0:.2f} -> {pf_.BoundBox.YMin:.2f}, 뒤 YMax {r0:.2f} -> {pr_.BoundBox.YMax:.2f}')
+    sp.set(cS, str(s0))
+    doc.recompute()
+    b3 = plate.Shape.BoundBox
+    check('원래 값 복원', abs(b3.XLength - 250) < 1e-6 and holes(plate.Shape, 3.4) == th0 and holes(plate.Shape, 2.9) == mh0
+          and holes(plate.Shape, 5.5, 9.0) == m5_0)
+    App.closeDocument(doc.Name)    # 저장하지 않음
+
+    L(f"\n[3] STEP 재가져오기: {ST} ({os.path.getsize(ST)} bytes) -> build_report.json 의 모델 값과 비교")
+    import json
+    import ImportGui
+    rep = json.load(open(os.path.join(HERE, 'build_report.json'), encoding='utf-8'))['step_export']
+    App.ParamGet('User parameter:BaseApp/Preferences/Mod/Import/hSTEP').SetBool('ReadShowDialogImport', False)
+    pi = App.ParamGet('User parameter:BaseApp/Preferences/Mod/Import')
+    pi.SetInt('ImportMode', 0)
+    pi.SetBool('UseLinkGroup', False)
+    d2 = App.newDocument('StepReimport')
+    t = time.time()
+    ImportGui.insert(ST, d2.Name)
+    L(f"  ImportGui.insert {time.time() - t:.1f}s, 객체 {len(d2.Objects)}개")
+    roots = [o for o in d2.Objects if o.TypeId in ('App::Part', 'Part::Feature') and not o.InList]
+    # 여러 객체를 내보내면 STEP 최상위에 파일 이름의 조립품 하나가 생기고 그 아래에 부품이 들어간다
+    cand = roots[0].Group if len(roots) == 1 and roots[0].TypeId == 'App::Part' else roots
+    L(f"  STEP 최상위 {[r.Label for r in roots]} -> 하위 부품 {len(cand)}개")
+    tops = {o.Label: o for o in cand if o.TypeId in ('App::Part', 'Part::Feature')}
+
+    def gsh(o):
+        sh = Part.getShape(o, '', needSubElement=False, transform=False).copy()
+        sh.Placement = o.getGlobalPlacement()
+        return sh
+
+    per = rep['per_object']
+    missing = [k for k in per if k not in tops]
+    check('최상위 부품 이름 모두 존재 (BasePlate, Motor_L1.., Jetson_Top, 나사류 등)', not missing and len(tops) == len(per),
+          f"STEP 최상위 {len(tops)}개 / 모델 {len(per)}개, 누락 {missing[:8]}")
+    diffs = []
+    allsh = []
+    for k, m in per.items():
+        if k not in tops:
+            continue
+        sh = gsh(tops[k])
+        allsh.append(sh)
+        n, v = len(sh.Solids), sum(abs(x.Volume) for x in sh.Solids)
+        if n != m['solids'] or abs(v - m['volume']) > max(1e-4 * m['volume'], 1e-3):
+            diffs.append((k, m['solids'], n, m['volume'], round(v, 4)))
+    check('부품별 솔리드 수·부피 일치 (상대 오차 1e-4)', not diffs, str(diffs[:5]))
+    for d_ in diffs:
+        L(f"    차이: {d_[0]} 솔리드 {d_[1]}->{d_[2]}, 부피 {d_[3]}->{d_[4]} ({(d_[4] - d_[3]) / d_[3] * 100:.3f}%)")
+    allc = Part.makeCompound(allsh)
+    bb = allc.BoundBox
+    mbb = rep['bbox_model']
+    bbdiff = max(abs(a - b) for a, b in zip(mbb, [bb.XMin, bb.XMax, bb.YMin, bb.YMax, bb.ZMin, bb.ZMax]))
+    check('전체 솔리드 수 일치', len(allc.Solids) == rep['solids_model'], f"{len(allc.Solids)} / {rep['solids_model']}")
+    check('전체 bbox 일치 (0.01 mm)', bbdiff < 0.01, f"차이 {bbdiff:.5f}, {fbb(bb)}")
+    m1 = tops.get('Motor_L1')
+    if m1 is not None:
+        mb = gsh(m1).BoundBox
+        check('STEP 안 Motor_L1 위치 = 모델', max(abs(a - b) for a, b in zip(per['Motor_L1']['bbox'],
+              [mb.XMin, mb.XMax, mb.YMin, mb.YMax, mb.ZMin, mb.ZMax])) < 0.01, fbb(mb))
+    App.closeDocument(d2.Name)
+    L(f"\n종합: {sum(ok for _, ok in RESULT)}/{len(RESULT)} 통과")
+
+
+try:
+    main()
+except Exception:
+    L(traceback.format_exc())
+finally:
+    logf.close()
+    os._exit(0)

@@ -1,0 +1,2320 @@
+# -*- coding: utf-8 -*-
+"""TeamRobot 6륜 로버 하판 조립 모델 생성 스크립트 (FreeCAD 1.1.4, GUI 모듈 필요).
+
+실행 (창 없이, 색상/표시 상태까지 저장):
+    S=$(mktemp -d); mkdir -p $S/fchome
+    cd $S && FREECAD_USER_HOME=$S/fchome QT_QPA_PLATFORM=offscreen \\
+      ~/Application/FreeCAD_1.1.4-Linux-x86_64-py311.AppImage <이 폴더>/build_rover.py
+    -> build_rover.log, build_report.json, TeamRobot_6WD_Chassis.FCStd/.step, STL/*.stl (출력 부품), preview_*.png
+    (print 출력은 보이지 않으므로 build_rover.log 로 확인. 소요 약 2~4 분, 메모리 최대 약 4 GB)
+
+좌표계: 원점 = 하판 중심, 하판 윗면 Z = 0 (하판은 Z -9 ~ 0)
+        +X = 로버 오른쪽, +Y = 로버 전방, +Z = 위 (오른손 좌표계)
+
+원본 STEP 파일은 읽기만 한다 (실행 전후 SHA-256 비교).
+"""
+import os, math, time, json, hashlib, traceback
+from collections import Counter, OrderedDict
+from types import SimpleNamespace
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+import Sketcher
+import ImportGui
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT_FCSTD = os.path.join(HERE, 'TeamRobot_6WD_Chassis.FCStd')
+OUT_STEP = os.path.join(HERE, 'TeamRobot_6WD_Chassis.step')
+OUT_STL = os.path.join(HERE, 'STL')          # 출력 부품 STL (권장 출력 자세, 베드 원점 기준)
+LOG = os.path.join(HERE, 'build_rover.log')
+REPORT = os.path.join(HERE, 'build_report.json')
+DOWNLOADS = os.path.expanduser('~/Downloads')
+
+
+def find_file(env, rel_candidates):
+    """환경 변수 -> 이 폴더/STEP -> 이 폴더 -> ~/Downloads 순서로 찾는다."""
+    c = [os.environ.get(env)] if os.environ.get(env) else []
+    for r in rel_candidates:
+        c += [os.path.join(HERE, 'STEP', os.path.basename(r)), os.path.join(HERE, os.path.basename(r)),
+              os.path.join(DOWNLOADS, r)]
+    for p in c:
+        if p and os.path.isfile(p):
+            return os.path.realpath(p)
+    raise FileNotFoundError(f'{env}: {c}')
+
+
+# ROBOTIS 공식 XM430 STEP (https://www.robotis.com/service/download.php?no=158 -> XM_H-430_idler.stp, 2026-07-10 작성)
+DXL_STEP = find_file('TEAMROBOT_DXL_STEP', ['XM_H-430_idler.stp'])
+JET_STEP = find_file('TEAMROBOT_JETSON_STEP',
+                     ['Jetson_Orin_Nano_DevKit_3D_STEP_Model/P3766-P3768SKU4-P3767ENVELOPE.stp'])
+
+# =====================================================================================
+# 1. 설계 파라미터
+#    LIVE  : 스프레드시트 Params 의 별칭. FreeCAD 에서 값을 바꾸면 하판 구멍·부품 배치가 수식으로 갱신됨
+#    SCRIPT: 형상 내부 치수. 바꾸면 이 스크립트를 다시 실행해야 함
+#    상태 표기: 지시서 / STEP측정 / 공식자료 / 설계제안 / 가정(미확정)
+# =====================================================================================
+LIVE = OrderedDict()   # name -> (value, unit, status, description)
+
+
+def live(name, value, unit, status, desc):
+    LIVE[name] = (float(value), unit, status, desc)
+
+
+live('PlateW', 250, 'mm', '지시서', '하판 좌우(X) 폭')
+live('PlateL', 270, 'mm', '지시서', '하판 전후(Y) 길이')
+live('PlateT', 9, 'mm', '지시서', '하판 두께 (윗면 Z=0, 아랫면 Z=-PlateT)')
+live('MotorPitch', 100, 'mm', '설계제안', '모터 출력축 전후 간격 (축 Y = +P, 0, -P)')
+live('HornOutset', 3, 'mm', '가정(미확정)', 'XM430 혼 면이 하판 측면보다 바깥으로 나온 거리 (바퀴-하판 틈)')
+live('WheelD', 65, 'mm', '가정(미확정)', '바퀴 지름 - 참조 형상 전용 (사양 미지정)')
+live('WheelW', 20, 'mm', '가정(미확정)', '바퀴 폭 - 참조 형상 전용 (사양 미지정)')
+live('OcrBotX', 0, 'mm', '설계제안', '하단 OpenCR 보드 중심 X')
+live('OcrBotY', 0, 'mm', '설계제안', '하단 OpenCR 보드 중심 Y')
+live('OcrTopX', 0, 'mm', '설계제안', '상단 OpenCR 보드 중심 X')
+live('OcrTopY', 95.5, 'mm', '설계제안', '상단 OpenCR 보드 중심 Y')
+live('JetX', 0, 'mm', '설계제안', 'Jetson 하부 프레임 중심 X')
+live('JetRearY', -129, 'mm', '설계제안', 'Jetson 하부 프레임 뒤쪽(I/O 쪽) 바깥면 Y')
+live('Bat1X', 0, 'mm', '설계제안', 'Battery_1 중심 X')
+live('Bat1Y', -10, 'mm', '설계제안', 'Battery_1 중심 Y')
+live('Bat2X', 0, 'mm', '설계제안', 'Battery_2 중심 X')
+live('Bat2Y', 35, 'mm', '설계제안', 'Battery_2 중심 Y')
+live('LidarX', 0, 'mm', '설계제안', 'TFmini Plus 렌즈면 중심 X')
+live('LidarRecess', 3, 'mm', '설계제안', 'TFmini Plus 렌즈면이 하판 앞 가장자리보다 안쪽으로 들어간 거리')
+live('WallH', 80, 'mm', '지시서', '좌우 벽 높이 (하판 윗면에서)')
+live('WallT', 7, 'mm', '지시서', '좌우 벽 두께 (X)')
+live('WallInnerX', 88, 'mm', '설계제안', '좌우 벽 안쪽 면 |X| (바깥 면 = WallInnerX + WallT, 모터 나사홀 안쪽에 위치)')
+live('ProfileX', 110, 'mm', '설계제안', '2020 프로파일 중심 |X| (좌우 대칭, 벽 바깥 뒤 모서리)')
+live('ProfileY', -120.75, 'mm', '설계제안', '2020 프로파일 중심 Y (칼라 뒷면이 하판 뒤 가장자리에서 0.6 안쪽)')
+live('CrossbarTopZ', 450, 'mm', '가정(미확정)', '가로 2020 프로파일 윗면 Z (세로 프로파일 위 끝과 같게 가정)')
+live('CamGap', 10, 'mm', '가정(미확정)', 'D435 뒷면 ~ 가로 프로파일 면 거리 (팀원 제작 브래킷 자리)')
+live('SplitY', 12.5, 'mm', '설계제안', '하판 앞·뒤 조각 이음선 Y (가운데 모터와 앞 배터리 크래들 사이)')
+
+# --- SCRIPT 전용 (형상 치수, 설계 제안값) ---
+# 모터 직접 장착: 모터 측면이 하판 아랫면에 닿고, 하판 윗면에서 M2.5 렌치볼트로 XM430 측면 탭에 체결
+MOTOR_SCREW_L = 8.0      # ISO 4762 M2.5x8
+MOTOR_CB_D, MOTOR_CB_H = 5.5, 3.0   # 하판 윗면 카운터보어 (머리 2.5 가 0.5 묻힘) -> 물림 = 8 - (9 - 3) = 2.0
+# (2026-10-19) 공식 XM430 STEP 에서 측면 커넥터 커버가 케이스 측면과 같은 면(돌출 0)임을 확인 -> 하판 아랫면 회피 홈 삭제
+# 좌우 벽 고정: 하판 아랫면에서 M3 렌치볼트로 벽 아랫면 탭에 체결 (모터 사이 빈 구간에만)
+WALL_SCREW_L = 12.0      # ISO 4762 M3x12
+WALL_CB_D, WALL_CB_H = 6.5, 3.4     # 하판 아랫면 카운터보어
+WALL_TAP_DEPTH = 10.0    # 벽 아랫면 M3 탭(또는 인서트) 깊이
+TOOL_D = 10.0            # 나사 공구 접근 여유 지름 (육각 렌치·볼 드라이버, 가정)
+KEY_D = 6.0              # 좁은 곳의 M3 렌치볼트 접근 여유 지름 (2.5 L 렌치 짧은 쪽, 가정)
+TAP_DEPTH = 7.0          # 하판 M3 탭(또는 열압입 인서트) 구멍 깊이 (반대쪽 면까지 2 mm 남김)
+M3_TAP_D = 2.5           # M3 탭 드릴 (금속 부품: 스페이서 암나사)
+# (2026-10-19 오후) 하판·벽·브래킷은 PLA 3D 프린팅 -> 출력물의 M3 나사 자리는 모두 열압입 인서트
+#   인서트 (일반형 M3, 외경 약 4.5, 길이 4): 구멍 Ø4.0. 모델 형상은 외경 = 구멍 지름, 안지름 = 나사 골지름 2.5 로 단순화
+INS = dict(hole_d=4.0, L=4.0, id=2.5)
+M3_INS_D = INS['hole_d']
+PRINT_BED = 256.0        # 프린터 출력 가능 크기 (X x Y x Z, 사용자 지정 256 x 256 x 256)
+M2_TAP_D = 1.6           # M2 탭 드릴
+M25_TAP_D = 2.05         # M2.5 탭 드릴
+M3_CLEAR_D = 3.4         # ISO 273 medium
+M25_CLEAR_D = 2.9
+M2_CLEAR_D = 2.4
+M5_CLEAR_D = 5.5         # ISO 273 medium
+STANDOFF_L = 8.0        # M3 수-암 육각 스페이서 몸통 길이
+STANDOFF_STUD = 6.0      # 스페이서 수나사 길이
+STANDOFF_AF = 5.5        # 스페이서 육각 대변
+SLOTS = [(-70.0, -20.0, 30.0, 12.0, '케이블 통과 L (USB/신호: Jetson <-> 하단 OpenCR)'),
+         (70.0, -20.0, 30.0, 12.0, '케이블 통과 R (배터리 전원 -> 하단 OpenCR)')]
+
+# 나사 규격 치수 (단순 형상용, ISO 표준 최대값)
+M3_PAN = dict(dk=5.6, k=2.4)      # ISO 7045 M3 (PH 냄비머리)
+M2_PAN = dict(dk=3.8, k=1.3)      # ISO 7045 M2
+M3_SHCS = dict(dk=5.5, k=3.0)     # ISO 4762 M3
+M25_SHCS = dict(dk=4.5, k=2.5)    # ISO 4762 M2.5
+M5_SHCS = dict(dk=8.5, k=5.0)     # ISO 4762 M5
+
+# 2020 알루미늄 프로파일 2개 (사용자 지시: 길이 450, 좌우 뒤쪽 끝에 수직, 각각 나사 2개로 고정)
+#   단순화 단면 (MISUMI HFS5-2020 급): 20x20, 슬롯 입구 6.2 / 립 1.8 / 홈 깊이 6.1, 홈 안쪽은 사다리꼴, 중심 구멍 Ø4.2
+#   단면적 공식값 183 mm², 0.5 kg/m (무게 계산은 공식 kg/m 사용)
+PROF = dict(a=20.0, L=450.0, slot=6.2, lip=1.8, cav_w=11.0, cav_d=6.1, bore=4.2, kg_m=0.5)
+# 프로파일 고정: M5x20 렌치볼트 1개를 하판 아래에서 프로파일 중심 구멍(끝단 M5 탭, 깊이 13 이상)에 체결 -> 프로파일 끝면을
+#   하판에 직접 당김 (빠짐·기울어짐). 하판과 한 몸인 칼라의 T홈 키 4개가 회전·흔들림을 잡음
+PROFILE_SCREW_L = 20.0   # ISO 4762 M5x20: 하판 9 + 프로파일 물림 11
+# (2026-10-19 저녁, 사용자 지시) 클립을 하판과 한 몸으로 출력하는 칼라로 변경, 프로파일은 M5 하나로 고정
+#   칼라: 하판 뒤 조각 윗면에서 높이 25, 벽 3.5 (네 면 같음), T홈 키 4개, 위 안쪽 모따기 0.8,
+#   밑동 모깎기: 앞면 R3, 좌우 면 R0.8 (벽·하판 옆 가장자리까지 1.35 뿐), 뒷면 없음 (하판 뒤 가장자리까지 0.6)
+CLIP = dict(fit=0.15, wall=3.5, h=25.0, key_w=6.0, key_in=8.4, fillet_front=3.0, fillet_side=0.8)
+# 가로 2020 프로파일 (세로 프로파일 사이, 사용자 지시) + 2020 코너 브래킷 (구매품 단순화, 끝마다 1개, M5 버튼머리 + T너트)
+CORNER = dict(leg=20.0, t=3.0, gusset_t=2.0, hole_d=5.5, screw_L=8.0, dk=9.5, k=2.75)
+# Intel RealSense D435 x2 (앞·뒤 방향, 사용자 지시). 데이터시트 337029-017 표 3-52: 90 x 25 x 25, 75 g, 깊이 FOV 87° x 58°
+#   카메라 브래킷은 팀원 제작 -> 모델에 없음. 무게만 CAM_BRACKET_G (가정) 로 카메라 뒤 틈 가운데에 더함
+D435 = dict(w=90.0, h=25.0, d=25.0, fov_h=87.0, fov_v=58.0, fov_L=600.0)
+CAM_BRACKET_G = 25.0
+# 하판 분할 (256 베드): 이음선 Y = SplitY, 앞 조각에서 뒤 조각으로 주먹장(도브테일) 5개. 출력 틈 한쪽 0.15
+SPLIT = dict(c=0.15, tabs_x=(-70.0, -25.0, 0.0, 25.0, 70.0), neck=10.0, head=14.0, depth=8.0, hole_min=1.5)
+#   fit: 프로파일과 클립 안쪽 틈(한쪽), key_in: T홈 키 끝의 중심 거리 (슬롯 립 안쪽 8.2 보다 0.2 바깥)
+#   front_limit: 클립 앞면 ~ 뒤 모터 나사 공구 공간 최소 거리. 클립 앞벽 두께는 이 값으로 자동 계산
+# 벽 바깥 리브 브래킷 (3D 프린팅 PLA, 설계 제안): 모터 나사 공구 공간 사이 빈 구간에 벽당 3개
+#   하판 M3x10 2개 (플랜지 4 -> 하판 인서트), 벽 M3x10 2개 (다리 4 -> 벽 바깥 면 인서트)
+RIB = dict(w=26.0, t=4.0, leg_h=70.0, flange=26.0, rib_t=4.0, rib_end=24.0, sy=8.0, plate_u=16.0, wall_z=50.0,
+           screw_L=10.0)
+
+# --- 부품 데이터 (출처: design_review.md 의 "치수 출처" 표) ---
+# XM430-W210-T 공식 도면 "XM430/XH430 (HINGE)" 2019-03-19. 로컬 좌표 = 모터 STEP 로컬 좌표
+# (원점 = 출력축 중심, 출력축 = +Z, 케이스 Z -17~17, 축에서 가까운 끝면 = +Y 11.25)
+# 아래 도면값은 [2] 에서 공식 STEP 측정값과 비교한다 (측면 탭 위치·깊이, 혼 면). 커넥터 범위는 STEP 측정값으로 덮어씀
+XM430 = dict(
+    side_taps_yz=[(-4.0, -6.0), (-4.0, 6.0), (-28.0, -6.0), (-28.0, 6.0)],  # M2.5x0.45 DP3.0 max (양 측면)
+    tap_depth=3.0,
+    horn_face_z=19.0,     # HN12-N101 혼 면 = 케이스 앞면 + 2
+    hub_end_z=21.2,       # Ø8 허브 끝 = 혼 면 + 2.2
+    conn_y=(-21.75, -7.75), conn_z=(-17.0, -8.5),   # 측면 TTL 커넥터 (도면 축척 근사 -> STEP 커버 범위로 교체)
+    mass_g=82.0,          # e-Manual
+)
+# OpenCR 1.0: e-Manual + 공식 레이아웃 도면 OpenCR_REVH.pdf. 로컬: x = 105 방향(도면 왼->오), y = 75 방향(도면 아래->위),
+# z = 부품면 위. 원점 = 보드 중심, PCB 뒷면 z=0
+OPENCR = dict(L=105.0, W=75.0, T=1.7, hole_d=4.0, holes=[(sx * 48.0, sy * 33.0) for sx in (-1, 1) for sy in (-1, 1)],
+              comp_top=14.0, comp_bot=3.2,
+              # 가장자리 돌출 부품 (도면 축척 측정, 근사): (x0, x1, y0, y1, 높이)
+              overhang=dict(power_switch=(-56.7, -52.5, -7.0, -1.5, 11.0), dc_jack=(-55.8, -52.5, -28.3, -20.1, 11.0),
+                            micro_usb=(52.5, 53.7, -6.1, 2.5, 3.0)),
+              # 접근 공간 (설계 여유): (x0, x1, y0, y1, z0, z1)
+              zones=dict(DXL_TTL_RS485=(-29.0, 46.0, -57.5, -37.5, 1.7, 13.7),
+                         Power_DC_Deans=(-77.5, -52.5, -37.5, 0.0, 1.7, 15.7),
+                         MicroUSB=(52.5, 77.5, -8.0, 4.0, 1.7, 9.7)))
+# TFmini Plus: Benewake 데이터시트 A07 / 사용자 매뉴얼 Fig.4
+TFMINI = dict(W=35.0, H=18.5, D=21.0, hole_dx=28.0, hole_dz=11.5, hole_depth=4.0, fov=3.6, div=6.0,
+              gland_from_back=2.7)
+# LB-012: ROBOTIS 공식 판매 페이지 (88 x 35 x 26, 106 g). 커넥터 종류·케이블 위치는 미확인
+BATTERY = dict(L=88.0, W=35.0, H=26.0)
+# 배터리 크래들 (설계 제안)
+CRADLE = dict(clear=0.3, base=3.0, wall=2.0, wall_h=13.0, tab=8.0, strap_w=15.0, strap_t=1.2, groove_w=16.0,
+              groove_d=1.5, strap_x=22.0)
+# Jetson 코너 클램프 (설계 제안)
+JCLAMP = dict(clear=0.3, wall=3.0, arm=10.0, lip=1.0, lip_t=2.0, lip_gap=0.2, tab=9.0, tab_w=9.0, tab_h=4.0)
+
+# --- 무게·무게중심 ---
+# 구매 부품 질량 (공식 자료, g): XM430 e-Manual 82 / OpenCR e-Manual 60 / TFmini Plus 데이터시트 A07 12±1 /
+# LB-012 판매 페이지 106 / Jetson Orin Nano 개발자 키트 NVIDIA 캐리어 사양서 SP-11324 0.175 kg (JetsonHacks 실측 176 g, 전원 어댑터 제외)
+# D435 데이터시트 337029-017 표 3-52 75 g (±10%)
+CATALOG_G = dict(motor=XM430['mass_g'], board=60.0, sensor=12.0, battery=106.0, jetson=176.0, camera=75.0)
+# 밀도 (g/cm³)
+DENS = dict(pla=1.24, al6061=2.70, steel=7.85, brass=8.50, nylon=1.15)
+# 프린팅 부품 (하판·벽·브래킷 모두 PLA) 질량: 채움 100% (상한) 와 추정 (외벽 PRINT_SHELL + 채움 PRINT_INFILL)
+PRINT_SHELL, PRINT_INFILL = 1.2, 0.25
+PRINT_CASES = (('full', 'PLA 채움 100% (상한)'), ('est', f'PLA 추정 (외벽 {PRINT_SHELL:g} + 채움 {PRINT_INFILL * 100:g}%)'))
+
+# =====================================================================================
+logf = open(LOG, 'w', encoding='utf-8')
+REPORT_DATA = OrderedDict()
+
+
+def L(*a):
+    msg = ' '.join(str(x) for x in a)
+    print(msg)
+    logf.write(msg + '\n')
+    logf.flush()
+
+
+def rep(key, value):
+    REPORT_DATA[key] = value
+
+
+def fbb(b):
+    return (f"X[{b.XMin:.2f},{b.XMax:.2f}] Y[{b.YMin:.2f},{b.YMax:.2f}] Z[{b.ZMin:.2f},{b.ZMax:.2f}] "
+            f"({b.XLength:.2f} x {b.YLength:.2f} x {b.ZLength:.2f})")
+
+
+def bbd(b):
+    return [round(v, 3) for v in (b.XMin, b.XMax, b.YMin, b.YMax, b.ZMin, b.ZMax)]
+
+
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for blk in iter(lambda: f.read(1 << 20), b''):
+            h.update(blk)
+    return h.hexdigest()
+
+
+# ---------- 수식 도우미 ----------
+def NS():
+    return SimpleNamespace(**{k: v[0] for k, v in LIVE.items()})
+
+
+def ev(expr):
+    return float(eval(str(expr), {'__builtins__': {}}, {'Params': NS()}))
+
+
+def ex_add(e, v):
+    """수식 문자열 e 에 상수 v 를 더한 수식"""
+    v = round(float(v), 6)
+    e = str(e).strip()
+    if e in ('0', '0.0'):
+        return f'{v:g}'
+    if v == 0:
+        return e
+    return f'({e}) + {v:g}' if v > 0 else f'({e}) - {-v:g}'
+
+
+def ex_neg(e):
+    e = str(e).strip()
+    return '0' if e in ('0', '0.0') else f'-({e})'
+
+
+def set_place(obj, ex, ey, ez, rot=None):
+    obj.Placement = App.Placement(App.Vector(ev(ex), ev(ey), ev(ez)), rot or App.Rotation())
+    for k, e in (('x', ex), ('y', ey), ('z', ez)):
+        if 'Params.' in str(e):
+            obj.setExpression(f'Placement.Base.{k}', str(e))
+
+
+def rot_from_axes(xm, ym, zm):
+    """로컬 x,y,z 축이 각각 월드 xm,ym,zm 으로 가는 회전"""
+    assert abs(xm.cross(ym).sub(zm).Length) < 1e-9, 'not right-handed'
+    m = App.Matrix(xm.x, ym.x, zm.x, 0, xm.y, ym.y, zm.y, 0, xm.z, ym.z, zm.z, 0, 0, 0, 0, 1)
+    return App.Rotation(m)
+
+
+V = App.Vector
+XA, YA, ZA = V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)
+
+
+# ---------- 형상 도우미 ----------
+def gshape(o):
+    """STEP 가져오기 객체의 전역 형상 (부모 App::Part Placement 포함)"""
+    s = Part.getShape(o, '', needSubElement=False, transform=False).copy()
+    s.Placement = o.getGlobalPlacement()
+    return s
+
+
+def shape_of(o):
+    return Part.getShape(o, '', needSubElement=False, transform=True)
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return Part.makeBox(x1 - x0, y1 - y0, z1 - z0, V(x0, y0, z0))
+
+
+def cyl(d, z0, z1, x=0.0, y=0.0):
+    return Part.makeCylinder(d / 2, z1 - z0, V(x, y, z0), ZA)
+
+
+def cyly(d, y0, y1, x, z):
+    return Part.makeCylinder(d / 2, y1 - y0, V(x, y0, z), YA)
+
+
+def cylx(d, x0, x1, y, z):
+    return Part.makeCylinder(d / 2, x1 - x0, V(x0, y, z), XA)
+
+
+def hexprism(s, z0, z1, x=0.0, y=0.0):
+    r = s / math.sqrt(3)
+    pts = [V(x + r * math.cos(math.radians(30 + 60 * i)), y + r * math.sin(math.radians(30 + 60 * i)), z0) for i in range(6)]
+    return Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(V(0, 0, z1 - z0))
+
+
+def fuse_all(shapes):
+    s = shapes[0]
+    for t in shapes[1:]:
+        s = s.fuse(t)
+    return s.removeSplitter()
+
+
+def cut_all(s, tools):
+    for t in tools:
+        s = s.cut(t)
+    return s
+
+
+def screw_pan(x, y, z_head, length, dirn, dk=M3_PAN['dk'], k=M3_PAN['k'], d=3.0):
+    """냄비/소켓 머리 나사. z_head = 머리 자리면.
+    dirn=-1: 축이 아래로 (머리가 위, z_head 위에 머리). dirn=+1: 축이 위로 (머리가 아래)"""
+    if dirn < 0:
+        return fuse_all([cyl(dk, z_head, z_head + k, x, y), cyl(d, z_head - length, z_head, x, y)])
+    return fuse_all([cyl(dk, z_head - k, z_head, x, y), cyl(d, z_head, z_head + length, x, y)])
+
+
+def screw_pan_y(x, y_head, z, length, dk, k, d):
+    """+Y 방향으로 들어가는 냄비머리 나사 (머리 자리면 y_head)"""
+    return fuse_all([cyly(dk, y_head - k, y_head, x, z), cyly(d, y_head, y_head + length, x, z)])
+
+
+def screw_x(x_head, y, z, length, dirn, dk, k, d):
+    """X 방향 렌치볼트. x_head = 머리 자리면, dirn = 축이 들어가는 방향 (+1: +X, -1: -X)"""
+    xs = sorted([x_head, x_head + dirn * length])
+    xh = sorted([x_head, x_head - dirn * k])
+    return fuse_all([cylx(d, xs[0], xs[1], y, z), cylx(dk, xh[0], xh[1], y, z)])
+
+
+def standoff_mf(x, y, z_face, dirn, body=STANDOFF_L, stud=STANDOFF_STUD, af=STANDOFF_AF):
+    """M3 수-암 육각 스페이서. z_face = 하판 면.
+    dirn=+1: 하판 위로 서는 스페이서 (수나사가 아래로 하판에 들어감), dirn=-1: 아래로 매달림.
+    암나사는 탭 드릴 Ø2.5 로 몸통 전체 관통 단순화"""
+    if dirn > 0:
+        b = hexprism(af, z_face, z_face + body, x, y).cut(cyl(M3_TAP_D, z_face - 1, z_face + body + 1, x, y))
+        s = cyl(3.0, z_face - stud, z_face, x, y)
+    else:
+        b = hexprism(af, z_face - body, z_face, x, y).cut(cyl(M3_TAP_D, z_face - body - 1, z_face + 1, x, y))
+        s = cyl(3.0, z_face, z_face + stud, x, y)
+    return b.fuse(s).removeSplitter()
+
+
+# ---------- 문서 객체 도우미 ----------
+DOC = None
+
+
+def group(name, label=None, parent=None):
+    """그룹 이름 = 라벨 (요청 객체 이름 그대로). label 인자는 설명으로 Label2 에 저장"""
+    g = DOC.addObject('App::DocumentObjectGroup', name)
+    g.Label = name
+    if label and label != name:
+        g.Label2 = label
+    if parent is not None:
+        parent.addObject(g)
+    return g
+
+
+def feature(name, shape, grp, color, transp=0, desc='', visible=True):
+    o = DOC.addObject('Part::Feature', name)
+    o.Label = name
+    o.Shape = shape
+    if desc:
+        o.Label2 = desc
+    grp.addObject(o)
+    o.ViewObject.ShapeColor = color
+    o.ViewObject.Transparency = transp
+    o.ViewObject.Visibility = visible
+    return o
+
+
+def import_step(path):
+    App.ParamGet('User parameter:BaseApp/Preferences/Mod/Import/hSTEP').SetBool('ReadShowDialogImport', False)
+    pi = App.ParamGet('User parameter:BaseApp/Preferences/Mod/Import')
+    pi.SetInt('ImportMode', 0)
+    pi.SetBool('UseLinkGroup', False)
+    before = set(o.Name for o in DOC.Objects)
+    t = time.time()
+    ImportGui.insert(path, DOC.Name)
+    new = [o for o in DOC.Objects if o.Name not in before]
+    roots = [o for o in new if o.TypeId == 'App::Part' and not [p for p in o.InList if p in new]]
+    L(f"  import {os.path.basename(path)}: {time.time() - t:.1f}s, 새 객체 {len(new)}개, 루트 {[r.Label for r in roots]}")
+    assert len(roots) == 1, 'STEP 루트 App::Part 가 1개가 아님'
+    return roots[0], new
+
+
+# ---------- 하판 스케치 도우미 ----------
+def plate_sketch(body, name, z_expr, flip):
+    """flip=False: 윗면 스케치, 법선 +Z. flip=True: 아랫면 스케치, X축 180° 회전 (스케치 v = -월드 y)"""
+    sk = body.newObject('Sketcher::SketchObject', name)
+    sk.MapMode = 'Deactivated'
+    rot = App.Rotation(XA, 180) if flip else App.Rotation()
+    sk.Placement = App.Placement(V(0, 0, ev(z_expr)), rot)
+    if 'Params.' in z_expr:
+        sk.setExpression('Placement.Base.z', z_expr)
+    return sk
+
+
+def sketch_holes(sk, holes, flip):
+    """holes: [(x_expr, y_expr, d, 용도)] 월드 좌표 수식. 지름/위치 구속 + 수식 연결"""
+    C = Sketcher.Constraint
+    for (xe, ye, d, _) in holes:
+        u, v = ev(xe), ev(ye)
+        ve = ex_neg(ye) if flip else ye
+        if flip:
+            v = -v
+        i = sk.addGeometry(Part.Circle(V(u, v, 0), ZA, d / 2), False)
+        sk.addConstraint(C('Diameter', i, d))
+        cx = sk.addConstraint(C('DistanceX', -1, 1, i, 3, u))
+        cy = sk.addConstraint(C('DistanceY', -1, 1, i, 3, v))
+        if 'Params.' in str(xe):
+            sk.setExpression(f'Constraints[{cx}]', str(xe))
+        if 'Params.' in str(ve):
+            sk.setExpression(f'Constraints[{cy}]', str(ve))
+
+
+def sketch_slot(sk, cx, cy, length, width):
+    """Y 방향 장공 (중심 cx,cy, 전체 길이, 폭). 완전 구속"""
+    r, h = width / 2, length / 2 - width / 2
+    C = Sketcher.Constraint
+    a1 = sk.addGeometry(Part.ArcOfCircle(Part.Circle(V(cx, cy + h, 0), ZA, r), 0, math.pi), False)
+    a2 = sk.addGeometry(Part.ArcOfCircle(Part.Circle(V(cx, cy - h, 0), ZA, r), math.pi, 2 * math.pi), False)
+    l1 = sk.addGeometry(Part.LineSegment(V(cx - r, cy + h, 0), V(cx - r, cy - h, 0)), False)
+    l2 = sk.addGeometry(Part.LineSegment(V(cx + r, cy - h, 0), V(cx + r, cy + h, 0)), False)
+    # 끝점-끝점 접선 구속 (일치 + 접선)
+    sk.addConstraint(C('Tangent', a1, 2, l1, 1))
+    sk.addConstraint(C('Tangent', l1, 2, a2, 1))
+    sk.addConstraint(C('Tangent', a2, 2, l2, 1))
+    sk.addConstraint(C('Tangent', l2, 2, a1, 1))
+    sk.addConstraint(C('Vertical', l1))
+    sk.addConstraint(C('Radius', a1, r))
+    sk.addConstraint(C('Equal', a1, a2))
+    sk.addConstraint(C('DistanceX', -1, 1, a1, 3, cx))
+    sk.addConstraint(C('DistanceY', -1, 1, a1, 3, cy + h))
+    sk.addConstraint(C('DistanceY', a2, 3, a1, 3, 2 * h))
+
+
+def sketch_rect(sk, x0e, x1e, y0e, y1e, flip=False):
+    """월드 좌표 수식으로 지정한 사각형 (완전 구속). flip=True 이면 스케치 v = -월드 y"""
+    C = Sketcher.Constraint
+    if flip:
+        v0e, v1e = ex_neg(y1e), ex_neg(y0e)
+    else:
+        v0e, v1e = y0e, y1e
+    x0, x1, v0, v1 = ev(x0e), ev(x1e), ev(v0e), ev(v1e)
+    p = [V(x0, v0, 0), V(x1, v0, 0), V(x1, v1, 0), V(x0, v1, 0)]
+    ls = [sk.addGeometry(Part.LineSegment(p[i], p[(i + 1) % 4]), False) for i in range(4)]
+    for i in range(4):
+        sk.addConstraint(C('Coincident', ls[i], 2, ls[(i + 1) % 4], 1))
+    sk.addConstraint(C('Horizontal', ls[0])); sk.addConstraint(C('Horizontal', ls[2]))
+    sk.addConstraint(C('Vertical', ls[1])); sk.addConstraint(C('Vertical', ls[3]))
+    for (gi, pi_, kind, val, e) in ((ls[0], 1, 'DistanceX', x0, x0e), (ls[0], 1, 'DistanceY', v0, v0e),
+                                    (ls[1], 2, 'DistanceX', x1, x1e), (ls[1], 2, 'DistanceY', v1, v1e)):
+        c = sk.addConstraint(C(kind, -1, 1, gi, pi_, val))
+        if 'Params.' in str(e):
+            sk.setExpression(f'Constraints[{c}]', str(e))
+
+
+def pocket(body, name, sk, mode, depth=None):
+    pk = body.newObject('PartDesign::Pocket', name)
+    pk.Profile = sk
+    if mode == 'through':
+        pk.Type = 'ThroughAll'
+        try:
+            pk.SideType = 'Symmetric'
+        except Exception:
+            pk.Midplane = True
+    else:
+        pk.Type = 'Length'
+        pk.Length = depth
+    pk.Refine = False
+    sk.ViewObject.Visibility = False
+    return pk
+
+
+# ---------- 검사 도우미 ----------
+def overlap_volume(a, b):
+    if not a.BoundBox.intersect(b.BoundBox):
+        return 0.0
+    bs = [s for s in b.Solids if s.BoundBox.intersect(a.BoundBox)]
+    tot = 0.0
+    for sa in a.Solids:
+        if not sa.BoundBox.intersect(b.BoundBox):
+            continue
+        for sb in bs:
+            if sa.BoundBox.intersect(sb.BoundBox):
+                tot += sa.common(sb).Volume
+    return tot
+
+
+def bbox_gap(a, b):
+    dx = max(0, max(a.XMin, b.XMin) - min(a.XMax, b.XMax))
+    dy = max(0, max(a.YMin, b.YMin) - min(a.YMax, b.YMax))
+    dz = max(0, max(a.ZMin, b.ZMin) - min(a.ZMax, b.ZMax))
+    return (dx * dx + dy * dy + dz * dz) ** 0.5
+
+
+def min_dist(a, b, max_faces=300):
+    """솔리드 쌍별 최소 거리. 면이 많은 쌍은 distToShape 대신 bbox 거리(하한값)를 사용
+    (큰 컴파운드끼리 distToShape 는 메모리 폭증 위험)"""
+    best, how = 1e9, 'exact'
+    for sa in a.Solids:
+        for sb in b.Solids:
+            g = bbox_gap(sa.BoundBox, sb.BoundBox)
+            if g >= best:
+                continue
+            if len(sa.Faces) + len(sb.Faces) <= max_faces:
+                d = sa.distToShape(sb)[0]
+            else:
+                d, how = g, 'bbox(하한)'
+            if d < best:
+                best = d
+    return best, how
+
+
+def cyl_centers(shape, d, axis, tol=1e-3, zlen=None):
+    """지름 d, 축 방향 axis 인 원통면 중심 (축에 수직한 두 좌표).
+    zlen: Z 축 구멍의 깊이(면 높이)로 거름 (지름이 같은 카운터보어와 통과 구멍 구분용)"""
+    out = set()
+    for f in shape.Faces:
+        su = f.Surface
+        if zlen is not None and abs(f.BoundBox.ZLength - zlen) > 1e-3:
+            continue
+        if isinstance(su, Part.Cylinder) and abs(su.Radius * 2 - d) < tol and abs(abs(su.Axis.dot(axis)) - 1) < 1e-6:
+            c = su.Center
+            if abs(axis.z) > 0.5:
+                out.add((round(c.x, 3), round(c.y, 3)))
+            elif abs(axis.y) > 0.5:
+                out.add((round(c.x, 3), round(c.z, 3)))
+            else:
+                out.add((round(c.y, 3), round(c.z, 3)))
+    return sorted(out)
+
+
+def match_points(want, have):
+    """want 각 점에 대해 have 에서 가장 가까운 점까지의 거리 최대값"""
+    if not want:
+        return 0.0
+    if not have:
+        return float('inf')
+    return max(min(math.hypot(a[0] - b[0], a[1] - b[1]) for b in have) for a in want)
+
+
+# =====================================================================================
+def main():
+    global DOC
+    t0 = time.time()
+    App.ParamGet('User parameter:BaseApp/Preferences/Document').SetBool('CreateBackupFiles', False)
+    L('=== TeamRobot 6WD 하판 조립 모델 생성 ===')
+    L('FreeCAD', '.'.join(App.Version()[:3]), App.Version()[3])
+    L('시각', time.strftime('%Y-%m-%d %H:%M:%S'))
+    rep('freecad_version', '.'.join(App.Version()[:3]))
+    rep('generated', time.strftime('%Y-%m-%d %H:%M:%S'))
+    L('\n[0] 입력 STEP (읽기 전용)')
+    hashes = {}
+    for p in (DXL_STEP, JET_STEP):
+        hashes[p] = sha256(p)
+        L(f"  {p}  {os.path.getsize(p)} bytes  sha256={hashes[p]}")
+    rep('inputs', {p: {'bytes': os.path.getsize(p), 'sha256': h} for p, h in hashes.items()})
+    for outp in (OUT_FCSTD, OUT_STEP):
+        assert os.path.realpath(outp) not in hashes, '출력 경로가 원본과 같음'
+
+    DOC = App.newDocument('TeamRobot_6WD_Chassis')
+    DOC.Label = 'TeamRobot_6WD_Chassis'
+    C = Sketcher.Constraint
+
+    # ---- 스프레드시트 ----
+    sp = DOC.addObject('Spreadsheet::Sheet', 'Params')
+    sp.Label = 'Params'
+
+    def sheet_row(r, cells, alias=None):
+        for col, val in zip('ABCDE', cells):
+            sp.set(f'{col}{r}', str(val))
+        if alias:
+            sp.setAlias(f'B{r}', alias)
+
+    sheet_row(1, ["'LIVE 파라미터 (B열 값을 바꾸고 재계산하면 하판 구멍과 부품 배치가 갱신됨)"])
+    sheet_row(2, ['이름', '값', '단위', '상태', '설명'])
+    row = 3
+    for k, (v, u, st, d) in LIVE.items():
+        sheet_row(row, [k, f'{v:g}', u, st, d], alias=k)
+        row += 1
+    meas_row = row + 1
+    sheet_row(meas_row, ["'측정/도면 상수 (수식에서 참조 - 수정 금지)"])
+    DOC.recompute()
+
+    # ---- STEP 가져오기 ----
+    L('\n[1] STEP 가져오기 (원본 형상은 숨김 그룹에 그대로 보존, 조립은 App::Link 로 배치)')
+    g_src = group('STEP_Originals', 'STEP_Originals (숨김, 수정 금지)')
+    dxl_root, dxl_new = import_step(DXL_STEP)
+    jet_root, jet_new = import_step(JET_STEP)
+    for r in (dxl_root, jet_root):
+        g_src.addObject(r)
+        r.ViewObject.Visibility = False
+
+    # ---- 2. DYNAMIXEL STEP 측정 ----
+    L('\n[2] DYNAMIXEL STEP 측정 (ROBOTIS 공식 XM/XH-430 idler 모델)')
+    by = {o.Label: o for o in dxl_new}
+    # 공식 모델은 케이스·혼·아이들러를 한 솔리드(DUMMY_DC12_3)로 단순화하고, 케이스 볼트·스페이서·케이블 커버를 따로 둠
+    caseM = gshape(by['DUMMY_DC12_3'])
+    cb = caseM.BoundBox
+    dxl_all = Part.makeCompound([gshape(o) for o in dxl_new if o.TypeId == 'Part::Feature'])
+    hub = [f for f in caseM.Faces if isinstance(f.Surface, Part.Cylinder) and abs(f.Surface.Radius - 4.0) < 1e-6
+           and f.BoundBox.ZMin > 17.0]
+    shaft_axis, shaft_c = hub[0].Surface.Axis, hub[0].Surface.Center
+    assert abs(abs(shaft_axis.z) - 1) < 1e-9 and abs(shaft_c.x) < 1e-6 and abs(shaft_c.y) < 1e-6, '출력축이 로컬 Z 가 아님'
+    CHX, CY0, CY1 = cb.XMax, cb.YMin, cb.YMax
+    # 혼 면 = 출력축 쪽 Ø19.5 원판 윗면 (로컬 Z 17 ~ 20 사이, 폭 15 이상인 Z 법선 평면)
+    hf = [f for f in caseM.Faces if isinstance(f.Surface, Part.Plane) and abs(abs(f.Surface.Axis.z) - 1) < 1e-6
+          and f.BoundBox.ZLength < 1e-6 and 17.0 < f.BoundBox.ZMin < 20.5 and f.BoundBox.XLength > 15]
+    HORN_FACE = max(f.BoundBox.ZMax for f in hf)
+    HUB_END = max(f.BoundBox.ZMax for f in hub)
+    horn_local = caseM.common(box(-15, 15, -40, 15, 17.0, cb.ZMax + 1))     # 혼 원판 + 허브 (방향 검사용)
+    L(f"  STEP 부품: {sorted({o.Label for o in dxl_new if o.TypeId == 'Part::Feature'})}")
+    L(f"  케이스 단일 솔리드(혼·아이들러 포함) {fbb(cb)}")
+    L(f"  모터 전체 {fbb(dxl_all.BoundBox)}")
+    L(f"  출력축: Ø8 허브 원통 축 {tuple(round(c, 4) for c in shaft_axis)} 중심 ({shaft_c.x:.3f},{shaft_c.y:.3f}) -> 로컬 Z")
+    L(f"  혼 면 Z={HORN_FACE:.3f} (도면 {XM430['horn_face_z']}), Ø8 허브 끝 Z={HUB_END:.3f} (도면 {XM430['hub_end_z']}), "
+      f"축 끝 Ø4.5 보스 Z={cb.ZMax:.3f}, 아이들러 쪽 끝 Z={cb.ZMin:.3f}")
+    side = {}
+    for f in caseM.Faces:
+        su = f.Surface
+        if isinstance(su, Part.Cylinder) and abs(su.Radius - 1.025) < 1e-3 and abs(abs(su.Axis.x) - 1) < 1e-6:
+            key = (1 if f.BoundBox.Center.x > 0 else -1, round(su.Center.y, 3), round(su.Center.z, 3))
+            lo, hi = f.BoundBox.XMin, f.BoundBox.XMax
+            a, b = side.get(key, (lo, hi))
+            side[key] = (min(a, lo), max(b, hi))
+    step_side = sorted({(k[1], k[2]) for k in side})
+    step_depth = sorted({round((CHX - v[0]) if k[0] > 0 else (v[1] + CHX), 3) for k, v in side.items()})
+    step_entry = sorted({round((CHX - v[1]) if k[0] > 0 else (v[0] + CHX), 3) for k, v in side.items()})
+    L(f"  STEP 측면 탭 구멍 Ø2.05 (로컬 Y,Z): {step_side}, 양 측면 {len(side)}개, 깊이 {step_depth} (입구 모따기 {step_entry})")
+    L(f"  XM430 공식 도면 측면 탭 M2.5 (로컬 Y,Z): {XM430['side_taps_yz']}, DP{XM430['tap_depth']} max")
+    dev = [min(math.hypot(a[0] - b[0], a[1] - b[1]) for b in step_side) for a in XM430['side_taps_yz']]
+    L(f"  -> 도면 탭 위치와 STEP 구멍 위치 차이: {[round(d, 4) for d in dev]} mm")
+    assert len(side) == 8 and max(dev) < 1e-3, 'XM430 STEP 측면 탭이 도면 위치와 다름 - 하판 구멍 재검토 필요'
+    # 나사 물림 기대값: 나사가 케이스로 들어가는 길이 2.0 중 입구 모따기 구간은 겹침이 작다 -> 모따기 깊이만큼 뺀 길이로 비교
+    MOTOR_ENGAGE = MOTOR_SCREW_L - (9 - MOTOR_CB_H)
+    MOTOR_ENGAGE_CMP = MOTOR_ENGAGE - max(step_entry)
+    cvb = gshape(by['DC12_A01_CVR_CABLE_5_1']).BoundBox
+    conn_out = max(cvb.XMax - CHX, -cvb.XMin - CHX)
+    XM430['conn_y'], XM430['conn_z'] = (cvb.YMin, cvb.YMax), (cvb.ZMin, cvb.ZMax)
+    L(f"  측면 TTL 커넥터 커버 {fbb(cvb)} -> 케이스 측면 밖 돌출 {conn_out:.3f} mm (하판 회피 홈 불필요)")
+    assert conn_out < 1e-6, '커넥터 커버가 케이스 측면 밖으로 나옴 - 하판 아랫면 회피 홈 필요'
+    rep('dxl', dict(step_model='ROBOTIS XM_H-430_idler (XM430/XH430 공식)', case_bbox=bbd(cb), all_bbox=bbd(dxl_all.BoundBox),
+                    horn_face_z=HORN_FACE, hub_end_z=HUB_END, shaft_axis='local +Z', step_side_taps_yz=step_side,
+                    step_side_tap_depth=step_depth, step_side_tap_entry_chamfer=step_entry,
+                    xm430_drawing_side_taps_yz=XM430['side_taps_yz'], drawing_vs_step_offset=[round(d, 4) for d in dev],
+                    connector_cover_bbox=bbd(cvb), connector_protrusion=conn_out))
+    consts = [('DxlHornFace', HORN_FACE, 'STEP측정', 'XM430 혼 면 로컬 Z (공식 STEP, 도면 17 + 2 와 같음)'),
+              ('DxlCaseHalfX', CHX, 'STEP측정', '케이스 로컬 X 반폭 (눕혔을 때 축 높이)')]
+    for i, (nm, val, st, d) in enumerate(consts):
+        sheet_row(meas_row + 1 + i, [nm, f'{val:g}', 'mm', st, d], alias=nm)
+        LIVE[nm] = (float(val), 'mm', st, d)
+    sheet_row(meas_row + 4, ["'SCRIPT 전용 파라미터 (변경 시 build_rover.py 재실행)"])
+    script_params = [('MOTOR_SCREW_L', MOTOR_SCREW_L), ('MOTOR_CB_H', MOTOR_CB_H), ('WALL_SCREW_L', WALL_SCREW_L),
+                     ('WALL_TAP_DEPTH', WALL_TAP_DEPTH), ('TAP_DEPTH', TAP_DEPTH), ('STANDOFF_L', STANDOFF_L),
+                     ('STANDOFF_STUD', STANDOFF_STUD), ('PROFILE_L', PROF['L']), ('PROFILE_SCREW_L', PROFILE_SCREW_L),
+                     ('COLLAR_H', CLIP['h']), ('RIB_LEG_H', RIB['leg_h'])]
+    for i, (nm, val) in enumerate(script_params):
+        sheet_row(meas_row + 5 + i, [nm, f'{val:g}', 'mm', '설계제안', '스크립트 상수'])
+    DOC.recompute()
+
+    # ---- 3. Jetson STEP 측정 ----
+    L('\n[3] Jetson Orin Nano STEP 측정')
+    by2 = {}
+    for o in jet_new:
+        by2.setdefault(o.Label, []).append(o)
+    frame = gshape(by2['375-0137-000'][0])
+    pcb = gshape(by2['600-13768-0000-A04'][0])
+    fob = frame.optimalBoundingBox()
+    jet_local = shape_of(jet_root)
+    job = jet_local.optimalBoundingBox()
+    pcb_holes = sorted({(round(f.Surface.Center.x, 2), round(f.Surface.Center.y, 2)) for f in pcb.Faces
+                        if isinstance(f.Surface, Part.Cylinder) and abs(f.Surface.Radius - 1.375) < 1e-3})
+    sink = gshape([o for o in by2['095-0180-000-TS1'] if o.TypeId == 'Part::Feature'][0]).BoundBox
+    L(f"  STEP 내용: 개발자 키트 전체 (캐리어 P3768 + 모듈 P3767 + 방열판/팬 + 하부 프레임 375-0137)")
+    L(f"  키트 전체(로컬) {fbb(job)}, 솔리드 {len(jet_local.Solids)}개")
+    L(f"  하부 프레임 {fbb(fob)} (바닥 개방형 테두리)  캐리어 PCB {fbb(pcb.BoundBox)}")
+    L(f"  캐리어 PCB Ø2.75 구멍 중심: {pcb_holes}")
+    L(f"  방열판 {fbb(sink)} (핀 = 로컬 XZ 평면과 평행 -> 배기 방향 로컬 ±X)")
+    rep('jetson', dict(kit_bbox=bbd(job), frame_bbox=bbd(fob), pcb_bbox=bbd(pcb.BoundBox),
+                       pcb_holes_d275=pcb_holes, solids=len(jet_local.Solids), heatsink_bbox=bbd(sink)))
+    jfx0, jfx1, jfy0, jfy1, jfz0, jfz1 = fob.XMin, fob.XMax, fob.YMin, fob.YMax, fob.ZMin, fob.ZMax
+    JFH = jfz1 - jfz0                  # 프레임 높이 (밑면 ~ 테두리 윗면)
+    # 뒤쪽 I/O 커넥터 = 캐리어 PCB 뒤 가장자리(로컬 -Y) 밖으로 0.5 mm 이상 나온 부품 (형상에서 직접 추출)
+    pcb_y0 = pcb.BoundBox.YMin
+    io_sol = []
+    for o in jet_new:
+        if o.TypeId != 'Part::Feature' or o.Label == '375-0137-000':      # 하부 프레임 자체는 제외
+            continue
+        for so in gshape(o).Solids:
+            bb_ = so.BoundBox
+            if bb_.YMin < pcb_y0 - 0.5 and bb_.ZMax > 1.0:
+                io_sol.append(bb_)
+    IO = SimpleNamespace(x0=min(b_.XMin for b_ in io_sol), x1=max(b_.XMax for b_ in io_sol),
+                         y0=min(b_.YMin for b_ in io_sol), z1=max(b_.ZMax for b_ in io_sol))
+    L(f"  뒤쪽 I/O 커넥터 영역 (PCB 뒤 가장자리 밖 돌출 솔리드 {len(io_sol)}개): 로컬 X[{IO.x0:.2f},{IO.x1:.2f}] "
+      f"최소 Y {IO.y0:.2f} (프레임 바깥면 {jfy0:.2f}), 최고 Z {IO.z1:.2f}")
+    rep('jetson_io', dict(x0=IO.x0, x1=IO.x1, y0=IO.y0, z1=IO.z1, solids=len(io_sol)))
+    jcx = (jfx0 + jfx1) / 2
+
+    # ---- 4. 하판 ----
+    L('\n[4] 하판 BasePlate (PartDesign Body, 스프레드시트 수식 연결)')
+    g_ch = group('Chassis', 'Chassis')
+    body = DOC.addObject('PartDesign::Body', 'BasePlate')
+    body.Label = 'BasePlate'
+    body.Label2 = '하판 250(X) x 270(Y) x 9 단일 솔리드 (재질 미정)'
+    g_ch.addObject(body)
+    sk = plate_sketch(body, 'PlateOutline', '-Params.PlateT', False)
+    W, Lg = ev('Params.PlateW'), ev('Params.PlateL')
+    pts = [V(-W / 2, -Lg / 2, 0), V(W / 2, -Lg / 2, 0), V(W / 2, Lg / 2, 0), V(-W / 2, Lg / 2, 0)]
+    for i in range(4):
+        sk.addGeometry(Part.LineSegment(pts[i], pts[(i + 1) % 4]), False)
+    for i in range(4):
+        sk.addConstraint(C('Coincident', i, 2, (i + 1) % 4, 1))
+    sk.addConstraint(C('Horizontal', 0)); sk.addConstraint(C('Horizontal', 2))
+    sk.addConstraint(C('Vertical', 1)); sk.addConstraint(C('Vertical', 3))
+    c = sk.addConstraint(C('DistanceX', 0, 1, 0, 2, W)); sk.setExpression(f'Constraints[{c}]', 'Params.PlateW')
+    c = sk.addConstraint(C('DistanceY', 1, 1, 1, 2, Lg)); sk.setExpression(f'Constraints[{c}]', 'Params.PlateL')
+    sk.addConstraint(C('Symmetric', 0, 1, 1, 2, -1, 1))
+    pad = body.newObject('PartDesign::Pad', 'PlatePad')
+    pad.Profile = sk
+    pad.Length = ev('Params.PlateT')
+    pad.setExpression('Length', 'Params.PlateT')
+    pad.Refine = False
+    sk.ViewObject.Visibility = False
+    body.ViewObject.ShapeColor = (0.80, 0.82, 0.86)
+    DOC.recompute()
+
+    HOLES_THROUGH, HOLES_TOP_TAP, HOLES_BOT_TAP = [], [], []
+    HOLES_MOTOR, HOLES_WALL_CB = [], []     # 모터 M2.5 통과(+윗면 카운터보어), 벽 나사 아랫면 카운터보어
+    HOLES_M5 = []                           # 2020 프로파일 M5 통과
+    ITEMS = OrderedDict()   # 실제 부품 (간섭 검사 대상)
+    ZONES = []              # (feature, 설명, 소유 부품 이름들, 기대: 'free' | 'blocked-ok')
+
+    def item(obj, cat, engage=None, status=''):
+        ITEMS[obj.Name] = dict(obj=obj, cat=cat, engage=dict(engage or {}), status=status)
+        return obj
+
+    g_mot = group('Motors', 'Motors (DYNAMIXEL x6, STEP 링크)')
+    g_bot = group('Bottom_Components', 'Bottom_Components (하판 하단)')
+    g_top = group('Top_Components', 'Top_Components (하판 상단)')
+    g_br = group('Mounting_Brackets', 'Mounting_Brackets (설계 제안 형상)')
+    g_fs = group('Fasteners', 'Fasteners (단순화 나사·너트·스페이서)')
+    g_ref = group('Reference', 'Reference (참조/여유 공간 - 실제 부품 아님)')
+    g_zone = group('Clearance_Zones', 'Clearance_Zones (접근·배기·시야 여유 공간, 숨김)', g_ref)
+    # BasePlate (Body) 는 구멍·수식의 원본. 실제 부품은 [11b] 의 BasePlate_Front / BasePlate_Rear (출력 조각)
+
+    def zone(name, shape, desc, owners, expect='free', color=(0.2, 0.6, 1.0)):
+        z = feature(name, shape, g_zone, color, transp=80, desc=desc, visible=False)
+        ZONES.append(dict(obj=z, desc=desc, owners=set(owners), expect=expect))
+        return z
+
+    g_ins = group('Inserts', 'M3 열압입 인서트 (단순화: 외경 = 구멍 Ø4.0, 안지름 = 나사 골지름 Ø2.5, 길이 4)', g_fs)
+
+    def insert_obj(name, x_e, y_e, z_e, dirv):
+        """출력물 구멍 입구 (x_e, y_e, z_e) 에서 dirv 방향(재료 안쪽)으로 들어간 M3 인서트"""
+        sh = Part.makeCylinder(INS['hole_d'] / 2, INS['L'], V(0, 0, 0), dirv).cut(
+            Part.makeCylinder(INS['id'] / 2, INS['L'] + 2, dirv * -1, dirv))
+        o = feature(name, sh, g_ins, (0.85, 0.65, 0.25), desc=f"M3 열압입 인서트 (길이 {INS['L']:g}, 구멍 Ø{INS['hole_d']:g})")
+        set_place(o, x_e, y_e, z_e)
+        item(o, 'insert', status='구매품 단순화 (황동 인서트)')
+        return o
+
+    def ins_engage(ins, pen):
+        """나사가 인서트에 물리는 길이 = min(구멍으로 들어간 길이, 인서트 길이)"""
+        return {ins.Name: dict(d=3.0, d0=INS['id'], L=min(pen, INS['L']))}
+
+    # ---- 5. 모터 6개 ----
+    L('\n[5] DYNAMIXEL 6개: 눕힘(케이스 측면이 위/아래), 출력축 = ±X 바깥, 측면을 하판 아랫면에 직접 체결')
+    SX = {-1: '-(Params.PlateW / 2 + Params.HornOutset - Params.DxlHornFace)',
+          1: '(Params.PlateW / 2 + Params.HornOutset - Params.DxlHornFace)'}
+    SY = {1: 'Params.MotorPitch', 2: '0', 3: '-Params.MotorPitch'}
+    SZ = '-Params.PlateT'
+    MZ = '-Params.PlateT - Params.DxlCaseHalfX'
+    motors = OrderedDict()
+    for side_name, sx in (('L', -1), ('R', 1)):
+        for idx in (1, 2, 3):
+            tag = f'{side_name}{idx}'
+            name = f'Motor_{tag}'
+            t = -1 if idx == 3 else 1          # 케이스의 긴 쪽(로컬 -Y)이 하판 중앙 쪽을 향하도록 (뒤 모터만 반대)
+            zl, yl = V(sx, 0, 0), V(0, t, 0)
+            xl = yl.cross(zl)
+            rot = rot_from_axes(xl, yl, zl)
+            lk = DOC.addObject('App::Link', name)
+            lk.LinkedObject = dxl_root
+            lk.Label = name
+            lk.Label2 = (f'DYNAMIXEL XM430-W210-T (형상: ROBOTIS 공식 XM/XH-430 STEP) / 출력축 '
+                         f'{"-X 왼쪽" if sx < 0 else "+X 오른쪽"} 바깥 / 측면을 하판 아랫면에 직접 체결')
+            set_place(lk, SX[sx], SY[idx], MZ, rot)
+            g_mot.addObject(lk)
+            item(lk, 'motor', status='공식 STEP 형상 (XM/XH-430 idler 모델)')
+            # 스테이션 상대 좌표: 원점 = (축 X, 축 Y). 로컬(y,z) -> 상대 (X, Y) = (sx*z, t*y)
+            taps = [(sx * z, t * y) for (y, z) in XM430['side_taps_yz']]
+            gf = group(f'FS_{name}', f'FS_{name}', g_fs)
+            for k, (x, y) in enumerate(taps):
+                # 머리 자리 = 하판 윗면 - 카운터보어 깊이, 나사 끝 = 모터 측면 아래 (8 - (9 - 3)) = 2.0
+                o = feature(f'M25x8_SHCS_{tag}_{k + 1}',
+                            screw_pan(x, y, -MOTOR_CB_H, MOTOR_SCREW_L, -1, M25_SHCS['dk'], M25_SHCS['k'], 2.5),
+                            gf, (0.25, 0.25, 0.28),
+                            desc=f'ISO 4762 M2.5x{MOTOR_SCREW_L:g} (하판 윗면 카운터보어 -> XM430 측면 탭, 물림 2.0)')
+                set_place(o, SX[sx], SY[idx], '0')
+                item(o, 'fastener', {lk.Name: dict(d=2.5, d0=2.05, L=MOTOR_ENGAGE_CMP,
+                                                   note=f'물림 {MOTOR_ENGAGE:g} 중 입구 모따기 {MOTOR_ENGAGE - MOTOR_ENGAGE_CMP:.3f} 제외')})
+                HOLES_MOTOR.append((ex_add(SX[sx], x), ex_add(SY[idx], y), M25_CLEAR_D, f'{name} M2.5 통과'))
+            # 커넥터 영역 (공식 STEP 케이블 커버 범위): 위쪽 = 하판에 가려짐, 아래쪽 = 플러그 삽입 공간 15 mm
+            zx = sorted([sx * XM430['conn_z'][0], sx * XM430['conn_z'][1]])
+            zy = sorted([t * XM430['conn_y'][0], t * XM430['conn_y'][1]])
+            mz_rel = -2 * CHX   # 모터 아랫면 (하판 아랫면 기준)
+            z_up = zone(f'Zone_MotorConnUp_{tag}', box(zx[0], zx[1], zy[0], zy[1], 0, 9),
+                        f'{name} 위쪽 측면 TTL 커넥터 플러그 공간 (하판에 가려짐 - 사용 불가)', [name],
+                        expect='blocked-ok', color=(1.0, 0.2, 0.2))
+            set_place(z_up, SX[sx], SY[idx], SZ)
+            z_dn = zone(f'Zone_MotorConnDown_{tag}', box(zx[0], zx[1], zy[0], zy[1], mz_rel - 15, mz_rel),
+                        f'{name} 아래쪽 측면 TTL 커넥터 플러그·케이블 굽힘 공간 15 mm', [name])
+            set_place(z_dn, SX[sx], SY[idx], SZ)
+            # 나사 공구 접근 공간 (하판 윗면 위 Ø{TOOL_D} x 100)
+            zt_ = zone(f'Zone_MotorScrewTool_{tag}', Part.makeCompound([cyl(TOOL_D, 0, 100, x, y) for x, y in taps]),
+                       f'{name} M2.5 나사 공구 접근 공간 (Ø{TOOL_D:g}, 하판 위 100 mm)', [], color=(0.3, 1.0, 0.3))
+            set_place(zt_, SX[sx], SY[idx], '0')
+            motors[name] = dict(link=lk, sx=sx, t=t, idx=idx, rot=rot, taps=taps, tag=tag)
+            L(f"  {name}: 축 중심 ({ev(SX[sx]):.2f}, {ev(SY[idx]):.2f}, {ev(MZ):.2f})  로컬Z(축)->{tuple(round(c) for c in zl)} "
+              f"로컬Y->{tuple(round(c) for c in yl)} 로컬X->{tuple(round(c) for c in xl)}  "
+              f"나사홀 (X,Y) {[(round(ev(SX[sx]) + x, 2), round(ev(SY[idx]) + y, 2)) for x, y in taps]}")
+
+    # ---- 5b. 좌우 벽 ----
+    L('\n[5b] 좌우 벽 (높이 WallH, 두께 WallT, 하판 전체 길이) - 모터 나사홀 안쪽에 배치')
+    g_wall = group('Side_Walls', '좌우 벽 (PartDesign Body, 스프레드시트 수식 연결)', g_ch)
+    # 벽 고정 나사 Y: 모터 케이스 사이 빈 구간의 가운데 (케이스 Y 범위는 STEP 측정값 CY0, CY1)
+    #   앞 끝: 앞 모터 케이스 앞(P + CY1) ~ 하판 앞 / 앞-가운데: 가운데 케이스 앞(CY1) ~ 앞 케이스 뒤(P + CY0)
+    #   가운데-뒤: 뒤 케이스 앞(-P - CY0) ~ 가운데 케이스 뒤(CY0) -> -P/2 / 뒤 끝: 대칭 (가운데 모터 t=+1 기준)
+    wall_y = [f'(Params.MotorPitch + ({CY1:g}) + Params.PlateL / 2) / 2',
+              f'(Params.MotorPitch + ({CY0 + CY1:g})) / 2',
+              '-Params.MotorPitch / 2',
+              f'-(Params.MotorPitch + ({CY1:g}) + Params.PlateL / 2) / 2']
+    # 벽 바깥 리브 브래킷 Y: 벽 바깥에서 모터 나사 공구 공간(나사 축 ± TOOL_D/2) 사이 빈 구간의 가운데
+    #   모터 측면 탭은 축에서 near(4)·far(28) 떨어진 두 줄. 앞·가운데 모터는 축 - near/far, 뒤 모터는 축 + near/far
+    #   앞 끝: 앞 모터 near 줄 공간 ~ 하판 앞 / 앞-가운데: 앞 모터 far 줄 ~ 가운데 모터 near 줄 / 가운데-뒤: 가운데 far 줄 ~ 뒤 far 줄
+    t_near = min(abs(y) for y, _ in XM430['side_taps_yz'])
+    t_far = max(abs(y) for y, _ in XM430['side_taps_yz'])
+    rr = TOOL_D / 2
+    rib_y = [f'(Params.MotorPitch + ({rr - t_near:g}) + Params.PlateL / 2) / 2',
+             f'(Params.MotorPitch - ({t_far + t_near:g})) / 2',
+             '-Params.MotorPitch / 2']
+    rib_band = [(ev(f'Params.MotorPitch') - t_near + rr, ev('Params.PlateL') / 2),
+                (rr - t_near, ev('Params.MotorPitch') - t_far - rr),
+                (-ev('Params.MotorPitch') + t_far + rr, -t_far - rr)]
+    side_walls = {}
+    for side_name, sx in (('L', -1), ('R', 1)):
+        if sx < 0:
+            x0e, x1e = '-(Params.WallInnerX + Params.WallT)', '-Params.WallInnerX'
+        else:
+            x0e, x1e = 'Params.WallInnerX', 'Params.WallInnerX + Params.WallT'
+        xc_e = f'{sx} * (Params.WallInnerX + Params.WallT / 2)'
+        wb = DOC.addObject('PartDesign::Body', f'SideWall_{side_name}')
+        wb.Label = f'SideWall_{side_name}'
+        wb.Label2 = f'{"왼쪽" if sx < 0 else "오른쪽"} 벽 {ev("Params.WallT"):g} x {ev("Params.PlateL"):g} x 높이 {ev("Params.WallH"):g} (재질 미정)'
+        g_wall.addObject(wb)
+        wsk = wb.newObject('Sketcher::SketchObject', f'WallOutline_{side_name}')
+        wsk.MapMode = 'Deactivated'
+        wsk.Placement = App.Placement(V(0, 0, 0), App.Rotation())
+        sketch_rect(wsk, x0e, x1e, '-Params.PlateL / 2', 'Params.PlateL / 2')
+        wpad = wb.newObject('PartDesign::Pad', f'WallPad_{side_name}')
+        wpad.Profile = wsk
+        wpad.Length = ev('Params.WallH')
+        wpad.setExpression('Length', 'Params.WallH')
+        wpad.Refine = False
+        wsk.ViewObject.Visibility = False
+        whs = wb.newObject('Sketcher::SketchObject', f'WallTap_{side_name}')
+        whs.MapMode = 'Deactivated'
+        whs.Placement = App.Placement(V(0, 0, 0), App.Rotation(XA, 180))
+        wh = [(xc_e, ye, M3_INS_D, f'SideWall_{side_name} 아랫면 M3 인서트') for ye in wall_y]
+        sketch_holes(whs, wh, True)
+        pocket(wb, f'WallTapPocket_{side_name}', whs, 'length', WALL_TAP_DEPTH)
+        # 바깥 면 M3 관통 탭 (리브 브래킷 다리 나사). 스케치 u = 월드 Y, v = 월드 Z, 법선 = X
+        wss = wb.newObject('Sketcher::SketchObject', f'WallSideTap_{side_name}')
+        wss.MapMode = 'Deactivated'
+        wss.Placement = App.Placement(V(0, 0, 0), rot_from_axes(YA, ZA, XA))
+        ws = [(ex_add(ye, dy), f"{RIB['wall_z']:g}", M3_INS_D, f'SideWall_{side_name} 바깥 면 M3 인서트 관통 구멍 (리브)')
+              for ye in rib_y for dy in (-RIB['sy'], RIB['sy'])]
+        sketch_holes(wss, ws, False)
+        pocket(wb, f'WallSideTapPocket_{side_name}', wss, 'through')
+        wb.ViewObject.ShapeColor = (0.62, 0.78, 0.92)
+        item(wb, 'wall', status='설계 (높이·두께 지시서, 위치 설계 제안)')
+        side_walls[side_name] = wb
+        gfw = group(f'FS_SideWall_{side_name}', f'FS_SideWall_{side_name}', g_fs)
+        for k, ye in enumerate(wall_y):
+            # 하판 아랫면 카운터보어(깊이 3.4)에 머리, 벽 안으로 물림 = 12 - (9 - 3.4) = 6.4
+            o = feature(f'M3x12_SHCS_Wall{side_name}_{k + 1}',
+                        screw_pan(0.0, 0.0, WALL_CB_H, WALL_SCREW_L, +1, M3_SHCS['dk'], M3_SHCS['k']),
+                        gfw, (0.25, 0.25, 0.28), desc='ISO 4762 M3x12 (하판 아랫면 카운터보어 -> 벽 아랫면 인서트)')
+            set_place(o, xc_e, ye, SZ)
+            ins = insert_obj(f'Insert_Wall{side_name}_{k + 1}', xc_e, ye, '0', ZA)
+            item(o, 'fastener', ins_engage(ins, WALL_SCREW_L - (9 - WALL_CB_H)))
+            HOLES_THROUGH.append((xc_e, ye, M3_CLEAR_D, f'SideWall_{side_name} M3 통과'))
+            HOLES_WALL_CB.append((xc_e, ye, WALL_CB_D, f'SideWall_{side_name} 카운터보어'))
+            zt_ = zone(f'Zone_WallScrewTool_{side_name}{k + 1}', cyl(TOOL_D, -60, 0),
+                       f'SideWall_{side_name} 나사 공구 접근 공간 (아래 Ø{TOOL_D:g})', [], color=(0.3, 1.0, 0.3))
+            set_place(zt_, xc_e, ye, SZ)
+    DOC.recompute()
+    for nm_, wb in side_walls.items():
+        L(f"  SideWall_{nm_}: {fbb(wb.Shape.BoundBox)} valid={wb.Shape.isValid()} 고정 나사 Y {[round(ev(y), 2) for y in wall_y]}")
+
+    # ---- 5c. 벽 바깥 리브 브래킷 ----
+    L('\n[5c] 벽 바깥 리브 브래킷 (3D 프린팅 PLA, 벽당 3개, 모터 나사 공구 공간 사이 빈 구간)')
+    R_ = RIB
+    for k, (b0, b1) in enumerate(rib_band):
+        L(f"  리브 {k + 1}: 빈 구간 Y {b0:.2f} ~ {b1:.2f} (폭 {b1 - b0:.2f}), 브래킷 폭 {R_['w']:g} -> 양쪽 여유 {(b1 - b0 - R_['w']) / 2:.2f}")
+        assert b1 - b0 - R_['w'] >= 2.0, '리브 브래킷이 모터 나사 공구 공간 사이에 들어가지 않음'
+    ribs = []
+    for side_name, sx in (('L', -1), ('R', 1)):
+        xw_e = f'{sx} * (Params.WallInnerX + Params.WallT)'      # 벽 바깥 면
+        hw = R_['w'] / 2
+
+        def bxu(u0, u1, y0, y1, z0, z1):
+            xs = sorted([sx * u0, sx * u1])      # u = 벽 바깥 면에서 바깥 방향 거리
+            return box(xs[0], xs[1], y0, y1, z0, z1)
+        e = 0.5     # 리브가 다리·플랜지에 겹쳐 한 솔리드가 되도록
+        tri = Part.Face(Part.makePolygon([V(sx * (R_['t'] - e), -R_['rib_t'] / 2, R_['t'] - e),
+                                          V(sx * (R_['t'] - e), -R_['rib_t'] / 2, R_['leg_h']),
+                                          V(sx * R_['rib_end'], -R_['rib_t'] / 2, R_['t'] - e),
+                                          V(sx * (R_['t'] - e), -R_['rib_t'] / 2, R_['t'] - e)])).extrude(V(0, R_['rib_t'], 0))
+        rib_shape = fuse_all([bxu(0, R_['t'], -hw, hw, 0, R_['leg_h']), bxu(0, R_['flange'], -hw, hw, 0, R_['t']), tri])
+        p_xy = [(sx * R_['plate_u'], dy) for dy in (-R_['sy'], R_['sy'])]          # 하판 나사 (상대)
+        w_yz = [(dy, R_['wall_z']) for dy in (-R_['sy'], R_['sy'])]               # 벽 나사 (상대 Y, Z)
+        rib_shape = cut_all(rib_shape, [cyl(M3_CLEAR_D, -1, R_['t'] + 1, x, y) for x, y in p_xy] +
+                            [cylx(M3_CLEAR_D, sorted([sx * -1, sx * (R_['t'] + 1)])[0], sorted([sx * -1, sx * (R_['t'] + 1)])[1], y, z)
+                             for y, z in w_yz])
+        assert len(rib_shape.Solids) == 1
+        for k, ye in enumerate(rib_y):
+            nm = f'WallRib_{side_name}{k + 1}'
+            o = feature(nm, rib_shape.Solids[0].copy(), g_br, (0.95, 0.55, 0.15),
+                        desc=f'벽 바깥 리브 브래킷 (설계 제안, 3D 프린팅 PLA): 다리 {R_["leg_h"]:g} x 폭 {R_["w"]:g} x 두께 {R_["t"]:g}, '
+                             f'하판 M3x10 2 + 벽 M3x10 2')
+            set_place(o, xw_e, ye, '0')
+            item(o, 'bracket', status='설계 제안 (3D 프린팅 PLA)')
+            ribs.append(o)
+            gfr = group(f'FS_{nm}', f'FS_{nm}', g_fs)
+            for j, (x, y) in enumerate(p_xy):
+                sc = feature(f'M3x10_SHCS_{nm}_P{j + 1}', screw_pan(x, y, R_['t'], R_['screw_L'], -1, M3_SHCS['dk'], M3_SHCS['k']),
+                             gfr, (0.25, 0.25, 0.28), desc='ISO 4762 M3x10 (리브 플랜지 -> 하판 윗면 탭, 물림 6)')
+                set_place(sc, xw_e, ye, '0')
+                ins = insert_obj(f'Insert_{nm}_P{j + 1}', ex_add(xw_e, x), ex_add(ye, y), '0', ZA * -1)
+                item(sc, 'fastener', ins_engage(ins, R_['screw_L'] - R_['t']))
+                HOLES_TOP_TAP.append((ex_add(xw_e, x), ex_add(ye, y), M3_INS_D, f'{nm} M3 인서트'))
+            for j, (y, z) in enumerate(w_yz):
+                sc = feature(f'M3x10_SHCS_{nm}_W{j + 1}', screw_x(sx * R_['t'], y, z, R_['screw_L'], -sx, M3_SHCS['dk'], M3_SHCS['k'], 3.0),
+                             gfr, (0.25, 0.25, 0.28), desc='ISO 4762 M3x10 (리브 다리 -> 벽 바깥 면 관통 탭, 물림 6)')
+                set_place(sc, xw_e, ye, '0')
+                ins = insert_obj(f'Insert_{nm}_W{j + 1}', xw_e, ex_add(ye, y), f'{z:g}', V(-sx, 0, 0))
+                item(sc, 'fastener', ins_engage(ins, R_['screw_L'] - R_['t']))
+            zt_ = zone(f'Zone_RibPlateTool_{side_name}{k + 1}',
+                       Part.makeCompound([cyl(TOOL_D, R_['t'] + M3_SHCS['k'], 100, x, y) for x, y in p_xy]),
+                       f'{nm} 하판 나사 공구 접근 공간 (위 Ø{TOOL_D:g})', [], color=(0.3, 1.0, 0.3))
+            set_place(zt_, xw_e, ye, '0')
+            u0, u1 = R_['t'] + M3_SHCS['k'], ev('Params.PlateW') / 2 - ev('Params.WallInnerX + Params.WallT')
+            zt_ = zone(f'Zone_RibWallTool_{side_name}{k + 1}',
+                       Part.makeCompound([cylx(TOOL_D, min(sx * u0, sx * u1), max(sx * u0, sx * u1), y, z) for y, z in w_yz]),
+                       f'{nm} 벽 나사 공구 접근 공간 (바깥 Ø{TOOL_D:g}, 하판 가장자리까지)', [], color=(0.3, 1.0, 0.3))
+            set_place(zt_, xw_e, ye, '0')
+    DOC.recompute()
+    for o in ribs:
+        L(f"  {o.Name}: {fbb(o.Shape.BoundBox)} 부피 {o.Shape.Volume:.0f} mm3")
+
+    # ---- 5d. 2020 알루미늄 프로파일 2개 + 클립 ----
+    L('\n[5d] 2020 알루미늄 프로파일 x2 (길이 450, 벽 바깥 뒤 모서리, 수직) - 프로파일당 나사 2개 (M5 중심 + 클립 M3)')
+    g_pf = group('Profiles_2020', '2020 알루미늄 프로파일 x2 (길이 450, 수직)', g_ch)
+    PF, CL = PROF, CLIP
+    a = PF['a'] / 2
+    r1, r2 = a - PF['lip'], a - PF['cav_d']           # 슬롯 립 안쪽, 홈 바닥 (중심에서 거리)
+
+    def profile_shape(length, along='z', w0=0.0):
+        """2020 단순화 단면을 최종 방향으로 바로 만든다 (회전 변환 없이). along='z': 단면 XY, 길이 Z w0~w0+L /
+        along='x': 단면 YZ, 길이 X w0~w0+L"""
+        def P3(u, v, w):
+            return V(u, v, w) if along == 'z' else V(w, u, v)
+        ax = ZA if along == 'z' else XA
+
+        def prism(pts_uv, w_a, w_b):
+            return Part.Face(Part.makePolygon([P3(u, v, w_a) for u, v in pts_uv + [pts_uv[0]]])).extrude(ax * (w_b - w_a))
+        neck = [(r1 - 0.01, -PF['slot'] / 2), (a + 1, -PF['slot'] / 2), (a + 1, PF['slot'] / 2), (r1 - 0.01, PF['slot'] / 2)]
+        cav = [(r1, -PF['cav_w'] / 2), (r1, PF['cav_w'] / 2), (r2, PF['slot'] / 2), (r2, -PF['slot'] / 2)]
+        tools = []
+        for ang in (0, 90, 180, 270):
+            c_, s_ = round(math.cos(math.radians(ang))), round(math.sin(math.radians(ang)))
+            for poly in (neck, cav):
+                tools.append(prism([(u * c_ - v * s_, u * s_ + v * c_) for u, v in poly], w0 - 1, w0 + length + 1))
+        tools.append(Part.makeCylinder(PF['bore'] / 2, length + 2, P3(0, 0, w0 - 1), ax))
+        sh = cut_all(prism([(-a, -a), (a, -a), (a, a), (-a, a)], w0, w0 + length), tools).removeSplitter()
+        assert len(sh.Solids) == 1 and sh.isValid() and sh.Placement.isIdentity()
+        return sh.Solids[0]
+    prof_shape = profile_shape(PF['L'])
+    L(f"  프로파일 단순화 단면적 {prof_shape.Volume / PF['L']:.1f} mm² (공식 183), 무게는 공식 {PF['kg_m']} kg/m 사용")
+    ai = a + CL['fit']
+    P_ = NS()
+    rear_tool_front = -P_.MotorPitch + t_near - TOOL_D / 2       # 뒤 모터 near 줄 나사 공구 공간의 뒤쪽 끝 Y
+    w_, h_, rf, rs = CL['wall'], CL['h'], CL['fillet_front'], CL['fillet_side']
+    ao = ai + w_                                                    # 칼라 바깥 반폭
+    keys = [box(CL['key_in'], ai + 0.5, -CL['key_w'] / 2, CL['key_w'] / 2, -0.5, h_),
+            box(-ai - 0.5, -CL['key_in'], -CL['key_w'] / 2, CL['key_w'] / 2, -0.5, h_),
+            box(-CL['key_w'] / 2, CL['key_w'] / 2, CL['key_in'], ai + 0.5, -0.5, h_),
+            box(-CL['key_w'] / 2, CL['key_w'] / 2, -ai - 0.5, -CL['key_in'], -0.5, h_)]
+    lead = Part.makeLoft([Part.makePolygon([V(-ai, -ai, h_ - 0.8), V(ai, -ai, h_ - 0.8), V(ai, ai, h_ - 0.8),
+                                            V(-ai, ai, h_ - 0.8), V(-ai, -ai, h_ - 0.8)]),
+                          Part.makePolygon([V(-ai - 0.8, -ai - 0.8, h_), V(ai + 0.8, -ai - 0.8, h_),
+                                            V(ai + 0.8, ai + 0.8, h_), V(-ai - 0.8, ai + 0.8, h_),
+                                            V(-ai - 0.8, -ai - 0.8, h_)])], True)
+    # 밑동 모깎기 (오목 1/4 원): 칼라 바깥 면에 붙은 띠에서 원기둥을 뺌. 아래로 0.5 는 하판 안으로 겹쳐 한 몸이 되게 함
+    fil = [box(-ao, ao, ao - 0.1, ao + rf, -0.5, rf).cut(cylx(2 * rf, -ao - 1, ao + 1, ao + rf, rf))]
+    for sg in (-1, 1):
+        xs_ = sorted([sg * (ao - 0.1), sg * (ao + rs)])
+        fil.append(box(xs_[0], xs_[1], -ao, ao, -0.5, rs).cut(
+            Part.makeCylinder(rs, 2 * ao + 2, V(sg * (ao + rs), -ao - 1, rs), YA)))
+    ring = box(-ao, ao, -ao, ao, -0.5, h_).cut(box(-ai, ai, -ai, ai, -1, h_ + 1))
+    collar_shape = cut_all(fuse_all([ring] + keys + fil), [lead]).removeSplitter()
+    assert len(collar_shape.Solids) == 1 and collar_shape.isValid()
+    L(f"  칼라 (하판 뒤 조각과 한 몸): 안쪽 {2 * ai:.2f} 정사각 (틈 {CL['fit']}), 벽 {w_} (네 면), 높이 {h_}, 밑동 모깎기 앞 R{rf:g} / "
+      f"좌우 R{rs:g} / 뒤 없음. 앞 모깎기 끝 Y {P_.ProfileY + ao + rf:.2f} -> 뒤 모터 나사 공구 공간({rear_tool_front:.2f})까지 "
+      f"{rear_tool_front - (P_.ProfileY + ao + rf):.2f} mm")
+    assert rear_tool_front - (P_.ProfileY + ao + rf) >= 0.5, '칼라가 뒤 모터 나사 공구 공간에 너무 가까움'
+    g_col = group('Profile_Collars', '프로파일 칼라 (BasePlate_Master 에 합쳐 하판 뒤 조각과 한 몸으로 출력, 숨김)', g_ch)
+    profiles, collars = {}, {}
+    for side_name, sx in (('L', -1), ('R', 1)):
+        px_e, py_e = f'{sx} * Params.ProfileX', 'Params.ProfileY'
+        pf = feature(f'Profile_{side_name}', prof_shape.copy(), g_pf, (0.78, 0.80, 0.84),
+                     desc=f'2020 알루미늄 프로파일 {PF["L"]:g} (단순화 단면, HFS5-2020 급). 아래 끝 M5 탭 (깊이 13 이상) 가공 필요')
+        set_place(pf, px_e, py_e, '0')
+        item(pf, 'profile', status='구매품 단순화 단면 (2020, 길이 지시서)')
+        co_ = feature(f'Profile_Collar_{side_name}', collar_shape.copy(), g_col, (0.70, 0.74, 0.80),
+                      desc='프로파일 칼라 (하판 뒤 조각과 한 몸, PLA): 바닥 없음, T홈 키 4개, 높이 25', visible=False)
+        set_place(co_, px_e, py_e, '0')
+        gfp = group(f'FS_Profile_{side_name}', f'FS_Profile_{side_name} (M5 1개)', g_fs)
+        m5 = feature(f'M5x20_SHCS_Profile_{side_name}', screw_pan(0.0, 0.0, 0.0, PROFILE_SCREW_L, +1, M5_SHCS['dk'], M5_SHCS['k'], 5.0),
+                     gfp, (0.25, 0.25, 0.28), desc='ISO 4762 M5x20 (하판 아래 -> 프로파일 중심 구멍 M5 탭, 물림 11). 머리 아래 큰 와셔 권장')
+        set_place(m5, px_e, py_e, SZ)
+        item(m5, 'fastener', {pf.Name: dict(d=5.0, d0=PF['bore'], L=PROFILE_SCREW_L - 9)})
+        HOLES_M5.append((px_e, py_e, M5_CLEAR_D, f'Profile_{side_name} M5 통과'))
+        zt_ = zone(f'Zone_ProfileM5Tool_{side_name}', cyl(TOOL_D, -M5_SHCS['k'] - 60, -M5_SHCS['k']),
+                   f'Profile_{side_name} M5 나사 공구 접근 공간 (하판 아래 Ø{TOOL_D:g} x 60)', [], color=(0.3, 1.0, 0.3))
+        set_place(zt_, px_e, py_e, SZ)
+        profiles[side_name], collars[side_name] = pf, co_
+    DOC.recompute()
+    for side_name, sx in (('L', -1), ('R', 1)):
+        L(f"  Profile_{side_name}: {fbb(profiles[side_name].Shape.BoundBox)}")
+        L(f"  Profile_Collar_{side_name}: {fbb(collars[side_name].Shape.BoundBox)} 부피 {collars[side_name].Shape.Volume:.0f} mm3")
+
+    # ---- 5e. 가로 2020 프로파일 + 코너 브래킷 + RealSense D435 x2 ----
+    L('\n[5e] 가로 2020 프로파일 (세로 프로파일 사이) + 2020 코너 브래킷 2 + RealSense D435 x2 (앞·뒤, 브래킷은 팀원 제작)')
+    XLEN = 2 * (P_.ProfileX - a)
+    xbar = feature('Profile_Cross', profile_shape(XLEN, 'x', -XLEN / 2), g_pf, (0.78, 0.80, 0.84),
+                   desc=f'가로 2020 알루미늄 프로파일 {XLEN:g} (세로 프로파일 안쪽 면 사이, 윗면 = CrossbarTopZ 가정)')
+    set_place(xbar, '0', 'Params.ProfileY', f'Params.CrossbarTopZ - {a:g}')
+    item(xbar, 'profile', status='구매품 단순화 단면 (2020, 길이 = 세로 프로파일 사이)')
+    CO = CORNER
+    corners_ = []
+    for side_name, sx in (('L', -1), ('R', 1)):
+        def bu(u0, u1, y0, y1, z0, z1):
+            xs = sorted([-sx * u0, -sx * u1])       # u = 세로 프로파일 안쪽 면에서 가운데 쪽 거리
+            return box(xs[0], xs[1], y0, y1, z0, z1)
+        t_, lg = CO['t'], CO['leg']
+        gus = []
+        for y0 in (-a, a - CO['gusset_t']):
+            gus.append(Part.Face(Part.makePolygon([V(-sx * (t_ - 0.3), y0, -t_ + 0.3), V(-sx * lg, y0, -t_ + 0.3),
+                                                   V(-sx * (t_ - 0.3), y0, -lg), V(-sx * (t_ - 0.3), y0, -t_ + 0.3)]))
+                       .extrude(V(0, CO['gusset_t'], 0)))
+        cs = fuse_all([bu(0, t_, -a, a, -lg, 0), bu(0, lg, -a, a, -t_, 0)] + gus)
+        hv_u, hh_u = (t_ + lg) / 2, (t_ + lg) / 2
+        cs = cut_all(cs, [cylx(CO['hole_d'], min(-sx * -1, -sx * (t_ + 1)), max(-sx * -1, -sx * (t_ + 1)), 0, -hv_u),
+                          cyl(CO['hole_d'], -t_ - 1, 1, -sx * hh_u, 0)])
+        assert len(cs.Solids) == 1
+        nm = f'Corner_Bracket_{side_name}'
+        co = feature(nm, cs.Solids[0], g_br, (0.55, 0.57, 0.62),
+                     desc='2020 코너 브래킷 (구매품 단순화 20x20, 두께 3) - 세로 프로파일 안쪽 면 + 가로 프로파일 아랫면, M5 버튼머리 + T너트 2개')
+        px_in = f'{sx} * (Params.ProfileX - {a:g})'
+        set_place(co, px_in, 'Params.ProfileY', f'Params.CrossbarTopZ - {2 * a:g}')
+        item(co, 'purchased', status='구매품 단순화 (2020 코너 브래킷)')
+        corners_.append(co)
+        gfc = group(f'FS_{nm}', f'FS_{nm} (M5 버튼머리 2, T너트는 모델 생략)', g_fs)
+        s1 = feature(f'M5x8_BHCS_{nm}_V', screw_x(-sx * t_, 0, -hv_u, CO['screw_L'], sx, CO['dk'], CO['k'], 5.0), gfc, (0.25, 0.25, 0.28),
+                     desc='ISO 7380 M5x8 (코너 브래킷 -> 세로 프로파일 안쪽 슬롯 T너트)')
+        set_place(s1, px_in, 'Params.ProfileY', f'Params.CrossbarTopZ - {2 * a:g}')
+        item(s1, 'fastener')
+        s2 = feature(f'M5x8_BHCS_{nm}_H', screw_pan(-sx * hh_u, 0, -t_, CO['screw_L'], +1, CO['dk'], CO['k'], 5.0), gfc, (0.25, 0.25, 0.28),
+                     desc='ISO 7380 M5x8 (코너 브래킷 -> 가로 프로파일 아랫면 슬롯 T너트)')
+        set_place(s2, px_in, 'Params.ProfileY', f'Params.CrossbarTopZ - {2 * a:g}')
+        item(s2, 'fastener')
+    DC = D435
+    g_cam = group('Cameras', 'RealSense D435 x2 (단순화 90x25x25, 브래킷은 팀원 제작 - 모델 없음)', g_top)
+    cams = {}
+    for nm, sgn in (('D435_Front', 1), ('D435_Rear', -1)):
+        ys = sorted([0.0, sgn * DC['d']])
+        cam = box(-DC['w'] / 2, DC['w'] / 2, ys[0], ys[1], -DC['h'] / 2, DC['h'] / 2)
+        cy_e = f'Params.ProfileY + {sgn} * ({a:g} + Params.CamGap)'
+        co = feature(nm, cam, g_cam, (0.20, 0.20, 0.22),
+                     desc=f'Intel RealSense D435 단순화 박스 {DC["w"]:g}x{DC["h"]:g}x{DC["d"]:g} (75 g). 렌즈면 {"+Y 앞" if sgn > 0 else "-Y 뒤"}. 위치는 브래킷 미정이라 가정')
+        set_place(co, '0', cy_e, f'Params.CrossbarTopZ - {a:g}')
+        item(co, 'camera', status='단순화 형상 (외형·무게 공식, 위치 가정)')
+        y_lens = sgn * DC['d']
+        hw0, hh0 = DC['w'] / 2, DC['h'] / 2
+        hw1 = hw0 + DC['fov_L'] * math.tan(math.radians(DC['fov_h'] / 2))
+        hh1 = hh0 + DC['fov_L'] * math.tan(math.radians(DC['fov_v'] / 2))
+        rect = lambda yy, hw, hh: Part.makePolygon([V(-hw, yy, -hh), V(hw, yy, -hh), V(hw, yy, hh), V(-hw, yy, hh), V(-hw, yy, -hh)])
+        fov = Part.makeLoft([rect(y_lens, hw0, hh0), rect(y_lens + sgn * DC['fov_L'], hw1, hh1)], True)
+        z = zone(f'Zone_{nm}_FOV', fov, f'{nm} 깊이 시야 {DC["fov_h"]:g}° x {DC["fov_v"]:g}° ({DC["fov_L"]:g} mm)', [nm], color=(1.0, 0.85, 0.1))
+        set_place(z, '0', cy_e, f'Params.CrossbarTopZ - {a:g}')
+        cams[nm] = co
+    DOC.recompute()
+    L(f"  Profile_Cross: {fbb(xbar.Shape.BoundBox)} (길이 {XLEN:g})")
+    for o in corners_ + list(cams.values()):
+        L(f"  {o.Name}: {fbb(o.Shape.BoundBox)}")
+    # 카메라 브래킷 (팀원 제작) 무게 가정: 카메라 뒤 틈 가운데
+    EXTRA_MASS = [(f'{nm}_Bracket (가정)', CAM_BRACKET_G,
+                   V(0, P_.ProfileY + sgn * (a + P_.CamGap / 2), P_.CrossbarTopZ - a)) for nm, sgn in (('D435_Front', 1), ('D435_Rear', -1))]
+
+    # 바퀴 참조 + 출력축 화살표
+    for name, m in motors.items():
+        sx, tag = m['sx'], m['tag']
+        wc = DOC.addObject('Part::Cylinder', f'WheelRef_{tag}')
+        wc.Label = f'WheelRef_{tag}'
+        wc.Label2 = '바퀴 참조 형상 (지름·폭·허브 미확정, 간섭 검사는 참고용)'
+        wc.Radius = ev('Params.WheelD') / 2
+        wc.Height = ev('Params.WheelW')
+        wc.setExpression('Radius', 'Params.WheelD / 2')
+        wc.setExpression('Height', 'Params.WheelW')
+        set_place(wc, f'{sx} * (Params.PlateW / 2 + Params.HornOutset)', SY[m['idx']], MZ, App.Rotation(YA, 90 * sx))
+        g_ref.addObject(wc)
+        wc.ViewObject.ShapeColor = (0.12, 0.12, 0.12)
+        wc.ViewObject.Transparency = 65
+        m['wheel'] = wc
+        ar = fuse_all([Part.makeCylinder(0.8, 50, V(0, 0, 0), V(sx, 0, 0)),
+                       Part.makeCone(2.5, 0, 8, V(50 * sx, 0, 0), V(sx, 0, 0))])
+        a = feature(f'ShaftDir_{tag}', ar, g_ref, (0.9, 0.05, 0.05), desc='출력축 방향 표시 (실제 부품 아님)')
+        set_place(a, SX[sx], SY[m['idx']], MZ)
+
+    # ---- 6. 하단 OpenCR ----
+    L('\n[6] 하단 OpenCR 1.0 (단순화 형상: 공식 외형·구멍·두께 + 부품 높이 포락)')
+    O = OPENCR
+
+    def make_opencr():
+        T = O['T']
+        hx, hy = O['L'] / 2, O['W'] / 2
+        pcb_s = cut_all(box(-hx, hx, -hy, hy, 0, T), [cyl(O['hole_d'], -1, T + 1, x, y) for x, y in O['holes']])
+        top = box(-hx + 0.5, hx - 0.5, -hy + 0.5, hy - 0.5, T, T + O['comp_top'])
+        for (x0, x1, y0, y1, h) in O['overhang'].values():
+            # 보드 안쪽으로 0.6 겹쳐서 포락 솔리드와 하나로 합침
+            ob = box(x0, x1 + 0.6, y0, y1, T, T + h) if x0 < 0 else box(x0 - 0.6, x1, y0, y1, T, T + h)
+            top = top.fuse(ob)
+        # 구멍 주변 모서리 사각 영역(구멍 중심에서 4 mm 안쪽 ~ 보드 모서리)은 나사 머리/스페이서 자리로 비움
+        def corner_cut(z0, z1):
+            out = []
+            for x, y in O['holes']:
+                xs = sorted([x - 4.0 * (1 if x > 0 else -1), x + 10 * (1 if x > 0 else -1)])
+                ys = sorted([y - 4.0 * (1 if y > 0 else -1), y + 10 * (1 if y > 0 else -1)])
+                out.append(box(xs[0], xs[1], ys[0], ys[1], z0, z1))
+            return out
+        top = cut_all(top, corner_cut(T - 1, T + O['comp_top'] + 1)).removeSplitter()
+        bot = box(-hx + 0.5, hx - 0.5, -hy + 0.5, hy - 0.5, -O['comp_bot'], 0)
+        bot = cut_all(bot, corner_cut(-O['comp_bot'] - 1, 1)).removeSplitter()
+        # 한 솔리드로 합침 (STEP 에서 부품 이름 하나로 유지)
+        one = pcb_s.fuse([top, bot]).removeSplitter()
+        assert len(one.Solids) == 1, f'OpenCR 형상 솔리드 {len(one.Solids)}개'
+        return one.Solids[0]
+
+    def opencr_assembly(name, cx_e, cy_e, cz_e, rot, side):
+        """side = 'bottom' (부품면 아래, 하판 아래 매달림) | 'top'"""
+        ob = feature(name, make_opencr(), g_bot if side == 'bottom' else g_top, (0.10, 0.55, 0.25),
+                     desc='OpenCR 1.0 단순화 형상: 105x75x1.7, Ø4 구멍 96x66 (공식). 부품 높이 14/뒷면 3.2 는 도면 축척 근사 포락')
+        set_place(ob, cx_e, cy_e, cz_e, rot)
+        item(ob, 'board', status='단순화 형상 (외형·구멍 공식, 부품 포락 근사)')
+        for zn, (x0, x1, y0, y1, z0, z1) in O['zones'].items():
+            z = zone(f'Zone_{name}_{zn}', box(x0, x1, y0, y1, z0, z1), f'{name} {zn} 커넥터 접근 공간 (설계 여유)', [name])
+            set_place(z, cx_e, cy_e, cz_e, rot)
+        gf = group(f'FS_{name}', f'FS_{name}', g_fs)
+        holes_w = [(round(rot.multVec(V(x, y, 0)).x, 6), round(rot.multVec(V(x, y, 0)).y, 6)) for x, y in O['holes']]
+        for k, (x, y) in enumerate(holes_w):
+            if side == 'bottom':
+                so = standoff_mf(x, y, 0.0, -1)
+                sc = screw_pan(x, y, -STANDOFF_L - O['T'], 8.0, +1)
+                ze = SZ
+                HOLES_BOT_TAP.append((ex_add(cx_e, x), ex_add(cy_e, y), M3_INS_D, f'{name} 스페이서 M3 인서트'))
+                ins = insert_obj(f'Insert_{name}_{k + 1}', ex_add(cx_e, x), ex_add(cy_e, y), SZ, ZA)
+            else:
+                so = standoff_mf(x, y, 0.0, +1)
+                sc = screw_pan(x, y, STANDOFF_L + O['T'], 8.0, -1)
+                ze = '0'
+                HOLES_TOP_TAP.append((ex_add(cx_e, x), ex_add(cy_e, y), M3_INS_D, f'{name} 스페이서 M3 인서트'))
+                ins = insert_obj(f'Insert_{name}_{k + 1}', ex_add(cx_e, x), ex_add(cy_e, y), '0', ZA * -1)
+            s1 = feature(f'Standoff_M3_{name}_{k + 1}', so, gf, (0.80, 0.70, 0.30),
+                         desc=f'M3 수-암 육각 스페이서 {STANDOFF_L:g}+{STANDOFF_STUD:g} (설계 제안)')
+            set_place(s1, cx_e, cy_e, ze)
+            item(s1, 'fastener', ins_engage(ins, STANDOFF_STUD))
+            s2 = feature(f'PH_M3x8_{name}_{k + 1}', sc, gf, (0.75, 0.75, 0.78),
+                         desc='PH M3x8 (ISO 7045) 지시서 지정 나사 - 보드 -> 스페이서 암나사')
+            set_place(s2, cx_e, cy_e, ze)
+            item(s2, 'fastener', {s1.Name: dict(d=3.0, d0=M3_TAP_D, L=8.0 - O['T'])})
+        return ob
+
+    ocr_bot = opencr_assembly('OpenCR_Bottom', 'Params.OcrBotX', 'Params.OcrBotY', f'-Params.PlateT - {STANDOFF_L:g}',
+                              App.Rotation(YA, 180), 'bottom')
+    L(f"  OpenCR_Bottom: {fbb(ocr_bot.Shape.BoundBox)} (부품면 아래, DXL 커넥터 변 = 뒤(-Y), 전원 변 = 오른쪽(+X), USB = 왼쪽)")
+
+    # ---- 7. TFmini Plus ----
+    L('\n[7] TFmini Plus (단순화 형상: 공식 외형 35x18.5x21, 뒷면 M2 탭 2개 28x11.5)')
+    TF = TFMINI
+    LX, LYe = 'Params.LidarX', 'Params.PlateL / 2 - Params.LidarRecess'
+    tf_top = -3.0                                    # 센서 윗면 = 하판 아랫면 - 3 (브래킷 플랜지 두께)
+    tf_zc = tf_top - TF['H'] / 2                     # 렌즈면 중심 높이 (하판 아랫면 기준)
+    tf_holes = [(-TF['hole_dx'] / 2, tf_zc + TF['hole_dz'] / 2), (TF['hole_dx'] / 2, tf_zc - TF['hole_dz'] / 2)]
+    tf = box(-TF['W'] / 2, TF['W'] / 2, -TF['D'], 0, tf_top - TF['H'], tf_top)
+    tf = cut_all(tf, [cyly(M2_TAP_D, -TF['D'] - 1, -TF['D'] + TF['hole_depth'], x, z) for x, z in tf_holes] +
+                 [box(-TF['W'] / 2 + 2, -1, -0.3, 0.1, tf_top - TF['H'] + 2, tf_top - 2),
+                  box(1, TF['W'] / 2 - 2, -0.3, 0.1, tf_top - TF['H'] + 2, tf_top - 2)])
+    tfo = feature('TFmini_Front', tf, g_bot, (0.10, 0.20, 0.45),
+                  desc='TFmini Plus 단순화 형상 (외형·M2 탭 공식). 렌즈 창은 앞면 좌우 반쪽(치수 미기재 -> 표시용 0.3 홈)')
+    set_place(tfo, LX, LYe, SZ)
+    item(tfo, 'sensor', status='단순화 형상 (외형·체결 홀 공식)')
+    br = fuse_all([box(-20, 20, -TF['D'] - 3, -TF['D'], tf_top - TF['H'], 0),
+                   box(-20, 20, -TF['D'] - 25, -TF['D'], -3, 0)])
+    br_m3 = [(-12.0, -TF['D'] - 14.5), (12.0, -TF['D'] - 14.5)]
+    br = cut_all(br, [cyl(M3_CLEAR_D, -4, 1, x, y) for x, y in br_m3] +
+                 [cyly(M2_CLEAR_D, -TF['D'] - 4, -TF['D'] + 1, x, z) for x, z in tf_holes])
+    bro = feature('Lidar_Bracket', br, g_br, (0.95, 0.55, 0.15),
+                  desc='TFmini Plus 브래킷 - 시제품용 제안 형상 (Γ형, t3, 하판에 M3 2개 / 센서 뒷면 M2 2개)')
+    set_place(bro, LX, LYe, SZ)
+    item(bro, 'bracket', status='설계 제안 (시제품용)')
+    gf = group('FS_TFmini', 'FS_TFmini', g_fs)
+    for k, (x, y) in enumerate(br_m3):
+        o = feature(f'PH_M3x8_Lidar_{k + 1}', screw_pan(x, y, -3.0, 8.0, +1), gf, (0.75, 0.75, 0.78),
+                    desc='M3x8 냄비머리 (브래킷 -> 하판 아랫면 탭)')
+        set_place(o, LX, LYe, SZ)
+        ins = insert_obj(f'Insert_Lidar_{k + 1}', ex_add(LX, x), ex_add(LYe, y), SZ, ZA)
+        item(o, 'fastener', ins_engage(ins, 5.0))
+        HOLES_BOT_TAP.append((ex_add(LX, x), ex_add(LYe, y), M3_INS_D, 'Lidar_Bracket M3 인서트'))
+    for k, (x, z) in enumerate(tf_holes):
+        o = feature(f'PH_M2x6_Lidar_{k + 1}', screw_pan_y(x, -TF['D'] - 3, z, 6.0, M2_PAN['dk'], M2_PAN['k'], 2.0),
+                    gf, (0.75, 0.75, 0.78), desc='M2x6 냄비머리 (브래킷 -> 센서 뒷면 M2 탭, 물림 3 / 탭 깊이 4)')
+        set_place(o, LX, LYe, SZ)
+        item(o, 'fastener', {tfo.Name: dict(d=2.0, d0=M2_TAP_D, L=3.0)})
+    # 시야 (FOV 3.6°, 이론 발산각 6°) - 렌즈면 전체 높이에서 시작하는 원뿔대 1.5 m
+    r0 = TF['H'] / 2
+    fovs = {}
+    for nm, ang in (('FOV36', TF['fov']), ('DIV60', TF['div'])):
+        cone = Part.makeCone(r0, r0 + 1500 * math.tan(math.radians(ang / 2)), 1500, V(0, 0, tf_zc), YA)
+        z = zone(f'Zone_TFmini_{nm}', cone, f'TFmini Plus 시야 원뿔 (전각 {ang}°, 1.5 m)', ['TFmini_Front'],
+                 color=(1.0, 0.85, 0.1))
+        set_place(z, LX, LYe, SZ)
+        fovs[nm] = (z, ang)
+    disp = feature('TFmini_FOV_Display', Part.makeCone(r0, r0 + 150 * math.tan(math.radians(TF['fov'] / 2)), 150,
+                                                       V(0, 0, tf_zc), YA), g_ref, (1.0, 0.85, 0.1), transp=60,
+                   desc='TFmini 시야 표시 (150 mm, 전각 3.6°)')
+    set_place(disp, LX, LYe, SZ)
+    zg = zone('Zone_TFmini_Cable', box(-4, 4, -TF['D'] + TF['gland_from_back'] - 3, -TF['D'] + TF['gland_from_back'] + 3,
+                                       tf_top - TF['H'] - 12, tf_top - TF['H']),
+              'TFmini 케이블 출구(아랫면, 뒷면에서 2.7) 굽힘 공간 12 mm', ['TFmini_Front'])
+    set_place(zg, LX, LYe, SZ)
+    L(f"  TFmini_Front: {fbb(tfo.Shape.BoundBox)}  렌즈면 Y={ev(LYe):.2f}, 렌즈 중심 Z={ev(SZ) + tf_zc:.2f}")
+
+    # ---- 8. 상단: Jetson ----
+    L('\n[8] Jetson Orin Nano 개발자 키트 (STEP 링크, 하부 프레임째 + 코너 클램프 4개)')
+    JX, JY = 'Params.JetX', 'Params.JetRearY'
+    jet = DOC.addObject('App::Link', 'Jetson_Top')
+    jet.LinkedObject = jet_root
+    jet.Label = 'Jetson_Top'
+    jet.Label2 = 'Jetson Orin Nano 개발자 키트 STEP (원본 형상). I/O 변 = 뒤(-Y), 방열 배기 = 좌우(±X)'
+    set_place(jet, ex_add(JX, -jcx), ex_add(JY, -jfy0), f'{-jfz0:g}')
+    g_top.addObject(jet)
+    item(jet, 'jetson', status='STEP 원본 형상 (개발자 키트)')
+    # 클램프: 코너 (상대 좌표, 원점 = (JetX, JetRearY, 0))
+    corners = {'RL': (jfx0 - jcx, 0.0, -1, -1), 'RR': (jfx1 - jcx, 0.0, 1, -1),
+               'FL': (jfx0 - jcx, jfy1 - jfy0, -1, 1), 'FR': (jfx1 - jcx, jfy1 - jfy0, 1, 1)}
+    J = JCLAMP
+    jw = lambda lx: lx - jcx                    # 로컬 X -> 상대 X
+    jy = lambda ly: ly - jfy0                   # 로컬 Y -> 상대 Y
+    jz = lambda lz: lz - jfz0
+    io_x0, io_x1 = jw(IO.x0) - 1, jw(IO.x1) + 1      # I/O 플러그 접근 공간 (커넥터 폭 + 1)
+    # 뒤쪽 클램프의 X 방향 팔은 I/O 접근 공간에서 0.5 mm 떨어지도록 자동 단축
+    arm_x = {'RL': min(J['arm'], io_x0 - 0.5 - jw(jfx0)), 'RR': min(J['arm'], jw(jfx1) - io_x1 - 0.5)}
+    L(f"  뒤쪽 클램프 X 방향 팔 길이 (I/O 회피): RL {arm_x['RL']:.2f}, RR {arm_x['RR']:.2f} mm")
+    assert min(arm_x.values()) > 1.0, 'I/O 커넥터가 프레임 모서리에 너무 가까움'
+    gfj = group('FS_Jetson', 'FS_Jetson', g_fs)
+    for cn, (cx0, cy0, ox, oy) in corners.items():
+        c_, w_ = J['clear'], J['wall']
+        zt = JFH + J['lip_gap'] + J['lip_t']
+        zl0 = JFH + J['lip_gap']
+        aX = arm_x.get(cn, J['arm'])
+        aY = J['arm']
+        def bx(u0, u1, v0, v1, z0, z1):
+            # 코너 기준 (u = 바깥 X 방향, v = 바깥 Y 방향) 범위를 상대 좌표 상자로 (거울 변환 없이 직접 생성)
+            xs = sorted([cx0 + ox * u0, cx0 + ox * u1])
+            ys = sorted([cy0 + oy * v0, cy0 + oy * v1])
+            return box(xs[0], xs[1], ys[0], ys[1], z0, z1)
+        parts = [bx(c_, c_ + w_, -aY, c_ + w_, 0, zt),             # 벽 A (프레임 X 면 바깥, Y 방향)
+                 bx(-aX, c_ + w_, c_, c_ + w_, 0, zt),             # 벽 B (프레임 Y 면 바깥, X 방향)
+                 bx(-J['lip'], c_, -aY, c_, zl0, zt),              # 립 A
+                 bx(-aX, c_, -J['lip'], c_, zl0, zt),              # 립 B
+                 bx(c_ + w_, c_ + w_ + J['tab'], c_ + w_ - J['tab_w'], c_ + w_, 0, J['tab_h'])]   # 나사 탭 (X 바깥)
+        hole_uv = (c_ + w_ + J['tab'] / 2, c_ + w_ - J['tab_w'] / 2)
+        hx_, hy_ = cx0 + ox * hole_uv[0], cy0 + oy * hole_uv[1]
+        shp = fuse_all(parts).cut(cyl(M3_CLEAR_D, -1, J['tab_h'] + 1, hx_, hy_))
+        o = feature(f'Jetson_Clamp_{cn}', shp, g_br, (0.95, 0.55, 0.15),
+                    desc='Jetson 하부 프레임 코너 클램프 (설계 제안): 벽으로 위치 고정 + 립이 테두리 윗면을 0.2 틈으로 눌러 들림 방지')
+        set_place(o, JX, JY, '0')
+        item(o, 'bracket', status='설계 제안')
+        s = feature(f'PH_M3x8_JetClamp_{cn}', screw_pan(hx_, hy_, J['tab_h'], 8.0, -1), gfj, (0.75, 0.75, 0.78),
+                    desc='M3x8 냄비머리 (클램프 -> 하판 윗면 탭)')
+        set_place(s, JX, JY, '0')
+        ins = insert_obj(f'Insert_JetClamp_{cn}', ex_add(JX, hx_), ex_add(JY, hy_), '0', ZA * -1)
+        item(s, 'fastener', ins_engage(ins, 8.0 - J['tab_h']))
+        HOLES_TOP_TAP.append((ex_add(JX, hx_), ex_add(JY, hy_), M3_INS_D, f'Jetson_Clamp_{cn} M3 인서트'))
+    # Jetson 여유 공간 (월드 좌표 기준 상대)
+    z = zone('Zone_Jetson_IO', box(io_x0, io_x1, jy(IO.y0) - 35, jy(IO.y0), 0, jz(IO.z1) + 1),
+             'Jetson 뒤쪽 I/O(DC 잭·DP·USB·RJ45 등, STEP 에서 추출) 플러그 접근 공간 35 mm', ['Jetson_Top'])
+    set_place(z, JX, JY, '0')
+    for sgn, nm in ((-1, 'L'), (1, 'R')):
+        xa = jw(jfx0) if sgn < 0 else jw(jfx1)
+        z = zone(f'Zone_Jetson_Exhaust_{nm}', box(min(xa, xa + 20 * sgn), max(xa, xa + 20 * sgn), jy(sink.YMin), jy(sink.YMax),
+                                                   jz(1.6), jz(sink.ZMax)),
+                 f'Jetson 방열판 배기 공간 ({"왼쪽" if sgn < 0 else "오른쪽"} 20 mm, 가정)', ['Jetson_Top'], color=(1.0, 0.5, 0.3))
+        set_place(z, JX, JY, '0')
+    z = zone('Zone_Jetson_FanTop', box(jw(sink.XMin), jw(sink.XMax), jy(sink.YMin), jy(sink.YMax), jz(job.ZMax), jz(job.ZMax) + 20),
+             'Jetson 팬 흡기 공간 (위 20 mm, 가정)', ['Jetson_Top'], color=(1.0, 0.5, 0.3))
+    set_place(z, JX, JY, '0')
+
+    # ---- 9. 상단 OpenCR ----
+    L('\n[9] 상단 OpenCR 1.0')
+    ocr_top = opencr_assembly('OpenCR_Top', 'Params.OcrTopX', 'Params.OcrTopY', f'{STANDOFF_L:g}', App.Rotation(ZA, 180), 'top')
+    L(f"  OpenCR_Top: {fbb(ocr_top.Shape.BoundBox)} (부품면 위, DXL 커넥터 변 = 앞(+Y), 전원 변 = 오른쪽(+X))")
+
+    # ---- 10. 배터리 2개 + 크래들 + 스트랩 ----
+    L('\n[10] Li-Po LB-012 x2 (단순화 박스 88x35x26, 공식) + 크래들 + 벨크로 스트랩')
+    B, Cr = BATTERY, CRADLE
+    hl, hw = B['L'] / 2, B['W'] / 2
+    ix0, ix1 = -hl - Cr['clear'], hl + Cr['clear']          # 안쪽 길이 (−X 끝 = 스토퍼 벽, +X 끝 = 케이블 쪽 개방)
+    iy = hw + Cr['clear']
+    oy = iy + Cr['wall']
+    bz0 = Cr['base']
+    for bi in (1, 2):
+        BX, BY = f'Params.Bat{bi}X', f'Params.Bat{bi}Y'
+        bat = feature(f'Battery_{bi}', box(-hl, hl, -hw, hw, bz0, bz0 + B['H']), g_top, (0.15, 0.35, 0.80),
+                      desc='LB-012 11.1V 1800mAh 단순화 박스 (외형 88x35x26 공식). 케이블 출구 = +X 끝면 가정(미확인)')
+        set_place(bat, BX, BY, '0')
+        item(bat, 'battery', status='단순화 형상 (외형 공식, 케이블 위치 미확인)')
+        base = box(ix0 - Cr['wall'] - Cr['tab'], ix1 + Cr['tab'], -oy, oy, 0, bz0)
+        walls = [box(ix0 - Cr['wall'], ix1, iy, oy, bz0, bz0 + Cr['wall_h']),
+                 box(ix0 - Cr['wall'], ix1, -oy, -iy, bz0, bz0 + Cr['wall_h']),
+                 box(ix0 - Cr['wall'], ix0, -oy, oy, bz0, bz0 + Cr['wall_h'])]
+        cr = fuse_all([base] + walls)
+        screws = [(ix0 - Cr['wall'] - Cr['tab'] / 2, -10.0), (ix0 - Cr['wall'] - Cr['tab'] / 2, 10.0),
+                  (ix1 + Cr['tab'] / 2, -15.5), (ix1 + Cr['tab'] / 2, 15.5)]
+        cr = cut_all(cr, [cyl(M3_CLEAR_D, -1, bz0 + 1, x, y) for x, y in screws] +
+                     [box(sxp * Cr['strap_x'] - Cr['groove_w'] / 2, sxp * Cr['strap_x'] + Cr['groove_w'] / 2, -oy - 1, oy + 1,
+                          -0.1, Cr['groove_d']) for sxp in (-1, 1)])
+        cro = feature(f'Battery_Cradle_{bi}', cr, g_br, (0.95, 0.55, 0.15),
+                      desc='배터리 크래들 (설계 제안): 바닥 t3 + 옆벽 h13 + 스토퍼 벽, 스트랩 홈 2개, M3 4개')
+        set_place(cro, BX, BY, '0')
+        item(cro, 'bracket', status='설계 제안')
+        for k, sxp in enumerate((-1, 1)):
+            st, so = Cr['strap_t'], oy + 0.05
+            outer = box(sxp * Cr['strap_x'] - Cr['strap_w'] / 2, sxp * Cr['strap_x'] + Cr['strap_w'] / 2,
+                        -(so + st), so + st, 0.15, bz0 + B['H'] + 0.05 + st)
+            inner = box(sxp * Cr['strap_x'] - Cr['strap_w'] / 2 - 1, sxp * Cr['strap_x'] + Cr['strap_w'] / 2 + 1,
+                        -so, so, 0.15 + st, bz0 + B['H'] + 0.05)
+            so_ = feature(f'Battery_Strap_{bi}{"ab"[k]}', outer.cut(inner), g_br, (0.15, 0.15, 0.15),
+                          desc='벨크로 스트랩 15x1.2 (단순화) - 크래들 바닥 홈을 지나 배터리를 감쌈')
+            set_place(so_, BX, BY, '0')
+            item(so_, 'bracket', status='설계 제안 (단순화)')
+        gfb = group(f'FS_Battery_{bi}', f'FS_Battery_{bi}', g_fs)
+        for k, (x, y) in enumerate(screws):
+            s = feature(f'PH_M3x8_Cradle_{bi}_{k + 1}', screw_pan(x, y, bz0, 8.0, -1), gfb, (0.75, 0.75, 0.78),
+                        desc='M3x8 냄비머리 (크래들 -> 하판 윗면 탭)')
+            set_place(s, BX, BY, '0')
+            ins = insert_obj(f'Insert_Cradle_{bi}_{k + 1}', ex_add(BX, x), ex_add(BY, y), '0', ZA * -1)
+            item(s, 'fastener', ins_engage(ins, 8.0 - bz0))
+            HOLES_TOP_TAP.append((ex_add(BX, x), ex_add(BY, y), M3_INS_D, f'Battery_Cradle_{bi} M3 인서트'))
+        z = zone(f'Zone_Battery_{bi}_Cable', box(hl, hl + 30, -12, 12, bz0, bz0 + B['H']),
+                 f'Battery_{bi} 케이블·커넥터 공간 (+X 끝 30 mm, 위치 미확인 가정)', [f'Battery_{bi}'])
+        set_place(z, BX, BY, '0')
+
+    # ---- 11. 하판 구멍 / 케이블 통과 장공 ----
+    L('\n[11] 하판 구멍 (스케치 구속 = 스프레드시트 수식)')
+    sk1 = plate_sketch(body, 'Holes_Through_M3', '0', False)
+    sketch_holes(sk1, HOLES_THROUGH, False)
+    pocket(body, 'Pocket_Through_M3', sk1, 'through')
+    sk5 = plate_sketch(body, 'Holes_Motor_M25', '0', False)
+    sketch_holes(sk5, HOLES_MOTOR, False)
+    pocket(body, 'Pocket_Motor_M25', sk5, 'through')
+    sk6 = plate_sketch(body, 'CBore_Motor_Top', '0', False)
+    sketch_holes(sk6, [(x, y, MOTOR_CB_D, u) for x, y, _, u in HOLES_MOTOR], False)
+    pocket(body, 'Pocket_CBore_Motor', sk6, 'length', MOTOR_CB_H)
+    sk7 = plate_sketch(body, 'CBore_Wall_Bottom', '-Params.PlateT', True)
+    sketch_holes(sk7, HOLES_WALL_CB, True)
+    pocket(body, 'Pocket_CBore_Wall', sk7, 'length', WALL_CB_H)
+    sk8 = plate_sketch(body, 'Holes_Through_M5', '0', False)
+    sketch_holes(sk8, HOLES_M5, False)
+    pocket(body, 'Pocket_Through_M5', sk8, 'through')
+    sk2 = plate_sketch(body, 'Holes_TopTap_M3', '0', False)
+    sketch_holes(sk2, HOLES_TOP_TAP, False)
+    pocket(body, 'Pocket_TopTap_M3', sk2, 'length', TAP_DEPTH)
+    sk3 = plate_sketch(body, 'Holes_BottomTap_M3', '-Params.PlateT', True)
+    sketch_holes(sk3, HOLES_BOT_TAP, True)
+    pocket(body, 'Pocket_BottomTap_M3', sk3, 'length', TAP_DEPTH)
+    sk4 = plate_sketch(body, 'Cable_Slots', '0', False)
+    for (cx_, cy_, ln, wd, _) in SLOTS:
+        sketch_slot(sk4, cx_, cy_, ln, wd)
+    pocket(body, 'Pocket_Cable_Slots', sk4, 'through')
+    DOC.recompute()
+    for s_ in (sk, sk1, sk2, sk3, sk4, sk5, sk6, sk7, sk8):
+        L(f"  {s_.Name}: 형상 {len(s_.Geometry)}, 구속 {len(s_.Constraints)}, 완전구속={getattr(s_, 'FullyConstrained', 'n/a')}, 상태 {s_.State}")
+    L(f"  통과 M3 {len(HOLES_THROUGH)}개(벽), 모터 M2.5 {len(HOLES_MOTOR)}개(+윗면 카운터보어), 윗면 탭 {len(HOLES_TOP_TAP)}개, "
+      f"아랫면 탭 {len(HOLES_BOT_TAP)}개, 장공 {len(SLOTS)}개, 프로파일 M5 통과 {len(HOLES_M5)}개")
+
+    # ---- 11b. 하판 앞·뒤 2조각 분할 (PLA 출력, 베드 256 x 256 x 256) ----
+    L('\n[11b] 하판 분할: 이음선 Y = SplitY, 앞 조각 -> 뒤 조각 주먹장 5개, 출력 틈 0.15 (250 x 270 은 256 베드에 어떤 각도로도 안 들어감)')
+    SP = SPLIT
+
+    def seam_face(grow):
+        """로컬 (이음선 y = 0) 앞 조각 영역 = y >= 0 반평면 + 뒤로 나온 주먹장. grow = 바깥 오프셋 (뒤 조각 쪽 틈)"""
+        pts = [V(-1000, 1000, 0), V(-1000, 0, 0)]
+        for tx in sorted(SP['tabs_x']):
+            pts += [V(tx - SP['neck'] / 2, 0, 0), V(tx - SP['head'] / 2, -SP['depth'], 0),
+                    V(tx + SP['head'] / 2, -SP['depth'], 0), V(tx + SP['neck'] / 2, 0, 0)]
+        pts += [V(1000, 0, 0), V(1000, 1000, 0), V(-1000, 1000, 0)]
+        f = Part.Face(Part.makePolygon(pts))
+        if grow > 0:
+            f = f.Faces[0].makeOffset2D(grow, join=2)
+        return f.Faces[0]
+    fF, fC = seam_face(0.0), seam_face(SP['c'])
+    g_split = group('Plate_Split_Tools', '하판 분할 도구 (숨김, Placement.y = Params.SplitY)', g_ref)
+    tF = feature('SplitTool_Front', Part.Face(fF.OuterWire).extrude(V(0, 0, 200)), g_split, (0.9, 0.9, 0.2), transp=80,
+                 desc='앞 조각 영역 (주먹장 포함)', visible=False)
+    tC = feature('SplitTool_Clear', Part.Face(fC.OuterWire).extrude(V(0, 0, 200)), g_split, (0.9, 0.5, 0.2), transp=80,
+                 desc='앞 조각 영역 + 출력 틈 (뒤 조각에서 빼는 도구)', visible=False)
+    for t_ in (tF, tC):
+        set_place(t_, '0', 'Params.SplitY', '-100')
+    master = DOC.addObject('Part::MultiFuse', 'BasePlate_Master')
+    master.Label, master.Label2 = 'BasePlate_Master', '하판 원본 + 프로파일 칼라 2 (분할 전, 숨김)'
+    master.Shapes = [body, collars['L'], collars['R']]
+    master.Refine = False
+    g_ch.addObject(master)
+    pf = DOC.addObject('Part::Common', 'BasePlate_Front')
+    pf.Base, pf.Tool = master, tF
+    pr = DOC.addObject('Part::Cut', 'BasePlate_Rear')
+    pr.Base, pr.Tool = master, tC
+    for o, col, d_ in ((pf, (0.80, 0.82, 0.86), '하판 앞 조각 (PLA 출력, 주먹장 5개가 뒤 조각에 끼움)'),
+                       (pr, (0.70, 0.74, 0.80), '하판 뒤 조각 + 프로파일 칼라 2 (PLA 한 몸 출력, 주먹장 소켓 5개)')):
+        o.Label, o.Label2 = o.Name, d_
+        o.Refine = False
+        g_ch.addObject(o)
+        o.ViewObject.ShapeColor = col
+    DOC.recompute()
+    for o in (body, master, collars['L'], collars['R']):
+        o.ViewObject.Visibility = False
+    assert len(master.Shape.Solids) == 1, '칼라가 하판과 한 몸이 되지 않음'
+    for o in (pf, pr):
+        item(o, 'plate', status='설계 (지시서 치수 하판을 출력용 2조각으로 분할)')
+        L(f"  {o.Name}: {fbb(o.Shape.BoundBox)} 솔리드 {len(o.Shape.Solids)} valid={o.Shape.isValid()} 부피 {o.Shape.Volume:.1f}")
+    # 이음선 주변 구멍 검사: 모든 하판 구멍 가장자리 ~ 이음 틈 영역 >= hole_min
+    gap2d = Part.Face(fC.OuterWire).cut(Part.Face(fF.OuterWire))
+    sy_ = ev('Params.SplitY')
+    hole_pts = [(ev(x), ev(y), d) for x, y, d, _ in HOLES_THROUGH + HOLES_TOP_TAP + HOLES_BOT_TAP + HOLES_M5 + HOLES_WALL_CB] + \
+        [(ev(x), ev(y), MOTOR_CB_D) for x, y, _, _ in HOLES_MOTOR] + \
+        [(cx_, cy_ + sg * (ln / 2 - wd / 2), wd) for (cx_, cy_, ln, wd, _) in SLOTS for sg in (-1, 1)]
+    seam_clear = min(Part.Vertex(V(x, y - sy_, 0)).distToShape(gap2d)[0] - d / 2 for x, y, d in hole_pts)
+    L(f"  이음 틈 ~ 가장 가까운 하판 구멍 가장자리 {seam_clear:.2f} mm (기준 >= {SP['hole_min']})")
+    assert seam_clear >= SP['hole_min'], '하판 구멍이 이음선에 너무 가까움 (SplitY 또는 주먹장 위치 조정)'
+    rep('plate_split', dict(split_y=sy_, tabs_x=list(SP['tabs_x']), clearance=SP['c'], seam_hole_clear=round(seam_clear, 3),
+                            front_bbox=bbd(pf.Shape.BoundBox), rear_bbox=bbd(pr.Shape.BoundBox)))
+
+    # ---- 12. 메모 ----
+    note = DOC.addObject('App::TextDocument', 'DesignNotes')
+    note.Label = 'DesignNotes'
+    note.Text = NOTES
+    g_ref.ViewObject.Visibility = True
+    DOC.recompute()
+    bad = [o.Name for o in DOC.Objects if 'Invalid' in o.State or 'Error' in o.State]
+    L(f"\n  재계산 후 오류 상태 객체: {bad}")
+    assert not bad, f'오류 상태 객체: {bad}'
+
+    res = verify(DOC, body, motors, ITEMS, ZONES, fovs, dict(HOLES_THROUGH=HOLES_THROUGH, HOLES_TOP_TAP=HOLES_TOP_TAP,
+                                                              HOLES_BOT_TAP=HOLES_BOT_TAP, HOLES_MOTOR=HOLES_MOTOR,
+                                                              HOLES_WALL_CB=HOLES_WALL_CB, HOLES_M5=HOLES_M5,
+                                                              walls=side_walls, profiles=profiles, collars=collars, ribs=ribs,
+                                                              split=dict(front=pf, rear=pr, tF=tF, tC=tC, master=master), xbar=xbar, cams=cams,
+                                                              corners=corners_),
+                 dict(tf_zc=tf_zc, tf_top=tf_top, sink=sink, frame=(jfx0, jfx1, jfy0, jfy1), step_side=step_side, extra=EXTRA_MASS,
+                      caseM=caseM, horn_local=horn_local, MZ=MZ, SX=SX, SY=SY))
+
+    # ---- 저장 / 내보내기 / 이미지 ----
+    App.setActiveDocument(DOC.Name)
+    Gui.setActiveDocument(DOC.Name)
+    DOC.saveAs(OUT_FCSTD)
+    L(f"\n[저장] {OUT_FCSTD} ({os.path.getsize(OUT_FCSTD)} bytes)")
+    export_step(DOC, ITEMS)
+    export_stl(ITEMS, res['print_fit'])
+    render(DOC)
+    App.setActiveDocument(DOC.Name)
+    Gui.setActiveDocument(DOC.Name)
+    DOC.save()
+    L(f"[저장] 카메라 설정 후 재저장 {os.path.getsize(OUT_FCSTD)} bytes")
+    for p, h in hashes.items():
+        h2 = sha256(p)
+        L(f"  원본 STEP 변경 여부: {os.path.basename(p)} {'변경 없음' if h2 == h else '!!! 변경됨'}")
+        assert h2 == h
+    rep('elapsed_s', round(time.time() - t0, 1))
+    with open(REPORT, 'w', encoding='utf-8') as f:
+        json.dump(REPORT_DATA, f, ensure_ascii=False, indent=1, default=str)
+    L(f"\n완료 ({time.time() - t0:.1f}s)  보고 데이터: {REPORT}")
+
+
+# =====================================================================================
+def verify(doc, body, motors, ITEMS, ZONES, fovs, holes, ctx):
+    L('\n================ 검증 ================')
+    out = OrderedDict()
+    P = NS()
+    # ---- 치수 ----
+    ps = body.Shape
+    pb = ps.BoundBox
+    exp_vol = P.PlateW * P.PlateL * P.PlateT
+    hv = sum(math.pi * (d / 2) ** 2 * P.PlateT for (_, _, d, _) in holes['HOLES_THROUGH'] + holes['HOLES_MOTOR'])
+    hv += sum(math.pi * ((MOTOR_CB_D / 2) ** 2 - (d / 2) ** 2) * MOTOR_CB_H for (_, _, d, _) in holes['HOLES_MOTOR'])
+    hv += sum(math.pi * ((WALL_CB_D / 2) ** 2 - (M3_CLEAR_D / 2) ** 2) * WALL_CB_H for _ in holes['HOLES_WALL_CB'])
+    hv += sum(math.pi * (d / 2) ** 2 * TAP_DEPTH for (_, _, d, _) in holes['HOLES_TOP_TAP'] + holes['HOLES_BOT_TAP'])
+    hv += sum(((ln - wd) * wd + math.pi * (wd / 2) ** 2) * P.PlateT for (_, _, ln, wd, _) in SLOTS)
+    hv += sum(math.pi * (d / 2) ** 2 * P.PlateT for (_, _, d, _) in holes['HOLES_M5'])
+    L('\n[V1] 치수')
+    L(f"  하판 bbox {fbb(pb)}  솔리드 {len(ps.Solids)}개 valid={ps.isValid()}")
+    L(f"  하판 부피 {ps.Volume:.2f} (예상 {exp_vol - hv:.2f}, 차이 {ps.Volume - (exp_vol - hv):.3f})")
+    chk = OrderedDict()
+    chk['plate_X_250'] = abs(pb.XLength - 250) < 1e-6
+    chk['plate_Y_270'] = abs(pb.YLength - 270) < 1e-6
+    chk['plate_T_9'] = abs(pb.ZLength - 9) < 1e-6
+    chk['plate_top_Z0'] = abs(pb.ZMax) < 1e-6
+    chk['plate_centered'] = abs(pb.Center.x) < 1e-6 and abs(pb.Center.y) < 1e-6
+    chk['plate_single_solid'] = len(ps.Solids) == 1 and ps.isValid()
+    chk['plate_volume'] = abs(ps.Volume - (exp_vol - hv)) < 0.5
+    cats = Counter(v['cat'] for v in ITEMS.values())
+    names = set(o.Label for o in doc.Objects)
+    chk['motors_6'] = cats['motor'] == 6
+    chk['motors_left_3'] = sum(1 for m in motors.values() if m['sx'] < 0) == 3
+    chk['motors_right_3'] = sum(1 for m in motors.values() if m['sx'] > 0) == 3
+    chk['opencr_2'] = {'OpenCR_Bottom', 'OpenCR_Top'} <= names
+    chk['battery_2'] = {'Battery_1', 'Battery_2'} <= names
+    chk['jetson_1'] = 'Jetson_Top' in names and cats['jetson'] == 1
+    chk['tfmini_1'] = 'TFmini_Front' in names and cats['sensor'] == 1
+    chk['walls_2'] = cats['wall'] == 2
+    chk['profiles_2_vertical_1_cross'] = cats['profile'] == 3 and len(holes['profiles']) == 2 and len(holes['collars']) == 2
+    for nm_, pf in holes['profiles'].items():
+        b_ = pf.Shape.BoundBox
+        chk[f'profile_{nm_}_2020_L450_vertical_on_plate'] = (abs(b_.XLength - 20) < 1e-6 and abs(b_.YLength - 20) < 1e-6 and
+                                                             abs(b_.ZLength - PROF['L']) < 1e-6 and abs(b_.ZMin) < 1e-6 and
+                                                             len(pf.Shape.Solids) == 1)
+        nfs = [n for n, v in ITEMS.items() if v['cat'] == 'fastener' and n.endswith(f'_{nm_}') and
+               n.startswith(('M5x20_SHCS_Profile', 'M3x30_SHCS_Clip'))]
+        chk[f'profile_{nm_}_fixed_by_one_M5'] = nfs == [f'M5x20_SHCS_Profile_{nm_}']
+        L(f"  프로파일 {nm_}: {fbb(b_)}, 고정 나사 {nfs}")
+    chk['wall_ribs_6'] = len(holes['ribs']) == 6
+    spl = holes['split']
+    vf, vr = spl['front'].Shape.Volume, spl['rear'].Shape.Volume
+    vm = spl['master'].Shape.Volume
+    vgap = spl['master'].Shape.common(spl['tC'].Shape.cut(spl['tF'].Shape)).Volume
+    chk['plate_pieces_2_single_valid'] = all(len(o.Shape.Solids) == 1 and o.Shape.isValid() for o in (spl['front'], spl['rear']))
+    chk['plate_pieces_volume'] = abs(vf + vr + vgap - vm) < 0.5
+    rb = spl['rear'].Shape.BoundBox
+    chk['rear_piece_has_collars_h25'] = abs(rb.ZMax - CLIP['h']) < 1e-6 and len(spl['rear'].Shape.Solids) == 1
+    chk['plate_pieces_no_overlap'] = spl['front'].Shape.common(spl['rear'].Shape).Volume < 1e-3
+    L(f"  하판 조각: 앞 {vf:.1f} + 뒤(칼라 포함) {vr:.1f} + 이음 틈 {vgap:.1f} = {vf + vr + vgap:.1f} (원본 + 칼라 {vm:.1f}, 원본 {ps.Volume:.1f})")
+    xb = holes['xbar'].Shape.BoundBox
+    chk['crossbar_between_profiles'] = (abs(xb.XLength - 2 * (P.ProfileX - 10)) < 1e-6 and abs(xb.YLength - 20) < 1e-6 and
+                                        abs(xb.ZLength - 20) < 1e-6 and abs(xb.ZMax - P.CrossbarTopZ) < 1e-6)
+    chk['d435_2_front_rear'] = (len(holes['cams']) == 2 and holes['cams']['D435_Front'].Shape.BoundBox.YMin > xb.YMax and
+                                holes['cams']['D435_Rear'].Shape.BoundBox.YMax < xb.YMin)
+    L(f"  가로 프로파일 {fbb(xb)}, D435 앞 {fbb(holes['cams']['D435_Front'].Shape.BoundBox)}, 뒤 {fbb(holes['cams']['D435_Rear'].Shape.BoundBox)}")
+    for nm_, wb in holes['walls'].items():
+        b_ = wb.Shape.BoundBox
+        chk[f'wall_{nm_}_H80_T7_L270_on_top'] = (abs(b_.ZLength - 80) < 1e-6 and abs(b_.XLength - 7) < 1e-6 and
+                                                abs(b_.YLength - 270) < 1e-6 and abs(b_.ZMin) < 1e-6 and
+                                                len(wb.Shape.Solids) == 1 and wb.Shape.isValid())
+        L(f"  벽 {nm_}: {fbb(b_)}")
+    for k, v in chk.items():
+        L(f"  {'OK ' if v else 'NG '} {k}")
+    L(f"  부품 분류별 개수: {dict(cats)}")
+    fcount = Counter()
+    for v in ITEMS.values():
+        if v['cat'] == 'fastener':
+            fcount['_'.join(v['obj'].Name.split('_')[:2])] += 1
+    L(f"  체결 부품 종류별: {dict(fcount)}")
+    out['dimension_checks'] = chk
+    out['plate'] = dict(bbox=bbd(pb), volume=round(ps.Volume, 2), expected_volume=round(exp_vol - hv, 2))
+    out['counts'] = dict(cats)
+    out['fastener_counts'] = dict(fcount)
+
+    # ---- 방향 ----
+    L('\n[V2] 방향')
+    ori = OrderedDict()
+    ori['Y_is_270_front_back'] = abs(pb.YLength - 270) < 1e-6
+    ori['X_is_250_left_right'] = abs(pb.XLength - 250) < 1e-6
+    mrows = []
+    for name, m in motors.items():
+        lk = m['link']
+        plc = lk.Placement
+        d = plc.Rotation.multVec(ZA)
+        h = ctx['horn_local'].copy()
+        h.transformShape(plc.toMatrix())
+        hc = h.BoundBox.Center
+        gdir = hc.sub(plc.Base)
+        gdir.normalize()
+        par = abs(d.z) < 1e-9 and abs(gdir.z) < 1e-6
+        outward = d.x * m['sx'] > 0.999 and gdir.x * m['sx'] > 0.999
+        mb = Part.getShape(lk, '', needSubElement=False, transform=True).BoundBox
+        mrows.append(dict(name=name, shaft_center=[round(plc.Base.x, 3), round(plc.Base.y, 3), round(plc.Base.z, 3)],
+                          shaft_dir=[round(d.x, 6), round(d.y, 6), round(d.z, 6)],
+                          horn_dir_geom=[round(gdir.x, 6), round(gdir.y, 6), round(gdir.z, 6)],
+                          parallel_to_plate=par, outward=outward, bbox=bbd(mb)))
+        L(f"  {name}: 축 중심 ({plc.Base.x:.2f},{plc.Base.y:.2f},{plc.Base.z:.2f}) 축 방향(회전) {tuple(round(c, 4) for c in d)} "
+          f"혼 형상 방향 {tuple(round(c, 4) for c in gdir)} 평행={par} 바깥={outward}  bbox {fbb(mb)}")
+        ori[f'{name}_parallel'] = par
+        ori[f'{name}_outward'] = outward
+    tfo = doc.getObject('TFmini_Front')
+    ts = tfo.Shape
+    front = [f for f in ts.Faces if isinstance(f.Surface, Part.Plane) and f.normalAt(0, 0).y > 0.999]
+    fy = max(f.BoundBox.YMax for f in front)
+    ori['TFmini_faces_front'] = abs(fy - ts.BoundBox.YMax) < 1e-6 and \
+        abs(fovs['FOV36'][0].Placement.Rotation.multVec(YA).y - 1) < 1e-9
+    L(f"  TFmini 렌즈면 법선 +Y, 렌즈면 Y={fy:.2f} (센서 최전방), 시야 축 +Y: {ori['TFmini_faces_front']}")
+    for k, v in ori.items():
+        if not v:
+            L(f"  NG {k}")
+    L(f"  방향 검사 {sum(ori.values())}/{len(ori)} 통과")
+    out['orientation_checks'] = ori
+    out['motors'] = mrows
+
+    # ---- 구멍 정렬 ----
+    L('\n[V3] 체결 구멍 정렬 (형상에서 직접 측정)')
+    al = OrderedDict()
+    thr = cyl_centers(ps, M3_CLEAR_D, ZA)
+    tap = cyl_centers(ps, M3_INS_D, ZA)
+    want_thr = [(ev(x), ev(y)) for x, y, _, _ in holes['HOLES_THROUGH']]
+    want_tap = [(ev(x), ev(y)) for x, y, _, _ in holes['HOLES_TOP_TAP'] + holes['HOLES_BOT_TAP']]
+    al['plate_through_vs_design'] = match_points(want_thr, thr)
+    al['plate_tap_vs_design'] = match_points(want_tap, tap)
+    # 하판 M2.5 구멍 <-> XM430 도면 측면 탭 위치 (전역), 카운터보어 동심, 벽 탭 <-> 하판 통과 구멍
+    mh = cyl_centers(ps, M25_CLEAR_D, ZA)
+    worst_xm, worst_step, xm_all = 0.0, 0.0, []
+    for name, m in motors.items():
+        plc = m['link'].Placement
+        xm_xy = [(plc.multVec(V(0, y, z)).x, plc.multVec(V(0, y, z)).y) for (y, z) in XM430['side_taps_yz']]
+        xm_all += xm_xy
+        worst_xm = max(worst_xm, match_points(xm_xy, mh))
+        st_xy = [(plc.multVec(V(0, y, z)).x, plc.multVec(V(0, y, z)).y) for (y, z) in ctx['step_side']]
+        worst_step = max(worst_step, match_points(st_xy, mh))
+    al['plate_M25_vs_XM430_drawing_taps'] = worst_xm
+    al['plate_M25_vs_XM430_STEP_taps'] = worst_step
+    al['motor_cbore_concentric'] = match_points(cyl_centers(ps, MOTOR_CB_D, ZA, zlen=MOTOR_CB_H), mh)
+    al['wall_cbore_concentric'] = match_points(cyl_centers(ps, WALL_CB_D, ZA), thr)
+    wtap = [c for wb in holes['walls'].values() for c in cyl_centers(wb.Shape, M3_INS_D, ZA)]
+    al['wall_tap_vs_plate_through'] = match_points(wtap, thr)
+    L(f"  하판 통과 M3 구멍(벽) <-> 설계 좌표 최대 편차 {al['plate_through_vs_design']:.4f} mm ({len(thr)}개)")
+    L(f"  하판 탭 구멍 <-> 설계 좌표 최대 편차 {al['plate_tap_vs_design']:.4f} mm ({len(tap)}개)")
+    L(f"  하판 M2.5 구멍 ({len(mh)}개) <-> XM430 도면 측면 탭 (전역) 최대 편차 {worst_xm:.4f} mm")
+    L(f"  카운터보어 동심: 모터 Ø{MOTOR_CB_D:g} {al['motor_cbore_concentric']:.4f}, 벽 Ø{WALL_CB_D:g} {al['wall_cbore_concentric']:.4f} mm")
+    L(f"  벽 아랫면 탭 ({len(wtap)}개) <-> 하판 통과 구멍 최대 편차 {al['wall_tap_vs_plate_through']:.4f} mm")
+    L(f"  하판 M2.5 구멍 <-> 공식 XM430 STEP 측면 탭 구멍 (전역, 하판 쪽 측면) 최대 편차 {worst_step:.4f} mm")
+    m5h = cyl_centers(ps, M5_CLEAR_D, ZA, zlen=P.PlateT)
+    bores = [c for pf in holes['profiles'].values() for c in cyl_centers(pf.Shape, PROF['bore'], ZA)]
+    al['plate_M5_vs_profile_bore'] = match_points(bores, m5h)
+    rib_ph = [c for o in holes['ribs'] for c in cyl_centers(o.Shape, M3_CLEAR_D, ZA)]
+    rib_wh = [c for o in holes['ribs'] for c in cyl_centers(o.Shape, M3_CLEAR_D, XA)]
+    wall_sh = [c for wb in holes['walls'].values() for c in cyl_centers(wb.Shape, M3_INS_D, XA)]
+    al['rib_plate_holes_vs_plate_tap'] = match_points(rib_ph, tap)
+    al['rib_wall_holes_vs_wall_side_tap'] = match_points(rib_wh, wall_sh)
+    L(f"  하판 M5 통과 ({len(m5h)}개) <-> 프로파일 중심 구멍: {al['plate_M5_vs_profile_bore']:.4f} mm")
+    L(f"  리브 플랜지 Ø3.4 ({len(rib_ph)}개) <-> 하판 탭 {al['rib_plate_holes_vs_plate_tap']:.4f} mm, 리브 다리 Ø3.4 ({len(rib_wh)}개) "
+      f"<-> 벽 바깥 면 탭 ({len(wall_sh)}개) {al['rib_wall_holes_vs_wall_side_tap']:.4f} mm")
+    # 모터 나사홀과 벽의 평면 거리 (나사 축 ~ 가장 가까운 벽 면, 카운터보어 가장자리 ~ 벽 면)
+    clr = OrderedDict()
+    worst = None
+    for (x, y) in xm_all:
+        for nm_, wb in holes['walls'].items():
+            b_ = wb.Shape.BoundBox
+            if b_.YMin <= y <= b_.YMax:
+                d_ = b_.XMin - x if x < b_.XMin else (x - b_.XMax if x > b_.XMax else -min(x - b_.XMin, b_.XMax - x))
+                if worst is None or d_ < worst[0]:
+                    worst = (d_, nm_, x, y)
+    clr['motor_screw_axis_to_wall'] = worst[0]
+    clr['motor_cbore_edge_to_wall'] = worst[0] - MOTOR_CB_D / 2
+    L(f"  모터 나사 축 ~ 벽 면 최소 {worst[0]:.2f} mm (SideWall_{worst[1]}, 나사 ({worst[2]:.2f},{worst[3]:.2f})), "
+      f"카운터보어 가장자리 ~ 벽 면 {worst[0] - MOTOR_CB_D / 2:.2f} mm, 공구 여유 반지름 {TOOL_D / 2:g} 기준 여유 {worst[0] - TOOL_D / 2:.2f} mm")
+    for nm in ('OpenCR_Bottom', 'OpenCR_Top'):
+        ob = doc.getObject(nm)
+        bh = cyl_centers(ob.Shape, OPENCR['hole_d'], ZA)
+        so = [doc.getObject(f'Standoff_M3_{nm}_{k}').Shape.BoundBox.Center for k in range(1, 5)]
+        al[f'{nm}_holes_vs_standoffs'] = match_points([(p.x, p.y) for p in so], bh)
+        al[f'{nm}_standoffs_vs_plate_tap'] = match_points([(p.x, p.y) for p in so], tap)
+        L(f"  {nm}: 보드 Ø4 구멍 <-> 스페이서 축 {al[f'{nm}_holes_vs_standoffs']:.4f} mm, 스페이서 <-> 하판 탭 "
+          f"{al[f'{nm}_standoffs_vs_plate_tap']:.4f} mm, 구멍 간격 {sorted({round(abs(a[0] - b[0]), 2) for a in bh for b in bh} - {0.0})} / "
+          f"{sorted({round(abs(a[1] - b[1]), 2) for a in bh for b in bh} - {0.0})}")
+    tf_h = cyl_centers(tfo.Shape, M2_TAP_D, YA)
+    brh = cyl_centers(doc.getObject('Lidar_Bracket').Shape, M2_CLEAR_D, YA)
+    al['tfmini_M2_vs_bracket'] = match_points(tf_h, brh)
+    L(f"  TFmini M2 탭 {tf_h} <-> 브래킷 Ø2.4 {brh}: 편차 {al['tfmini_M2_vs_bracket']:.4f} mm")
+    # 윗면 탭과 아랫면 탭이 같은 축에 있으면 하판에서 만남 (7+7 > 9)
+    # 윗면에서 들어간 구멍(탭 7, 카운터보어 3)과 아랫면에서 들어간 구멍(탭 7, 카운터보어 3.4)은 깊이 합이 9 를 넘으므로
+    # 평면에서 떨어져 있어야 한다: 가장자리 간 거리 >= 1
+    top_t = [(ev(x), ev(y), d) for x, y, d, _ in holes['HOLES_TOP_TAP']] + \
+        [(ev(x), ev(y), MOTOR_CB_D) for x, y, _, _ in holes['HOLES_MOTOR']]
+    bot_t = [(ev(x), ev(y), d) for x, y, d, _ in holes['HOLES_BOT_TAP']] + \
+        [(ev(x), ev(y), d) for x, y, d, _ in holes['HOLES_WALL_CB']]
+    dmin = min(math.hypot(a[0] - b[0], a[1] - b[1]) - a[2] / 2 - b[2] / 2 for a in top_t for b in bot_t)
+    clr['top_vs_bottom_blind_edge_min'] = dmin
+    L(f"  윗면 막힌 구멍 <-> 아랫면 막힌 구멍 가장자리 최소 평면 거리 {dmin:.2f} mm (기준 >= 1, 깊이 합 > 하판 9)")
+    allh = [(ev(x), ev(y)) for x, y, _, _ in holes['HOLES_THROUGH'] + holes['HOLES_MOTOR'] + holes['HOLES_TOP_TAP'] + holes['HOLES_M5'] +
+            holes['HOLES_BOT_TAP']]
+    dd = min(math.hypot(a[0] - b[0], a[1] - b[1]) for i, a in enumerate(allh) for b in allh[i + 1:])
+    clr['any_hole_min_center_dist'] = dd
+    L(f"  하판 구멍 간 최소 중심 거리 {dd:.2f} mm ({len(allh)}개)")
+    edge = min(min(P.PlateW / 2 - abs(x), P.PlateL / 2 - abs(y)) for x, y in allh)
+    clr['hole_min_edge_dist'] = edge
+    L(f"  구멍 중심 ~ 하판 가장자리 최소 {edge:.2f} mm")
+    out['hole_alignment'] = {k: round(v, 4) for k, v in al.items()}
+    out['clearances'] = {k: round(v, 3) for k, v in clr.items()}
+
+    # ---- 간섭 ----
+    L('\n[V4] 간섭 검사 (실제 부품 전체 쌍, 공통 부피 / 나사 물림은 별도 집계)')
+    shapes = OrderedDict()
+    for n, v in ITEMS.items():
+        shapes[n] = Part.getShape(v['obj'], '', needSubElement=False, transform=True)
+    names = list(shapes)
+    inter, eng, contacts = [], [], 0
+    t = time.time()
+    for i, a in enumerate(names):
+        sa = shapes[a]
+        for b in names[i + 1:]:
+            sb = shapes[b]
+            if not sa.BoundBox.intersect(sb.BoundBox):
+                continue
+            vol = overlap_volume(sa, sb)
+            e = ITEMS[a]['engage'].get(b) or ITEMS[b]['engage'].get(a)
+            if e:
+                scr = a if b in ITEMS[a]['engage'] else b
+                area = math.pi / 4 * (e['d'] ** 2 - (e['d0'] ** 2 if e['d0'] else 0))
+                eng.append(dict(screw=scr, target=b if scr == a else a, overlap=round(vol, 3),
+                                expected=round(area * e['L'], 3), length_est=round(vol / area, 2) if area else None,
+                                design_L=e['L'], note=e.get('note', ''), info=bool(e.get('info'))))
+            elif vol > 1e-3:
+                inter.append(dict(a=a, b=b, volume=round(vol, 4)))
+            else:
+                contacts += 1
+    L(f"  검사 대상 {len(names)}개 / 쌍 {len(names) * (len(names) - 1) // 2}개, {time.time() - t:.1f}s")
+    L(f"  간섭(의도하지 않은 겹침): {len(inter)}건")
+    for r in inter:
+        L(f"    !! {r['a']} x {r['b']}: {r['volume']} mm3")
+    L(f"  면 접촉/근접(bbox 겹침, 공통 부피 0): {contacts}쌍")
+    bad_eng = [r for r in eng if not r['info'] and abs(r['overlap'] - r['expected']) > max(0.05 * r['expected'], 0.3)]
+    L(f"  나사 물림 {len(eng)}건, 설계 물림 길이와 다른 것 {len(bad_eng)}건")
+    for r in eng:
+        if r['screw'].endswith('_1') or r in bad_eng:
+            L(f"    {r['screw']} -> {r['target']}: 겹침 {r['overlap']} (기대 {r['expected']}) 추정 물림 {r['length_est']} / 설계 {r['design_L']} {r['note']}")
+    out['interference'] = inter
+    out['engagement'] = eng
+    out['engagement_mismatch'] = bad_eng
+    out['contacts'] = contacts
+
+    # ---- 주요 간격 ----
+    L('\n[V5] 주요 간격 (exact = distToShape, bbox(하한) = 면이 많아 bbox 거리 사용)')
+    gaps = OrderedDict()
+
+    def gap(label, a, b, max_faces=300):
+        sa = shapes[a] if isinstance(a, str) else a
+        sb = shapes[b] if isinstance(b, str) else b
+        d, how = min_dist(sa, sb, max_faces)
+        gaps[label] = dict(gap=round(d, 3), method=how)
+        L(f"  {label}: {d:.3f} mm ({how})")
+
+    mn = list(motors)
+    gap('모터 L1-L2', 'Motor_L1', 'Motor_L2'); gap('모터 L2-L3', 'Motor_L2', 'Motor_L3')
+    gap('모터 R1-R2', 'Motor_R1', 'Motor_R2'); gap('모터 R2-R3', 'Motor_R2', 'Motor_R3')
+    gap('모터 L2-R2 (좌우)', 'Motor_L2', 'Motor_R2')
+    plate_c = Part.makeCompound([shapes['BasePlate_Front'], shapes['BasePlate_Rear']])
+    gap('모터(전체)-하판 (직접 접촉 -> 0)', Part.makeCompound([shapes[n] for n in mn]), plate_c)
+    gap('SideWall_L-Motor_L2 (벽은 하판 위, 모터는 아래)', 'SideWall_L', 'Motor_L2')
+    gap('SideWall_L-Jetson_Clamp_FL', 'SideWall_L', 'Jetson_Clamp_FL')
+    gap('SideWall_R-Jetson_Clamp_FR', 'SideWall_R', 'Jetson_Clamp_FR')
+    gap('SideWall_R-OpenCR_Top', 'SideWall_R', 'OpenCR_Top')
+    gap('SideWall_L-Battery_Cradle_1', 'SideWall_L', 'Battery_Cradle_1')
+    gap('SideWall_L-M25 나사 (최근접)', 'SideWall_L', Part.makeCompound([shapes[n] for n in shapes if n.startswith('M25x8_SHCS_L')]))
+    gap('모터 L2-OpenCR_Bottom', 'Motor_L2', 'OpenCR_Bottom'); gap('모터 R2-OpenCR_Bottom', 'Motor_R2', 'OpenCR_Bottom')
+    gap('모터 L1-TFmini', 'Motor_L1', 'TFmini_Front'); gap('모터 R1-TFmini', 'Motor_R1', 'TFmini_Front')
+    gap('TFmini 브래킷-OpenCR_Bottom', 'Lidar_Bracket', 'OpenCR_Bottom')
+    gap('Jetson-Battery_1', 'Jetson_Top', 'Battery_1', 3000)
+    gap('Battery_Cradle_1-Battery_Cradle_2', 'Battery_Cradle_1', 'Battery_Cradle_2')
+    gap('Battery_Cradle_2-OpenCR_Top', 'Battery_Cradle_2', 'OpenCR_Top')
+    for cn in ('RL', 'RR', 'FL', 'FR'):
+        gap(f'Jetson-Jetson_Clamp_{cn}', 'Jetson_Top', f'Jetson_Clamp_{cn}', 3000)
+    wsh = {m['tag']: m['wheel'].Shape for m in motors.values()}
+    gap('바퀴 L1-L2 (참조)', wsh['L1'], wsh['L2']); gap('바퀴 L2-L3 (참조)', wsh['L2'], wsh['L3'])
+    gap('바퀴 L1-하판 (참조)', wsh['L1'], plate_c)
+    gap('바퀴 R1-TFmini (참조)', wsh['R1'], 'TFmini_Front')
+    gap('Profile_R-SideWall_R', 'Profile_R', 'SideWall_R')
+    col_r = holes['collars']['R'].Shape
+    gap('Profile_Collar_R-SideWall_R', col_r, 'SideWall_R')
+    gap('Profile_Collar_R-Jetson_Clamp_RR', col_r, 'Jetson_Clamp_RR')
+    gap('Profile_R-바퀴 R3 (참조)', 'Profile_R', wsh['R3'])
+    gap('Profile_Collar_R-바퀴 R3 (참조)', col_r, wsh['R3'])
+    gap('M5x20 머리 R-Motor_R3', 'M5x20_SHCS_Profile_R', 'Motor_R3')
+    gap('Profile_Collar_R-WallRib_R3', col_r, 'WallRib_R3')
+    gap('Profile_Collar_R-Profile_R (끼움 틈)', col_r, 'Profile_R')
+    gap('WallRib_R1-바퀴 R1 (참조)', 'WallRib_R1', wsh['R1'])
+    gap('WallRib_R2-Motor_R2 (리브는 하판 위)', 'WallRib_R2', 'Motor_R2')
+    gap('D435_Front-Profile_Cross (브래킷 자리)', 'D435_Front', 'Profile_Cross')
+    gap('D435_Rear-Profile_Cross (브래킷 자리)', 'D435_Rear', 'Profile_Cross')
+    gap('D435_Front-Profile_R', 'D435_Front', 'Profile_R')
+    gap('Corner_Bracket_R-D435_Front', 'Corner_Bracket_R', 'D435_Front')
+    rb_ = shapes['D435_Rear'].BoundBox
+    L(f"  D435_Rear 뒷면(렌즈) Y {rb_.YMin:.2f} -> 하판 뒤 가장자리보다 {-P.PlateL / 2 - rb_.YMin:.2f} mm 뒤")
+    cb_ = col_r.BoundBox
+    gaps['Profile_Collar_R-하판 옆·뒤 가장자리'] = dict(gap=round(min(P.PlateW / 2 - cb_.XMax, cb_.YMin + P.PlateL / 2), 3), method='bbox')
+    L(f"  Profile_Collar_R-하판 옆 가장자리 {P.PlateW / 2 - cb_.XMax:.3f}, 뒤 가장자리 {cb_.YMin + P.PlateL / 2:.3f} mm")
+    out['gaps'] = gaps
+    # 바퀴 참조와 실제 부품
+    L('  바퀴 참조 형상과 실제 부품 겹침 (모터 혼은 바퀴가 체결되는 자리라 별도 표시):')
+    wov = []
+    for tag, w in wsh.items():
+        for n, s in shapes.items():
+            if w.BoundBox.intersect(s.BoundBox):
+                v = overlap_volume(w, s)
+                if v > 1e-3:
+                    wov.append(dict(wheel=tag, part=n, volume=round(v, 2)))
+    for r in wov:
+        L(f"    WheelRef_{r['wheel']} x {r['part']}: {r['volume']} mm3")
+    out['wheel_ref_overlaps'] = wov
+    # 지상고
+    P = NS()
+    shaft_z = ev(ctx['MZ'])
+    ground = shaft_z - P.WheelD / 2
+    lowest = min(s.BoundBox.ZMin for n, s in shapes.items())
+    low_name = min(shapes, key=lambda n: shapes[n].BoundBox.ZMin)
+    L(f"  출력축 높이 Z={shaft_z:.2f}, 바퀴 Ø{P.WheelD:g} 가정 시 지면 Z={ground:.2f}, 최저점 {low_name} Z={lowest:.2f} -> 지상고 {lowest - ground:.2f} mm")
+    conn_low = lowest - 15
+    need_d = 2 * (shaft_z - conn_low + 5)
+    L(f"  모터 아래쪽 커넥터 플러그+굽힘 15 mm 고려 최저 Z={conn_low:.2f} -> 지면 5 mm 여유에 필요한 바퀴 지름 >= {need_d:.1f} mm")
+    pitch_max = P.MotorPitch - 5
+    L(f"  인접 바퀴 간섭 없는 최대 바퀴 지름 (틈 5) = {pitch_max:.1f} mm, 바퀴-하판 틈 = HornOutset {P.HornOutset:g} mm")
+    out['ground'] = dict(shaft_z=shaft_z, ground_z=ground, lowest=lowest, lowest_part=low_name, clearance=lowest - ground,
+                         wheel_d_min_for_connector=need_d, wheel_d_max_for_pitch=pitch_max)
+
+    # ---- 여유 공간 ----
+    L('\n[V6] 여유 공간 (접근·배기·시야) - 실제 부품이 침범하는지')
+    zres = []
+    for zd in ZONES:
+        zs = zd['obj'].Shape
+        hits = []
+        for n, s in shapes.items():
+            if n in zd['owners']:
+                continue
+            if zs.BoundBox.intersect(s.BoundBox):
+                v = overlap_volume(zs, s)
+                if v > 1e-3:
+                    hits.append((n, round(v, 2)))
+        # 바퀴 참조도 시야/접근 장애물로 본다
+        for tag, w in wsh.items():
+            if zs.BoundBox.intersect(w.BoundBox):
+                v = overlap_volume(zs, w)
+                if v > 1e-3:
+                    hits.append((f'WheelRef_{tag}', round(v, 2)))
+        ok = (not hits) if zd['expect'] == 'free' else True
+        zres.append(dict(zone=zd['obj'].Name, desc=zd['desc'], expect=zd['expect'], hits=hits, ok=ok))
+        L(f"  {'OK ' if ok else 'NG '} {zd['obj'].Name}: {'비어 있음' if not hits else hits}  ({zd['desc']})")
+    out['zones'] = zres
+    # 시야: 지면과 만나는 거리
+    rows = []
+    for nm, (z, ang) in fovs.items():
+        zc = ev('-Params.PlateT') + ctx['tf_zc']
+        r0 = TFMINI['H'] / 2
+        dist = (zc - r0 - ground) / math.tan(math.radians(ang / 2))
+        rows.append(dict(cone=nm, full_angle=ang, ground_hit_mm=round(dist, 1)))
+        L(f"  TFmini 시야 전각 {ang}° 아래 가장자리가 지면(Ø{P.WheelD:g} 가정)에 닿는 거리 ≈ {dist:.0f} mm (센서 수평 장착 시)")
+        top_clear = (ev('-Params.PlateT') - (zc + r0 + P.LidarRecess * math.tan(math.radians(ang / 2))))
+        L(f"    하판 앞 가장자리 위치에서 시야 위쪽 가장자리 ~ 하판 아랫면 여유 {top_clear:.2f} mm")
+    out['fov'] = rows
+
+    # ---- 나사 길이 ----
+    L('\n[V7] 나사 체결 길이 검토')
+    O = OPENCR
+    L(f"  PH M3x8 (OpenCR): 보드 {O['T']} + 스페이서 암나사 물림 {8.0 - O['T']:.1f} mm (스페이서 몸통 {STANDOFF_L:g} -> 나사 끝과 스페이서 끝 "
+      f"{STANDOFF_L - (8.0 - O['T']):.1f} mm 여유). 하판 9 mm 를 PH M3x8 로 관통 고정하는 것은 불가 -> 스페이서 수나사(6)를 하판 탭에 체결")
+    L(f"  하판 탭 깊이 {TAP_DEPTH:g} (남은 두께 {9 - TAP_DEPTH:g}), 스페이서 수나사 {STANDOFF_STUD:g} -> 바닥 여유 {TAP_DEPTH - STANDOFF_STUD:g}")
+    L(f"  M2.5x{MOTOR_SCREW_L:g} 렌치볼트 (모터 직접): 하판 9 - 카운터보어 {MOTOR_CB_H:g} = 체결 두께 {9 - MOTOR_CB_H:g} -> XM430 측면 탭 물림 "
+      f"{MOTOR_SCREW_L - (9 - MOTOR_CB_H):g} mm (도면 DP3.0 max -> 바닥 여유 {3 - (MOTOR_SCREW_L - (9 - MOTOR_CB_H)):g}), 머리 윗면은 하판 윗면보다 "
+      f"{MOTOR_CB_H - M25_SHCS['k']:g} mm 아래")
+    L(f"  M3x{WALL_SCREW_L:g} 렌치볼트 (벽): 하판 9 - 카운터보어 {WALL_CB_H:g} = {9 - WALL_CB_H:.1f} -> 벽 탭 물림 {WALL_SCREW_L - (9 - WALL_CB_H):.1f} mm "
+      f"(탭 깊이 {WALL_TAP_DEPTH:g} -> 여유 {WALL_TAP_DEPTH - (WALL_SCREW_L - (9 - WALL_CB_H)):.1f}), 벽당 4개 (모터 사이 빈 구간)")
+    L(f"  M3x8 (클램프 탭 {JCLAMP['tab_h']:g} / 크래들 바닥 {CRADLE['base']:g} / 라이다 플랜지 3): 하판 탭 물림 {8 - JCLAMP['tab_h']:g} / {8 - CRADLE['base']:g} / 5 mm")
+    L(f"  M2x6 (TFmini): 브래킷 3 -> 센서 탭 물림 3 mm (탭 깊이 4)")
+    L(f"  M5x{PROFILE_SCREW_L:g} (프로파일, 1개씩): 하판 9 관통 -> 프로파일 중심 구멍 M5 탭 물림 {PROFILE_SCREW_L - 9:g} mm "
+      f"(큰 와셔 1.2 를 넣으면 {PROFILE_SCREW_L - 9 - 1.2:g}. 탭 깊이 13 이상 권장, 머리는 하판 아랫면 아래로 {M5_SHCS['k']:g} 돌출)")
+    L(f"  M3x{RIB['screw_L']:g} (리브): 플랜지 {RIB['t']:g} -> 하판 탭 물림 {RIB['screw_L'] - RIB['t']:g}, 다리 {RIB['t']:g} -> 벽 관통 탭 "
+      f"물림 {RIB['screw_L'] - RIB['t']:g} (벽 두께 {ev('Params.WallT'):g}, 나사 끝 ~ 벽 안쪽 면 {ev('Params.WallT') - (RIB['screw_L'] - RIB['t']):g})")
+    P = NS()
+    out['mass'] = mass_properties(ITEMS, shapes, ground, P.PlateW / 2 + P.HornOutset + P.WheelW / 2, P.MotorPitch, ctx['extra'])
+    # ---- 출력 크기 ----
+    L(f'\n[V9] 3D 프린팅 크기 (베드 {PRINT_BED:g} x {PRINT_BED:g} x {PRINT_BED:g}, 권장 자세에서 베드 평면 회전 최적)')
+    fit_rows = []
+    for n, v in ITEMS.items():
+        if v['cat'] not in ('plate', 'wall', 'bracket') or n.startswith('Battery_Strap'):
+            continue
+        up, how = next(((u_, h_) for pre, u_, h_ in PRINT_UP if n.startswith(pre)), ('z', '바닥을 베드에'))
+        r = print_fit(shapes[n], up)
+        r.update(name=n, up=up, how=how)
+        fit_rows.append(r)
+        L(f"  {'OK ' if r['fits'] else 'NG '} {n}: 위 = {up.upper()} ({how}), 베드 위 {r['ex']:.1f} x {r['ey']:.1f} (회전 {r['theta']:g}°), "
+          f"높이 {r['height']:.1f}, 여유 {r['margin']:.1f}")
+    out['print_fit'] = fit_rows
+    chk['print_fit_all'] = all(r['fits'] for r in fit_rows)
+    L(f"  출력 부품 {len(fit_rows)}개, 모두 들어감: {chk['print_fit_all']}, 최소 여유 {min(r['margin'] for r in fit_rows):.1f} mm")
+    all_ok = all(chk.values()) and all(ori.values()) and not inter and not bad_eng and all(r['ok'] for r in zres) \
+        and max(al.values()) < 1e-3 and dmin >= 1.0 and clr['motor_cbore_edge_to_wall'] > 0 \
+        and clr['motor_screw_axis_to_wall'] >= TOOL_D / 2
+    L(f"\n  >>> 자동 검사 종합: {'모두 통과' if all_ok else '확인 필요 항목 있음'}")
+    out['all_ok'] = all_ok
+    rep('verify', out)
+    # 부품 배치 표
+    place = []
+    for n, v in ITEMS.items():
+        if v['cat'] == 'fastener':
+            continue
+        b = shapes[n].BoundBox
+        place.append(dict(name=v['obj'].Label, cat=v['cat'], status=v['status'], bbox=bbd(b)))
+    rep('placement', place)
+    return out
+
+
+def mass_properties(ITEMS, shapes, ground_z, track_half, pitch, extra):
+    """부품별 질량 -> 전체 무게, 무게중심, 바퀴 하중(선형 분포 가정), 정적 전복각.
+    구매 부품은 공식 질량을 형상 중심(부피 중심)에 둔다. 프린팅 부품(PLA)은 채움 100%(상한)와 추정(외벽 + 채움) 두 경우.
+    extra: 모델에 없는 질량 [(이름, g, 위치)] (팀원 제작 카메라 브래킷 가정)"""
+    L(f'\n[V8] 무게·무게중심 (바퀴·배선 제외, 프린팅 부품 = PLA {DENS["pla"]} g/cm³)')
+
+    def centroid(sh):
+        tot, cx, cy, cz = 0.0, 0.0, 0.0, 0.0
+        for so in sh.Solids:
+            v = abs(so.Volume)
+            c = so.CenterOfMass
+            tot += v
+            cx, cy, cz = cx + c.x * v, cy + c.y * v, cz + c.z * v
+        return V(cx / tot, cy / tot, cz / tot), tot
+
+    def pla_g(sh, vol, case):
+        if case == 'full':
+            return vol / 1000 * DENS['pla']
+        shell = min(vol, sh.Area * PRINT_SHELL)
+        return (shell + PRINT_INFILL * (vol - shell)) / 1000 * DENS['pla']
+
+    groups = OrderedDict([('plate', '하판 2조각 (PLA)'), ('wall', '좌우 벽 x2 (PLA)'), ('printed', '프린팅 브래킷·클립 (PLA)'),
+                          ('motor', '모터 XM430 x6'), ('profile', '2020 프로파일 x3'), ('camera', 'D435 x2 + 브래킷 가정'),
+                          ('battery', '배터리 LB-012 x2'), ('jetson', 'Jetson Orin Nano 키트'), ('board', 'OpenCR x2'),
+                          ('sensor', 'TFmini Plus'), ('strap', '벨크로 스트랩'), ('fastener', '나사·인서트·스페이서·코너 브래킷')])
+    cases = [k for k, _ in PRINT_CASES]
+    base = []
+    for n, v in ITEMS.items():
+        cat, sh = v['cat'], shapes[n]
+        c, vol = centroid(sh)
+        if cat in CATALOG_G:
+            m, g = {k: CATALOG_G[cat] for k in cases}, cat
+        elif cat == 'profile':
+            bb = sh.BoundBox
+            m, g = {k: PROF['kg_m'] * max(bb.XLength, bb.YLength, bb.ZLength) for k in cases}, 'profile'
+        elif cat in ('plate', 'wall') or (cat == 'bracket' and not n.startswith('Battery_Strap')):
+            m, g = {k: pla_g(sh, vol, k) for k in cases}, ('printed' if cat == 'bracket' else cat)
+        elif cat == 'bracket':
+            m, g = {k: vol / 1000 * DENS['nylon'] for k in cases}, 'strap'
+        elif cat == 'purchased':
+            m, g = {k: vol / 1000 * DENS['al6061'] for k in cases}, 'fastener'
+        else:
+            brass = n.startswith('Standoff') or cat == 'insert'
+            m, g = {k: vol / 1000 * DENS['brass' if brass else 'steel'] for k in cases}, 'fastener'
+        base.append(dict(name=n, group=g, mass=m, vol=vol, c=c))
+    for nm, gm, pos in extra:
+        base.append(dict(name=nm, group='camera', mass={k: gm for k in cases}, vol=0.0, c=pos))
+    out = OrderedDict()
+    for case, case_name in PRINT_CASES:
+        tot_m, mx, my, mz = 0.0, 0.0, 0.0, 0.0
+        gsum = OrderedDict((k, 0.0) for k in groups)
+        for r in base:
+            m = r['mass'][case]
+            gsum[r['group']] += m
+            tot_m += m
+            mx, my, mz = mx + m * r['c'].x, my + m * r['c'].y, mz + m * r['c'].z
+        cg = V(mx / tot_m, my / tot_m, mz / tot_m)
+        h = cg.z - ground_z
+        Wn = tot_m * 9.81e-3
+        loads = OrderedDict()
+        for side, sgn in (('L', -1), ('R', 1)):
+            ws = Wn * (0.5 + sgn * cg.x / (2 * track_half))
+            for idx, yi in ((1, pitch), (2, 0.0), (3, -pitch)):
+                loads[f'{side}{idx}'] = round(ws / 3 + ws * cg.y * yi / (2 * pitch ** 2), 2)
+        tip = dict(side_deg=round(math.degrees(math.atan((track_half - abs(cg.x)) / h)), 1),
+                   front_deg=round(math.degrees(math.atan((pitch - cg.y) / h)), 1),
+                   rear_deg=round(math.degrees(math.atan((pitch + cg.y) / h)), 1))
+        L(f"  [{case_name}] 합계 {tot_m:.0f} g ({Wn:.2f} N), 무게중심 ({cg.x:.2f}, {cg.y:.2f}, {cg.z:.2f}), 지면 위 높이 {h:.1f} mm")
+        L('    ' + ', '.join(f"{groups[k]} {v_:.0f}" for k, v_ in gsum.items()))
+        L(f"    바퀴 하중 N (좌우 3개 직선 배치, 타이어 강성 같음 가정): {dict(loads)}")
+        L(f"    정적 전복각: 옆 {tip['side_deg']}°, 앞 {tip['front_deg']}°, 뒤 {tip['rear_deg']}° (바퀴 접지점 X ±{track_half:g}, Y ±{pitch:g})")
+        out[case] = dict(case=case_name, total_g=round(tot_m, 1), cg=[round(cg.x, 2), round(cg.y, 2), round(cg.z, 2)],
+                         cg_height_above_ground=round(h, 1), groups_g={groups[k]: round(v_, 1) for k, v_ in gsum.items()},
+                         wheel_loads_N=loads, tip_deg=tip)
+    out['printed_parts_g'] = OrderedDict((r['name'], {k: round(r['mass'][k], 1) for k in cases}) for r in base
+                                         if r['group'] in ('plate', 'wall', 'printed'))
+    out['assumptions'] = dict(ground_z=ground_z, track_half=track_half, pitch=pitch, catalog_g=CATALOG_G, density=DENS,
+                              print_shell=PRINT_SHELL, print_infill=PRINT_INFILL, extra=[(n_, g_) for n_, g_, _ in extra],
+                              note='바퀴·배선·커넥터·T너트 제외. 구매 부품은 형상 부피 중심에 공식 질량')
+    return out
+
+
+# 출력 방향 (부품 이름 앞부분 -> 베드에서 위를 향하는 월드 축, 설명). 강도·서포트를 고려한 권장 자세
+PRINT_UP = [('BasePlate', 'z', '아랫면을 베드에 (구멍은 모두 수직, 뒤 조각의 칼라는 위로 서포트 없이)'),
+            ('SideWall', 'x', '바깥 면을 베드에 눕혀서 (굽힘 응력이 층 안 방향)'),
+            ('WallRib', 'y', '옆면을 베드에 (L자·리브가 한 층 안)'),
+            ('Battery_Cradle', 'z', '바닥을 베드에'),
+            ('Jetson_Clamp', 'z', '바닥을 베드에 (립 아래 서포트)'),
+            ('Lidar_Bracket', 'z', '플랜지(윗면)를 베드에 뒤집어서')]
+
+
+def print_fit(shape, up):
+    """베드 위 자세: up 축이 위. 베드 평면에서 0 ~ 90° 돌려 가며 최소 정사각 크기를 찾는다 (꼭짓점 + 곡선 이산점)."""
+    pts = [v_.Point for v_ in shape.Vertexes]
+    for e in shape.Edges:
+        if not isinstance(e.Curve, Part.Line):
+            try:
+                pts += e.discretize(Distance=2.0)
+            except Exception:
+                pass
+    if up == 'z':
+        uv = [(p_.x, p_.y) for p_ in pts]; hs = [p_.z for p_ in pts]
+    elif up == 'x':
+        uv = [(p_.y, p_.z) for p_ in pts]; hs = [p_.x for p_ in pts]
+    else:
+        uv = [(p_.x, p_.z) for p_ in pts]; hs = [p_.y for p_ in pts]
+    best = None
+    for i in range(181):
+        if best is not None and best[0] == 0.0 and max(best[1], best[2]) <= PRINT_BED:
+            break                       # 돌리지 않고 들어가면 0° 로 안내
+        th = math.radians(i * 0.5)
+        c_, s_ = math.cos(th), math.sin(th)
+        xs = [u * c_ - v * s_ for u, v in uv]
+        ys = [u * s_ + v * c_ for u, v in uv]
+        ex, ey = max(xs) - min(xs), max(ys) - min(ys)
+        if best is None or max(ex, ey) < max(best[1], best[2]) - 1e-9:
+            best = (i * 0.5, ex, ey)
+    hgt = max(hs) - min(hs)
+    return dict(theta=best[0], ex=round(best[1], 2), ey=round(best[2], 2), height=round(hgt, 2),
+                margin=round(PRINT_BED - max(best[1], best[2], hgt), 2), fits=max(best[1], best[2], hgt) <= PRINT_BED)
+
+
+def export_step(doc, ITEMS):
+    """STEP 내보내기. 재가져오기 검사는 verify_outputs.py (별도 프로세스) 에서 build_report.json 의 값과 비교한다."""
+    L('\n[E] STEP 내보내기')
+    # App::Link 는 STEP 에서 링크 대상(원본 STEP 루트) 이름으로 저장되므로, 내보낼 때만 같은 이름의 App::Part 로 감싼다
+    objs, temps, renamed = [], [], []
+    for v in ITEMS.values():
+        o = v['obj']
+        if o.TypeId == 'App::Link':
+            lab = o.Label
+            o.Label = lab + '_link'
+            renamed.append((o, lab))
+            w = doc.addObject('App::Part', 'EXP_' + o.Name)
+            w.Label = lab
+            l2 = doc.addObject('App::Link', 'EXPL_' + o.Name)
+            l2.LinkedObject = o.LinkedObject
+            l2.Placement = o.Placement
+            w.addObject(l2)
+            temps += [l2, w]
+            objs.append(w)
+        else:
+            objs.append(o)
+    doc.recompute()
+    t = time.time()
+    if os.path.exists(OUT_STEP):
+        os.remove(OUT_STEP)
+    ImportGui.export(objs, OUT_STEP)
+    L(f"  내보내기 {len(objs)}개 최상위 객체 -> {OUT_STEP} ({os.path.getsize(OUT_STEP)} bytes, {time.time() - t:.1f}s)")
+    per = OrderedDict()
+    for o in objs:
+        sh = Part.getShape(o, '', needSubElement=False, transform=True)
+        per[o.Label] = dict(solids=len(sh.Solids), volume=round(sum(abs(x.Volume) for x in sh.Solids), 4), bbox=bbd(sh.BoundBox))
+    for o in temps:
+        doc.removeObject(o.Name)
+    for o, lab in renamed:
+        o.Label = lab
+    doc.recompute()
+    allm = Part.makeCompound([Part.getShape(v['obj'], '', needSubElement=False, transform=True) for v in ITEMS.values()])
+    rep('step_export', dict(path=OUT_STEP, bytes=os.path.getsize(OUT_STEP), top_objects=len(objs),
+                            solids_model=len(allm.Solids), bbox_model=bbd(allm.BoundBox),
+                            volume_model=round(sum(abs(x.Volume) for x in allm.Solids), 3), per_object=per))
+    L(f"  모델: 솔리드 {len(allm.Solids)}개, bbox {fbb(allm.BoundBox)} (재가져오기 검사는 verify_outputs.py)")
+
+
+def export_stl(ITEMS, fit_rows):
+    """출력 부품을 권장 자세(위 축 -> +Z, 베드 평면 회전 θ)로 돌려 STL 로 저장. 최소 꼭짓점 = (0, 0, 0)"""
+    import Mesh
+    import MeshPart
+    L(f'\n[S] STL 내보내기 -> {OUT_STL}')
+    os.makedirs(OUT_STL, exist_ok=True)
+    for f_ in os.listdir(OUT_STL):
+        if f_.endswith('.stl'):
+            os.remove(os.path.join(OUT_STL, f_))
+    rows = []
+    for r in fit_rows:
+        n = r['name']
+        sh = Part.getShape(ITEMS[n]['obj'], '', needSubElement=False, transform=True)
+        m = App.Matrix()
+        if r['up'] == 'x':
+            m.rotateY(math.radians(-90))
+        elif r['up'] == 'y':
+            m.rotateX(math.radians(90))
+        s2 = sh.transformed(m, True)
+        th = print_fit(s2, 'z')['theta']
+        m2 = App.Matrix()
+        m2.rotateZ(math.radians(th))
+        s2 = s2.transformed(m2, True)
+        b = s2.BoundBox
+        m3 = App.Matrix()
+        m3.move(V(-b.XMin, -b.YMin, -b.ZMin))
+        s2 = s2.transformed(m3, True)
+        mesh = MeshPart.meshFromShape(Shape=s2, LinearDeflection=0.02, AngularDeflection=math.radians(10), Relative=False)
+        pth = os.path.join(OUT_STL, f'{n}.stl')
+        mesh.write(pth)
+        mb = mesh.BoundBox
+        ok = max(mb.XLength, mb.YLength, mb.ZLength) <= PRINT_BED and mesh.isSolid() and not mesh.hasNonManifolds()
+        rows.append(dict(name=n, file=os.path.basename(pth), bed=[round(mb.XLength, 2), round(mb.YLength, 2)], height=round(mb.ZLength, 2),
+                         facets=mesh.CountFacets, solid=mesh.isSolid(), ok=ok))
+        L(f"  {'OK ' if ok else 'NG '} {os.path.basename(pth)}: 베드 위 {mb.XLength:.1f} x {mb.YLength:.1f}, 높이 {mb.ZLength:.1f}, "
+          f"면 {mesh.CountFacets}, 닫힌 메쉬={mesh.isSolid()}")
+    rep('stl_export', rows)
+    return rows
+
+
+def render(doc):
+    L('\n[I] 미리보기 이미지')
+    App.setActiveDocument(doc.Name)
+    Gui.setActiveDocument(doc.Name)
+    App.ParamGet('User parameter:BaseApp/Preferences/View').SetBool('UseNavigationAnimations', False)
+    v = Gui.ActiveDocument.ActiveView
+    v.setCameraType('Orthographic')
+    imgs = []
+
+    def look(name, d, up, w=1600, h=1200):
+        d = V(*d); d.normalize()
+        up = V(*up)
+        x = up.cross(d); x.normalize()
+        y = d.cross(x)
+        m = App.Matrix(x.x, y.x, d.x, 0, x.y, y.y, d.y, 0, x.z, y.z, d.z, 0, 0, 0, 0, 1)
+        v.setCameraOrientation(App.Rotation(m).Q)
+        Gui.updateGui()
+        v.fitAll()
+        for _ in range(3):
+            Gui.updateGui()
+        p = os.path.join(HERE, name)
+        v.saveImage(p, w, h, '#FFFFFF')
+        imgs.append(p)
+        L(f"  {name}: {os.path.getsize(p)} bytes")
+
+    look('preview_top.png', (-1.0, -1.25, 1.1), (0, 0, 1))
+    look('preview_bottom.png', (1.0, 1.25, -1.0), (0, 0, 1))
+    look('preview_plan_top.png', (0, 0, 1), (0, 1, 0))
+    look('preview_plan_bottom.png', (0, 0, -1), (0, 1, 0))
+    look('preview_front.png', (0, 1, 0), (0, 0, 1))
+    v.viewIsometric()
+    v.fitAll()
+    try:
+        compose(imgs, os.path.join(HERE, 'preview.png'))
+    except Exception:
+        L('  합성 실패: ' + traceback.format_exc())
+    rep('images', imgs + [os.path.join(HERE, 'preview.png')] + render_details(doc))
+
+
+def render_details(doc):
+    """상세 그림 2장 (별도 임시 문서에 전역 형상을 복사해서 렌더링, 저장하지 않음)
+    1. 프로파일 클립 단면: 오른쪽 뒤 모서리를 X = ProfileX 평면으로 자른 반쪽 (T홈 키, M5 체결, 클립 M3)
+    2. 리브 브래킷: WallRib_R2 와 벽·하판 일부"""
+    P = NS()
+    src = {o.Name: o for o in doc.Objects}
+
+    def g(n):
+        return Part.getShape(src[n], '', needSubElement=False, transform=True)
+    out = []
+    plates = ['BasePlate_Front', 'BasePlate_Rear']
+    rib_fs = [f'{p_}WallRib_R2_{q}' for p_ in ('M3x10_SHCS_', 'Insert_') for q in ('P1', 'P2', 'W1', 'W2')]
+    top = [n for n in src if n.startswith(('Profile_L', 'Profile_R', 'Profile_Cross', 'Corner_Bracket', 'M5x8_BHCS', 'D435_'))]
+    jobs = [('preview_detail_profile_collar.png',
+             box(P.ProfileX - 40, P.ProfileX, P.ProfileY - 30, P.ProfileY + 40, -20, 60),
+             plates + ['SideWall_R', 'Profile_R', 'M5x20_SHCS_Profile_R',
+                       'M25x8_SHCS_R3_1', 'M25x8_SHCS_R3_2', 'M25x8_SHCS_R3_3', 'M25x8_SHCS_R3_4', 'Motor_R3'], (1, 0.35, 0.25), (0, 0, 1)),
+            ('preview_detail_wall_rib.png',
+             box(80, P.PlateW / 2, 34 - 30, 34 + 30, -12, 85),
+             plates + ['SideWall_R', 'WallRib_R2'] + rib_fs, (1, -1.3, 0.8), (0, 0, 1)),
+            ('preview_detail_plate_split.png', box(-200, 200, -200, 200, -20, 5), plates, (0, 0, 1), (0, 1, 0)),
+            ('preview_detail_crossbar.png', box(-140, 140, -200, -40, 370, 470), top, (1.0, 1.6, 0.9), (0, 0, 1))]
+    for fname, clipbox, names, vdir, upv in jobs:
+        d2 = App.newDocument('Detail')
+        for n in names:
+            if n not in src:
+                continue
+            if not hasattr(src[n], 'Shape') or src[n].Shape.isNull():
+                continue
+            sh = g(n).common(clipbox)
+            if sh.isNull() or not sh.Solids:
+                continue
+            o = d2.addObject('Part::Feature', n)
+            o.Shape = sh
+            vo = src[n].ViewObject
+            col = vo.ShapeColor if hasattr(vo, 'ShapeColor') else (0.6, 0.6, 0.6)
+            if src[n].TypeId == 'App::Link':
+                col = (0.62, 0.62, 0.70)
+            o.ViewObject.ShapeColor = col
+        d2.recompute()
+        Gui.setActiveDocument(d2.Name)
+        v = Gui.ActiveDocument.ActiveView
+        v.setCameraType('Orthographic')
+        dv = V(*vdir); dv.normalize()
+        up = V(*upv)
+        x = up.cross(dv); x.normalize()
+        y = dv.cross(x)
+        m = App.Matrix(x.x, y.x, dv.x, 0, x.y, y.y, dv.y, 0, x.z, y.z, dv.z, 0, 0, 0, 0, 1)
+        v.setCameraOrientation(App.Rotation(m).Q)
+        Gui.updateGui()
+        v.fitAll()
+        for _ in range(3):
+            Gui.updateGui()
+        pth = os.path.join(HERE, fname)
+        v.saveImage(pth, 1400, 1200, '#FFFFFF')
+        _crop(pth)
+        out.append(pth)
+        L(f"  {fname}: {os.path.getsize(pth)} bytes")
+        App.closeDocument(d2.Name)
+    App.setActiveDocument(doc.Name)
+    Gui.setActiveDocument(doc.Name)
+    return out
+
+
+def _crop(path, margin=24):
+    from PySide import QtGui
+    import numpy as np
+    im = QtGui.QImage(path).convertToFormat(QtGui.QImage.Format_RGB32)
+    w, h, bpl = im.width(), im.height(), im.bytesPerLine()
+    arr = np.frombuffer(bytes(im.constBits())[:bpl * h], dtype=np.uint8).reshape(h, bpl)[:, :w * 4].reshape(h, w, 4)
+    ys, xs = np.where((arr[:, :, :3] < 245).any(axis=2))
+    x0, x1 = max(int(xs.min()) - margin, 0), min(int(xs.max()) + margin, w - 1)
+    y0, y1 = max(int(ys.min()) - margin, 0), min(int(ys.max()) + margin, h - 1)
+    c = im.copy(x0, y0, x1 - x0 + 1, y1 - y0 + 1)
+    c.save(path)
+    return c
+
+
+def compose(paths, out):
+    """여백을 잘라내고 (위 사시도, 아래 사시도 / 위 평면, 아래 평면) 2x2 로 합성"""
+    from PySide import QtGui, QtCore
+    crops = {os.path.basename(p): _crop(p) for p in paths}
+    order = [('preview_top.png', 'TOP ISO (rear-left, above)'), ('preview_bottom.png', 'BOTTOM ISO (front-right, below)'),
+             ('preview_plan_top.png', 'TOP PLAN (+Y front = up)'), ('preview_plan_bottom.png', 'BOTTOM PLAN (seen from below, +Y up)')]
+    cw = max(crops[n].width() for n, _ in order)
+    ch = max(crops[n].height() for n, _ in order)
+    title = 36
+    canvas = QtGui.QImage(2 * cw, 2 * (ch + title), QtGui.QImage.Format_RGB32)
+    canvas.fill(QtGui.QColor('white'))
+    p = QtGui.QPainter(canvas)
+    f = p.font(); f.setPixelSize(24); p.setFont(f)
+    for i, (n, t) in enumerate(order):
+        cx, cy = (i % 2) * cw, (i // 2) * (ch + title)
+        im = crops[n]
+        p.drawText(QtCore.QRect(cx, cy, cw, title), QtCore.Qt.AlignCenter, t)
+        p.drawImage(cx + (cw - im.width()) // 2, cy + title + (ch - im.height()) // 2, im)
+    p.setPen(QtGui.QColor(180, 180, 180))
+    p.drawLine(cw, 0, cw, canvas.height()); p.drawLine(0, ch + title, canvas.width(), ch + title)
+    p.end()
+    canvas.save(out)
+    L(f"  preview.png 합성: {canvas.width()}x{canvas.height()}, {os.path.getsize(out)} bytes")
+
+
+NOTES = """TeamRobot 6WD 하판 조립 모델 (자동 생성: build_rover.py) - 설계 메모
+
+좌표계: 원점 = 하판 중심, 하판 윗면 Z=0, +X 오른쪽, +Y 전방, +Z 위. 하판 250(X) x 270(Y) x 9.
+
+[출력] 하판·벽·브래킷은 PLA 3D 프린팅, 프린터 256 x 256 x 256. 출력 부품 19개 STL 은 STL/ (권장 자세).
+- 하판은 256 베드에 안 들어가서 BasePlate_Front / BasePlate_Rear 로 분할 (이음선 Y = Params.SplitY, 주먹장 5개, 틈 0.15).
+  BasePlate (Body) 는 구멍·수식의 원본 (숨김). 두 조각은 Part::Common / Part::Cut 으로 원본을 따라 갱신.
+- 벽은 한 덩어리 (눕혀서 45° 로 247.5 x 247.5). 이음선을 가로질러 두 조각을 함께 잡음.
+- 출력물 M3 나사 자리는 모두 열압입 인서트 (구멍 Ø4.0, 길이 4), 54개.
+
+[실제 STEP 형상] Motor_*: ROBOTIS 공식 XM430 'XM_H-430_idler.stp' (측면 탭·혼 면 = 도면). Jetson_Top: 개발자 키트 전체.
+[단순화 형상] OpenCR, TFmini, LB-012, D435 (90x25x25, 75 g), 2020 프로파일, 코너 브래킷, 나사·인서트·스페이서.
+
+[체결] 모터: 하판 윗면 카운터보어 + M2.5x8 -> XM430 측면 탭. 벽: 하판 아래 M3x12 -> 벽 인서트.
+리브 브래킷 6개: 하판 M3x10 2 + 벽 M3x10 2. 세로 프로파일 450 x2: M5x20 1개 (하판 아래 -> 끝 M5 탭) +
+하판 뒤 조각과 한 몸인 칼라 (높이 25, T홈 키 4개).
+가로 프로파일 200: 코너 브래킷 2 (M5x8 + T너트). D435 x2 (앞·뒤): 브래킷은 팀원 제작 (모델 없음, 무게 25 g 가정).
+
+[주의] 뒤쪽 정적 전복각 22.5~27° (무게중심이 뒤·위). PLA 내열 (모터 직접 체결부). 자세한 내용: README.md, design_review.md
+"""
+
+try:
+    main()
+except Exception:
+    L('!!! 오류 발생')
+    L(traceback.format_exc())
+finally:
+    logf.close()
+    os._exit(0)

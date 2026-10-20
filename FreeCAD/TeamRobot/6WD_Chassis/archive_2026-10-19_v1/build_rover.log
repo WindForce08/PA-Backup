@@ -1,0 +1,332 @@
+=== TeamRobot 6WD 하판 조립 모델 생성 ===
+FreeCAD 1.1.4 20260928 (Git shallow)
+시각 2026-10-19 13:08:43
+
+[0] 입력 STEP (읽기 전용)
+  /home/pa31/Downloads/XM_H-430_idler.stp  698785 bytes  sha256=7ff4e39475245d5c1fc4f703e9241fca1a09d57aed920274498dbe2cd5e31e22
+  /home/pa31/Downloads/Jetson_Orin_Nano_DevKit_3D_STEP_Model/P3766-P3768SKU4-P3767ENVELOPE.stp  74004141 bytes  sha256=02dafef626d5ac6ee029d1ead431d6096c27c7c51fef6b49d5189e1765fb9d2f
+
+[1] STEP 가져오기 (원본 형상은 숨김 그룹에 그대로 보존, 조립은 App::Link 로 배치)
+  import XM_H-430_idler.stp: 0.4s, 새 객체 36개, 루트 ['XM_H-430_IDLER_ASM']
+  import P3766-P3768SKU4-P3767ENVELOPE.stp: 33.6s, 새 객체 6834개, 루트 ['000_ARVALA_TLA_ASM']
+
+[2] DYNAMIXEL STEP 측정 (ROBOTIS 공식 XM/XH-430 idler 모델)
+  STEP 부품: ['DC12_A01_CVR_CABLE_5_1', 'DC12_A01_SPACER_RING_1_001', 'DC12_A01_SPACER_RING_1_002', 'DC12_A01_SPACER_RING_1_003', 'DC12_A01_SPACER_RING_1_004', 'DC12_A01_SPACER_RING_1_005', 'DC12_A01_SPACER_RING_1_006', 'DC12_A01_SPACER_RING_1_007', 'DC12_A01_SPACER_RING_1_2', 'DUMMY_DC12_3', 'WBH_M2_5X12_001', 'WBH_M2_5X12_002', 'WBH_M2_5X12_003', 'WBH_M2_5X12_004', 'WBH_M2_5X12_005', 'WBH_M2_5X12_006', 'WBH_M2_5X12_007', 'WBH_M2_5X12_8']
+  케이스 단일 솔리드(혼·아이들러 포함) X[-14.25,14.25] Y[-35.25,11.25] Z[-19.00,23.70] (28.50 x 46.50 x 42.70)
+  모터 전체 X[-14.25,14.25] Y[-35.25,11.25] Z[-19.00,23.70] (28.50 x 46.50 x 42.70)
+  출력축: Ø8 허브 원통 축 (0.0, 0.0, -1.0) 중심 (0.000,0.000) -> 로컬 Z
+  혼 면 Z=19.000 (도면 19.0), Ø8 허브 끝 Z=21.000 (도면 21.2), 축 끝 Ø4.5 보스 Z=23.700, 아이들러 쪽 끝 Z=-19.000
+  STEP 측면 탭 구멍 Ø2.05 (로컬 Y,Z): [(-28.0, -6.0), (-28.0, 6.0), (-4.0, -6.0), (-4.0, 6.0)], 양 측면 8개, 깊이 [3.0] (입구 모따기 [0.325])
+  XM430 공식 도면 측면 탭 M2.5 (로컬 Y,Z): [(-4.0, -6.0), (-4.0, 6.0), (-28.0, -6.0), (-28.0, 6.0)], DP3.0 max
+  -> 도면 탭 위치와 STEP 구멍 위치 차이: [0.0, 0.0, 0.0, 0.0] mm
+  측면 TTL 커넥터 커버 X[-14.25,14.25] Y[-21.25,-7.85] Z[-17.03,-8.20] (28.50 x 13.40 x 8.83) -> 케이스 측면 밖 돌출 0.000 mm (하판 회피 홈 불필요)
+
+[3] Jetson Orin Nano STEP 측정
+  STEP 내용: 개발자 키트 전체 (캐리어 P3768 + 모듈 P3767 + 방열판/팬 + 하부 프레임 375-0137)
+  키트 전체(로컬) X[-5.52,97.52] Y[-18.89,72.02] Z[-4.94,29.90] (103.03 x 90.91 x 34.84), 솔리드 1393개
+  하부 프레임 X[-5.50,97.50] Y[-18.50,72.00] Z[-4.90,1.60] (103.00 x 90.50 x 6.50) (바닥 개방형 테두리)  캐리어 PCB X[-4.00,96.00] Y[-17.00,62.00] Z[0.00,1.57] (100.00 x 79.00 x 1.57)
+  캐리어 PCB Ø2.75 구멍 중심: [(0.0, 0.0), (0.0, 58.0), (12.2, 58.5), (75.8, 58.5), (86.0, 0.0), (86.0, 58.0), (92.0, 0.0), (92.0, 58.0)]
+  방열판 X[15.10,72.90] Y[22.51,61.51] Z[11.87,29.87] (57.80 x 39.00 x 18.00) (핀 = 로컬 XZ 평면과 평행 -> 배기 방향 로컬 ±X)
+  뒤쪽 I/O 커넥터 영역 (PCB 뒤 가장자리 밖 돌출 솔리드 6개): 로컬 X[-2.50,93.02] 최소 Y -18.86 (프레임 바깥면 -18.50), 최고 Z 18.15
+
+[4] 하판 BasePlate (PartDesign Body, 스프레드시트 수식 연결)
+
+[5] DYNAMIXEL 6개: 눕힘(케이스 측면이 위/아래), 출력축 = ±X 바깥, 측면을 하판 아랫면에 직접 체결
+  Motor_L1: 축 중심 (-109.00, 100.00, -23.25)  로컬Z(축)->(-1, 0, 0) 로컬Y->(0, 1, 0) 로컬X->(0, 0, 1)  나사홀 (X,Y) [(-103.0, 96.0), (-115.0, 96.0), (-103.0, 72.0), (-115.0, 72.0)]
+  Motor_L2: 축 중심 (-109.00, 0.00, -23.25)  로컬Z(축)->(-1, 0, 0) 로컬Y->(0, 1, 0) 로컬X->(0, 0, 1)  나사홀 (X,Y) [(-103.0, -4.0), (-115.0, -4.0), (-103.0, -28.0), (-115.0, -28.0)]
+  Motor_L3: 축 중심 (-109.00, -100.00, -23.25)  로컬Z(축)->(-1, 0, 0) 로컬Y->(0, -1, 0) 로컬X->(0, 0, -1)  나사홀 (X,Y) [(-103.0, -96.0), (-115.0, -96.0), (-103.0, -72.0), (-115.0, -72.0)]
+  Motor_R1: 축 중심 (109.00, 100.00, -23.25)  로컬Z(축)->(1, 0, 0) 로컬Y->(0, 1, 0) 로컬X->(0, 0, -1)  나사홀 (X,Y) [(103.0, 96.0), (115.0, 96.0), (103.0, 72.0), (115.0, 72.0)]
+  Motor_R2: 축 중심 (109.00, 0.00, -23.25)  로컬Z(축)->(1, 0, 0) 로컬Y->(0, 1, 0) 로컬X->(0, 0, -1)  나사홀 (X,Y) [(103.0, -4.0), (115.0, -4.0), (103.0, -28.0), (115.0, -28.0)]
+  Motor_R3: 축 중심 (109.00, -100.00, -23.25)  로컬Z(축)->(1, 0, 0) 로컬Y->(0, -1, 0) 로컬X->(0, 0, 1)  나사홀 (X,Y) [(103.0, -96.0), (115.0, -96.0), (103.0, -72.0), (115.0, -72.0)]
+
+[5b] 좌우 벽 (높이 WallH, 두께 WallT, 하판 전체 길이) - 모터 나사홀 안쪽에 배치
+  SideWall_L: X[-95.00,-88.00] Y[-135.00,135.00] Z[-0.00,80.00] (7.00 x 270.00 x 80.00) valid=True 고정 나사 Y [123.12, 38.0, -50.0, -123.12]
+  SideWall_R: X[88.00,95.00] Y[-135.00,135.00] Z[-0.00,80.00] (7.00 x 270.00 x 80.00) valid=True 고정 나사 Y [123.12, 38.0, -50.0, -123.12]
+
+[5c] 벽 바깥 리브 브래킷 (3D 프린팅 PETG, 벽당 3개, 모터 나사 공구 공간 사이 빈 구간)
+  리브 1: 빈 구간 Y 101.00 ~ 135.00 (폭 34.00), 브래킷 폭 26 -> 양쪽 여유 4.00
+  리브 2: 빈 구간 Y 1.00 ~ 67.00 (폭 66.00), 브래킷 폭 26 -> 양쪽 여유 20.00
+  리브 3: 빈 구간 Y -67.00 ~ -33.00 (폭 34.00), 브래킷 폭 26 -> 양쪽 여유 4.00
+  WallRib_L1: X[-121.00,-95.00] Y[105.00,131.00] Z[0.00,70.00] (26.00 x 26.00 x 70.00) 부피 11978 mm3
+  WallRib_L2: X[-121.00,-95.00] Y[21.00,47.00] Z[0.00,70.00] (26.00 x 26.00 x 70.00) 부피 11978 mm3
+  WallRib_L3: X[-121.00,-95.00] Y[-63.00,-37.00] Z[0.00,70.00] (26.00 x 26.00 x 70.00) 부피 11978 mm3
+  WallRib_R1: X[95.00,121.00] Y[105.00,131.00] Z[0.00,70.00] (26.00 x 26.00 x 70.00) 부피 11978 mm3
+  WallRib_R2: X[95.00,121.00] Y[21.00,47.00] Z[0.00,70.00] (26.00 x 26.00 x 70.00) 부피 11978 mm3
+  WallRib_R3: X[95.00,121.00] Y[-63.00,-37.00] Z[0.00,70.00] (26.00 x 26.00 x 70.00) 부피 11978 mm3
+
+[5d] 2020 알루미늄 프로파일 x2 (길이 450, 벽 바깥 뒤 모서리, 수직) - 프로파일당 나사 2개 (M5 중심 + 클립 M3)
+  프로파일 단순화 단면적 193.6 mm² (공식 183), 무게는 공식 0.5 kg/m 사용
+  클립: 안쪽 20.30 정사각 (틈 0.15), 벽 3.5, 앞벽 9.10 (앞면 Y -101.50 = 뒤 모터 나사 공구 공간 -101.00 - 0.5), 높이 25.0
+  Profile_L: X[-120.00,-100.00] Y[-130.75,-110.75] Z[0.00,450.00] (20.00 x 20.00 x 450.00)
+  Profile_Clip_L: X[-123.65,-96.35] Y[-134.40,-101.50] Z[0.00,25.00] (27.30 x 32.90 x 25.00) 부피 12915 mm3, M3 나사 (-110.00, -106.05)
+  Profile_R: X[100.00,120.00] Y[-130.75,-110.75] Z[0.00,450.00] (20.00 x 20.00 x 450.00)
+  Profile_Clip_R: X[96.35,123.65] Y[-134.40,-101.50] Z[0.00,25.00] (27.30 x 32.90 x 25.00) 부피 12915 mm3, M3 나사 (110.00, -106.05)
+
+[6] 하단 OpenCR 1.0 (단순화 형상: 공식 외형·구멍·두께 + 부품 높이 포락)
+  OpenCR_Bottom: X[-53.70,56.70] Y[-37.50,37.50] Z[-32.70,-13.80] (110.40 x 75.00 x 18.90) (부품면 아래, DXL 커넥터 변 = 뒤(-Y), 전원 변 = 오른쪽(+X), USB = 왼쪽)
+
+[7] TFmini Plus (단순화 형상: 공식 외형 35x18.5x21, 뒷면 M2 탭 2개 28x11.5)
+  TFmini_Front: X[-17.50,17.50] Y[111.00,132.00] Z[-30.50,-12.00] (35.00 x 21.00 x 18.50)  렌즈면 Y=132.00, 렌즈 중심 Z=-21.25
+
+[8] Jetson Orin Nano 개발자 키트 (STEP 링크, 하부 프레임째 + 코너 클램프 4개)
+  뒤쪽 클램프 X 방향 팔 길이 (I/O 회피): RL 1.50, RR 2.99 mm
+
+[9] 상단 OpenCR 1.0
+  OpenCR_Top: X[-53.70,56.70] Y[58.00,133.00] Z[4.80,23.70] (110.40 x 75.00 x 18.90) (부품면 위, DXL 커넥터 변 = 앞(+Y), 전원 변 = 오른쪽(+X))
+
+[10] Li-Po LB-012 x2 (단순화 박스 88x35x26, 공식) + 크래들 + 벨크로 스트랩
+
+[11] 하판 구멍 (스케치 구속 = 스프레드시트 수식)
+  PlateOutline: 형상 4, 구속 11, 완전구속=True, 상태 ['Up-to-date']
+  Holes_Through_M3: 형상 8, 구속 24, 완전구속=True, 상태 ['Up-to-date']
+  Holes_TopTap_M3: 형상 30, 구속 90, 완전구속=True, 상태 ['Up-to-date']
+  Holes_BottomTap_M3: 형상 6, 구속 18, 완전구속=True, 상태 ['Up-to-date']
+  Cable_Slots: 형상 8, 구속 20, 완전구속=True, 상태 ['Up-to-date']
+  Holes_Motor_M25: 형상 24, 구속 72, 완전구속=True, 상태 ['Up-to-date']
+  CBore_Motor_Top: 형상 24, 구속 72, 완전구속=True, 상태 ['Up-to-date']
+  CBore_Wall_Bottom: 형상 8, 구속 24, 완전구속=True, 상태 ['Up-to-date']
+  Holes_Through_M5: 형상 2, 구속 6, 완전구속=True, 상태 ['Up-to-date']
+  통과 M3 8개(벽), 모터 M2.5 24개(+윗면 카운터보어), 윗면 탭 30개, 아랫면 탭 6개, 장공 2개, 프로파일 M5 통과 2개
+
+  재계산 후 오류 상태 객체: []
+
+================ 검증 ================
+
+[V1] 치수
+  하판 bbox X[-125.00,125.00] Y[-135.00,135.00] Z[-9.00,0.00] (250.00 x 270.00 x 9.00)  솔리드 1개 valid=True
+  하판 부피 595940.52 (예상 595940.52, 차이 -0.000)
+  프로파일 L: X[-120.00,-100.00] Y[-130.75,-110.75] Z[0.00,450.00] (20.00 x 20.00 x 450.00), 고정 나사 ['M5x20_SHCS_Profile_L', 'M3x30_SHCS_Clip_L']
+  프로파일 R: X[100.00,120.00] Y[-130.75,-110.75] Z[0.00,450.00] (20.00 x 20.00 x 450.00), 고정 나사 ['M5x20_SHCS_Profile_R', 'M3x30_SHCS_Clip_R']
+  벽 L: X[-95.00,-88.00] Y[-135.00,135.00] Z[-0.00,80.00] (7.00 x 270.00 x 80.00)
+  벽 R: X[88.00,95.00] Y[-135.00,135.00] Z[-0.00,80.00] (7.00 x 270.00 x 80.00)
+  OK  plate_X_250
+  OK  plate_Y_270
+  OK  plate_T_9
+  OK  plate_top_Z0
+  OK  plate_centered
+  OK  plate_single_solid
+  OK  plate_volume
+  OK  motors_6
+  OK  motors_left_3
+  OK  motors_right_3
+  OK  opencr_2
+  OK  battery_2
+  OK  jetson_1
+  OK  tfmini_1
+  OK  walls_2
+  OK  profiles_2
+  OK  profile_L_2020_L450_vertical_on_plate
+  OK  profile_L_fixed_by_2_screws
+  OK  profile_R_2020_L450_vertical_on_plate
+  OK  profile_R_fixed_by_2_screws
+  OK  wall_ribs_6
+  OK  wall_L_H80_T7_L270_on_top
+  OK  wall_R_H80_T7_L270_on_top
+  부품 분류별 개수: {'plate': 1, 'motor': 6, 'fastener': 92, 'wall': 2, 'bracket': 19, 'profile': 2, 'board': 2, 'sensor': 1, 'jetson': 1, 'battery': 2}
+  체결 부품 종류별: {'M25x8_SHCS': 24, 'M3x12_SHCS': 8, 'M3x10_SHCS': 24, 'M5x20_SHCS': 2, 'M3x30_SHCS': 2, 'Standoff_M3': 8, 'PH_M3x8': 22, 'PH_M2x6': 2}
+
+[V2] 방향
+  Motor_L1: 축 중심 (-109.00,100.00,-23.25) 축 방향(회전) (-1.0, 0.0, 0.0) 혼 형상 방향 (-1.0, 0.0, 0.0) 평행=True 바깥=True  bbox X[-132.70,-90.00] Y[64.75,111.25] Z[-37.50,-9.00] (42.70 x 46.50 x 28.50)
+  Motor_L2: 축 중심 (-109.00,0.00,-23.25) 축 방향(회전) (-1.0, 0.0, 0.0) 혼 형상 방향 (-1.0, 0.0, 0.0) 평행=True 바깥=True  bbox X[-132.70,-90.00] Y[-35.25,11.25] Z[-37.50,-9.00] (42.70 x 46.50 x 28.50)
+  Motor_L3: 축 중심 (-109.00,-100.00,-23.25) 축 방향(회전) (-1.0, 0.0, -0.0) 혼 형상 방향 (-1.0, 0.0, 0.0) 평행=True 바깥=True  bbox X[-132.70,-90.00] Y[-111.25,-64.75] Z[-37.50,-9.00] (42.70 x 46.50 x 28.50)
+  Motor_R1: 축 중심 (109.00,100.00,-23.25) 축 방향(회전) (1.0, 0.0, 0.0) 혼 형상 방향 (1.0, 0.0, 0.0) 평행=True 바깥=True  bbox X[90.00,132.70] Y[64.75,111.25] Z[-37.50,-9.00] (42.70 x 46.50 x 28.50)
+  Motor_R2: 축 중심 (109.00,0.00,-23.25) 축 방향(회전) (1.0, 0.0, 0.0) 혼 형상 방향 (1.0, 0.0, 0.0) 평행=True 바깥=True  bbox X[90.00,132.70] Y[-35.25,11.25] Z[-37.50,-9.00] (42.70 x 46.50 x 28.50)
+  Motor_R3: 축 중심 (109.00,-100.00,-23.25) 축 방향(회전) (1.0, 0.0, -0.0) 혼 형상 방향 (1.0, 0.0, 0.0) 평행=True 바깥=True  bbox X[90.00,132.70] Y[-111.25,-64.75] Z[-37.50,-9.00] (42.70 x 46.50 x 28.50)
+  TFmini 렌즈면 법선 +Y, 렌즈면 Y=132.00 (센서 최전방), 시야 축 +Y: True
+  방향 검사 15/15 통과
+
+[V3] 체결 구멍 정렬 (형상에서 직접 측정)
+  하판 통과 M3 구멍(벽) <-> 설계 좌표 최대 편차 0.0000 mm (8개)
+  하판 탭 구멍 <-> 설계 좌표 최대 편차 0.0000 mm (36개)
+  하판 M2.5 구멍 (24개) <-> XM430 도면 측면 탭 (전역) 최대 편차 0.0000 mm
+  카운터보어 동심: 모터 Ø5.5 0.0000, 벽 Ø6.5 0.0000 mm
+  벽 아랫면 탭 (8개) <-> 하판 통과 구멍 최대 편차 0.0000 mm
+  하판 M2.5 구멍 <-> 공식 XM430 STEP 측면 탭 구멍 (전역, 하판 쪽 측면) 최대 편차 0.0000 mm
+  하판 M5 통과 (2개) <-> 프로파일 중심 구멍: 0.0000 mm, 클립 Ø3.4 <-> 하판 탭 0.0000 mm
+  리브 플랜지 Ø3.4 (12개) <-> 하판 탭 0.0000 mm, 리브 다리 Ø3.4 (12개) <-> 벽 바깥 면 탭 (12개) 0.0000 mm
+  모터 나사 축 ~ 벽 면 최소 8.00 mm (SideWall_L, 나사 (-103.00,96.00)), 카운터보어 가장자리 ~ 벽 면 5.25 mm, 공구 여유 반지름 5 기준 여유 3.00 mm
+  OpenCR_Bottom: 보드 Ø4 구멍 <-> 스페이서 축 0.0000 mm, 스페이서 <-> 하판 탭 0.0000 mm, 구멍 간격 [96.0] / [66.0]
+  OpenCR_Top: 보드 Ø4 구멍 <-> 스페이서 축 0.0000 mm, 스페이서 <-> 하판 탭 0.0000 mm, 구멍 간격 [96.0] / [66.0]
+  TFmini M2 탭 [(-14.0, -15.5), (14.0, -27.0)] <-> 브래킷 Ø2.4 [(-14.0, -15.5), (14.0, -27.0)]: 편차 0.0000 mm
+  윗면 막힌 구멍 <-> 아랫면 막힌 구멍 가장자리 최소 평면 거리 5.01 mm (기준 >= 1, 깊이 합 > 하판 9)
+  하판 구멍 간 최소 중심 거리 7.51 mm (70개)
+  구멍 중심 ~ 하판 가장자리 최소 6.50 mm
+
+[V4] 간섭 검사 (실제 부품 전체 쌍, 공통 부피 / 나사 물림은 별도 집계)
+  검사 대상 128개 / 쌍 8128개, 17.2s
+  간섭(의도하지 않은 겹침): 0건
+  면 접촉/근접(bbox 겹침, 공통 부피 0): 142쌍
+  나사 물림 92건, 설계 물림 길이와 다른 것 0건
+    Standoff_M3_OpenCR_Bottom_1 -> BasePlate: 겹침 12.959 (기대 12.959) 추정 물림 6.0 / 설계 6.0 
+    PH_M3x8_Lidar_1 -> BasePlate: 겹침 10.799 (기대 10.799) 추정 물림 5.0 / 설계 5.0 
+    Standoff_M3_OpenCR_Top_1 -> BasePlate: 겹침 12.959 (기대 12.959) 추정 물림 6.0 / 설계 6.0 
+    PH_M3x8_Cradle_1_1 -> BasePlate: 겹침 10.799 (기대 10.799) 추정 물림 5.0 / 설계 5.0 
+    PH_M3x8_Cradle_2_1 -> BasePlate: 겹침 10.799 (기대 10.799) 추정 물림 5.0 / 설계 5.0 
+    M25x8_SHCS_L1_1 -> Motor_L1: 겹침 2.88 (기대 2.694) 추정 물림 1.79 / 설계 1.675 물림 2 중 입구 모따기 0.325 제외
+    M25x8_SHCS_L2_1 -> Motor_L2: 겹침 2.88 (기대 2.694) 추정 물림 1.79 / 설계 1.675 물림 2 중 입구 모따기 0.325 제외
+    M25x8_SHCS_L3_1 -> Motor_L3: 겹침 2.88 (기대 2.694) 추정 물림 1.79 / 설계 1.675 물림 2 중 입구 모따기 0.325 제외
+    M25x8_SHCS_R1_1 -> Motor_R1: 겹침 2.88 (기대 2.694) 추정 물림 1.79 / 설계 1.675 물림 2 중 입구 모따기 0.325 제외
+    M25x8_SHCS_R2_1 -> Motor_R2: 겹침 2.88 (기대 2.694) 추정 물림 1.79 / 설계 1.675 물림 2 중 입구 모따기 0.325 제외
+    M25x8_SHCS_R3_1 -> Motor_R3: 겹침 2.88 (기대 2.694) 추정 물림 1.79 / 설계 1.675 물림 2 중 입구 모따기 0.325 제외
+    M3x12_SHCS_WallL_1 -> SideWall_L: 겹침 13.823 (기대 13.823) 추정 물림 6.4 / 설계 6.4 
+    M3x12_SHCS_WallR_1 -> SideWall_R: 겹침 13.823 (기대 13.823) 추정 물림 6.4 / 설계 6.4 
+    PH_M3x8_OpenCR_Bottom_1 -> Standoff_M3_OpenCR_Bottom_1: 겹침 13.607 (기대 13.607) 추정 물림 6.3 / 설계 6.3 
+    PH_M2x6_Lidar_1 -> TFmini_Front: 겹침 3.393 (기대 3.393) 추정 물림 3.0 / 설계 3.0 
+    PH_M3x8_OpenCR_Top_1 -> Standoff_M3_OpenCR_Top_1: 겹침 13.607 (기대 13.607) 추정 물림 6.3 / 설계 6.3 
+
+[V5] 주요 간격 (exact = distToShape, bbox(하한) = 면이 많아 bbox 거리 사용)
+  모터 L1-L2: 53.500 mm (bbox(하한))
+  모터 L2-L3: 29.500 mm (bbox(하한))
+  모터 R1-R2: 53.500 mm (bbox(하한))
+  모터 R2-R3: 29.500 mm (bbox(하한))
+  모터 L2-R2 (좌우): 180.000 mm (bbox(하한))
+  모터(전체)-하판 (직접 접촉 -> 0): 0.000 mm (bbox(하한))
+  SideWall_L-Motor_L2 (벽은 하판 위, 모터는 아래): 9.000 mm (bbox(하한))
+  SideWall_L-Jetson_Clamp_FL: 24.200 mm (exact)
+  SideWall_R-Jetson_Clamp_FR: 24.200 mm (exact)
+  SideWall_R-OpenCR_Top: 31.300 mm (exact)
+  SideWall_L-Battery_Cradle_1: 33.700 mm (exact)
+  SideWall_L-M25 나사 (최근접): 5.772 mm (exact)
+  모터 L2-OpenCR_Bottom: 36.300 mm (bbox(하한))
+  모터 R2-OpenCR_Bottom: 33.300 mm (bbox(하한))
+  모터 L1-TFmini: 72.500 mm (bbox(하한))
+  모터 R1-TFmini: 72.500 mm (bbox(하한))
+  TFmini 브래킷-OpenCR_Bottom: 48.757 mm (exact)
+  Jetson-Battery_1: 11.000 mm (exact)
+  Battery_Cradle_1-Battery_Cradle_2: 5.400 mm (exact)
+  Battery_Cradle_2-OpenCR_Top: 3.200 mm (exact)
+  Jetson-Jetson_Clamp_RL: 0.200 mm (exact)
+  Jetson-Jetson_Clamp_RR: 0.200 mm (exact)
+  Jetson-Jetson_Clamp_FL: 0.200 mm (exact)
+  Jetson-Jetson_Clamp_FR: 0.200 mm (exact)
+  바퀴 L1-L2 (참조): 35.000 mm (exact)
+  바퀴 L2-L3 (참조): 35.000 mm (exact)
+  바퀴 L1-하판 (참조): 3.000 mm (exact)
+  바퀴 R1-TFmini (참조): 110.500 mm (exact)
+  Profile_R-SideWall_R: 5.000 mm (exact)
+  Profile_Clip_R-SideWall_R: 1.350 mm (exact)
+  Profile_Clip_R-Jetson_Clamp_RR: 32.550 mm (exact)
+  Profile_R-바퀴 R3 (참조): 8.000 mm (exact)
+  Profile_Clip_R-바퀴 R3 (참조): 4.350 mm (exact)
+  M5x20 머리 R-Motor_R3: 5.253 mm (bbox(하한))
+  Profile_Clip_R-WallRib_R3: 38.500 mm (exact)
+  WallRib_R1-바퀴 R1 (참조): 7.000 mm (exact)
+  WallRib_R2-Motor_R2 (리브는 하판 위): 13.269 mm (bbox(하한))
+  Profile_Clip_R-하판 옆 가장자리 1.350, 뒤 가장자리 0.600 mm
+  바퀴 참조 형상과 실제 부품 겹침 (모터 혼은 바퀴가 체결되는 자리라 별도 표시):
+    WheelRef_L1 x Motor_L1: 149.7 mm3
+    WheelRef_L2 x Motor_L2: 149.7 mm3
+    WheelRef_L3 x Motor_L3: 149.7 mm3
+    WheelRef_R1 x Motor_R1: 149.7 mm3
+    WheelRef_R2 x Motor_R2: 149.7 mm3
+    WheelRef_R3 x Motor_R3: 149.7 mm3
+  출력축 높이 Z=-23.25, 바퀴 Ø65 가정 시 지면 Z=-55.75, 최저점 Motor_L1 Z=-37.50 -> 지상고 18.25 mm
+  모터 아래쪽 커넥터 플러그+굽힘 15 mm 고려 최저 Z=-52.50 -> 지면 5 mm 여유에 필요한 바퀴 지름 >= 68.5 mm
+  인접 바퀴 간섭 없는 최대 바퀴 지름 (틈 5) = 95.0 mm, 바퀴-하판 틈 = HornOutset 3 mm
+
+[V6] 여유 공간 (접근·배기·시야) - 실제 부품이 침범하는지
+  OK  Zone_MotorConnUp_L1: [('BasePlate', 1064.64)]  (Motor_L1 위쪽 측면 TTL 커넥터 플러그 공간 (하판에 가려짐 - 사용 불가))
+  OK  Zone_MotorConnDown_L1: 비어 있음  (Motor_L1 아래쪽 측면 TTL 커넥터 플러그·케이블 굽힘 공간 15 mm)
+  OK  Zone_MotorScrewTool_L1: 비어 있음  (Motor_L1 M2.5 나사 공구 접근 공간 (Ø10, 하판 위 100 mm))
+  OK  Zone_MotorConnUp_L2: [('BasePlate', 1064.64)]  (Motor_L2 위쪽 측면 TTL 커넥터 플러그 공간 (하판에 가려짐 - 사용 불가))
+  OK  Zone_MotorConnDown_L2: 비어 있음  (Motor_L2 아래쪽 측면 TTL 커넥터 플러그·케이블 굽힘 공간 15 mm)
+  OK  Zone_MotorScrewTool_L2: 비어 있음  (Motor_L2 M2.5 나사 공구 접근 공간 (Ø10, 하판 위 100 mm))
+  OK  Zone_MotorConnUp_L3: [('BasePlate', 1064.64)]  (Motor_L3 위쪽 측면 TTL 커넥터 플러그 공간 (하판에 가려짐 - 사용 불가))
+  OK  Zone_MotorConnDown_L3: 비어 있음  (Motor_L3 아래쪽 측면 TTL 커넥터 플러그·케이블 굽힘 공간 15 mm)
+  OK  Zone_MotorScrewTool_L3: 비어 있음  (Motor_L3 M2.5 나사 공구 접근 공간 (Ø10, 하판 위 100 mm))
+  OK  Zone_MotorConnUp_R1: [('BasePlate', 1064.64)]  (Motor_R1 위쪽 측면 TTL 커넥터 플러그 공간 (하판에 가려짐 - 사용 불가))
+  OK  Zone_MotorConnDown_R1: 비어 있음  (Motor_R1 아래쪽 측면 TTL 커넥터 플러그·케이블 굽힘 공간 15 mm)
+  OK  Zone_MotorScrewTool_R1: 비어 있음  (Motor_R1 M2.5 나사 공구 접근 공간 (Ø10, 하판 위 100 mm))
+  OK  Zone_MotorConnUp_R2: [('BasePlate', 1064.64)]  (Motor_R2 위쪽 측면 TTL 커넥터 플러그 공간 (하판에 가려짐 - 사용 불가))
+  OK  Zone_MotorConnDown_R2: 비어 있음  (Motor_R2 아래쪽 측면 TTL 커넥터 플러그·케이블 굽힘 공간 15 mm)
+  OK  Zone_MotorScrewTool_R2: 비어 있음  (Motor_R2 M2.5 나사 공구 접근 공간 (Ø10, 하판 위 100 mm))
+  OK  Zone_MotorConnUp_R3: [('BasePlate', 1064.64)]  (Motor_R3 위쪽 측면 TTL 커넥터 플러그 공간 (하판에 가려짐 - 사용 불가))
+  OK  Zone_MotorConnDown_R3: 비어 있음  (Motor_R3 아래쪽 측면 TTL 커넥터 플러그·케이블 굽힘 공간 15 mm)
+  OK  Zone_MotorScrewTool_R3: 비어 있음  (Motor_R3 M2.5 나사 공구 접근 공간 (Ø10, 하판 위 100 mm))
+  OK  Zone_WallScrewTool_L1: 비어 있음  (SideWall_L 나사 공구 접근 공간 (아래 Ø10))
+  OK  Zone_WallScrewTool_L2: 비어 있음  (SideWall_L 나사 공구 접근 공간 (아래 Ø10))
+  OK  Zone_WallScrewTool_L3: 비어 있음  (SideWall_L 나사 공구 접근 공간 (아래 Ø10))
+  OK  Zone_WallScrewTool_L4: 비어 있음  (SideWall_L 나사 공구 접근 공간 (아래 Ø10))
+  OK  Zone_WallScrewTool_R1: 비어 있음  (SideWall_R 나사 공구 접근 공간 (아래 Ø10))
+  OK  Zone_WallScrewTool_R2: 비어 있음  (SideWall_R 나사 공구 접근 공간 (아래 Ø10))
+  OK  Zone_WallScrewTool_R3: 비어 있음  (SideWall_R 나사 공구 접근 공간 (아래 Ø10))
+  OK  Zone_WallScrewTool_R4: 비어 있음  (SideWall_R 나사 공구 접근 공간 (아래 Ø10))
+  OK  Zone_RibPlateTool_L1: 비어 있음  (WallRib_L1 하판 나사 공구 접근 공간 (위 Ø10))
+  OK  Zone_RibWallTool_L1: 비어 있음  (WallRib_L1 벽 나사 공구 접근 공간 (바깥 Ø10, 하판 가장자리까지))
+  OK  Zone_RibPlateTool_L2: 비어 있음  (WallRib_L2 하판 나사 공구 접근 공간 (위 Ø10))
+  OK  Zone_RibWallTool_L2: 비어 있음  (WallRib_L2 벽 나사 공구 접근 공간 (바깥 Ø10, 하판 가장자리까지))
+  OK  Zone_RibPlateTool_L3: 비어 있음  (WallRib_L3 하판 나사 공구 접근 공간 (위 Ø10))
+  OK  Zone_RibWallTool_L3: 비어 있음  (WallRib_L3 벽 나사 공구 접근 공간 (바깥 Ø10, 하판 가장자리까지))
+  OK  Zone_RibPlateTool_R1: 비어 있음  (WallRib_R1 하판 나사 공구 접근 공간 (위 Ø10))
+  OK  Zone_RibWallTool_R1: 비어 있음  (WallRib_R1 벽 나사 공구 접근 공간 (바깥 Ø10, 하판 가장자리까지))
+  OK  Zone_RibPlateTool_R2: 비어 있음  (WallRib_R2 하판 나사 공구 접근 공간 (위 Ø10))
+  OK  Zone_RibWallTool_R2: 비어 있음  (WallRib_R2 벽 나사 공구 접근 공간 (바깥 Ø10, 하판 가장자리까지))
+  OK  Zone_RibPlateTool_R3: 비어 있음  (WallRib_R3 하판 나사 공구 접근 공간 (위 Ø10))
+  OK  Zone_RibWallTool_R3: 비어 있음  (WallRib_R3 벽 나사 공구 접근 공간 (바깥 Ø10, 하판 가장자리까지))
+  OK  Zone_ProfileM5Tool_L: 비어 있음  (Profile_L M5 나사 공구 접근 공간 (하판 아래 Ø10 x 60))
+  OK  Zone_ClipScrewTool_L: 비어 있음  (Profile_Clip_L M3 나사 공구 접근 공간 (위 Ø6, 2.5 L 렌치))
+  OK  Zone_ProfileM5Tool_R: 비어 있음  (Profile_R M5 나사 공구 접근 공간 (하판 아래 Ø10 x 60))
+  OK  Zone_ClipScrewTool_R: 비어 있음  (Profile_Clip_R M3 나사 공구 접근 공간 (위 Ø6, 2.5 L 렌치))
+  OK  Zone_OpenCR_Bottom_DXL_TTL_RS485: 비어 있음  (OpenCR_Bottom DXL_TTL_RS485 커넥터 접근 공간 (설계 여유))
+  OK  Zone_OpenCR_Bottom_Power_DC_Deans: 비어 있음  (OpenCR_Bottom Power_DC_Deans 커넥터 접근 공간 (설계 여유))
+  OK  Zone_OpenCR_Bottom_MicroUSB: 비어 있음  (OpenCR_Bottom MicroUSB 커넥터 접근 공간 (설계 여유))
+  OK  Zone_TFmini_FOV36: 비어 있음  (TFmini Plus 시야 원뿔 (전각 3.6°, 1.5 m))
+  OK  Zone_TFmini_DIV60: 비어 있음  (TFmini Plus 시야 원뿔 (전각 6.0°, 1.5 m))
+  OK  Zone_TFmini_Cable: 비어 있음  (TFmini 케이블 출구(아랫면, 뒷면에서 2.7) 굽힘 공간 12 mm)
+  OK  Zone_Jetson_IO: 비어 있음  (Jetson 뒤쪽 I/O(DC 잭·DP·USB·RJ45 등, STEP 에서 추출) 플러그 접근 공간 35 mm)
+  OK  Zone_Jetson_Exhaust_L: 비어 있음  (Jetson 방열판 배기 공간 (왼쪽 20 mm, 가정))
+  OK  Zone_Jetson_Exhaust_R: 비어 있음  (Jetson 방열판 배기 공간 (오른쪽 20 mm, 가정))
+  OK  Zone_Jetson_FanTop: 비어 있음  (Jetson 팬 흡기 공간 (위 20 mm, 가정))
+  OK  Zone_OpenCR_Top_DXL_TTL_RS485: 비어 있음  (OpenCR_Top DXL_TTL_RS485 커넥터 접근 공간 (설계 여유))
+  OK  Zone_OpenCR_Top_Power_DC_Deans: 비어 있음  (OpenCR_Top Power_DC_Deans 커넥터 접근 공간 (설계 여유))
+  OK  Zone_OpenCR_Top_MicroUSB: 비어 있음  (OpenCR_Top MicroUSB 커넥터 접근 공간 (설계 여유))
+  OK  Zone_Battery_1_Cable: 비어 있음  (Battery_1 케이블·커넥터 공간 (+X 끝 30 mm, 위치 미확인 가정))
+  OK  Zone_Battery_2_Cable: 비어 있음  (Battery_2 케이블·커넥터 공간 (+X 끝 30 mm, 위치 미확인 가정))
+  TFmini 시야 전각 3.6° 아래 가장자리가 지면(Ø65 가정)에 닿는 거리 ≈ 803 mm (센서 수평 장착 시)
+    하판 앞 가장자리 위치에서 시야 위쪽 가장자리 ~ 하판 아랫면 여유 2.91 mm
+  TFmini 시야 전각 6.0° 아래 가장자리가 지면(Ø65 가정)에 닿는 거리 ≈ 482 mm (센서 수평 장착 시)
+    하판 앞 가장자리 위치에서 시야 위쪽 가장자리 ~ 하판 아랫면 여유 2.84 mm
+
+[V7] 나사 체결 길이 검토
+  PH M3x8 (OpenCR): 보드 1.7 + 스페이서 암나사 물림 6.3 mm (스페이서 몸통 8 -> 나사 끝과 스페이서 끝 1.7 mm 여유). 하판 9 mm 를 PH M3x8 로 관통 고정하는 것은 불가 -> 스페이서 수나사(6)를 하판 탭에 체결
+  하판 탭 깊이 7 (남은 두께 2), 스페이서 수나사 6 -> 바닥 여유 1
+  M2.5x8 렌치볼트 (모터 직접): 하판 9 - 카운터보어 3 = 체결 두께 6 -> XM430 측면 탭 물림 2 mm (도면 DP3.0 max -> 바닥 여유 1), 머리 윗면은 하판 윗면보다 0.5 mm 아래
+  M3x12 렌치볼트 (벽): 하판 9 - 카운터보어 3.4 = 5.6 -> 벽 탭 물림 6.4 mm (탭 깊이 10 -> 여유 3.6), 벽당 4개 (모터 사이 빈 구간)
+  M3x8 (클램프 탭 4 / 크래들 바닥 3 / 라이다 플랜지 3): 하판 탭 물림 4 / 5 / 5 mm
+  M2x6 (TFmini): 브래킷 3 -> 센서 탭 물림 3 mm (탭 깊이 4)
+  ① M5x20 (프로파일): 하판 9 관통 -> 프로파일 중심 구멍 M5 탭 물림 11 mm (탭 깊이 13 이상 권장, 머리는 하판 아랫면 아래로 5 돌출)
+  ② M3x30 (클립): 클립 앞벽 25 관통 -> 하판 윗면 탭 물림 5 mm (탭 깊이 7)
+  M3x10 (리브): 플랜지 4 -> 하판 탭 물림 6, 다리 4 -> 벽 관통 탭 물림 6 (벽 두께 7, 나사 끝 ~ 벽 안쪽 면 1)
+
+[V8] 무게·무게중심 (바퀴·배선 제외, 프린팅 부품 채움 100% 기준)
+  [하판·벽 = 알루미늄 6061 2.7 g/cm³] 합계 4175 g (40.95 N), 무게중심 (-0.07, -14.31, 29.63), 지면 위 높이 85.4 mm
+    모터 XM430 x6 492, 하판 1609, 좌우 벽 x2 814, 2020 프로파일 x2 450, Jetson Orin Nano 키트 176, 배터리 LB-012 x2 212, OpenCR x2 120, TFmini Plus 12, 프린팅 부품 (PETG) 176, 벨크로 스트랩 12, 나사·스페이서 101
+    바퀴 하중 N (좌우 3개 직선 배치, 타이어 강성 같음 가정): {'L1': 5.36, 'L2': 6.83, 'L3': 8.29, 'R1': 5.36, 'R2': 6.82, 'R3': 8.29}
+    정적 전복각: 옆 58.2°, 앞 53.2°, 뒤 45.1° (바퀴 접지점 X ±138, Y ±100)
+  [하판·벽 = 아크릴 1.19 g/cm³] 합계 2819 g (27.66 N), 무게중심 (-0.10, -21.27, 38.84), 지면 위 높이 94.6 mm
+    모터 XM430 x6 492, 하판 709, 좌우 벽 x2 359, 2020 프로파일 x2 450, Jetson Orin Nano 키트 176, 배터리 LB-012 x2 212, OpenCR x2 120, TFmini Plus 12, 프린팅 부품 (PETG) 176, 벨크로 스트랩 12, 나사·스페이서 101
+    바퀴 하중 N (좌우 3개 직선 배치, 타이어 강성 같음 가정): {'L1': 3.14, 'L2': 4.61, 'L3': 6.08, 'R1': 3.14, 'R2': 4.61, 'R3': 6.08}
+    정적 전복각: 옆 55.6°, 앞 52.0°, 뒤 39.8° (바퀴 접지점 X ±138, Y ±100)
+
+  >>> 자동 검사 종합: 모두 통과
+
+[저장] /home/pa31/GIT/FreeCAD/TeamRobot/6WD_Chassis/TeamRobot_6WD_Chassis.FCStd (15140869 bytes)
+
+[E] STEP 내보내기
+  내보내기 128개 최상위 객체 -> /home/pa31/GIT/FreeCAD/TeamRobot/6WD_Chassis/TeamRobot_6WD_Chassis.step (65350555 bytes, 12.9s)
+  모델: 솔리드 1622개, bbox X[-132.70,132.70] Y[-135.00,135.00] Z[-37.50,450.00] (265.40 x 270.00 x 487.50) (재가져오기 검사는 verify_outputs.py)
+
+[I] 미리보기 이미지
+  preview_top.png: 51364 bytes
+  preview_bottom.png: 57872 bytes
+  preview_plan_top.png: 27718 bytes
+  preview_plan_bottom.png: 20614 bytes
+  preview_front.png: 14358 bytes
+  preview.png 합성: 1394x1856, 148361 bytes
+  preview_detail_profile_clip.png: 11603 bytes
+  preview_detail_wall_rib.png: 17253 bytes
+[저장] 카메라 설정 후 재저장 15148032 bytes
+  원본 STEP 변경 여부: XM_H-430_idler.stp 변경 없음
+  원본 STEP 변경 여부: P3766-P3768SKU4-P3767ENVELOPE.stp 변경 없음
+
+완료 (118.5s)  보고 데이터: /home/pa31/GIT/FreeCAD/TeamRobot/6WD_Chassis/build_report.json
