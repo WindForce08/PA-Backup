@@ -1,0 +1,116 @@
+{
+ "_설명": "URDF·Isaac 에 들어가는 실측·설정값. 실측하면 value 와 status 를 고치고 ../URDF/run_urdf.sh -> ../IsaacLab/run_isaac.sh convert 를 다시 실행. status: 실측 / 사용자 / 공식 / 가정 / 미측정",
+ "mass": {
+  "pla_total_g": {
+   "value": 1800,
+   "status": "사용자 (출력물 전체 대략)",
+   "note": "PLA 출력물 합계 (사용자, LDS-03 브래킷 전). 판별 Bambu Studio 슬라이스 무게 비율로 나눔. added_after 의 부품은 이 합계에 넣지 않고 슬라이스 무게 그대로",
+   "added_after": [
+    "LidarMount_F",
+    "LidarMount_R"
+   ]
+  },
+  "pla_wall_slice_g": {
+   "value": 175.2,
+   "status": "슬라이스 (2026-10-20, X2D)",
+   "note": "벽 2개는 사용자 3MF 라 이번 슬라이스에 없음 - 비율 계산용"
+  },
+  "gripper_camera_g": {
+   "value": 10,
+   "status": "사용자 (10 g 이하, 2026-10-22)",
+   "note": "Arducam UC-684 보드 + 렌즈 (케이블 제외). 저울로 재면 고침"
+  },
+  "cables_g": {
+   "value": 0,
+   "status": "사용자 (배제, 2026-10-22)",
+   "pos_mm": [
+    0,
+    0,
+    20
+   ],
+   "note": "배선·전원선·커넥터 합계. 위치는 차체 좌표 (mm, 하판 윗면 중심 기준)"
+  }
+ },
+ "floor": {
+  "static_friction": {
+   "value": 1.0,
+   "status": "미측정 (사용자: 값을 바꿔 가며 시험)",
+   "note": "바닥판에 바퀴 올리고 미끄러지기 시작하는 기울기 θ -> tan θ"
+  },
+  "dynamic_friction": {
+   "value": 1.0,
+   "status": "미측정 (사용자: 값을 바꿔 가며 시험)",
+   "note": "미끄러지는 중 (보통 정지 마찰보다 조금 작음)"
+  },
+  "_test": {
+   "note": "측정 방법 없음 -> ../IsaacLab/run_isaac.sh mu 0.4 0.6 0.8 1.0 으로 같은 동작을 여러 마찰값으로 돌려 실물과 비교 (제자리 회전 때 바퀴 토크가 마찰에 가장 민감)"
+  }
+ },
+ "actuators": {
+  "wheel_damping": {
+   "value": 0.48,
+   "status": "DYNAMIXEL 기본 게인 환산 (2026-10-22 사용자: 기본값)",
+   "note": "[N·m·s/rad] XM430-W210 Velocity P 100 (KVP 0.78 -> 0.11 N·m per rad/s, 12 V 3.0 N·m = PWM 885) + 역기전력 3.0/8.06 = 0.37. 실물의 Velocity I 1920 (정상상태 오차 0) 은 시뮬 구동기에 없음"
+  },
+  "wheel_armature": {
+   "value": 0.005,
+   "status": "추정",
+   "note": "반사 관성 [kg·m²] = 모터 회전자 관성 (약 1e-7) x 감속비² (XM430-W210 212.6). 없으면 바퀴 관성이 너무 작아 회전할 때 바퀴 속도가 튐 (2026-10-22 시험)"
+  },
+  "arm_stiffness": {
+   "value": 19.0,
+   "status": "DYNAMIXEL 기본 게인 환산 (2026-10-22 사용자: 기본값)",
+   "note": "[N·m/rad] XM430-W350 Position P 800 (KPP 6.25 -> 4074 PWM/rad), PWM 885 = 4.1 N·m -> 18.9. 오차 0.217 rad 에서 포화 (effort 4.1 과 같음). Position I = 0 이라 실물도 중력만큼 처짐"
+  },
+  "arm_damping": {
+   "value": 0.85,
+   "status": "DYNAMIXEL 기본 게인 환산 (2026-10-22 사용자: 기본값)",
+   "note": "[N·m·s/rad] Position D 0 -> 역기전력만: 4.1 N·m / 4.82 rad/s"
+  },
+  "arm_armature": {
+   "value": 0.01,
+   "status": "추정",
+   "note": "XM430-W350 (감속비 353.5) 반사 관성 [kg·m²]"
+  },
+  "gripper_stiffness": {
+   "value": 400.0,
+   "status": "어림값",
+   "note": "[N/m]"
+  },
+  "gripper_damping": {
+   "value": 10.0,
+   "status": "어림값",
+   "note": "[N·s/m]"
+  }
+ },
+ "measure_later": {
+  "joint_zero_and_direction": {
+   "status": "미측정",
+   "note": "DYNAMIXEL Wizard 로 홈 자세 (URDF 0) 의 위치값과 회전 방향. 오른쪽 바퀴 3개 반전 여부"
+  },
+  "gripper_command_to_gap": {
+   "status": "미측정",
+   "note": "집게 서보 명령 몇 점에서 손가락 간격 (URDF 손가락 관절 = ROBOTIS 규약, -0.011 이 닫힘)"
+  },
+  "d435_mount_pose": {
+   "status": "확정 (팀원 브래킷 STL, 2026-10-22)",
+   "note": "깊이 원점 = 왼쪽 IR, 수평 아래 35°. 실물 브래킷 각도만 확인"
+  },
+  "gripper_camera_intrinsics": {
+   "status": "미측정",
+   "note": "체커보드 보정 (해상도, 화각, 왜곡)"
+  },
+  "imu_axes": {
+   "status": "확인 필요",
+   "note": "OpenCR 펌웨어가 내는 IMU 축이 imu_link (보드 축) 와 같은지 로봇을 기울여 확인"
+  },
+  "lds03_zero_direction": {
+   "status": "확인 필요",
+   "note": "LDS-03 0° 방향 (모델은 커넥터 반대쪽 = 앞 라이다 +x 앞, 뒤 라이다 +x 뒤로 가정). 뒤집어 달아서 각도 방향이 반대 (URDF 좌표는 z 아래로 둠)"
+  },
+  "lds03_scan_height": {
+   "status": "가정",
+   "note": "스캔면 = 장착면 아래 27.5 (사진 비율). 실물 창 높이 재기"
+  }
+ }
+}

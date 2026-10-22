@@ -1,0 +1,14 @@
+바닥·로봇 마찰 (robot_params.json): 정지 1.0, 미끄럼 1.0
+관절 13: ['wheel_fl_joint', 'wheel_ml_joint', 'wheel_rl_joint', 'wheel_fr_joint', 'wheel_mr_joint', 'wheel_rr_joint', 'joint1', 'joint2', 'joint3', 'joint4', 'wrist_roll_joint', 'gripper_left_joint', 'gripper_right_joint']
+링크 14: ['base_link', 'wheel_fl', 'wheel_ml', 'wheel_rl', 'wheel_fr', 'wheel_mr', 'wheel_rr', 'link2', 'link3', 'link4', 'link5', 'gripper_link', 'gripper_left_link', 'gripper_right_link']
+링크 질량 합 4.739 kg
+그림 img/sim_rest.png
+가만히 2 s: 차체 높이 0.0563 m (URDF 0.0563), 기울기 0.04°, 팔 처짐 [-0.0, 0.0291, 0.0246, 0.0089, 0.0] rad
+그림 img/sim_forward.png
+직진 3 s (바퀴 5.0 rad/s): 앞 0.494 m (미끄럼 없으면 0.495), 옆 0.000 m, 끝 속도 0.163 m/s, 방향 변화 -0.01°
+그림 img/sim_turn.png
+제자리 회전 3 s (좌 -4 / 우 +4 rad/s): 끝 요 각속도 47.4 °/s, 방향 변화 140.6° (마지막 바퀴), 제자리에서 벗어남 0.019 m
+그림 img/sim_arm.png
+팔 목표 [0.6, 0.4, -0.3, 0.5, 1.0]: 오차 [-0.0, 0.0354, 0.0228, 0.0075, 0.0009] rad, 손가락 닫힘 -0.011 m 오차 [0.0, 0.0008], 차체 기울기 0.00°
+종합: 통과
+완료

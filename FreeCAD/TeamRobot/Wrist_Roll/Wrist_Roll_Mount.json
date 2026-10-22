@@ -1,0 +1,980 @@
+{
+ "note": "make_wrist_roll.py 출력. RM-X52 STEP 좌표 (X 앞, Y 위, Z 오른쪽). 6WD 차체 build_rover.py 가 읽음",
+ "generated": "2026-10-21 15:51:48",
+ "dx": 41.0,
+ "roll_axis": {
+  "point": [
+   0.0,
+   210.5,
+   0.0
+  ],
+  "dir": [
+   1.0,
+   0.0,
+   0.0
+  ]
+ },
+ "gripper_children": [
+  "DC12_A01_SPACER_RING",
+  "DC12_A01_SPACER_RING001",
+  "DC12_A01_SPACER_RING002",
+  "DC12_A01_SPACER_RING003",
+  "DC12_STD001",
+  "IBL-A01_OPEN",
+  "IBL-A01_OPEN001",
+  "ICA-A01_OPEN",
+  "IGP-A01_OPEN",
+  "IGP-A01_OPEN001",
+  "ILR-A01_OPEN",
+  "ILR-A01_OPEN001",
+  "IRB-A01_OPEN",
+  "IRB-A02_OPEN",
+  "NUT2_M001",
+  "NUT2_M002",
+  "NUT2_M003",
+  "NUT2_M2_001",
+  "NUT2_M2_002",
+  "NUT2_M2_003",
+  "NUT2_M2_004",
+  "NUT2_M2_005",
+  "NUT2_M2_006",
+  "NUT2_M2_007",
+  "NUT2_M2_5",
+  "NUT2_M3",
+  "PR33_IFB-A001",
+  "PR33_IFB-A002",
+  "PR33_IFB-A003",
+  "PR33_IFB-A01",
+  "PR33_SPD-A001",
+  "PR33_SPD-A01",
+  "WBH_M2X001",
+  "WBH_M2X002",
+  "WBH_M2X003",
+  "WBH_M2X4",
+  "WBH_M2_5X001",
+  "WBH_M2_5X002",
+  "WBH_M2_5X003",
+  "WBH_M2_5X004",
+  "WBH_M2_5X005",
+  "WBH_M2_5X006",
+  "WBH_M2_5X007",
+  "WBH_M2_5X008",
+  "WBH_M2_5X009",
+  "WBH_M2_5X010",
+  "WBH_M2_5X011",
+  "WBH_M2_5X012",
+  "WBH_M2_5X013",
+  "WBH_M2_5X014",
+  "WBH_M2_5X015",
+  "WBH_M2_5X10",
+  "WBH_M2_5X5",
+  "WBH_M2_5X8",
+  "WBH_M3X001",
+  "WBH_M3X002",
+  "WBH_M3X003",
+  "WBH_M3X10"
+ ],
+ "roll_motor": {
+  "source_label": "DC12_STD001",
+  "spec": "DYNAMIXEL XM430-W350-T (RM-X52 STEP 의 집게 서보 형상 복사)",
+  "mass_g": 82.0,
+  "matrix": [
+   -1.0,
+   0.0,
+   1.2246467991473532e-16,
+   388.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   -1.2246467991473532e-16,
+   0.0,
+   -1.0,
+   2.3758147903458653e-14,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "matrix_note": "원래 위치(집게를 옮기기 전)의 DC12_STD001 형상에 곱함"
+ },
+ "bracket_step": "RW-01_roll_cup_bracket_conn.step",
+ "bracket_volume": 12452.610824361986,
+ "bracket_bbox": [
+  184.0,
+  217.0,
+  199.24999999999997,
+  245.75,
+  -16.850000000000005,
+  16.850000000000005
+ ],
+ "print_up_step": "-X",
+ "print_note": "앞판 바깥면(+X)을 베드에, 날개 세움, 서포트 없음",
+ "window": {
+  "box": [
+   197.9999999970256,
+   212.5000000020187,
+   218.0,
+   232.0
+  ],
+  "connector": {
+   "x": [
+    198.4999999970256,
+    212.0000000020187
+   ],
+   "y": [
+    218.5,
+    231.5
+   ],
+   "floor": 9.399999959303834
+  }
+ },
+ "screws": [
+  {
+   "name": "M2x3_SHCS_Roll_Horn_1",
+   "spec": "M2x3 SHCS",
+   "head": [
+    174.49999987334297,
+    202.5,
+    0.0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "L": 3.0,
+   "dk": 3.8,
+   "k": 2.0,
+   "d": 2.0,
+   "target": "roll_motor",
+   "tap_d": 1.6,
+   "engage_design": 1.1999998752328054,
+   "engage_entry": 0.0,
+   "note": "FR12_H104 뒤 -> 판 1.5 -> 롤 모터 혼 M2 탭"
+  },
+  {
+   "name": "M2x3_SHCS_Roll_Horn_2",
+   "spec": "M2x3 SHCS",
+   "head": [
+    174.49999987334297,
+    204.843,
+    -5.657
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "L": 3.0,
+   "dk": 3.8,
+   "k": 2.0,
+   "d": 2.0,
+   "target": "roll_motor",
+   "tap_d": 1.6,
+   "engage_design": 1.1999998752328054,
+   "engage_entry": 0.0,
+   "note": "FR12_H104 뒤 -> 판 1.5 -> 롤 모터 혼 M2 탭"
+  },
+  {
+   "name": "M2x3_SHCS_Roll_Horn_3",
+   "spec": "M2x3 SHCS",
+   "head": [
+    174.49999987334297,
+    204.843,
+    5.657
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "L": 3.0,
+   "dk": 3.8,
+   "k": 2.0,
+   "d": 2.0,
+   "target": "roll_motor",
+   "tap_d": 1.6,
+   "engage_design": 1.1999998752328054,
+   "engage_entry": 0.0,
+   "note": "FR12_H104 뒤 -> 판 1.5 -> 롤 모터 혼 M2 탭"
+  },
+  {
+   "name": "M2x3_SHCS_Roll_Horn_4",
+   "spec": "M2x3 SHCS",
+   "head": [
+    174.49999987334297,
+    210.5,
+    -8.0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "L": 3.0,
+   "dk": 3.8,
+   "k": 2.0,
+   "d": 2.0,
+   "target": "roll_motor",
+   "tap_d": 1.6,
+   "engage_design": 1.1999998752328054,
+   "engage_entry": 0.0,
+   "note": "FR12_H104 뒤 -> 판 1.5 -> 롤 모터 혼 M2 탭"
+  },
+  {
+   "name": "M2x3_SHCS_Roll_Horn_5",
+   "spec": "M2x3 SHCS",
+   "head": [
+    174.49999987334297,
+    210.5,
+    8.0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "L": 3.0,
+   "dk": 3.8,
+   "k": 2.0,
+   "d": 2.0,
+   "target": "roll_motor",
+   "tap_d": 1.6,
+   "engage_design": 1.1999998752328054,
+   "engage_entry": 0.0,
+   "note": "FR12_H104 뒤 -> 판 1.5 -> 롤 모터 혼 M2 탭"
+  },
+  {
+   "name": "M2x3_SHCS_Roll_Horn_6",
+   "spec": "M2x3 SHCS",
+   "head": [
+    174.49999987334297,
+    216.157,
+    -5.657
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "L": 3.0,
+   "dk": 3.8,
+   "k": 2.0,
+   "d": 2.0,
+   "target": "roll_motor",
+   "tap_d": 1.6,
+   "engage_design": 1.1999998752328054,
+   "engage_entry": 0.0,
+   "note": "FR12_H104 뒤 -> 판 1.5 -> 롤 모터 혼 M2 탭"
+  },
+  {
+   "name": "M2x3_SHCS_Roll_Horn_7",
+   "spec": "M2x3 SHCS",
+   "head": [
+    174.49999987334297,
+    216.157,
+    5.657
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "L": 3.0,
+   "dk": 3.8,
+   "k": 2.0,
+   "d": 2.0,
+   "target": "roll_motor",
+   "tap_d": 1.6,
+   "engage_design": 1.1999998752328054,
+   "engage_entry": 0.0,
+   "note": "FR12_H104 뒤 -> 판 1.5 -> 롤 모터 혼 M2 탭"
+  },
+  {
+   "name": "M2x3_SHCS_Roll_Horn_8",
+   "spec": "M2x3 SHCS",
+   "head": [
+    174.49999987334297,
+    218.5,
+    0.0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "L": 3.0,
+   "dk": 3.8,
+   "k": 2.0,
+   "d": 2.0,
+   "target": "roll_motor",
+   "tap_d": 1.6,
+   "engage_design": 1.1999998752328054,
+   "engage_entry": 0.0,
+   "note": "FR12_H104 뒤 -> 판 1.5 -> 롤 모터 혼 M2 탭"
+  },
+  {
+   "name": "M25x5_SHCS_Roll_R1",
+   "spec": "M2.5x5 SHCS",
+   "head": [
+    189.0,
+    214.5,
+    16.85
+   ],
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "L": 5.0,
+   "dk": 4.5,
+   "k": 2.5,
+   "d": 2.5,
+   "target": "roll_motor",
+   "tap_d": 2.05,
+   "engage_design": 2.3999999621171426,
+   "engage_entry": 0.325000002056294,
+   "note": "RW-01 날개 -> 롤 모터 옆 탭"
+  },
+  {
+   "name": "M25x5_SHCS_Roll_L1",
+   "spec": "M2.5x5 SHCS",
+   "head": [
+    189.0,
+    214.5,
+    -16.85
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "L": 5.0,
+   "dk": 4.5,
+   "k": 2.5,
+   "d": 2.5,
+   "target": "roll_motor",
+   "tap_d": 2.05,
+   "engage_design": 2.3999999621171426,
+   "engage_entry": 0.325000002056294,
+   "note": "RW-01 날개 -> 롤 모터 옆 탭"
+  },
+  {
+   "name": "M25x5_SHCS_Roll_R2",
+   "spec": "M2.5x5 SHCS",
+   "head": [
+    189.0,
+    238.5,
+    16.85
+   ],
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "L": 5.0,
+   "dk": 4.5,
+   "k": 2.5,
+   "d": 2.5,
+   "target": "roll_motor",
+   "tap_d": 2.05,
+   "engage_design": 2.3999999621171426,
+   "engage_entry": 0.325000002056294,
+   "note": "RW-01 날개 -> 롤 모터 옆 탭"
+  },
+  {
+   "name": "M25x5_SHCS_Roll_L2",
+   "spec": "M2.5x5 SHCS",
+   "head": [
+    189.0,
+    238.5,
+    -16.85
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "L": 5.0,
+   "dk": 4.5,
+   "k": 2.5,
+   "d": 2.5,
+   "target": "roll_motor",
+   "tap_d": 2.05,
+   "engage_design": 2.3999999621171426,
+   "engage_entry": 0.325000002056294,
+   "note": "RW-01 날개 -> 롤 모터 옆 탭"
+  },
+  {
+   "name": "M25x5_SHCS_Roll_R3",
+   "spec": "M2.5x5 SHCS",
+   "head": [
+    201.0,
+    214.5,
+    16.85
+   ],
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "L": 5.0,
+   "dk": 4.5,
+   "k": 2.5,
+   "d": 2.5,
+   "target": "roll_motor",
+   "tap_d": 2.05,
+   "engage_design": 2.3999999621171426,
+   "engage_entry": 0.325000002056294,
+   "note": "RW-01 날개 -> 롤 모터 옆 탭"
+  },
+  {
+   "name": "M25x5_SHCS_Roll_L3",
+   "spec": "M2.5x5 SHCS",
+   "head": [
+    201.0,
+    214.5,
+    -16.85
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "L": 5.0,
+   "dk": 4.5,
+   "k": 2.5,
+   "d": 2.5,
+   "target": "roll_motor",
+   "tap_d": 2.05,
+   "engage_design": 2.3999999621171426,
+   "engage_entry": 0.325000002056294,
+   "note": "RW-01 날개 -> 롤 모터 옆 탭"
+  },
+  {
+   "name": "M25x5_SHCS_Roll_R4",
+   "spec": "M2.5x5 SHCS",
+   "head": [
+    201.0,
+    238.5,
+    16.85
+   ],
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "L": 5.0,
+   "dk": 4.5,
+   "k": 2.5,
+   "d": 2.5,
+   "target": "roll_motor",
+   "tap_d": 2.05,
+   "engage_design": 2.3999999621171426,
+   "engage_entry": 0.325000002056294,
+   "note": "RW-01 날개 -> 롤 모터 옆 탭"
+  },
+  {
+   "name": "M25x5_SHCS_Roll_L4",
+   "spec": "M2.5x5 SHCS",
+   "head": [
+    201.0,
+    238.5,
+    -16.85
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "L": 5.0,
+   "dk": 4.5,
+   "k": 2.5,
+   "d": 2.5,
+   "target": "roll_motor",
+   "tap_d": 2.05,
+   "engage_design": 2.3999999621171426,
+   "engage_entry": 0.325000002056294,
+   "note": "RW-01 날개 -> 롤 모터 옆 탭"
+  },
+  {
+   "name": "M25x16_SHCS_Roll_Back_1",
+   "spec": "M2.5x16 SHCS",
+   "head": [
+    214.6,
+    202.5,
+    -11.0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "L": 16.0,
+   "dk": 4.5,
+   "k": 2.5,
+   "d": 2.5,
+   "target": "arm",
+   "tap_d": 2.05,
+   "engage_design": 4.275000002582459,
+   "engage_entry": 0.0,
+   "note": "RW-01 앞판 안쪽 카운터보어 -> 집게 서보 뒷면 긴 구멍 탭"
+  },
+  {
+   "name": "M25x16_SHCS_Roll_Back_2",
+   "spec": "M2.5x16 SHCS",
+   "head": [
+    214.6,
+    202.5,
+    11.0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "L": 16.0,
+   "dk": 4.5,
+   "k": 2.5,
+   "d": 2.5,
+   "target": "arm",
+   "tap_d": 2.05,
+   "engage_design": 4.275000002582459,
+   "engage_entry": 0.0,
+   "note": "RW-01 앞판 안쪽 카운터보어 -> 집게 서보 뒷면 긴 구멍 탭"
+  },
+  {
+   "name": "M25x16_SHCS_Roll_Back_3",
+   "spec": "M2.5x16 SHCS",
+   "head": [
+    214.6,
+    242.5,
+    -11.0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "L": 16.0,
+   "dk": 4.5,
+   "k": 2.5,
+   "d": 2.5,
+   "target": "arm",
+   "tap_d": 2.05,
+   "engage_design": 4.275000002582459,
+   "engage_entry": 0.0,
+   "note": "RW-01 앞판 안쪽 카운터보어 -> 집게 서보 뒷면 긴 구멍 탭"
+  },
+  {
+   "name": "M25x16_SHCS_Roll_Back_4",
+   "spec": "M2.5x16 SHCS",
+   "head": [
+    214.6,
+    242.5,
+    11.0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "L": 16.0,
+   "dk": 4.5,
+   "k": 2.5,
+   "d": 2.5,
+   "target": "arm",
+   "tap_d": 2.05,
+   "engage_design": 4.275000002582459,
+   "engage_entry": 0.0,
+   "note": "RW-01 앞판 안쪽 카운터보어 -> 집게 서보 뒷면 긴 구멍 탭"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Zone_RollTool_M2x3_Horn_1",
+   "kind": "cyl",
+   "p0": [
+    172.49999987334297,
+    202.5,
+    0.0
+   ],
+   "dir": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "d": 4.0,
+   "L": 12.0,
+   "owners": [],
+   "desc": "손목 롤 M2x3_SHCS_Roll_Horn_1 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)"
+  },
+  {
+   "name": "Zone_RollTool_M2x3_Horn_2",
+   "kind": "cyl",
+   "p0": [
+    172.49999987334297,
+    204.843,
+    -5.657
+   ],
+   "dir": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "d": 4.0,
+   "L": 12.0,
+   "owners": [],
+   "desc": "손목 롤 M2x3_SHCS_Roll_Horn_2 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)"
+  },
+  {
+   "name": "Zone_RollTool_M2x3_Horn_3",
+   "kind": "cyl",
+   "p0": [
+    172.49999987334297,
+    204.843,
+    5.657
+   ],
+   "dir": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "d": 4.0,
+   "L": 12.0,
+   "owners": [],
+   "desc": "손목 롤 M2x3_SHCS_Roll_Horn_3 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)"
+  },
+  {
+   "name": "Zone_RollTool_M2x3_Horn_4",
+   "kind": "cyl",
+   "p0": [
+    172.49999987334297,
+    210.5,
+    -8.0
+   ],
+   "dir": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "d": 4.0,
+   "L": 12.0,
+   "owners": [],
+   "desc": "손목 롤 M2x3_SHCS_Roll_Horn_4 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)"
+  },
+  {
+   "name": "Zone_RollTool_M2x3_Horn_5",
+   "kind": "cyl",
+   "p0": [
+    172.49999987334297,
+    210.5,
+    8.0
+   ],
+   "dir": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "d": 4.0,
+   "L": 12.0,
+   "owners": [],
+   "desc": "손목 롤 M2x3_SHCS_Roll_Horn_5 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)"
+  },
+  {
+   "name": "Zone_RollTool_M2x3_Horn_6",
+   "kind": "cyl",
+   "p0": [
+    172.49999987334297,
+    216.157,
+    -5.657
+   ],
+   "dir": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "d": 4.0,
+   "L": 12.0,
+   "owners": [],
+   "desc": "손목 롤 M2x3_SHCS_Roll_Horn_6 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)"
+  },
+  {
+   "name": "Zone_RollTool_M2x3_Horn_7",
+   "kind": "cyl",
+   "p0": [
+    172.49999987334297,
+    216.157,
+    5.657
+   ],
+   "dir": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "d": 4.0,
+   "L": 12.0,
+   "owners": [],
+   "desc": "손목 롤 M2x3_SHCS_Roll_Horn_7 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)"
+  },
+  {
+   "name": "Zone_RollTool_M2x3_Horn_8",
+   "kind": "cyl",
+   "p0": [
+    172.49999987334297,
+    218.5,
+    0.0
+   ],
+   "dir": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "d": 4.0,
+   "L": 12.0,
+   "owners": [],
+   "desc": "손목 롤 M2x3_SHCS_Roll_Horn_8 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)"
+  },
+  {
+   "name": "Zone_RollTool_M25x5_R1",
+   "kind": "cyl",
+   "p0": [
+    189.0,
+    214.5,
+    19.35
+   ],
+   "dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "d": 6.0,
+   "L": 60.0,
+   "owners": [],
+   "desc": "손목 롤 M25x5_SHCS_Roll_R1 나사 공구 공간"
+  },
+  {
+   "name": "Zone_RollTool_M25x5_L1",
+   "kind": "cyl",
+   "p0": [
+    189.0,
+    214.5,
+    -19.35
+   ],
+   "dir": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "d": 6.0,
+   "L": 60.0,
+   "owners": [],
+   "desc": "손목 롤 M25x5_SHCS_Roll_L1 나사 공구 공간"
+  },
+  {
+   "name": "Zone_RollTool_M25x5_R2",
+   "kind": "cyl",
+   "p0": [
+    189.0,
+    238.5,
+    19.35
+   ],
+   "dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "d": 6.0,
+   "L": 60.0,
+   "owners": [],
+   "desc": "손목 롤 M25x5_SHCS_Roll_R2 나사 공구 공간"
+  },
+  {
+   "name": "Zone_RollTool_M25x5_L2",
+   "kind": "cyl",
+   "p0": [
+    189.0,
+    238.5,
+    -19.35
+   ],
+   "dir": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "d": 6.0,
+   "L": 60.0,
+   "owners": [],
+   "desc": "손목 롤 M25x5_SHCS_Roll_L2 나사 공구 공간"
+  },
+  {
+   "name": "Zone_RollTool_M25x5_R3",
+   "kind": "cyl",
+   "p0": [
+    201.0,
+    214.5,
+    19.35
+   ],
+   "dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "d": 6.0,
+   "L": 60.0,
+   "owners": [],
+   "desc": "손목 롤 M25x5_SHCS_Roll_R3 나사 공구 공간"
+  },
+  {
+   "name": "Zone_RollTool_M25x5_L3",
+   "kind": "cyl",
+   "p0": [
+    201.0,
+    214.5,
+    -19.35
+   ],
+   "dir": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "d": 6.0,
+   "L": 60.0,
+   "owners": [],
+   "desc": "손목 롤 M25x5_SHCS_Roll_L3 나사 공구 공간"
+  },
+  {
+   "name": "Zone_RollTool_M25x5_R4",
+   "kind": "cyl",
+   "p0": [
+    201.0,
+    238.5,
+    19.35
+   ],
+   "dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "d": 6.0,
+   "L": 60.0,
+   "owners": [],
+   "desc": "손목 롤 M25x5_SHCS_Roll_R4 나사 공구 공간"
+  },
+  {
+   "name": "Zone_RollTool_M25x5_L4",
+   "kind": "cyl",
+   "p0": [
+    201.0,
+    238.5,
+    -19.35
+   ],
+   "dir": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "d": 6.0,
+   "L": 60.0,
+   "owners": [],
+   "desc": "손목 롤 M25x5_SHCS_Roll_L4 나사 공구 공간"
+  },
+  {
+   "name": "Zone_RollTTL_R",
+   "kind": "box",
+   "box": [
+    198.4999999970256,
+    212.0000000020187,
+    218.5,
+    231.5,
+    9.399999959303834,
+    35.0
+   ],
+   "owners": [
+    "roll_motor"
+   ],
+   "desc": "롤 모터 TTL 플러그 + 케이블 굽힘 (RW-01 창으로 나감)"
+  },
+  {
+   "name": "Zone_RollTTL_L",
+   "kind": "box",
+   "box": [
+    198.4999999970256,
+    212.0000000020187,
+    218.5,
+    231.5,
+    -35.0,
+    -9.399999959303834
+   ],
+   "owners": [
+    "roll_motor"
+   ],
+   "desc": "롤 모터 TTL 플러그 + 케이블 굽힘 (RW-01 창으로 나감)"
+  }
+ ],
+ "checks": {
+  "j4": {
+   "지금 (롤 없음)": {
+    "up": 110,
+    "down": -128,
+    "up_by": [
+     "FR12_S103"
+    ],
+    "down_by": [
+     "DC12_W-IDLE_ALT002"
+    ]
+   },
+   "롤 0°": {
+    "up": 110,
+    "down": -126,
+    "up_by": [
+     "FR12_S103"
+    ],
+    "down_by": [
+     "DC12_W-IDLE_ALT002"
+    ]
+   },
+   "롤 90°": {
+    "up": 110,
+    "down": -126,
+    "up_by": [
+     "FR12_S103"
+    ],
+    "down_by": [
+     "DC12_W-IDLE_ALT002"
+    ]
+   },
+   "롤 180°": {
+    "up": 110,
+    "down": -114,
+    "up_by": [
+     "FR12_S103"
+    ],
+    "down_by": [
+     "ILA-A01_OPEN"
+    ]
+   }
+  },
+  "yaw": {
+   "old": 143.5,
+   "roll0": 138.0,
+   "roll90": 133.5
+  },
+  "roll": {
+   "free": true,
+   "rmax": 106.84094630548525
+  },
+  "mass": {
+   "before": 335.79091861937064,
+   "after": 443.00144026734347,
+   "M_before": 0.2180518707437909,
+   "M_after": 0.4008209604433464,
+   "rw_g": 15.44123742220886
+  },
+  "tip": {
+   "old": 294.6,
+   "new": 335.6
+  }
+ }
+}

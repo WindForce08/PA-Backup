@@ -1,0 +1,130 @@
+=== TeamRobot URDF 만들기 === 2026-10-22 10:14:48
+원천 데이터 /home/pa31/GIT/FreeCAD/TeamRobot/URDF/urdf_source.json 2026-10-21 18:06:17 / 모델 /home/pa31/GIT/FreeCAD/TeamRobot/6WD_Chassis/TeamRobot_6WD_Chassis.FCStd
+ROBOTIS 관절 간격과 STEP 측정 차이 [m]: {'yaw_axis_xy': 0.0, 'j3_minus_j2': 2.7755575615628914e-17, 'j4_minus_j3': 0.0}, 롤 면 - joint4 = (0.028000000000000025, 0.0, 0.0), 집게 앞으로 0.041
+링크 원점 (m):
+  base_link: (0.0000, 0.0000, 0.0000)
+  wheel_fl: (0.1000, 0.1372, -0.0232)
+  wheel_ml: (0.0000, 0.1372, -0.0232)
+  wheel_rl: (-0.1000, 0.1372, -0.0232)
+  wheel_fr: (0.1000, -0.1372, -0.0232)
+  wheel_mr: (0.0000, -0.1372, -0.0232)
+  wheel_rr: (-0.1000, -0.1372, -0.0232)
+  link1: (0.0880, -0.0000, 0.1080)
+  link2: (0.1000, -0.0000, 0.1080)
+  link3: (0.1000, -0.0000, 0.1675)
+  link4: (0.1240, -0.0000, 0.2955)
+  link5: (0.2480, -0.0000, 0.2955)
+  gripper_link: (0.2760, -0.0000, 0.2955)
+  gripper_left_link: (0.3707, 0.0210, 0.2955)  형상 기준 (0.3707, 0.0100, 0.2955)
+  gripper_right_link: (0.3707, -0.0210, 0.2955)  형상 기준 (0.3707, -0.0100, 0.2955)
+관절 축 (ROS): {'yaw': (0.0, -0.0, 1.0), 'j2': (0.0, -1.0, 0.0), 'j3': (0.0, -1.0, 0.0), 'j4': (0.0, -1.0, 0.0), 'roll': (1.0, -0.0, 0.0)}
+손가락에 붙은 나사·너트: [('WBH_M3X10', 'gripper_left_link'), ('WBH_M2_5X8', 'gripper_left_link'), ('WBH_M2_5X009', 'gripper_left_link'), ('WBH_M3X001', 'gripper_right_link'), ('WBH_M3X002', 'gripper_left_link'), ('WBH_M3X003', 'gripper_right_link'), ('WBH_M2_5X010', 'gripper_left_link'), ('WBH_M2_5X011', 'gripper_left_link'), ('WBH_M2_5X012', 'gripper_right_link'), ('WBH_M2_5X013', 'gripper_right_link'), ('WBH_M2_5X014', 'gripper_right_link'), ('WBH_M2_5X015', 'gripper_right_link'), ('NUT2_M2_5', 'gripper_left_link'), ('NUT2_M2_001', 'gripper_left_link'), ('NUT2_M2_002', 'gripper_left_link'), ('NUT2_M2_003', 'gripper_left_link'), ('NUT2_M2_004', 'gripper_right_link'), ('NUT2_M2_005', 'gripper_right_link'), ('NUT2_M2_006', 'gripper_right_link'), ('NUT2_M2_007', 'gripper_right_link'), ('NUT2_M3', 'gripper_right_link'), ('NUT2_M001', 'gripper_left_link')]
+팔 부품 형상 위치 확인 (FCStd vs 원천 데이터 bbox): 최대 차이 0.0005 mm
+PLA 출력물 15개: 슬라이스 합 1869.2 g -> 사용자 합계 1800 g (배율 0.9630), 이전 추정 1433.6 g
+RM-X52: link1 94.01 g (합계 711.37 - 표 Joint1~4), joint4 앞 CAD 질량 x 0.821 = 235.5 g, 무게중심 (joint4 기준, 롤 전) CAD [67.1, 0.0, 4.7] mm / 표 [60.5, -0.0, 6.1] mm
+손가락 질량 (표 Joint4 를 CAD 분포로 나눔): gripper_left_link 50.4 g, gripper_right_link 50.4 g
+  base_link: 질량 3649.7 g, 무게중심 (링크) (-0.0364, 0.0001, 0.0946), Ixx 9.583e-02 Iyy 9.560e-02 Izz 4.727e-02, 부품 166, CAD
+  wheel_fl: 질량 37.0 g, 무게중심 (링크) (0.0000, -0.0008, 0.0000), Ixx 1.368e-05 Iyy 2.523e-05 Izz 1.368e-05, 부품 5, CAD
+  wheel_ml: 질량 37.0 g, 무게중심 (링크) (0.0000, -0.0008, 0.0000), Ixx 1.368e-05 Iyy 2.523e-05 Izz 1.368e-05, 부품 5, CAD
+  wheel_rl: 질량 37.0 g, 무게중심 (링크) (0.0000, -0.0008, 0.0000), Ixx 1.368e-05 Iyy 2.523e-05 Izz 1.368e-05, 부품 5, CAD
+  wheel_fr: 질량 37.0 g, 무게중심 (링크) (0.0000, 0.0008, -0.0000), Ixx 1.368e-05 Iyy 2.523e-05 Izz 1.368e-05, 부품 5, CAD
+  wheel_mr: 질량 37.0 g, 무게중심 (링크) (0.0000, 0.0008, -0.0000), Ixx 1.368e-05 Iyy 2.523e-05 Izz 1.368e-05, 부품 5, CAD
+  wheel_rr: 질량 37.0 g, 무게중심 (링크) (0.0000, 0.0008, -0.0000), Ixx 1.368e-05 Iyy 2.523e-05 Izz 1.368e-05, 부품 5, CAD
+  link1: 질량 94.0 g, 무게중심 (링크) (0.0003, 0.0000, -0.0001), Ixx 1.486e-05 Iyy 2.602e-05 Izz 2.289e-05, 부품 1, CAD
+  link2: 질량 104.8 g, 무게중심 (링크) (0.0000, 0.0006, 0.0474), Ixx 3.380e-05 Iyy 2.957e-05 Izz 1.761e-05, 부품 2, ROBOTIS 표 Joint1 (CAD 85.9 g, 무게중심 [-0.0, 0.7, 46.8] mm)
+  link3: 질량 142.3 g, 무게중심 (링크) (0.0092, 0.0004, 0.1060), Ixx 2.371e-04 Iyy 2.449e-04 Izz 4.297e-05, 부품 4, ROBOTIS 표 Joint2 (CAD 128.4 g, 무게중심 [8.5, 0.4, 105.2] mm)
+  link4: 질량 134.7 g, 무게중심 (링크) (0.0933, 0.0004, 0.0000), Ixx 2.481e-05 Iyy 1.782e-04 Izz 1.869e-04, 부품 4, ROBOTIS 표 Joint3 (CAD 117.0 g, 무게중심 [94.0, 0.5, 0.0] mm)
+  link5: 질량 8.7 g, 무게중심 (링크) (0.0232, 0.0000, 0.0069), Ixx 2.398e-06 Iyy 1.942e-06 Izz 1.549e-06, 부품 9, CAD
+  gripper_link: 질량 282.2 g, 무게중심 (링크) (0.0503, -0.0000, 0.0210), Ixx 3.087e-04 Iyy 4.268e-04 Izz 2.643e-04, 부품 50, CAD
+  gripper_left_link: 질량 50.4 g, 무게중심 (링크) (0.0077, 0.0092, 0.0006), Ixx 2.014e-05 Iyy 3.942e-05 Izz 3.363e-05, 부품 17, CAD
+  gripper_right_link: 질량 50.4 g, 무게중심 (링크) (0.0077, -0.0092, -0.0006), Ixx 2.014e-05 Iyy 3.943e-05 Izz 3.363e-05, 부품 17, CAD
+질량 합 4739.4 g (차체 모델 추정 4361.6 g). RM-X52 711.4 g (ROBOTIS 711.37 g), PLA 1800 g
+전체 무게중심 (base_link, 홈 자세) (0.0134, 0.0001, 0.1196) m, 지면 위 0.1759 m, 정적 전복각 앞 26.2° / 뒤 32.8° / 옆 37.9°
+
+겉모양 메쉬:
+    base_link 색 (0.6, 0.6, 0.6): 삼각형 650693 -> 131996 (줄임)
+    base_link 색 (0.25, 0.25, 0.3): 삼각형 15536 -> 6524 (줄임)
+    base_link 색 (0.85, 0.65, 0.25): 삼각형 9744 -> 2420 (줄임)
+    base_link 색 (0.6, 0.8, 0.9): 삼각형 4448 -> 762 (줄임)
+    base_link 색 (0.8, 0.8, 0.85): 삼각형 6152 -> 1902 (줄임)
+    base_link 색 (0.55, 0.55, 0.6): 삼각형 648 -> 300 (줄임)
+    base_link 색 (0.1, 0.55, 0.25): 삼각형 165684 -> 28439 (줄임)
+    base_link 색 (0.8, 0.7, 0.3): 삼각형 1008 -> 300 (줄임)
+    base_link 색 (0.75, 0.75, 0.8): 삼각형 3648 -> 1512 (줄임)
+    base_link 색 (0.95, 0.55, 0.15): 삼각형 1156 -> 300 (줄임)
+    base_link 색 (0.7, 0.75, 0.8): 삼각형 7028 -> 1548 (줄임)
+    base_link 색 (0.85, 0.8, 0.7): 삼각형 4984 -> 854 (줄임)
+    base_link 색 (0.8, 0.75, 0.65): 삼각형 2660 -> 518 (줄임)
+  base_link: STL 17개, 삼각형 177827
+    wheel_fl 색 (0.1, 0.1, 0.1): 삼각형 21672 -> 7676 (줄임)
+    wheel_fl 색 (0.25, 0.25, 0.3): 삼각형 912 -> 322 (줄임)
+  wheel_fl: STL 2개, 삼각형 7998
+    wheel_ml 색 (0.1, 0.1, 0.1): 삼각형 21672 -> 7676 (줄임)
+    wheel_ml 색 (0.25, 0.25, 0.3): 삼각형 912 -> 322 (줄임)
+  wheel_ml: STL 2개, 삼각형 7998
+    wheel_rl 색 (0.1, 0.1, 0.1): 삼각형 21672 -> 7676 (줄임)
+    wheel_rl 색 (0.25, 0.25, 0.3): 삼각형 912 -> 322 (줄임)
+  wheel_rl: STL 2개, 삼각형 7998
+    wheel_fr 색 (0.1, 0.1, 0.1): 삼각형 21672 -> 7676 (줄임)
+    wheel_fr 색 (0.25, 0.25, 0.3): 삼각형 912 -> 322 (줄임)
+  wheel_fr: STL 2개, 삼각형 7998
+    wheel_mr 색 (0.1, 0.1, 0.1): 삼각형 21672 -> 7676 (줄임)
+    wheel_mr 색 (0.25, 0.25, 0.3): 삼각형 912 -> 322 (줄임)
+  wheel_mr: STL 2개, 삼각형 7998
+    wheel_rr 색 (0.1, 0.1, 0.1): 삼각형 21672 -> 7676 (줄임)
+    wheel_rr 색 (0.25, 0.25, 0.3): 삼각형 912 -> 322 (줄임)
+  wheel_rr: STL 2개, 삼각형 7998
+  link1: STL 1개, 삼각형 13764
+  link2: STL 2개, 삼각형 21932
+    link3 색 (0.8, 0.8, 0.8): 삼각형 18408 -> 13092 (줄임)
+    link3 색 (0.15, 0.15, 0.15): 삼각형 16740 -> 11905 (줄임)
+  link3: STL 2개, 삼각형 24997
+    link4 색 (0.8, 0.8, 0.8): 삼각형 14200 -> 11472 (줄임)
+    link4 색 (0.15, 0.15, 0.15): 삼각형 16740 -> 13526 (줄임)
+  link4: STL 2개, 삼각형 24998
+  link5: STL 2개, 삼각형 8092
+    gripper_link 색 (0.95, 0.55, 0.1): 삼각형 1528 -> 458 (줄임)
+    gripper_link 색 (0.6, 0.6, 0.6): 삼각형 43126 -> 12926 (줄임)
+    gripper_link 색 (0.25, 0.25, 0.3): 삼각형 4560 -> 1364 (줄임)
+    gripper_link 색 (0.3, 0.3, 0.35): 삼각형 560 -> 300 (줄임)
+    gripper_link 색 (0.95, 0.5, 0.1): 삼각형 2252 -> 674 (줄임)
+    gripper_link 색 (0.15, 0.15, 0.15): 삼각형 16284 -> 4881 (줄임)
+    gripper_link 색 (0.8, 0.8, 0.8): 삼각형 7864 -> 2356 (줄임)
+    gripper_link 색 (0.35, 0.35, 0.35): 삼각형 7224 -> 2162 (줄임)
+  gripper_link: STL 8개, 삼각형 25121
+    gripper_left_link 색 (0.8, 0.8, 0.8): 삼각형 7660 -> 3394 (줄임)
+    gripper_left_link 색 (0.35, 0.35, 0.35): 삼각형 5868 -> 2599 (줄임)
+  gripper_left_link: STL 3개, 삼각형 6005
+    gripper_right_link 색 (0.8, 0.8, 0.8): 삼각형 7660 -> 3394 (줄임)
+    gripper_right_link 색 (0.35, 0.35, 0.35): 삼각형 5868 -> 2599 (줄임)
+  gripper_right_link: STL 3개, 삼각형 6005
+  겉모양 삼각형 합계 356729
+
+충돌 형상:
+  Puck_Cups bbox [-120.0, 120.0, -102.0, -2.0, 88.5, 169.0]
+  base_link: 77개
+  wheel_fl: 1개
+  wheel_ml: 1개
+  wheel_rl: 1개
+  wheel_fr: 1개
+  wheel_mr: 1개
+  wheel_rr: 1개
+  link1: 1개
+  link2: 5개
+  link3: 16개
+  link4: 14개
+  link5: 4개
+  gripper_link: 32개
+  gripper_left_link: 67개
+  gripper_right_link: 67개
+end_effector_link (0.415, 0.0, 0.2955) (패드 가운데 (0.4153, -0.0, 0.2955))
+imu_link (OpenCR_Bottom U9): 위치 (0.0, -0.0, -0.0192), rpy (3.1416, 0.0, 1.5708)
+imu_top_link (OpenCR_Top U9): 위치 (0.0955, -0.0, 0.0102), rpy (0.0, -0.0, 1.5708)
+센서 gripper_camera: 부모 gripper_link, 위치 (0.1003, 0.0, 0.0774), rpy (-0.0, 0.2618, -0.0)
+센서 d435_front: 부모 base_link, 위치 (-0.0757, -0.0, 0.44), rpy (0.0, -0.0, 0.0)
+센서 d435_rear: 부모 base_link, 위치 (-0.1658, -0.0, 0.44), rpy (0.0, -0.0, 3.1416)
+센서 tfmini: 부모 base_link, 위치 (0.132, -0.0, -0.0213), rpy (0.0, -0.0, 0.0)
+
+URDF /home/pa31/GIT/FreeCAD/TeamRobot/URDF/teamrobot.urdf (75292 bytes)
+
+완료 (282.3s)

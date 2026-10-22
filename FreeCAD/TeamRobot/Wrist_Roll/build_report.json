@@ -1,0 +1,232 @@
+{
+ "generated": "2026-10-21 15:51:48",
+ "rw01_rebuild": {
+  "volume": 13470.410824722814,
+  "stl_volume": 13470.1357421875,
+  "max_vertex_dist": 9.011923595160952e-06
+ },
+ "window": {
+  "box": [
+   197.9999999970256,
+   212.5000000020187,
+   218.0,
+   232.0
+  ],
+  "conn": {
+   "x": [
+    198.4999999970256,
+    212.0000000020187
+   ],
+   "y": [
+    218.5,
+    231.5
+   ],
+   "floor": 9.399999959303834
+  },
+  "hole_edge": 2.1500000000000057,
+  "volume": 12452.610824361986
+ },
+ "align": {
+  "rw_side_vs_roll_taps": 0.0,
+  "roll_horn_vs_fr_pcd": 0.0,
+  "rw_back_vs_grip_rear": 0.0
+ },
+ "interference": {
+  "roll_motor_vs_rw_fr": {},
+  "rw_vs_all": {},
+  "grip_cam_vs_fixed_roll": {},
+  "screws_vs_rw_fr": {},
+  "screws_vs_others": {},
+  "screws_vs_screws": {}
+ },
+ "engagement": {
+  "M2x3_SHCS_Roll_Horn_1": {
+   "sampled": 1.3,
+   "design": 1.2,
+   "room": 0.5,
+   "other": []
+  },
+  "M2x3_SHCS_Roll_Horn_2": {
+   "sampled": 1.3,
+   "design": 1.2,
+   "room": 0.5,
+   "other": []
+  },
+  "M2x3_SHCS_Roll_Horn_3": {
+   "sampled": 1.3,
+   "design": 1.2,
+   "room": 0.5,
+   "other": []
+  },
+  "M2x3_SHCS_Roll_Horn_4": {
+   "sampled": 1.3,
+   "design": 1.2,
+   "room": 0.5,
+   "other": []
+  },
+  "M2x3_SHCS_Roll_Horn_5": {
+   "sampled": 1.3,
+   "design": 1.2,
+   "room": 0.5,
+   "other": []
+  },
+  "M2x3_SHCS_Roll_Horn_6": {
+   "sampled": 1.3,
+   "design": 1.2,
+   "room": 0.5,
+   "other": []
+  },
+  "M2x3_SHCS_Roll_Horn_7": {
+   "sampled": 1.3,
+   "design": 1.2,
+   "room": 0.5,
+   "other": []
+  },
+  "M2x3_SHCS_Roll_Horn_8": {
+   "sampled": 1.3,
+   "design": 1.2,
+   "room": 0.5,
+   "other": []
+  },
+  "M25x5_SHCS_Roll_R1": {
+   "sampled": 2.2,
+   "design": 2.4,
+   "room": 0.6,
+   "other": []
+  },
+  "M25x5_SHCS_Roll_L1": {
+   "sampled": 2.2,
+   "design": 2.4,
+   "room": 0.6,
+   "other": []
+  },
+  "M25x5_SHCS_Roll_R2": {
+   "sampled": 2.2,
+   "design": 2.4,
+   "room": 0.6,
+   "other": []
+  },
+  "M25x5_SHCS_Roll_L2": {
+   "sampled": 2.2,
+   "design": 2.4,
+   "room": 0.6,
+   "other": []
+  },
+  "M25x5_SHCS_Roll_R3": {
+   "sampled": 2.2,
+   "design": 2.4,
+   "room": 0.6,
+   "other": []
+  },
+  "M25x5_SHCS_Roll_L3": {
+   "sampled": 2.2,
+   "design": 2.4,
+   "room": 0.6,
+   "other": []
+  },
+  "M25x5_SHCS_Roll_R4": {
+   "sampled": 2.2,
+   "design": 2.4,
+   "room": 0.6,
+   "other": []
+  },
+  "M25x5_SHCS_Roll_L4": {
+   "sampled": 2.2,
+   "design": 2.4,
+   "room": 0.6,
+   "other": []
+  },
+  "M25x16_SHCS_Roll_Back_1": {
+   "sampled": 4.4,
+   "design": 4.275,
+   "room": 13.075,
+   "other": []
+  },
+  "M25x16_SHCS_Roll_Back_2": {
+   "sampled": 4.4,
+   "design": 4.275,
+   "room": 13.075,
+   "other": []
+  },
+  "M25x16_SHCS_Roll_Back_3": {
+   "sampled": 4.4,
+   "design": 4.275,
+   "room": 13.075,
+   "other": []
+  },
+  "M25x16_SHCS_Roll_Back_4": {
+   "sampled": 4.4,
+   "design": 4.275,
+   "room": 13.075,
+   "other": []
+  }
+ },
+ "plug_tool": {
+  "plug": 0,
+  "plug_no_window": 877.5000002808142,
+  "tool": 0
+ },
+ "roll": {
+  "hits": {},
+  "rmax": 106.84094630548525
+ },
+ "j4": {
+  "지금 (롤 없음)": {
+   "up": 110,
+   "down": -128,
+   "up_by": [
+    "FR12_S103"
+   ],
+   "down_by": [
+    "DC12_W-IDLE_ALT002"
+   ]
+  },
+  "롤 0°": {
+   "up": 110,
+   "down": -126,
+   "up_by": [
+    "FR12_S103"
+   ],
+   "down_by": [
+    "DC12_W-IDLE_ALT002"
+   ]
+  },
+  "롤 90°": {
+   "up": 110,
+   "down": -126,
+   "up_by": [
+    "FR12_S103"
+   ],
+   "down_by": [
+    "DC12_W-IDLE_ALT002"
+   ]
+  },
+  "롤 180°": {
+   "up": 110,
+   "down": -114,
+   "up_by": [
+    "FR12_S103"
+   ],
+   "down_by": [
+    "ILA-A01_OPEN"
+   ]
+  }
+ },
+ "yaw": {
+  "old": 143.5,
+  "roll0": 138.0,
+  "roll90": 133.5
+ },
+ "tip": {
+  "old": 294.6,
+  "new": 335.6
+ },
+ "mass": {
+  "before": 335.79091861937064,
+  "after": 443.00144026734347,
+  "M_before": 0.2180518707437909,
+  "M_after": 0.4008209604433464,
+  "rw_g": 15.44123742220886
+ },
+ "fails": []
+}

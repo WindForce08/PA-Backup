@@ -1,0 +1,30 @@
+robot name is: teamrobot_6wd
+---------- Successfully Parsed XML ---------------
+root Link: base_link has 15 child(ren)
+    child(1):  base_footprint
+    child(2):  d435_front_link
+        child(1):  d435_front_optical_frame
+    child(3):  d435_rear_link
+        child(1):  d435_rear_optical_frame
+    child(4):  imu_link
+    child(5):  imu_top_link
+    child(6):  lds03_front_link
+    child(7):  lds03_rear_link
+    child(8):  link1
+        child(1):  link2
+            child(1):  link3
+                child(1):  link4
+                    child(1):  link5
+                        child(1):  gripper_link
+                            child(1):  end_effector_link
+                            child(2):  gripper_camera_link
+                                child(1):  gripper_camera_optical_frame
+                            child(3):  gripper_left_link
+                            child(4):  gripper_right_link
+    child(9):  tfmini_link
+    child(10):  wheel_fl
+    child(11):  wheel_fr
+    child(12):  wheel_ml
+    child(13):  wheel_mr
+    child(14):  wheel_rl
+    child(15):  wheel_rr

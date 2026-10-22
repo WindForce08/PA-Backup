@@ -1,0 +1,86 @@
+solid OpenSCAD_Model
+  facet normal -1 0 0
+    outer loop
+      vertex -5 22 50.55
+      vertex -5 29.2 60
+      vertex -5 29.2 50.55
+    endloop
+  endfacet
+  facet normal -1 -0 0
+    outer loop
+      vertex -5 29.2 60
+      vertex -5 22 50.55
+      vertex -5 22 60
+    endloop
+  endfacet
+  facet normal 1 -0 0
+    outer loop
+      vertex -2 22 60
+      vertex -2 29.2 50.55
+      vertex -2 29.2 60
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex -2 29.2 50.55
+      vertex -2 22 60
+      vertex -2 22 50.55
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -5 22 50.55
+      vertex -2 22 60
+      vertex -5 22 60
+    endloop
+  endfacet
+  facet normal 0 -1 -0
+    outer loop
+      vertex -2 22 60
+      vertex -5 22 50.55
+      vertex -2 22 50.55
+    endloop
+  endfacet
+  facet normal 0 1 -0
+    outer loop
+      vertex -2 29.2 50.55
+      vertex -5 29.2 60
+      vertex -2 29.2 60
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -5 29.2 60
+      vertex -2 29.2 50.55
+      vertex -5 29.2 50.55
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex -5 29.2 60
+      vertex -2 22 60
+      vertex -2 29.2 60
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex -2 22 60
+      vertex -5 29.2 60
+      vertex -5 22 60
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -5 22 50.55
+      vertex -2 29.2 50.55
+      vertex -2 22 50.55
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex -2 29.2 50.55
+      vertex -5 22 50.55
+      vertex -5 29.2 50.55
+    endloop
+  endfacet
+endsolid OpenSCAD_Model

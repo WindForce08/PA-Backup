@@ -1,0 +1,187 @@
+{
+ "app": "BambuStudio_ubuntu24.04-v02.08.02.61-20260820225108.AppImage",
+ "time": "2026-10-20 17:25:34",
+ "files": {
+  "01_BasePlate_Front.3mf": {
+   "code": 0,
+   "plates": [
+    {
+     "id": 1,
+     "time_s": 12087,
+     "grams": 212.6,
+     "warning": "",
+     "objects": [
+      "BasePlate_Front"
+     ]
+    }
+   ]
+  },
+  "02_BasePlate_Rear.3mf": {
+   "code": 0,
+   "plates": [
+    {
+     "id": 1,
+     "time_s": 16885,
+     "grams": 271.3,
+     "warning": "",
+     "objects": [
+      "BasePlate_Rear"
+     ]
+    }
+   ]
+  },
+  "03_TopPlate_Front.3mf": {
+   "code": 0,
+   "plates": [
+    {
+     "id": 1,
+     "time_s": 12048,
+     "grams": 219.4,
+     "warning": "",
+     "objects": [
+      "TopPlate_Front"
+     ]
+    }
+   ]
+  },
+  "04_TopPlate_Rear.3mf": {
+   "code": 0,
+   "plates": [
+    {
+     "id": 1,
+     "time_s": 39334,
+     "grams": 753.7,
+     "warning": "",
+     "objects": [
+      "TopPlate_Rear"
+     ]
+    }
+   ]
+  },
+  "05_SideWall_L.3mf": {
+   "code": 0,
+   "plates": [
+    {
+     "id": 1,
+     "time_s": 10791,
+     "grams": 175.2,
+     "warning": "",
+     "objects": [
+      "SideWall_L"
+     ]
+    }
+   ]
+  },
+  "06_SideWall_R.3mf": {
+   "code": 0,
+   "plates": [
+    {
+     "id": 1,
+     "time_s": 10792,
+     "grams": 175.2,
+     "warning": "",
+     "objects": [
+      "SideWall_R"
+     ]
+    }
+   ]
+  },
+  "07_Small_Parts.3mf": {
+   "code": 0,
+   "plates": [
+    {
+     "id": 1,
+     "time_s": 3013,
+     "grams": 27.9,
+     "warning": "",
+     "objects": [
+      "Corner_Bracket_L",
+      "Corner_Bracket_R",
+      "Lidar_Bracket",
+      "Jetson_Clamp_FL",
+      "Jetson_Clamp_FR",
+      "Jetson_Clamp_RL",
+      "Jetson_Clamp_RR"
+     ]
+    }
+   ]
+  },
+  "TeamRobot_6WD_all_plates.3mf": {
+   "code": 0,
+   "plates": [
+    {
+     "id": 1,
+     "time_s": 12087,
+     "grams": 212.6,
+     "warning": "",
+     "objects": [
+      "BasePlate_Front"
+     ]
+    },
+    {
+     "id": 2,
+     "time_s": 16869,
+     "grams": 271.3,
+     "warning": "",
+     "objects": [
+      "BasePlate_Rear"
+     ]
+    },
+    {
+     "id": 3,
+     "time_s": 12052,
+     "grams": 219.4,
+     "warning": "",
+     "objects": [
+      "TopPlate_Front"
+     ]
+    },
+    {
+     "id": 4,
+     "time_s": 39324,
+     "grams": 753.7,
+     "warning": "",
+     "objects": [
+      "TopPlate_Rear"
+     ]
+    },
+    {
+     "id": 5,
+     "time_s": 10787,
+     "grams": 175.2,
+     "warning": "",
+     "objects": [
+      "SideWall_L"
+     ]
+    },
+    {
+     "id": 6,
+     "time_s": 10786,
+     "grams": 175.2,
+     "warning": "",
+     "objects": [
+      "SideWall_R"
+     ]
+    },
+    {
+     "id": 7,
+     "time_s": 3005,
+     "grams": 27.9,
+     "warning": "",
+     "objects": [
+      "Corner_Bracket_L",
+      "Corner_Bracket_R",
+      "Lidar_Bracket",
+      "Jetson_Clamp_FL",
+      "Jetson_Clamp_FR",
+      "Jetson_Clamp_RL",
+      "Jetson_Clamp_RR"
+     ]
+    }
+   ]
+  }
+ },
+ "total_time_s": 104910,
+ "total_grams": 1835.3,
+ "warnings": 0
+}

@@ -1,0 +1,99 @@
+{
+ "app": "BambuStudio_ubuntu24.04-v02.08.02.61-20260820225108.AppImage",
+ "time": "2026-10-21 12:57:02",
+ "files": {
+  "01_BasePlate_Front.3mf": {
+   "code": 0,
+   "plates": [
+    {
+     "id": 1,
+     "time_s": 12087,
+     "grams": 212.6,
+     "warning": "",
+     "objects": [
+      "BasePlate_Front"
+     ]
+    }
+   ]
+  },
+  "02_BasePlate_Rear.3mf": {
+   "code": 0,
+   "plates": [
+    {
+     "id": 1,
+     "time_s": 16872,
+     "grams": 271.3,
+     "warning": "",
+     "objects": [
+      "BasePlate_Rear"
+     ]
+    }
+   ]
+  },
+  "03_TopPlate_Front.3mf": {
+   "code": 0,
+   "plates": [
+    {
+     "id": 1,
+     "time_s": 12063,
+     "grams": 219.5,
+     "warning": "",
+     "objects": [
+      "TopPlate_Front"
+     ]
+    }
+   ]
+  },
+  "04_TopPlate_Rear.3mf": {
+   "code": 0,
+   "plates": [
+    {
+     "id": 1,
+     "time_s": 39330,
+     "grams": 753.7,
+     "warning": "",
+     "objects": [
+      "TopPlate_Rear"
+     ]
+    }
+   ]
+  },
+  "07_Small_Parts.3mf": {
+   "code": 0,
+   "plates": [
+    {
+     "id": 1,
+     "time_s": 3013,
+     "grams": 27.9,
+     "warning": "",
+     "objects": [
+      "Corner_Bracket_L",
+      "Corner_Bracket_R",
+      "Lidar_Bracket",
+      "Jetson_Clamp_FL",
+      "Jetson_Clamp_FR",
+      "Jetson_Clamp_RL",
+      "Jetson_Clamp_RR"
+     ]
+    }
+   ]
+  },
+  "08_GripperCam_Bracket.3mf": {
+   "code": 0,
+   "plates": [
+    {
+     "id": 1,
+     "time_s": 2251,
+     "grams": 19.6,
+     "warning": "",
+     "objects": [
+      "GripperCam_Bracket"
+     ]
+    }
+   ]
+  }
+ },
+ "total_time_s": 85616,
+ "total_grams": 1504.6,
+ "warnings": 0
+}

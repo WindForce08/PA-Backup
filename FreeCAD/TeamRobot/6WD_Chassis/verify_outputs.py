@@ -14,6 +14,7 @@ import os, math, time, traceback
 import FreeCAD as App
 import FreeCADGui as Gui
 import Part
+import Mesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FC = os.path.join(HERE, 'TeamRobot_6WD_Chassis.FCStd')
@@ -67,7 +68,12 @@ def main():
             'TFmini_Front', 'Jetson_Top', 'OpenCR_Top', 'Battery_1', 'Battery_2', 'Mounting_Brackets', 'Fasteners',
             'SideWall_L', 'SideWall_R', 'Profile_L', 'Profile_R', 'Profile_Collar_L', 'Profile_Collar_R', 'BasePlate_Master', 'BasePlate_Front', 'TopPlate', 'TopPlate_Front', 'TopPlate_Rear',
             'BasePlate_Rear', 'Profile_Cross', 'Corner_Bracket_L', 'Corner_Bracket_R', 'D435_Front', 'D435_Rear', 'SideWall_L_Base', 'SideWall_R_Base',
-            'Arm_RMX52', 'Arm_Holder', 'TopPlate_Master'] + BUTS
+            'Arm_RMX52', 'Arm_Holder', 'TopPlate_Master', 'GripperCam_Bracket', 'GripperCam_UC684', 'FS_GripperCam',
+            'Wrist_Roll_Motor', 'RW01_Roll_Bracket', 'FS_WristRoll', 'Wheels', 'OpenCR_Bottom_Mesh', 'OpenCR_Top_Mesh',
+            'RealSense', 'RealSense_Bracket', 'FS_RealSense', 'M3x10_BHCS_RealSense', 'UNC14x38_SHCS_D435_Front', 'UNC14x38_SHCS_D435_Rear',
+            'LDS03', 'LDS03_Front', 'LDS03_Rear', 'LidarMount_F', 'LidarMount_R', 'FS_LDS03'] + \
+        [f'M3x18_SHCS_Top_{t}' for t in ('FootL1_1', 'FootL1_2', 'FootR1_1', 'FootR1_2', 'LEnd', 'REnd')] + BUTS + \
+        [f'Wheel_{t}{k}' for t in 'LR' for k in ('1', '2', '3')] + [f'Wheel_{t}{k}_Mesh' for t in 'LR' for k in ('1', '2', '3')]
     labels = {o.Label for o in doc.Objects}
     check('요청 객체 이름 모두 존재', all(n in labels for n in need), str([n for n in need if n not in labels]))
     plate = doc.getObject('BasePlate')
@@ -118,6 +124,29 @@ def main():
     fsa = doc.getObject('FS_Arm')
     check('RM-X52 홀더 나사 M2.5x6 10개', fsa is not None and len(fsa.Group) == 10 and all(o.Label.startswith('M25x6_SHCS_Arm') for o in fsa.Group),
           str(len(fsa.Group)) if fsa else '그룹 없음')
+    # 집게 카메라 (2026-10-21): 브래킷·카메라가 팔과 같은 Placement, 나사·너트 12, 원래 집게 윗면 M2.5x5 2개는 팔에서 빠짐
+    fsg_ = doc.getObject('FS_GripperCam')
+    gl_ = sorted(o.Label for o in fsg_.Group) if fsg_ else []
+    gbr = doc.getObject('GripperCam_Bracket')
+    arm_ch = {c.Label for c in arm.LinkedObject.Group}
+    check('집게 카메라: 브래킷 = 팔 Placement, 나사 M2.5x8 4 + M2.5x14 4 + 너트 4, 원래 집게 윗면 나사 2개 없음',
+          gbr is not None and gbr.Placement.isSame(arm.Placement, 1e-9) and len(gl_) == 12 and
+          sum(1 for n in gl_ if n.startswith('M25x8_SHCS_GripCam')) == 4 and sum(1 for n in gl_ if n.startswith('M25x14_SHCS_GripCam')) == 4
+          and sum(1 for n in gl_ if n.startswith('M25_Nut_GripCam')) == 4 and not ({'WBH_M2_5X007', 'WBH_M2_5X008'} & arm_ch),
+          f'{len(gl_)}개, 팔 하위 부품 {len(arm_ch)}개')
+    fwr = doc.getObject('FS_WristRoll')
+    wl_ = sorted(o.Label for o in fwr.Group) if fwr else []
+    rwb, rwm = doc.getObject('RW01_Roll_Bracket'), doc.getObject('Wrist_Roll_Motor')
+    rmb = Part.getShape(rwm, '', needSubElement=False, transform=True).BoundBox if rwm else None
+    check('손목 롤: RW-01 = 팔 Placement, 롤 모터 링크가 FR12_H104 와 RW-01 사이 (Y 271.6 ~ 312), 나사 M2x3 8 + M2.5x5 8 + M2.5x16 4, 집게 끝이 41 mm 앞 (Y 435.6)',
+          rwb is not None and rwm is not None and rwb.Placement.isSame(arm.Placement, 1e-9) and rwm.TypeId == 'App::Link'
+          and abs(rmb.YMin - 271.6) < 0.05 and abs(rmb.YMax - 312.0) < 0.05 and abs(rmb.XMax - 14.25) < 0.05
+          and len(wl_) == 20 and sum(1 for n in wl_ if n.startswith('M2x3_SHCS_Roll')) == 8 and sum(1 for n in wl_ if n.startswith('M25x5_SHCS_Roll')) == 8
+          and sum(1 for n in wl_ if n.startswith('M25x16_SHCS_Roll')) == 4 and abs(ab.YMax - 435.6) < 0.05 and len(rwb.Shape.Solids) == 1 and rwb.Shape.isValid(),
+          f'나사 {len(wl_)}, 팔 {fbb(ab)}')
+    gcb = gbr.Shape.BoundBox if gbr else None
+    check('집게 카메라 브래킷 단일 유효 솔리드, 집게 위 (팔 홈 자세)', gbr is not None and len(gbr.Shape.Solids) == 1 and gbr.Shape.isValid()
+          and gcb.ZMin > ab.ZMax - 110 and gcb.YMin > 250, fbb(gcb) if gcb else '없음')
     xb = doc.getObject('Profile_Cross').Shape.BoundBox
     check('가로 프로파일 200 x 20 x 20, 세로 프로파일 사이, 윗면 Z 450', abs(xb.XLength - 200) < 1e-6 and abs(xb.ZMax - 450) < 1e-6
           and abs(xb.Center.y + 120.75) < 1e-6, fbb(xb))
@@ -131,6 +160,36 @@ def main():
         check(f'{n} 출력축 방향 (하판과 평행, 바깥)', abs(d.z) < 1e-9 and d.x * (1 if n.endswith('R1') else -1) > 0.999,
               f"{tuple(round(c, 4) for c in d)}")
 
+    # 바퀴·OpenCR 실제 메쉬 (사용자 STL): 다시 열어도 삼각형 수 그대로, 검사용 솔리드와 같은 Placement
+    wts = [f'{t}{k}' for t in 'LR' for k in ('1', '2', '3')]
+    wm = {t: doc.getObject(f'Wheel_{t}_Mesh') for t in wts}
+    ws = {t: doc.getObject(f'Wheel_{t}') for t in wts}
+    wsc = [o.Name for o in doc.Objects if o.Name.startswith('M2x3_SHCS_Wheel_')]
+    check('바퀴 6: 메쉬 (삼각형 21672) 와 검사용 솔리드가 같은 Placement, 솔리드 단일·유효, 바퀴 나사 M2x3 24',
+          all(wm[t] is not None and ws[t] is not None and wm[t].Mesh.CountFacets == 21672 and
+              wm[t].Placement.isSame(ws[t].Placement, 1e-9) and len(ws[t].Shape.Solids) == 1 and ws[t].Shape.isValid() for t in wts)
+          and len(wsc) == 24, f'나사 {len(wsc)}')
+    om = {n: doc.getObject(n + '_Mesh') for n in ('OpenCR_Bottom', 'OpenCR_Top')}
+    check('OpenCR 2: 실제 메쉬 (삼각형 82842) 가 포락 형상과 같은 Placement',
+          all(o is not None and o.Mesh.CountFacets == 82842 and o.Placement.isSame(doc.getObject(n).Placement, 1e-9) for n, o in om.items()))
+
+    # RealSense 팀원 브래킷 (STL -> 솔리드) + D435 2: 받침판 35° 위, 렌즈 앞·뒤
+    rsb = doc.getObject('RealSense_Bracket')
+    rcs = {n_: doc.getObject(n_) for n_ in ('D435_Front', 'D435_Rear')}
+    fw = {n_: o_.Placement.Rotation.multVec(App.Vector(0, 1, 0)) for n_, o_ in rcs.items()}
+    tl_ = {n_: round(math.degrees(math.asin(-f_.z)), 4) for n_, f_ in fw.items()}
+    check('RealSense 브래킷 단일 유효 솔리드 (팀원 STL 부피 50033.5) + D435 2 (광축 수평 아래 35°, 앞 +Y / 뒤 -Y)',
+          len(rsb.Shape.Solids) == 1 and rsb.Shape.isValid() and abs(rsb.Shape.Volume - 50033.5) < 1.0 and
+          all(abs(t_ - 35) < 0.01 for t_ in tl_.values()) and fw['D435_Front'].y > 0 and fw['D435_Rear'].y < 0, f'{rsb.Shape.Volume:.1f}, {tl_}')
+
+    # LDS-03 x2 (윗판 아래 뒤집음) + 볼트 고정 브래킷 2 (단일 유효 솔리드) + 기존 윗판 나사 6 -> M3x18
+    lds = {n_: doc.getObject(n_) for n_ in ('LDS03_Front', 'LDS03_Rear', 'LidarMount_F', 'LidarMount_R')}
+    up_ = {n_: lds[n_].Placement.Rotation.multVec(App.Vector(0, 0, 1)).z for n_ in ('LDS03_Front', 'LDS03_Rear')}
+    old12 = [o_.Name for o_ in doc.Objects if o_.Name.startswith('M3x12_SHCS_Top_') and o_.Name[15:] in ('FootL1_1', 'FootL1_2', 'FootR1_1', 'FootR1_2', 'LEnd', 'REnd')]
+    check('LDS-03 2 (뒤집음, 장치 위 = 아래) + 브래킷 2 단일 유효 솔리드, 바꾼 윗판 나사 6 = M3x18 (M3x12 남지 않음)',
+          all(v_ < -0.999 for v_ in up_.values()) and all(len(lds[n_].Shape.Solids) == 1 and lds[n_].Shape.isValid() for n_ in ('LidarMount_F', 'LidarMount_R'))
+          and not old12, f'{up_}, 남은 M3x12 {old12}')
+
     L('\n[2] 파라메트릭 갱신 (스프레드시트 값 변경 -> 재계산)')
     sp = doc.getObject('Params')
     cP, cW = sp.getCellFromAlias('MotorPitch'), sp.getCellFromAlias('PlateW')
@@ -141,6 +200,8 @@ def main():
     m1y0 = doc.getObject('Motor_L1').Placement.Base.y
     a1y0 = doc.getObject('M25x8_SHCS_L1_1').Placement.Base.y
     ry0 = {n: doc.getObject(n).Placement.Base.y for n in BUTS}
+    wy0 = (ws['L1'].Placement.Base.y, wm['L1'].Placement.Base.y, doc.getObject('M2x3_SHCS_Wheel_L1_45').Placement.Base.y)
+    wx0 = (ws['R2'].Placement.Base.x, wm['R2'].Placement.Base.x)
     sp.set(cP, str(p0 - 10))
     doc.recompute()
     m1y = doc.getObject('Motor_L1').Placement.Base.y
@@ -163,6 +224,8 @@ def main():
     check('MotorPitch 100->90: 버팀벽 6개가 모터 사이 빈 구간 가운데로 이동', all(abs(dy[n] - exp[n[-1]]) < 1e-9 for n in BUTS), str(dy))
     w1 = doc.getObject('SideWall_R').Shape
     check('MotorPitch 100->90: 버팀벽 이동 후에도 벽이 한 몸', len(w1.Solids) == 1 and w1.isValid())
+    wy1 = (ws['L1'].Placement.Base.y, wm['L1'].Placement.Base.y, doc.getObject('M2x3_SHCS_Wheel_L1_45').Placement.Base.y)
+    check('MotorPitch 100->90: 앞 바퀴 (솔리드·메쉬·나사) 함께 이동', all(abs(b_ - (a_ - 10)) < 1e-9 for a_, b_ in zip(wy0, wy1)), f'{wy0} -> {wy1}')
     bad = [o.Name for o in doc.Objects if 'Invalid' in o.State or 'Error' in o.State]
     check('변경 후 오류 없음', not bad, str(bad))
     sp.set(cW, str(w0 + 10))
@@ -171,7 +234,19 @@ def main():
     mx = doc.getObject('Motor_R2').Placement.Base.x
     check('PlateW 250->260: 하판 X 260', abs(b2.XLength - 260) < 1e-6, fbb(b2))
     check('PlateW 250->260: 오른쪽 모터 X +5 이동', abs(mx - (mx0 + 5)) < 1e-6, f'{mx}')
+    wx1 = (ws['R2'].Placement.Base.x, wm['R2'].Placement.Base.x)
+    check('PlateW 250->260: 오른쪽 바퀴 (솔리드·메쉬) X +5 이동', all(abs(b_ - (a_ + 5)) < 1e-6 for a_, b_ in zip(wx0, wx1)), f'{wx0} -> {wx1}')
     sp.set(cP, str(p0)); sp.set(cW, str(w0))
+    doc.recompute()
+    cR = sp.getCellFromAlias('RsBracketX')
+    r0 = float(sp.get(cR))
+    rs_n = ('RealSense_Bracket', 'D435_Front', 'D435_Rear', 'UNC14x38_SHCS_D435_Front', 'M3x10_BHCS_RealSense', 'Zone_D435_Rear_FOV')
+    rx0 = [doc.getObject(n_).Placement.Base.x for n_ in rs_n]
+    sp.set(cR, str(r0 + 10))
+    doc.recompute()
+    rx1 = [doc.getObject(n_).Placement.Base.x for n_ in rs_n]
+    check('RsBracketX +10: RealSense 브래킷·D435·나사·시야 함께 X +10', all(abs(b_ - a_ - 10) < 1e-9 for a_, b_ in zip(rx0, rx1)), f'{rx0} -> {rx1}')
+    sp.set(cR, str(r0))
     doc.recompute()
     cX = sp.getCellFromAlias('ProfileX')
     x0 = float(sp.get(cX))
@@ -201,6 +276,8 @@ def main():
     doc.recompute()
     cA = sp.getCellFromAlias('ArmY')
     a0 = float(sp.get(cA))
+    cy0 = doc.getObject('GripperCam_UC684').Placement.Base.y
+    ry0 = doc.getObject('Wrist_Roll_Motor').Placement.Base.y
     tbody = doc.getObject('TopPlate')
     sl0 = [h for h in holes(tbody.Shape, 10.0) if abs(h[0]) < 40]      # RM-X52 장공만 (컵 사이 윗판 장공 X ±70 제외)
     sp.set(cA, str(a0 - 5))
@@ -209,9 +286,14 @@ def main():
     ay = doc.getObject('Arm_RMX52').Placement.Base.y
     hy = doc.getObject('Arm_Holder').Placement.Base.y
     sy = [doc.getObject(f'M25x6_SHCS_Arm{t}').Placement.Base.y for t in ('L_1', 'R_4', 'B_1')]
+    gy = [doc.getObject(n).Placement.Base.y for n in ('GripperCam_Bracket', 'M25x8_SHCS_GripCam_Top_1', 'M25_Nut_GripCam_1',
+                                                       'RW01_Roll_Bracket', 'M2x3_SHCS_Roll_Horn_1')]
+    ry_ = doc.getObject('Wrist_Roll_Motor').Placement.Base.y
+    cy_ = doc.getObject('GripperCam_UC684').Placement.Base.y
     tf1 = doc.getObject('TopPlate_Front').Shape
-    check('ArmY 100->95: 팔·홀더·나사·윗판 케이블 장공 함께 이동, 윗판 앞 조각 단일 솔리드',
+    check('ArmY 100->95: 팔·홀더·나사·윗판 케이블 장공·집게 카메라·손목 롤 함께 이동, 윗판 앞 조각 단일 솔리드',
           abs(ay - (a0 - 5)) < 1e-9 and abs(hy - (a0 - 5)) < 1e-9 and all(abs(v - (a0 - 5)) < 1e-9 for v in sy) and
+          all(abs(v - (a0 - 5)) < 1e-9 for v in gy) and abs(cy_ - cy0 + 5) < 1e-9 and abs(ry_ - ry0 + 5) < 1e-9 and
           len(sl0) == 4 and sorted((x, round(y - 5, 3)) for x, y in sl0) == sl1 and len(tf1.Solids) == 1,
           f'팔 Y {ay}, 장공 {sl0} -> {sl1}')
     sp.set(cA, str(a0))

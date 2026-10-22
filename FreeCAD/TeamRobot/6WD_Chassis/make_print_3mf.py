@@ -2,11 +2,13 @@
 """TeamRobot 6WD 출력 부품 STL -> Bambu Studio 프로젝트 3MF
 
 STL/*.stl (build_rover.py 가 권장 출력 자세로 돌려 둔 파일)을 판(plate)별로 놓아
-  3MF/01_BasePlate_Front.3mf ... 07_Small_Parts.3mf   (판 하나씩)
-  3MF/TeamRobot_6WD_all_plates.3mf                    (판 7개를 한 프로젝트에)
-을 만든다. 출력 설정은 print_profile_X2D_PLA_Matte.json
+  3MF/01_BasePlate_Front.3mf ... 09_RW01_Roll_Bracket.3mf   (판 하나씩)
+  3MF/TeamRobot_6WD_all_plates.3mf                          (판 전체를 한 프로젝트에)
+을 만든다. 단 USER_KEEP 의 파일(사용자가 Bambu Studio 에서 고친 05·06·전체 판)은 다시 만들지 않는다.
+출력 설정은 print_profile_X2D_PLA_Matte.json
 (사용자 브라켓 3MF 의 project_settings 그대로: Bambu Lab X2D 0.4 노즐, 0.20mm Standard, Bambu PLA Matte,
-외벽 5, 채움 40% grid, 서포트 끔, Textured PEI). Jetson 클램프만 객체별로 서포트를 켠다 (립 아래).
+외벽 5, 채움 40% grid, 서포트 끔, Textured PEI). Jetson 클램프(립 아래)와 집게 카메라 브래킷(위쪽 귀판 아래)만 객체별로 서포트를 켠다.
+STL/ 에 판 목록에 없는 파일(사용자가 자른 벽 등)이 있어도 그대로 두고 판에는 넣지 않는다.
 
 사용: python3 make_print_3mf.py            3MF 만들기 (표준 라이브러리만 사용)
       python3 make_print_3mf.py --check    + Bambu Studio CLI 로 모든 판을 슬라이스해서 3MF/slice_report.txt
@@ -22,7 +24,7 @@ APP = 'BambuStudio-02.08.02.61'          # 사용자 브라켓 3MF 를 만든 �
 BED = 256.0
 GAP = 12.0                               # 작은 부품 사이 간격
 PLATE_STRIDE = BED * 1.2                 # Bambu 판 배치 (판 크기 x (1 + 1/5))
-SUPPORT = {'Jetson_Clamp'}               # 객체별 서포트 켬 (이름 앞부분)
+SUPPORT = {'Jetson_Clamp', 'GripperCam_Bracket'}   # 객체별 서포트 켬 (이름 앞부분). 집게 카메라 브래킷은 위쪽 귀판 아래
 
 # 판: (파일 이름, 판 이름, [줄마다 부품 이름 목록]). 큰 부품은 판 가운데, 작은 부품은 줄로 놓아 판 가운데에 모음
 PLATES = [('01_BasePlate_Front', '하판 앞 조각', [['BasePlate_Front']]),
@@ -32,8 +34,14 @@ PLATES = [('01_BasePlate_Front', '하판 앞 조각', [['BasePlate_Front']]),
           ('05_SideWall_L', '왼쪽 벽 (45°)', [['SideWall_L']]),
           ('06_SideWall_R', '오른쪽 벽 (45°)', [['SideWall_R']]),
           ('07_Small_Parts', '작은 부품 7개', [['Corner_Bracket_L', 'Corner_Bracket_R', 'Lidar_Bracket'],
-                                             ['Jetson_Clamp_FL', 'Jetson_Clamp_FR', 'Jetson_Clamp_RL', 'Jetson_Clamp_RR']])]
+                                             ['Jetson_Clamp_FL', 'Jetson_Clamp_FR', 'Jetson_Clamp_RL', 'Jetson_Clamp_RR']]),
+          ('08_GripperCam_Bracket', '집게 카메라 브래킷 (2026-10-21)', [['GripperCam_Bracket']]),
+          ('09_RW01_Roll_Bracket', '손목 롤 RW-01 브래킷 (2026-10-21)', [['RW01_Roll_Bracket']]),
+          ('10_LDS03_Mounts', 'LDS-03 브래킷 앞·뒤 (2026-10-22)', [['LidarMount_F'], ['LidarMount_R']])]
 ALL = 'TeamRobot_6WD_all_plates'
+# 사용자가 Bambu Studio 에서 직접 고친 3MF (2026-10-20 저녁): 06 은 벽을 잘라 A1 로 바꿈, 05 는 3MF/ 에서 지움 (자른 파일은 STL/SideWall_L.3mf),
+# 전체 판 파일도 고침 -> 다시 만들지 않는다 (덮어쓰면 사용자 작업이 사라짐). 다시 만들려면 이 목록에서 빼고 실행
+USER_KEEP = {'05_SideWall_L', '06_SideWall_R', ALL}
 
 
 def read_stl(path):
@@ -196,10 +204,11 @@ def check(paths):
                                                                     objects=[o['name'] for o in pl.get('objects', [])]))
             lines.append(f'  판 {pl["id"]}: {t / 3600:.1f} 시간 ({int(t // 3600)}h {int(t % 3600 // 60)}m), 필라멘트 {g:.1f} g, 객체 {len(pl.get("objects", []))}개 ({names})'
                          + (f'  경고: {pl["warning_message"]}' if pl.get('warning_message') else ''))
-    tot = rep['files'].get(ALL + '.3mf', {}).get('plates', [])
+    tot = rep['files'].get(ALL + '.3mf', {}).get('plates', []) or [x for f in rep['files'].values() for x in f['plates']]
     rep.update(total_time_s=sum(x['time_s'] for x in tot), total_grams=round(sum(x['grams'] for x in tot), 1),
                warnings=sum(1 for f in rep['files'].values() for x in f['plates'] if x['warning']))
-    lines += ['', f'전체 (판 {len(tot)}개): {rep["total_time_s"] / 3600:.1f} 시간, 필라멘트 {rep["total_grams"]:.0f} g, 경고 {rep["warnings"]}건']
+    lines += ['', f'이번에 만든 판 합계 (판 {len(tot)}개, 사용자 수정 파일 {sorted(USER_KEEP)} 제외): {rep["total_time_s"] / 3600:.1f} 시간, '
+                  f'필라멘트 {rep["total_grams"]:.0f} g, 경고 {rep["warnings"]}건']
     json.dump(rep, open(os.path.join(OUT, 'slice_report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     open(os.path.join(OUT, 'slice_report.txt'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
     print('\n'.join(lines))
@@ -213,7 +222,11 @@ def main():
     assert [float(v) for v in cfg['printable_area'][2].split('x')] == [BED, BED], '설정의 베드 크기가 256 x 256 이 아님'
     names = [n for _, _, rows in PLATES for r in rows for n in r]
     stls = sorted(os.path.splitext(f)[0] for f in os.listdir(STL_DIR) if f.endswith('.stl'))
-    assert sorted(names) == stls, f'STL/ 의 부품과 판 목록이 다름: {sorted(set(names) ^ set(stls))}'
+    missing = sorted(set(names) - set(stls))
+    assert not missing, f'STL/ 에 판 목록 부품이 없음: {missing}'
+    extra = sorted(set(stls) - set(names))
+    if extra:
+        print(f'STL/ 의 사용자 파일 (판에 넣지 않음): {extra}')
     parts = {}
     for n in names:
         v, t = read_stl(os.path.join(STL_DIR, n + '.stl'))
@@ -225,13 +238,19 @@ def main():
     out = []
     for (fn, pn, rows), pl in zip(PLATES, plates):
         p = os.path.join(OUT, fn + '.3mf')
+        if fn in USER_KEEP:
+            print(f'{fn}.3mf: 사용자가 고친 파일 - 다시 만들지 않음 ({"있음" if os.path.exists(p) else "사용자가 지움"})')
+            continue
         write_3mf(p, f'TeamRobot 6WD {fn}', [pl], parts, profile)
         out.append(p)
         print(f'{fn}.3mf: {", ".join(pl[1])} ({os.path.getsize(p) / 1e6:.2f} MB)')
     p = os.path.join(OUT, ALL + '.3mf')
-    write_3mf(p, 'TeamRobot 6WD 출력 부품 전체', plates, parts, profile)
-    print(f'{ALL}.3mf: 판 {len(plates)}개 ({os.path.getsize(p) / 1e6:.2f} MB)')
-    out.append(p)
+    if ALL in USER_KEEP:
+        print(f'{ALL}.3mf: 사용자가 고친 파일 - 다시 만들지 않음 (새 판은 들어 있지 않음)')
+    else:
+        write_3mf(p, 'TeamRobot 6WD 출력 부품 전체', plates, parts, profile)
+        print(f'{ALL}.3mf: 판 {len(plates)}개 ({os.path.getsize(p) / 1e6:.2f} MB)')
+        out.append(p)
     if '--check' in sys.argv:
         sys.exit(0 if check(out) else 1)
 

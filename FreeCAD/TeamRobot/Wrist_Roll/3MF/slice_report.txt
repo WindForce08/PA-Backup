@@ -1,0 +1,4 @@
+Bambu Studio CLI 슬라이스 검사 (BambuStudio_ubuntu24.04-v02.08.02.61-20260820225108.AppImage, 2026-10-21 16:05:28)
+설정: ../6WD_Chassis/print_profile_X2D_PLA_Matte.json (X2D 0.4, 0.20mm Standard, PLA Matte, 외벽 5, 채움 40%), 서포트 없음
+RW-01_roll_cup_bracket_conn.3mf: Success. (코드 0)
+  판 1: 0h 30m, 필라멘트 14.2 g  경고 없음

@@ -145,7 +145,8 @@ printed = [('BasePlate_Front', 1, '하판 앞 조각 (배터리 크래들 2·상
            ('Lidar_Bracket', 1, 'TFmini Plus 브래킷'),
            ('Corner_Bracket_L / R', 2, '2020 코너 브래킷 (두께 5, 다리 30, 홈 키, M5x10 + T너트)'),
            ('Jetson_Clamp_RL / RR / FL / FR', 4, 'Jetson 코너 클램프'),
-           ('D435 브래킷', 2, '팀원 제작 (모델 없음)')]
+           ('RealSense_Bracket', 1, '팀원 RealSense D435 브래킷 (팀원 출력 파일 ../Assembly/RealSense_braket.3mf, 37.9 g)'),
+           ('LidarMount_F / R', 2, 'LDS-03 볼트 고정 브래킷 (윗판 기존 나사 자리, M3x18)')]
 for j, h in enumerate(['부품', '수량', '설명'], 1):
     c = s2.cell(pr + 1, j, h)
     c.font, c.fill, c.alignment, c.border = f_head, fill_head, center, border
@@ -166,16 +167,23 @@ s3['A2'] = f'모델 수량 출처: build_report.json ({rep["generated"][:10]} �
 s3['A2'].font = f_note
 fc, cn = rep['verify']['fastener_counts'], rep['verify']['counts']
 pl = [p['name'] for p in rep['placement']]
-cmp_rows = [('F01', 'M25x8_SHCS (모터)', fc['M25x8_SHCS']), ('F02', 'M3x12_SHCS (벽·버팀벽)', fc['M3x12_SHCS']),
+cmp_rows = [('F01', 'M25x8_SHCS (모터 24 + 집게 카메라 4 + LDS-03 귀 4)', fc['M25x8_SHCS']), ('F02', 'M3x12_SHCS (벽·버팀벽)', fc['M3x12_SHCS']),
             ('F05', 'M5x20_SHCS (프로파일)', fc['M5x20_SHCS']), ('F06', 'M5x10_BHCS (코너 브래킷)', fc['M5x10_BHCS']),
             ('F07', 'PH_M3x8', fc['PH_M3x8']), ('F08', 'PH_M2x6 (TFmini)', fc['PH_M2x6']),
             ('F09', 'Standoff_M3 (하단 OpenCR)', fc['Standoff_M3']), ('F10', 'M25x6_SHCS (RM-X52 홀더)', fc['M25x6_SHCS']),
+            ('F11', 'M25x14_SHCS (집게 카메라)', fc['M25x14_SHCS']), ('N03', 'M25_Nut (집게 카메라)', fc['M25_Nut']),
+            ('F12', 'M2x3_SHCS (손목 롤 혼)', fc['M2x3_SHCS']), ('F13', 'M25x5_SHCS (RW-01 날개)', fc['M25x5_SHCS']),
+            ('F14', 'M25x16_SHCS (RW-01 앞판)', fc['M25x16_SHCS']),
+            ('F15', 'UNC14x38_SHCS (D435 1/4-20)', fc['UNC14x38_SHCS']), ('F16', 'M3x10_BHCS (RealSense 클램프)', fc['M3x10_BHCS']),
+            ('F17', 'M3x18_SHCS (LDS-03 브래킷, 윗판)', fc['M3x18_SHCS']),
             ('N01', 'Insert_* (M3 열압입)', cn['insert']), ('S01', 'Profile_L / R', sum(n in ('Profile_L', 'Profile_R') for n in pl)),
             ('S02', 'Profile_Cross', int('Profile_Cross' in pl)),
             ('S04', 'Battery_Strap_*', sum(n.startswith('Battery_Strap') for n in pl)), ('E01', 'Motor_L1 ~ R3', cn['motor']),
             ('E02', 'OpenCR_Bottom / Top', cn['board']), ('E03', 'Jetson_Top', cn['jetson']), ('E04', 'TFmini_Front', cn['sensor']),
-            ('E05', 'Battery_1 / 2', cn['battery']), ('E06', 'D435_Front / Rear', cn['camera']), ('E07', 'Arm_RMX52', cn['arm'])]
-assert sum(fc.values()) == 88 and sum(q for k, _, q in cmp_rows if k[0] == 'F') == 88
+            ('E05', 'Battery_1 / 2', cn['battery']), ('E06', 'D435_Front / Rear', cn['camera']), ('E07', 'Arm_RMX52', cn['arm']),
+            ('E08', 'GripperCam_UC684', cn['gripcam']), ('E09', 'Wrist_Roll_Motor', cn['rollmotor']), ('E10', 'LDS03_Front / Rear', cn['lidar']),
+            ('T01', 'Wheel_L1 ~ R3 (사용자 STL)', cn['wheel']), ('T04', 'M2x3_SHCS_Wheel (바퀴 허브)', fc['M2x3_SHCS_Wheel'])]
+assert sum(fc.values()) == sum(q for k, _, q in cmp_rows if k[0] == 'F' or k in ('N03', 'T04')), '모델 나사 종류가 대조표에 다 없음'
 for j, h in enumerate(['No', '모델 객체', '모델 수량', 'BOM 수량', '일치'], 1):
     c = s3.cell(4, j, h)
     c.font, c.fill, c.alignment, c.border = f_head, fill_head, center, border
@@ -191,7 +199,7 @@ for i, (no, nm, q) in enumerate(cmp_rows):
 er = 5 + len(cmp_rows)
 s3.cell(er, 1, '전체').font = f_bold
 s3.cell(er, 5, f'=IF(COUNTIF(E5:E{er - 1},"일치")={len(cmp_rows)},"모두 일치","확인 필요")').font = f_bold
-s3.cell(er + 2, 1, '모델에 없는 구매품: N02 T너트, W01·W02 와셔 (모델에서 생략), L01 ~ L06 배선·전원, T01 ~ T05 미정 항목, C01·C02 소모품.').font = f_note
+s3.cell(er + 2, 1, '모델에 없는 구매품: N02·N04 T너트, W01·W02 와셔 (모델에서 생략), L01 ~ L08 배선·전원, T05 미정 항목, C01·C02 소모품.').font = f_note
 for col, wdt in zip('ABCDE', [8, 30, 11, 11, 12]):
     s3.column_dimensions[col].width = wdt
 from openpyxl.workbook.properties import CalcProperties

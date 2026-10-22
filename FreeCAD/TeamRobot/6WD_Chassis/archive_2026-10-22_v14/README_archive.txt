@@ -1,0 +1,1 @@
+2026-10-22 RealSense D435 팀원 브래킷 병합 전 (바퀴·OpenCR STL 반영판, 빌드 2026-10-21). 스크립트 포함 (build_rover.py 등은 편집 전 사본). STL/ 은 build_rover 가 만드는 15개만, 3MF/ 는 make_print_3mf 가 만드는 판만 (사용자 05·06·all_plates 제외). urdf_source.json = ../URDF 의 당시 원천 데이터.

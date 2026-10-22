@@ -1,0 +1,1863 @@
+{
+ "generated": "2026-10-22 15:26:51",
+ "source": "2026-10-22 15:15:42",
+ "urdf": "/home/pa31/GIT/FreeCAD/TeamRobot/URDF/teamrobot.urdf",
+ "mass_total_kg": 4.915114999999998,
+ "links": {
+  "base_link": {
+   "mass": 3.8404345746616,
+   "com": [
+    -0.034437281480275084,
+    6.62726739573281e-05,
+    0.09363574074814447
+   ],
+   "I": [
+    [
+     0.09708494041174377,
+     1.2584707841042638e-05,
+     0.02083899250823233
+    ],
+    [
+     1.2584707841042638e-05,
+     0.10004732630082375,
+     -3.517161870797419e-06
+    ],
+    [
+     0.02083899250823233,
+     -3.517161870797419e-06,
+     0.05139406442480383
+    ]
+   ],
+   "visual": [
+    {
+     "file": "meshes/visual/base_link_0.stl",
+     "color": [
+      0.6,
+      0.6,
+      0.6
+     ],
+     "tris": 131996,
+     "names": [
+      "Motor_L1",
+      "Motor_L2",
+      "Motor_L3",
+      "Motor_R1",
+      "Motor_R2",
+      "Motor_R3",
+      "Jetson_Top"
+     ],
+     "mat": "c_060060060"
+    },
+    {
+     "file": "meshes/visual/base_link_1.stl",
+     "color": [
+      0.25,
+      0.25,
+      0.3
+     ],
+     "tris": 6948,
+     "names": [
+      "M25x8_SHCS_L1_1",
+      "M25x8_SHCS_L1_2",
+      "M25x8_SHCS_L1_3",
+      "M25x8_SHCS_L1_4",
+      "M25x8_SHCS_L2_1",
+      "M25x8_SHCS_L2_2",
+      "M25x8_SHCS_L2_3",
+      "M25x8_SHCS_L2_4",
+      "M25x8_SHCS_L3_1",
+      "M25x8_SHCS_L3_2",
+      "M25x8_SHCS_L3_3",
+      "M25x8_SHCS_L3_4",
+      "M25x8_SHCS_R1_1",
+      "M25x8_SHCS_R1_2",
+      "M25x8_SHCS_R1_3",
+      "M25x8_SHCS_R1_4",
+      "M25x8_SHCS_R2_1",
+      "M25x8_SHCS_R2_2",
+      "M25x8_SHCS_R2_3",
+      "M25x8_SHCS_R2_4",
+      "M25x8_SHCS_R3_1",
+      "M25x8_SHCS_R3_2",
+      "M25x8_SHCS_R3_3",
+      "M25x8_SHCS_R3_4",
+      "M3x12_SHCS_FootL1_1",
+      "M3x12_SHCS_FootL1_2",
+      "M3x12_SHCS_FootL2_1",
+      "M3x12_SHCS_FootL2_2",
+      "M3x12_SHCS_FootL3_1",
+      "M3x12_SHCS_FootL3_2",
+      "M3x12_SHCS_WallL_End",
+      "M3x12_SHCS_FootR1_1",
+      "M3x12_SHCS_FootR1_2",
+      "M3x12_SHCS_FootR2_1",
+      "M3x12_SHCS_FootR2_2",
+      "M3x12_SHCS_FootR3_1",
+      "M3x12_SHCS_FootR3_2",
+      "M3x12_SHCS_WallR_End",
+      "M5x20_SHCS_Profile_L",
+      "M5x20_SHCS_Profile_R",
+      "M5x10_BHCS_Corner_Bracket_L_V",
+      "M5x10_BHCS_Corner_Bracket_L_H",
+      "M5x10_BHCS_Corner_Bracket_R_V",
+      "M5x10_BHCS_Corner_Bracket_R_H",
+      "M3x10_BHCS_RealSense",
+      "UNC14x38_SHCS_D435_Front",
+      "UNC14x38_SHCS_D435_Rear",
+      "M3x18_SHCS_Top_FootL1_1",
+      "M3x18_SHCS_Top_FootL1_2",
+      "M3x12_SHCS_Top_FootL2_1",
+      "M3x12_SHCS_Top_FootL2_2",
+      "M3x12_SHCS_Top_FootL3_1",
+      "M3x12_SHCS_Top_FootL3_2",
+      "M3x18_SHCS_Top_LEnd",
+      "M3x18_SHCS_Top_FootR1_1",
+      "M3x18_SHCS_Top_FootR1_2",
+      "M3x12_SHCS_Top_FootR2_1",
+      "M3x12_SHCS_Top_FootR2_2",
+      "M3x12_SHCS_Top_FootR3_1",
+      "M3x12_SHCS_Top_FootR3_2",
+      "M3x18_SHCS_Top_REnd",
+      "M25x6_SHCS_ArmL_1",
+      "M25x6_SHCS_ArmL_2",
+      "M25x6_SHCS_ArmL_3",
+      "M25x6_SHCS_ArmL_4",
+      "M25x6_SHCS_ArmR_1",
+      "M25x6_SHCS_ArmR_2",
+      "M25x6_SHCS_ArmR_3",
+      "M25x6_SHCS_ArmR_4",
+      "M25x6_SHCS_ArmB_1",
+      "M25x6_SHCS_ArmB_2",
+      "M25x8_SHCS_LDS_F1",
+      "M25x8_SHCS_LDS_F2",
+      "M25x8_SHCS_LDS_R1",
+      "M25x8_SHCS_LDS_R2"
+     ],
+     "mat": "c_025025030"
+    },
+    {
+     "file": "meshes/visual/base_link_2.stl",
+     "color": [
+      0.85,
+      0.65,
+      0.25
+     ],
+     "tris": 2420,
+     "names": [
+      "Insert_FootL1_1_B",
+      "Insert_FootL1_1_T",
+      "Insert_FootL1_2_B",
+      "Insert_FootL1_2_T",
+      "Insert_FootL2_1_B",
+      "Insert_FootL2_1_T",
+      "Insert_FootL2_2_B",
+      "Insert_FootL2_2_T",
+      "Insert_FootL3_1_B",
+      "Insert_FootL3_1_T",
+      "Insert_FootL3_2_B",
+      "Insert_FootL3_2_T",
+      "Insert_WallL_End",
+      "Insert_WallTopL_End",
+      "Insert_FootR1_1_B",
+      "Insert_FootR1_1_T",
+      "Insert_FootR1_2_B",
+      "Insert_FootR1_2_T",
+      "Insert_FootR2_1_B",
+      "Insert_FootR2_1_T",
+      "Insert_FootR2_2_B",
+      "Insert_FootR2_2_T",
+      "Insert_FootR3_1_B",
+      "Insert_FootR3_1_T",
+      "Insert_FootR3_2_B",
+      "Insert_FootR3_2_T",
+      "Insert_WallR_End",
+      "Insert_WallTopR_End",
+      "Insert_OpenCR_Bottom_1",
+      "Insert_OpenCR_Bottom_2",
+      "Insert_OpenCR_Bottom_3",
+      "Insert_OpenCR_Bottom_4",
+      "Insert_Lidar_1",
+      "Insert_Lidar_2",
+      "Insert_JetClamp_RL",
+      "Insert_JetClamp_RR",
+      "Insert_JetClamp_FL",
+      "Insert_JetClamp_FR",
+      "Insert_OpenCR_Top_1",
+      "Insert_OpenCR_Top_2",
+      "Insert_OpenCR_Top_3",
+      "Insert_OpenCR_Top_4"
+     ],
+     "mat": "c_085065025"
+    },
+    {
+     "file": "meshes/visual/base_link_3.stl",
+     "color": [
+      0.6,
+      0.8,
+      0.9
+     ],
+     "tris": 754,
+     "names": [
+      "SideWall_L",
+      "SideWall_R"
+     ],
+     "mat": "c_060080090"
+    },
+    {
+     "file": "meshes/visual/base_link_4.stl",
+     "color": [
+      0.8,
+      0.8,
+      0.85
+     ],
+     "tris": 1902,
+     "names": [
+      "Profile_L",
+      "Profile_R",
+      "Profile_Cross",
+      "BasePlate_Front"
+     ],
+     "mat": "c_080080085"
+    },
+    {
+     "file": "meshes/visual/base_link_5.stl",
+     "color": [
+      0.55,
+      0.55,
+      0.6
+     ],
+     "tris": 300,
+     "names": [
+      "Corner_Bracket_L",
+      "Corner_Bracket_R"
+     ],
+     "mat": "c_055055060"
+    },
+    {
+     "file": "meshes/visual/base_link_6.stl",
+     "color": [
+      0.25,
+      0.5,
+      0.85
+     ],
+     "tris": 300,
+     "names": [
+      "RealSense_Bracket"
+     ],
+     "mat": "c_025050085"
+    },
+    {
+     "file": "meshes/visual/base_link_7.stl",
+     "color": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "tris": 24,
+     "names": [
+      "D435_Front",
+      "D435_Rear"
+     ],
+     "mat": "c_020020020"
+    },
+    {
+     "file": "meshes/visual/base_link_8.stl",
+     "color": [
+      0.1,
+      0.55,
+      0.25
+     ],
+     "tris": 28188,
+     "names": [
+      "OpenCR_Bottom",
+      "OpenCR_Top"
+     ],
+     "mat": "c_010055025"
+    },
+    {
+     "file": "meshes/visual/base_link_9.stl",
+     "color": [
+      0.8,
+      0.7,
+      0.3
+     ],
+     "tris": 300,
+     "names": [
+      "Standoff_M3_OpenCR_Bottom_1",
+      "Standoff_M3_OpenCR_Bottom_2",
+      "Standoff_M3_OpenCR_Bottom_3",
+      "Standoff_M3_OpenCR_Bottom_4"
+     ],
+     "mat": "c_080070030"
+    },
+    {
+     "file": "meshes/visual/base_link_10.stl",
+     "color": [
+      0.75,
+      0.75,
+      0.8
+     ],
+     "tris": 1512,
+     "names": [
+      "PH_M3x8_OpenCR_Bottom_1",
+      "PH_M3x8_OpenCR_Bottom_2",
+      "PH_M3x8_OpenCR_Bottom_3",
+      "PH_M3x8_OpenCR_Bottom_4",
+      "PH_M3x8_Lidar_1",
+      "PH_M3x8_Lidar_2",
+      "PH_M2x6_Lidar_1",
+      "PH_M2x6_Lidar_2",
+      "PH_M3x8_JetClamp_RL",
+      "PH_M3x8_JetClamp_RR",
+      "PH_M3x8_JetClamp_FL",
+      "PH_M3x8_JetClamp_FR",
+      "PH_M3x8_OpenCR_Top_1",
+      "PH_M3x8_OpenCR_Top_2",
+      "PH_M3x8_OpenCR_Top_3",
+      "PH_M3x8_OpenCR_Top_4"
+     ],
+     "mat": "c_075075080"
+    },
+    {
+     "file": "meshes/visual/base_link_11.stl",
+     "color": [
+      0.1,
+      0.2,
+      0.45
+     ],
+     "tris": 276,
+     "names": [
+      "TFmini_Front"
+     ],
+     "mat": "c_010020045"
+    },
+    {
+     "file": "meshes/visual/base_link_12.stl",
+     "color": [
+      0.95,
+      0.55,
+      0.15
+     ],
+     "tris": 300,
+     "names": [
+      "Lidar_Bracket",
+      "Jetson_Clamp_RL",
+      "Jetson_Clamp_RR",
+      "Jetson_Clamp_FL",
+      "Jetson_Clamp_FR"
+     ],
+     "mat": "c_095055015"
+    },
+    {
+     "file": "meshes/visual/base_link_13.stl",
+     "color": [
+      0.15,
+      0.35,
+      0.8
+     ],
+     "tris": 24,
+     "names": [
+      "Battery_1",
+      "Battery_2"
+     ],
+     "mat": "c_015035080"
+    },
+    {
+     "file": "meshes/visual/base_link_14.stl",
+     "color": [
+      0.15,
+      0.15,
+      0.15
+     ],
+     "tris": 128,
+     "names": [
+      "Battery_Strap_1a",
+      "Battery_Strap_1b",
+      "Battery_Strap_2a",
+      "Battery_Strap_2b"
+     ],
+     "mat": "c_015015015"
+    },
+    {
+     "file": "meshes/visual/base_link_15.stl",
+     "color": [
+      0.7,
+      0.75,
+      0.8
+     ],
+     "tris": 1548,
+     "names": [
+      "BasePlate_Rear"
+     ],
+     "mat": "c_070075080"
+    },
+    {
+     "file": "meshes/visual/base_link_16.stl",
+     "color": [
+      0.85,
+      0.8,
+      0.7
+     ],
+     "tris": 846,
+     "names": [
+      "TopPlate_Front"
+     ],
+     "mat": "c_085080070"
+    },
+    {
+     "file": "meshes/visual/base_link_17.stl",
+     "color": [
+      0.8,
+      0.75,
+      0.65
+     ],
+     "tris": 518,
+     "names": [
+      "TopPlate_Rear"
+     ],
+     "mat": "c_080075065"
+    },
+    {
+     "file": "meshes/visual/base_link_18.stl",
+     "color": [
+      0.1,
+      0.1,
+      0.15
+     ],
+     "tris": 510,
+     "names": [
+      "LDS03_Front",
+      "LDS03_Rear"
+     ],
+     "mat": "c_010010015"
+    },
+    {
+     "file": "meshes/visual/base_link_19.stl",
+     "color": [
+      0.95,
+      0.55,
+      0.1
+     ],
+     "tris": 350,
+     "names": [
+      "LidarMount_F",
+      "LidarMount_R"
+     ],
+     "mat": "c_095055010"
+    },
+    {
+     "file": "meshes/visual/base_link_20.stl",
+     "color": [
+      0.3,
+      0.3,
+      0.35
+     ],
+     "tris": 300,
+     "names": [
+      "M25_Nut_LDS_F1",
+      "M25_Nut_LDS_F2",
+      "M25_Nut_LDS_R1",
+      "M25_Nut_LDS_R2"
+     ],
+     "mat": "c_030030035"
+    }
+   ],
+   "collisions": 80
+  },
+  "wheel_fl": {
+   "mass": 0.03700800000000001,
+   "com": [
+    1.470723787033723e-06,
+    -0.000815203269680792,
+    3.520613555275942e-06
+   ],
+   "I": [
+    [
+     1.3684893457709121e-05,
+     7.722533492270375e-09,
+     2.7721401203240096e-10
+    ],
+    [
+     7.722533492053535e-09,
+     2.5230029233702387e-05,
+     3.656594280839485e-10
+    ],
+    [
+     2.772140119917434e-10,
+     3.656594280839485e-10,
+     1.3675742987880185e-05
+    ]
+   ],
+   "visual": [
+    {
+     "file": "meshes/visual/wheel_fl_0.stl",
+     "color": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "tris": 7676,
+     "names": [
+      "Wheel_L1"
+     ],
+     "mat": "c_010010010"
+    },
+    {
+     "file": "meshes/visual/wheel_fl_1.stl",
+     "color": [
+      0.25,
+      0.25,
+      0.3
+     ],
+     "tris": 322,
+     "names": [
+      "M2x3_SHCS_Wheel_L1_45",
+      "M2x3_SHCS_Wheel_L1_135",
+      "M2x3_SHCS_Wheel_L1_225",
+      "M2x3_SHCS_Wheel_L1_315"
+     ],
+     "mat": "c_025025030"
+    }
+   ],
+   "collisions": 1
+  },
+  "wheel_ml": {
+   "mass": 0.03700800000000001,
+   "com": [
+    1.4684545614877e-06,
+    -0.0008152033857031504,
+    3.5204970216355658e-06
+   ],
+   "I": [
+    [
+     1.3684893229827102e-05,
+     7.722584161972122e-09,
+     2.767413052884221e-10
+    ],
+    [
+     7.7225841619657e-09,
+     2.523002824141798e-05,
+     3.656459341789865e-10
+    ],
+    [
+     2.7674130528574534e-10,
+     3.65645934192539e-10,
+     1.3675742326874793e-05
+    ]
+   ],
+   "visual": [
+    {
+     "file": "meshes/visual/wheel_ml_0.stl",
+     "color": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "tris": 7676,
+     "names": [
+      "Wheel_L2"
+     ],
+     "mat": "c_010010010"
+    },
+    {
+     "file": "meshes/visual/wheel_ml_1.stl",
+     "color": [
+      0.25,
+      0.25,
+      0.3
+     ],
+     "tris": 322,
+     "names": [
+      "M2x3_SHCS_Wheel_L2_45",
+      "M2x3_SHCS_Wheel_L2_135",
+      "M2x3_SHCS_Wheel_L2_225",
+      "M2x3_SHCS_Wheel_L2_315"
+     ],
+     "mat": "c_025025030"
+    }
+   ],
+   "collisions": 1
+  },
+  "wheel_rl": {
+   "mass": 0.03700800000000001,
+   "com": [
+    1.4677392944223433e-06,
+    -0.0008152032636690176,
+    3.5210344376118696e-06
+   ],
+   "I": [
+    [
+     1.3684893514952799e-05,
+     7.722618582844216e-09,
+     2.774856184480044e-10
+    ],
+    [
+     7.722618582844216e-09,
+     2.5230029020408947e-05,
+     3.6565091555169795e-10
+    ],
+    [
+     2.774856183937943e-10,
+     3.656509155245929e-10,
+     1.3675742768909491e-05
+    ]
+   ],
+   "visual": [
+    {
+     "file": "meshes/visual/wheel_rl_0.stl",
+     "color": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "tris": 7676,
+     "names": [
+      "Wheel_L3"
+     ],
+     "mat": "c_010010010"
+    },
+    {
+     "file": "meshes/visual/wheel_rl_1.stl",
+     "color": [
+      0.25,
+      0.25,
+      0.3
+     ],
+     "tris": 322,
+     "names": [
+      "M2x3_SHCS_Wheel_L3_45",
+      "M2x3_SHCS_Wheel_L3_135",
+      "M2x3_SHCS_Wheel_L3_225",
+      "M2x3_SHCS_Wheel_L3_315"
+     ],
+     "mat": "c_025025030"
+    }
+   ],
+   "collisions": 1
+  },
+  "wheel_fr": {
+   "mass": 0.03700800000000001,
+   "com": [
+    4.227908083964671e-06,
+    0.000815203257296726,
+    -2.3462275037036684e-07
+   ],
+   "I": [
+    [
+     1.3679966310384224e-05,
+     -5.03165229729117e-10,
+     -3.559476564321732e-09
+    ],
+    [
+     -5.031652299459575e-10,
+     2.5230027937036196e-05,
+     -7.420700974897652e-09
+    ],
+    [
+     -3.559476564321732e-09,
+     -7.420700974911205e-09,
+     1.3680669055886319e-05
+    ]
+   ],
+   "visual": [
+    {
+     "file": "meshes/visual/wheel_fr_0.stl",
+     "color": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "tris": 7676,
+     "names": [
+      "Wheel_R1"
+     ],
+     "mat": "c_010010010"
+    },
+    {
+     "file": "meshes/visual/wheel_fr_1.stl",
+     "color": [
+      0.25,
+      0.25,
+      0.3
+     ],
+     "tris": 322,
+     "names": [
+      "M2x3_SHCS_Wheel_R1_45",
+      "M2x3_SHCS_Wheel_R1_135",
+      "M2x3_SHCS_Wheel_R1_225",
+      "M2x3_SHCS_Wheel_R1_315"
+     ],
+     "mat": "c_025025030"
+    }
+   ],
+   "collisions": 1
+  },
+  "wheel_mr": {
+   "mass": 0.03700800000000001,
+   "com": [
+    4.231744477662825e-06,
+    0.0008152034015624365,
+    -2.3474990887631386e-07
+   ],
+   "I": [
+    [
+     1.3679965527076843e-05,
+     -5.030717360639623e-10,
+     -3.5596176183872943e-09
+    ],
+    [
+     -5.0307173605754e-10,
+     2.5230027823484413e-05,
+     -7.420714759647641e-09
+    ],
+    [
+     -3.559617618385956e-09,
+     -7.420714759647641e-09,
+     1.3680669655804581e-05
+    ]
+   ],
+   "visual": [
+    {
+     "file": "meshes/visual/wheel_mr_0.stl",
+     "color": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "tris": 7676,
+     "names": [
+      "Wheel_R2"
+     ],
+     "mat": "c_010010010"
+    },
+    {
+     "file": "meshes/visual/wheel_mr_1.stl",
+     "color": [
+      0.25,
+      0.25,
+      0.3
+     ],
+     "tris": 322,
+     "names": [
+      "M2x3_SHCS_Wheel_R2_45",
+      "M2x3_SHCS_Wheel_R2_135",
+      "M2x3_SHCS_Wheel_R2_225",
+      "M2x3_SHCS_Wheel_R2_315"
+     ],
+     "mat": "c_025025030"
+    }
+   ],
+   "collisions": 1
+  },
+  "wheel_rr": {
+   "mass": 0.03700800000000001,
+   "com": [
+    4.2313699477602995e-06,
+    0.0008152032387111763,
+    -2.3461715598430133e-07
+   ],
+   "I": [
+    [
+     1.3679966460584636e-05,
+     -5.030539840643013e-10,
+     -3.5594202833558793e-09
+    ],
+    [
+     -5.030539840643013e-10,
+     2.5230028403940974e-05,
+     -7.420706598974046e-09
+    ],
+    [
+     -3.5594202833152217e-09,
+     -7.4207065989062835e-09,
+     1.3680669303340462e-05
+    ]
+   ],
+   "visual": [
+    {
+     "file": "meshes/visual/wheel_rr_0.stl",
+     "color": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "tris": 7676,
+     "names": [
+      "Wheel_R3"
+     ],
+     "mat": "c_010010010"
+    },
+    {
+     "file": "meshes/visual/wheel_rr_1.stl",
+     "color": [
+      0.25,
+      0.25,
+      0.3
+     ],
+     "tris": 322,
+     "names": [
+      "M2x3_SHCS_Wheel_R3_45",
+      "M2x3_SHCS_Wheel_R3_135",
+      "M2x3_SHCS_Wheel_R3_225",
+      "M2x3_SHCS_Wheel_R3_315"
+     ],
+     "mat": "c_025025030"
+    }
+   ],
+   "collisions": 1
+  },
+  "link1": {
+   "mass": 0.09401134000000003,
+   "com": [
+    0.0003087615399999938,
+    0.0,
+    -0.00012176461000000527
+   ],
+   "I": [
+    [
+     1.4858877274910223e-05,
+     0.0,
+     -2.1215784078090436e-07
+    ],
+    [
+     0.0,
+     2.6019913197730812e-05,
+     0.0
+    ],
+    [
+     -2.1215784078090436e-07,
+     0.0,
+     2.2893722141496235e-05
+    ]
+   ],
+   "visual": [
+    {
+     "file": "meshes/visual/link1_0.stl",
+     "color": [
+      0.15,
+      0.15,
+      0.15
+     ],
+     "tris": 13764,
+     "names": [
+      "DC12_STD"
+     ],
+     "mat": "c_015015015"
+    }
+   ],
+   "collisions": 1
+  },
+  "link2": {
+   "mass": 0.1048326,
+   "com": [
+    0.0,
+    0.00056914372,
+    0.04743346400000001
+   ],
+   "I": [
+    [
+     3.3802078000000006e-05,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     2.9569411000000002e-05,
+     -2.2121514000000002e-07
+    ],
+    [
+     0.0,
+     -2.2121514000000002e-07,
+     1.7610252000000002e-05
+    ]
+   ],
+   "visual": [
+    {
+     "file": "meshes/visual/link2_0.stl",
+     "color": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "tris": 5192,
+     "names": [
+      "FR12_S102"
+     ],
+     "mat": "c_080080080"
+    },
+    {
+     "file": "meshes/visual/link2_1.stl",
+     "color": [
+      0.15,
+      0.15,
+      0.15
+     ],
+     "tris": 16740,
+     "names": [
+      "DC12_W-IDLE_ALT1"
+     ],
+     "mat": "c_015015015"
+    }
+   ],
+   "collisions": 5
+  },
+  "link3": {
+   "mass": 0.1423463,
+   "com": [
+    0.009161722799999994,
+    0.00041915210000000004,
+    0.10599936000000001
+   ],
+   "I": [
+    [
+     0.0002371145,
+     -2.7513999000000003e-07,
+     -2.6666982e-05
+    ],
+    [
+     -2.7513999000000003e-07,
+     0.00024488355,
+     -1.3126636000000003e-06
+    ],
+    [
+     -2.6666982e-05,
+     -1.3126636000000003e-06,
+     4.2967059000000005e-05
+    ]
+   ],
+   "visual": [
+    {
+     "file": "meshes/visual/link3_0.stl",
+     "color": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "tris": 13092,
+     "names": [
+      "FR12_H101",
+      "ILA-A01_OPEN",
+      "FR12_S101"
+     ],
+     "mat": "c_080080080"
+    },
+    {
+     "file": "meshes/visual/link3_1.stl",
+     "color": [
+      0.15,
+      0.15,
+      0.15
+     ],
+     "tris": 11905,
+     "names": [
+      "DC12_W-IDLE_ALT001"
+     ],
+     "mat": "c_015015015"
+    }
+   ],
+   "collisions": 16
+  },
+  "link4": {
+   "mass": 0.13467049,
+   "com": [
+    0.093290225,
+    0.00044304274,
+    3.631277299964708e-07
+   ],
+   "I": [
+    [
+     2.4809204000000004e-05,
+     -1.222109e-06,
+     1.82903e-09
+    ],
+    [
+     -1.222109e-06,
+     0.00017818139000000003,
+     0.0
+    ],
+    [
+     1.82903e-09,
+     0.0,
+     0.00018688812
+    ]
+   ],
+   "visual": [
+    {
+     "file": "meshes/visual/link4_0.stl",
+     "color": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "tris": 11472,
+     "names": [
+      "FR12_H102",
+      "ILA-A02_OPEN",
+      "FR12_S103"
+     ],
+     "mat": "c_080080080"
+    },
+    {
+     "file": "meshes/visual/link4_1.stl",
+     "color": [
+      0.15,
+      0.15,
+      0.15
+     ],
+     "tris": 13526,
+     "names": [
+      "DC12_W-IDLE_ALT002"
+     ],
+     "mat": "c_015015015"
+    }
+   ],
+   "collisions": 14
+  },
+  "link5": {
+   "mass": 0.008693776525992026,
+   "com": [
+    0.023194204748465452,
+    0.0,
+    0.006912375344942601
+   ],
+   "I": [
+    [
+     2.397983207156918e-06,
+     0.0,
+     5.514914246206097e-08
+    ],
+    [
+     0.0,
+     1.9417176903087647e-06,
+     0.0
+    ],
+    [
+     5.514914246206097e-08,
+     0.0,
+     1.5485040375679464e-06
+    ]
+   ],
+   "visual": [
+    {
+     "file": "meshes/visual/link5_0.stl",
+     "color": [
+      0.25,
+      0.25,
+      0.3
+     ],
+     "tris": 1824,
+     "names": [
+      "M2x3_SHCS_Roll_Horn_1",
+      "M2x3_SHCS_Roll_Horn_2",
+      "M2x3_SHCS_Roll_Horn_3",
+      "M2x3_SHCS_Roll_Horn_4",
+      "M2x3_SHCS_Roll_Horn_5",
+      "M2x3_SHCS_Roll_Horn_6",
+      "M2x3_SHCS_Roll_Horn_7",
+      "M2x3_SHCS_Roll_Horn_8"
+     ],
+     "mat": "c_025025030"
+    },
+    {
+     "file": "meshes/visual/link5_1.stl",
+     "color": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "tris": 6268,
+     "names": [
+      "FR12_H104"
+     ],
+     "mat": "c_080080080"
+    }
+   ],
+   "collisions": 4
+  },
+  "gripper_link": {
+   "mass": 0.26725014558696725,
+   "com": [
+    0.04849906159306383,
+    -1.2067528173486568e-05,
+    0.01759594911880502
+   ],
+   "I": [
+    [
+     0.00024694577131259825,
+     2.710845481056382e-08,
+     -3.625064548995857e-05
+    ],
+    [
+     2.710845481056382e-08,
+     0.0003485144333191723,
+     6.816167687070021e-08
+    ],
+    [
+     -3.625064548995857e-05,
+     6.816167687070021e-08,
+     0.00024414287822784584
+    ]
+   ],
+   "visual": [
+    {
+     "file": "meshes/visual/gripper_link_0.stl",
+     "color": [
+      0.95,
+      0.55,
+      0.1
+     ],
+     "tris": 458,
+     "names": [
+      "GripperCam_Bracket"
+     ],
+     "mat": "c_095055010"
+    },
+    {
+     "file": "meshes/visual/gripper_link_1.stl",
+     "color": [
+      0.6,
+      0.6,
+      0.6
+     ],
+     "tris": 12926,
+     "names": [
+      "GripperCam_UC684",
+      "Wrist_Roll_Motor"
+     ],
+     "mat": "c_060060060"
+    },
+    {
+     "file": "meshes/visual/gripper_link_2.stl",
+     "color": [
+      0.25,
+      0.25,
+      0.3
+     ],
+     "tris": 1364,
+     "names": [
+      "M25x8_SHCS_GripCam_Top_1",
+      "M25x8_SHCS_GripCam_Top_2",
+      "M25x8_SHCS_GripCam_Side_1",
+      "M25x8_SHCS_GripCam_Side_2",
+      "M25x14_SHCS_GripCam_1",
+      "M25x14_SHCS_GripCam_2",
+      "M25x14_SHCS_GripCam_3",
+      "M25x14_SHCS_GripCam_4",
+      "M25x5_SHCS_Roll_R1",
+      "M25x5_SHCS_Roll_L1",
+      "M25x5_SHCS_Roll_R2",
+      "M25x5_SHCS_Roll_L2",
+      "M25x5_SHCS_Roll_R3",
+      "M25x5_SHCS_Roll_L3",
+      "M25x5_SHCS_Roll_R4",
+      "M25x5_SHCS_Roll_L4",
+      "M25x16_SHCS_Roll_Back_1",
+      "M25x16_SHCS_Roll_Back_2",
+      "M25x16_SHCS_Roll_Back_3",
+      "M25x16_SHCS_Roll_Back_4"
+     ],
+     "mat": "c_025025030"
+    },
+    {
+     "file": "meshes/visual/gripper_link_3.stl",
+     "color": [
+      0.3,
+      0.3,
+      0.35
+     ],
+     "tris": 300,
+     "names": [
+      "M25_Nut_GripCam_1",
+      "M25_Nut_GripCam_2",
+      "M25_Nut_GripCam_3",
+      "M25_Nut_GripCam_4"
+     ],
+     "mat": "c_030030035"
+    },
+    {
+     "file": "meshes/visual/gripper_link_4.stl",
+     "color": [
+      0.95,
+      0.5,
+      0.1
+     ],
+     "tris": 674,
+     "names": [
+      "RW01_Roll_Bracket"
+     ],
+     "mat": "c_095050010"
+    },
+    {
+     "file": "meshes/visual/gripper_link_5.stl",
+     "color": [
+      0.15,
+      0.15,
+      0.15
+     ],
+     "tris": 4881,
+     "names": [
+      "DC12_STD001",
+      "DC12_A01_SPACER_RING",
+      "DC12_A01_SPACER_RING001",
+      "DC12_A01_SPACER_RING002",
+      "DC12_A01_SPACER_RING003"
+     ],
+     "mat": "c_015015015"
+    },
+    {
+     "file": "meshes/visual/gripper_link_6.stl",
+     "color": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "tris": 2356,
+     "names": [
+      "IRB-A01_OPEN",
+      "IRB-A02_OPEN",
+      "ICA-A01_OPEN"
+     ],
+     "mat": "c_080080080"
+    },
+    {
+     "file": "meshes/visual/gripper_link_7.stl",
+     "color": [
+      0.35,
+      0.35,
+      0.35
+     ],
+     "tris": 2162,
+     "names": [
+      "WBH_M2_5X10",
+      "WBH_M2_5X001",
+      "WBH_M2_5X002",
+      "WBH_M2_5X003",
+      "WBH_M2_5X5",
+      "WBH_M2_5X004",
+      "WBH_M2_5X005",
+      "WBH_M2_5X006",
+      "WBH_M2X4",
+      "WBH_M2X001",
+      "WBH_M2X002",
+      "WBH_M2X003",
+      "NUT2_M002",
+      "NUT2_M003"
+     ],
+     "mat": "c_035035035"
+    }
+   ],
+   "collisions": 32
+  },
+  "gripper_left_link": {
+   "mass": 0.050413886612719304,
+   "com": [
+    0.0076865428068744746,
+    0.009183014928728507,
+    0.000553208981021347
+   ],
+   "I": [
+    [
+     2.0136568840665305e-05,
+     2.6405200045530444e-06,
+     3.862767546288382e-07
+    ],
+    [
+     2.6405200045530444e-06,
+     3.942082052270936e-05,
+     5.678201412861143e-07
+    ],
+    [
+     3.862767546288382e-07,
+     5.678201412861143e-07,
+     3.362525992826493e-05
+    ]
+   ],
+   "visual": [
+    {
+     "file": "meshes/visual/gripper_left_link_0.stl",
+     "color": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "tris": 3394,
+     "names": [
+      "IBL-A01_OPEN",
+      "ILR-A01_OPEN",
+      "PR33_IFB-A01",
+      "PR33_IFB-A001",
+      "IGP-A01_OPEN"
+     ],
+     "mat": "c_080080080"
+    },
+    {
+     "file": "meshes/visual/gripper_left_link_1.stl",
+     "color": [
+      0.35,
+      0.35,
+      0.35
+     ],
+     "tris": 2599,
+     "names": [
+      "WBH_M3X10",
+      "WBH_M2_5X8",
+      "WBH_M2_5X009",
+      "WBH_M3X002",
+      "WBH_M2_5X010",
+      "WBH_M2_5X011",
+      "NUT2_M2_5",
+      "NUT2_M2_001",
+      "NUT2_M2_002",
+      "NUT2_M2_003",
+      "NUT2_M001"
+     ],
+     "mat": "c_035035035"
+    },
+    {
+     "file": "meshes/visual/gripper_left_link_2.stl",
+     "color": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "tris": 12,
+     "names": [
+      "PR33_SPD-A01"
+     ],
+     "mat": "c_025025025"
+    }
+   ],
+   "collisions": 67
+  },
+  "gripper_right_link": {
+   "mass": 0.050413886612719304,
+   "com": [
+    0.007681124545084184,
+    -0.009183014928728507,
+    -0.000553208981021569
+   ],
+   "I": [
+    [
+     2.01365688406653e-05,
+     -2.6430961039583573e-06,
+     -3.8612564247804e-07
+    ],
+    [
+     -2.6430961039583573e-06,
+     3.942809655455839e-05,
+     5.678201412861124e-07
+    ],
+    [
+     -3.8612564247804e-07,
+     5.678201412861124e-07,
+     3.363253596011396e-05
+    ]
+   ],
+   "visual": [
+    {
+     "file": "meshes/visual/gripper_right_link_0.stl",
+     "color": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "tris": 3394,
+     "names": [
+      "IBL-A01_OPEN001",
+      "ILR-A01_OPEN001",
+      "PR33_IFB-A002",
+      "PR33_IFB-A003",
+      "IGP-A01_OPEN001"
+     ],
+     "mat": "c_080080080"
+    },
+    {
+     "file": "meshes/visual/gripper_right_link_1.stl",
+     "color": [
+      0.35,
+      0.35,
+      0.35
+     ],
+     "tris": 2599,
+     "names": [
+      "WBH_M3X001",
+      "WBH_M3X003",
+      "WBH_M2_5X012",
+      "WBH_M2_5X013",
+      "WBH_M2_5X014",
+      "WBH_M2_5X015",
+      "NUT2_M2_004",
+      "NUT2_M2_005",
+      "NUT2_M2_006",
+      "NUT2_M2_007",
+      "NUT2_M3"
+     ],
+     "mat": "c_035035035"
+    },
+    {
+     "file": "meshes/visual/gripper_right_link_2.stl",
+     "color": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "tris": 12,
+     "names": [
+      "PR33_SPD-A001"
+     ],
+     "mat": "c_025025025"
+    }
+   ],
+   "collisions": 67
+  }
+ },
+ "origin": {
+  "base_link": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "wheel_fl": [
+   0.1,
+   0.1372,
+   -0.02325
+  ],
+  "wheel_ml": [
+   0.0,
+   0.1372,
+   -0.02325
+  ],
+  "wheel_rl": [
+   -0.1,
+   0.1372,
+   -0.02325
+  ],
+  "wheel_fr": [
+   0.1,
+   -0.1372,
+   -0.02325
+  ],
+  "wheel_mr": [
+   0.0,
+   -0.1372,
+   -0.02325
+  ],
+  "wheel_rr": [
+   -0.1,
+   -0.1372,
+   -0.02325
+  ],
+  "link1": [
+   0.08800000000000001,
+   -0.0,
+   0.10800000000000001
+  ],
+  "link2": [
+   0.1,
+   -0.0,
+   0.10800000000000001
+  ],
+  "link3": [
+   0.1,
+   -0.0,
+   0.1675
+  ],
+  "link4": [
+   0.124,
+   -0.0,
+   0.2955
+  ],
+  "link5": [
+   0.248,
+   -0.0,
+   0.2955
+  ],
+  "gripper_link": [
+   0.276,
+   -0.0,
+   0.2955
+  ],
+  "gripper_left_link": [
+   0.37070000000000003,
+   0.021,
+   0.2955
+  ],
+  "gripper_right_link": [
+   0.37070000000000003,
+   -0.021,
+   0.2955
+  ]
+ },
+ "geometry_origin": {
+  "base_link": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "wheel_fl": [
+   0.1,
+   0.1372,
+   -0.02325
+  ],
+  "wheel_ml": [
+   0.0,
+   0.1372,
+   -0.02325
+  ],
+  "wheel_rl": [
+   -0.1,
+   0.1372,
+   -0.02325
+  ],
+  "wheel_fr": [
+   0.1,
+   -0.1372,
+   -0.02325
+  ],
+  "wheel_mr": [
+   0.0,
+   -0.1372,
+   -0.02325
+  ],
+  "wheel_rr": [
+   -0.1,
+   -0.1372,
+   -0.02325
+  ],
+  "link1": [
+   0.08800000000000001,
+   -0.0,
+   0.10800000000000001
+  ],
+  "link2": [
+   0.1,
+   -0.0,
+   0.10800000000000001
+  ],
+  "link3": [
+   0.1,
+   -0.0,
+   0.1675
+  ],
+  "link4": [
+   0.124,
+   -0.0,
+   0.2955
+  ],
+  "link5": [
+   0.248,
+   -0.0,
+   0.2955
+  ],
+  "gripper_link": [
+   0.276,
+   -0.0,
+   0.2955
+  ],
+  "gripper_left_link": [
+   0.37070000000000003,
+   0.010000000000000002,
+   0.2955
+  ],
+  "gripper_right_link": [
+   0.37070000000000003,
+   -0.010000000000000002,
+   0.2955
+  ]
+ },
+ "sensors": {
+  "gripper_camera": {
+   "parent": "gripper_link",
+   "xyz": [
+    0.10025639999999997,
+    0.0,
+    0.0774455
+   ],
+   "rpy": [
+    -0.0,
+    0.2617876756283289,
+    -0.0
+   ],
+   "model": "Arducam UC-684_B0201 (IMX291, M12 대각 120°)"
+  },
+  "d435_front": {
+   "parent": "base_link",
+   "xyz": [
+    -0.0443642,
+    0.0175,
+    0.4469887
+   ],
+   "rpy": [
+    -0.0,
+    0.6108570345765437,
+    -0.0
+   ],
+   "model": "Intel RealSense D435 (깊이 원점 = 왼쪽 IR, 팀원 브래킷 수평 아래 35°)"
+  },
+  "d435_rear": {
+   "parent": "base_link",
+   "xyz": [
+    -0.1971358,
+    -0.0175,
+    0.4469887
+   ],
+   "rpy": [
+    0.0,
+    0.6108570345765437,
+    -3.141592653589793
+   ],
+   "model": "Intel RealSense D435 (깊이 원점 = 왼쪽 IR, 팀원 브래킷 수평 아래 35°)"
+  },
+  "lds03_front": {
+   "parent": "base_link",
+   "xyz": [
+    0.11315000000000001,
+    0.0,
+    0.0485
+   ],
+   "rpy": [
+    3.141592653589793,
+    -0.0,
+    0.0
+   ],
+   "model": "ROBOTIS LDS-03 (COIN-D4), 360°, 0.9°, 0.05 ~ 12 m, 10 Hz. 뒤집어 장착 (스캔면 = 장착면 아래 27.5 가정)"
+  },
+  "lds03_rear": {
+   "parent": "base_link",
+   "xyz": [
+    -0.11315000000000001,
+    -0.0,
+    0.0485
+   ],
+   "rpy": [
+    3.141592653589793,
+    -0.0,
+    3.141592653589793
+   ],
+   "model": "ROBOTIS LDS-03 (COIN-D4), 360°, 0.9°, 0.05 ~ 12 m, 10 Hz. 뒤집어 장착 (스캔면 = 장착면 아래 27.5 가정)"
+  },
+  "tfmini": {
+   "parent": "base_link",
+   "xyz": [
+    0.132,
+    -0.0,
+    -0.02125
+   ],
+   "rpy": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "model": "Benewake TFmini Plus"
+  }
+ },
+ "imu": {
+  "imu_link": {
+   "board": "OpenCR_Bottom",
+   "xyz": [
+    0.0,
+    -2.6942229581241775e-19,
+    -0.0192
+   ],
+   "rpy": [
+    3.141592653589793,
+    1.2246467991473532e-16,
+    1.5707963267948966
+   ]
+  },
+  "imu_top_link": {
+   "board": "OpenCR_Top",
+   "xyz": [
+    0.0955,
+    -0.0,
+    0.010199999999999999
+   ],
+   "rpy": [
+    0.0,
+    -0.0,
+    1.5707963267948966
+   ]
+  }
+ },
+ "ground_z_base": -0.05625000000000064,
+ "visual_triangles": 358346,
+ "finger_screws": [
+  [
+   "WBH_M3X10",
+   "gripper_left_link"
+  ],
+  [
+   "WBH_M2_5X8",
+   "gripper_left_link"
+  ],
+  [
+   "WBH_M2_5X009",
+   "gripper_left_link"
+  ],
+  [
+   "WBH_M3X001",
+   "gripper_right_link"
+  ],
+  [
+   "WBH_M3X002",
+   "gripper_left_link"
+  ],
+  [
+   "WBH_M3X003",
+   "gripper_right_link"
+  ],
+  [
+   "WBH_M2_5X010",
+   "gripper_left_link"
+  ],
+  [
+   "WBH_M2_5X011",
+   "gripper_left_link"
+  ],
+  [
+   "WBH_M2_5X012",
+   "gripper_right_link"
+  ],
+  [
+   "WBH_M2_5X013",
+   "gripper_right_link"
+  ],
+  [
+   "WBH_M2_5X014",
+   "gripper_right_link"
+  ],
+  [
+   "WBH_M2_5X015",
+   "gripper_right_link"
+  ],
+  [
+   "NUT2_M2_5",
+   "gripper_left_link"
+  ],
+  [
+   "NUT2_M2_001",
+   "gripper_left_link"
+  ],
+  [
+   "NUT2_M2_002",
+   "gripper_left_link"
+  ],
+  [
+   "NUT2_M2_003",
+   "gripper_left_link"
+  ],
+  [
+   "NUT2_M2_004",
+   "gripper_right_link"
+  ],
+  [
+   "NUT2_M2_005",
+   "gripper_right_link"
+  ],
+  [
+   "NUT2_M2_006",
+   "gripper_right_link"
+  ],
+  [
+   "NUT2_M2_007",
+   "gripper_right_link"
+  ],
+  [
+   "NUT2_M3",
+   "gripper_right_link"
+  ],
+  [
+   "NUT2_M001",
+   "gripper_left_link"
+  ]
+ ],
+ "joints": {
+  "wheels": {
+   "effort": 3.0,
+   "velocity": 8.063421144213802
+  },
+  "arm": {
+   "effort": 4.1,
+   "velocity": 4.8
+  },
+  "arm_limits": {
+   "joint1": [
+    -2.3911010752322315,
+    2.3911010752322315
+   ],
+   "joint2": [
+    -1.5,
+    1.5
+   ],
+   "joint3": [
+    -1.5,
+    1.4
+   ],
+   "joint4": [
+    -1.7,
+    1.97
+   ],
+   "wrist_roll_joint": [
+    -3.141592653589793,
+    3.141592653589793
+   ]
+  },
+  "gripper_limits": [
+   -0.011,
+   0.02
+  ],
+  "gripper_closed": -0.011
+ },
+ "end_effector": [
+  0.41500000000000004,
+  0.0,
+  0.2955
+ ],
+ "cg_home": [
+  0.011915257805058577,
+  8.754325552199243e-05,
+  0.1171287768193655
+ ],
+ "tip_deg": {
+  "front": 26.93275591049077,
+  "rear": 32.84206943847261,
+  "side": 38.33786636403288
+ },
+ "pla_share_g": {
+  "BasePlate_Front": 204.7402493178535,
+  "BasePlate_Rear": 261.2701300090953,
+  "TopPlate_Front": 211.28885559895133,
+  "TopPlate_Rear": 725.8359638328608,
+  "Corner_Bracket_L": 7.829750964859193,
+  "Corner_Bracket_R": 7.829750964859193,
+  "Lidar_Bracket": 6.650597886980566,
+  "Jetson_Clamp_FL": 1.2904145153842888,
+  "Jetson_Clamp_FR": 1.2904145153842888,
+  "Jetson_Clamp_RL": 0.9599025980880593,
+  "Jetson_Clamp_RR": 1.0177149136547263,
+  "GripperCam_Bracket": 18.87539457492911,
+  "RW01_Roll_Bracket": 13.675030763469048,
+  "SideWall_L": 168.72291477181528,
+  "SideWall_R": 168.72291477181528
+ },
+ "robotis": {
+  "link1_g": 94.01134000000002,
+  "joint4_scale": 0.8212737087679284,
+  "joint4_cog_cad_mm": [
+   67.08059141026895,
+   0.0001610724610396104,
+   4.70232464351894
+  ],
+  "joint4_cog_docs_mm": [
+   60.472935,
+   -0.00079503949,
+   6.127331300000001
+  ]
+ },
+ "params": {
+  "pla_total_g": 1800,
+  "pla_wall_slice_g": 175.2,
+  "gripper_camera_g": 10,
+  "cables_g": 0
+ }
+}

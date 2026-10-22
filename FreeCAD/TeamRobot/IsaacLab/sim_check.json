@@ -1,0 +1,130 @@
+{
+ "rest": {
+  "base_z": 0.0562543123960495,
+  "base_z_expected": 0.05625000000000064,
+  "tilt_deg": 0.0,
+  "arm_sag_rad": [
+   -5.662109106197022e-05,
+   0.059876251965761185,
+   0.04949864745140076,
+   0.01784318871796131,
+   5.793393029307481e-06
+  ],
+  "finite": true
+ },
+ "lidar": {
+  "lds03_front": {
+   "rays": 400,
+   "hits": 282,
+   "robot_blocked": 197,
+   "robot_blocked_deg": 177.3,
+   "sensor_pos_w": [
+    0.1131,
+    0.0,
+    0.1048
+   ],
+   "sensor_height_m": 0.1048,
+   "obstacles": {
+    "front": {
+     "rays": 35,
+     "min_dist_m": 1.087
+    },
+    "rear": {
+     "rays": 25,
+     "min_dist_m": 1.016
+    },
+    "left": {
+     "rays": 1,
+     "min_dist_m": 0.723
+    },
+    "right": {
+     "rays": 1,
+     "min_dist_m": 1.136
+    },
+    "front_left": {
+     "rays": 23,
+     "min_dist_m": 0.811
+    }
+   }
+  },
+  "lds03_rear": {
+   "rays": 400,
+   "hits": 276,
+   "robot_blocked": 197,
+   "robot_blocked_deg": 177.3,
+   "sensor_pos_w": [
+    -0.1132,
+    0.0,
+    0.1048
+   ],
+   "sensor_height_m": 0.1048,
+   "obstacles": {
+    "front": {
+     "rays": 20,
+     "min_dist_m": 1.317
+    },
+    "rear": {
+     "rays": 57,
+     "min_dist_m": 0.787
+    },
+    "left": {
+     "rays": 1,
+     "min_dist_m": 0.723
+    },
+    "right": {
+     "rays": 1,
+     "min_dist_m": 1.136
+    },
+    "front_left": {
+     "rays": 0,
+     "min_dist_m": null
+    }
+   }
+  }
+ },
+ "forward": {
+  "wheel_rad_s": 5.0,
+  "seconds": 3.0,
+  "forward_m": 0.4925329045853091,
+  "side_m": 8.578771428670246e-05,
+  "expected_m": 0.495,
+  "speed_end": 0.16290439665317535,
+  "heading_change_deg": -0.005270281847345256,
+  "wheel_effort_nm": 0.008200693849681152,
+  "wheel_speed": 5.011069970660739
+ },
+ "turn": {
+  "left": -4.0,
+  "right": 4.0,
+  "seconds": 3.0,
+  "yaw_rate_end_deg_s": 45.73033971981021,
+  "heading_change_deg": 136.49608574656892,
+  "drift_m": 0.014860227868565223,
+  "wheel_effort_nm": 0.1341939920352565,
+  "wheel_speed": 3.720565332306756
+ },
+ "arm": {
+  "target": [
+   0.6,
+   0.4,
+   -0.3,
+   0.5,
+   1.0
+  ],
+  "error_rad": [
+   2.384185793236071e-08,
+   0.07173142433166502,
+   0.04490332603454589,
+   0.014087975025177002,
+   0.0015037059783935547
+  ],
+  "finger_target": -0.011,
+  "finger_error_m": [
+   1.6922727227204615e-06,
+   0.0007131053730845445
+  ],
+  "tilt_deg": 0.03956468264845247
+ },
+ "ok": true,
+ "mu": 1.0
+}

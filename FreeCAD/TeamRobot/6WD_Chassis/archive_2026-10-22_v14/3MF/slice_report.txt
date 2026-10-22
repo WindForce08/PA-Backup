@@ -1,0 +1,19 @@
+Bambu Studio CLI 슬라이스 검사 (BambuStudio_ubuntu24.04-v02.08.02.61-20260820225108.AppImage, 2026-10-21 18:09:36)
+설정: print_profile_X2D_PLA_Matte.json (X2D 0.4, 0.20mm Standard, PLA Matte, 외벽 5, 채움 40%)
+
+01_BasePlate_Front.3mf: Success. (코드 0)
+  판 1: 3.4 시간 (3h 21m), 필라멘트 212.6 g, 객체 1개 (BasePlate_Front)
+02_BasePlate_Rear.3mf: Success. (코드 0)
+  판 1: 4.7 시간 (4h 41m), 필라멘트 271.3 g, 객체 1개 (BasePlate_Rear)
+03_TopPlate_Front.3mf: Success. (코드 0)
+  판 1: 3.3 시간 (3h 20m), 필라멘트 219.5 g, 객체 1개 (TopPlate_Front)
+04_TopPlate_Rear.3mf: Success. (코드 0)
+  판 1: 10.9 시간 (10h 55m), 필라멘트 753.7 g, 객체 1개 (TopPlate_Rear)
+07_Small_Parts.3mf: Success. (코드 0)
+  판 1: 0.8 시간 (0h 50m), 필라멘트 27.9 g, 객체 7개 (Corner_Bracket_L, Corner_Bracket_R, Lidar_Bracket, Jetson_Clamp_FL, Jetson_Clamp_FR, Jetson_Clamp_RL, Jetson_Clamp_RR)
+08_GripperCam_Bracket.3mf: Success. (코드 0)
+  판 1: 0.6 시간 (0h 37m), 필라멘트 19.6 g, 객체 1개 (GripperCam_Bracket)
+09_RW01_Roll_Bracket.3mf: Success. (코드 0)
+  판 1: 0.5 시간 (0h 30m), 필라멘트 14.2 g, 객체 1개 (RW01_Roll_Bracket)
+
+이번에 만든 판 합계 (판 7개, 사용자 수정 파일 ['05_SideWall_L', '06_SideWall_R', 'TeamRobot_6WD_all_plates'] 제외): 24.3 시간, 필라멘트 1519 g, 경고 0건

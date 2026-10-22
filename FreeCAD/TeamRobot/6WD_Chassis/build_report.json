@@ -1,6 +1,6 @@
 {
  "freecad_version": "1.1.4",
- "generated": "2026-10-20 17:16:50",
+ "generated": "2026-10-22 15:07:53",
  "inputs": {
   "/home/pa31/Downloads/XM_H-430_idler.stp": {
    "bytes": 698785,
@@ -17,6 +17,46 @@
   "/home/pa31/GIT/FreeCAD/TeamRobot/Assembly/Fucking_CUP.FCStd": {
    "bytes": 24704,
    "sha256": "16800b1d80d4ddffa7f1073279064a610945c6575a4b6f495f0dc67ca5c11c50"
+  },
+  "/home/pa31/GIT/FreeCAD/TeamRobot/UC-684_B0201.step": {
+   "bytes": 4532525,
+   "sha256": "06226002f4f3a53391f27c4d5b86e9b1deb091faa9980ae86cb5351f88c06ef1"
+  },
+  "/home/pa31/GIT/FreeCAD/TeamRobot/Gripper_Camera/GripperCam_Bracket.step": {
+   "bytes": 60381,
+   "sha256": "380a0b400b7e718818e49e2b7f9445ca319d95835d0f2c5455909c8eb2a967e2"
+  },
+  "/home/pa31/GIT/FreeCAD/TeamRobot/Gripper_Camera/GripperCam_Mount.json": {
+   "bytes": 5167,
+   "sha256": "ef9d693ce325f2405af08a11ad178cce6e6155d969c47fb6f35576554bcac826"
+  },
+  "/home/pa31/GIT/FreeCAD/TeamRobot/Wrist_Roll/Wrist_Roll_Mount.json": {
+   "bytes": 16755,
+   "sha256": "52af8666bc61d59fef41766f7227f287449fd3e5bd39441c2b05dda761d7e611"
+  },
+  "/home/pa31/GIT/FreeCAD/TeamRobot/Wrist_Roll/RW-01_roll_cup_bracket_conn.step": {
+   "bytes": 64541,
+   "sha256": "72da6e744a969e64c2779ee579edfc5813e30500f54c8d3ead8384e7d8c474c9"
+  },
+  "/home/pa31/GIT/FreeCAD/TeamRobot/left_tire.stl": {
+   "bytes": 1083684,
+   "sha256": "578c9452ee51c2f71e5e6723b503d784e58a6ac317fa53ee308e645f204c8d6a"
+  },
+  "/home/pa31/GIT/FreeCAD/TeamRobot/right_tire.stl": {
+   "bytes": 1083684,
+   "sha256": "407aaf271ba7051c6186b220e1dc36b2a6eca688fced66a3347f49747b684596"
+  },
+  "/home/pa31/GIT/FreeCAD/TeamRobot/OpenCR_REVH.stl": {
+   "bytes": 4142184,
+   "sha256": "87c13e6e00d93b385c5620cd185887b67bb27c3cb5e579bb34c9aee5b6a0a5ed"
+  },
+  "/home/pa31/GIT/FreeCAD/TeamRobot/RealSense_bracket.stl": {
+   "bytes": 29684,
+   "sha256": "4c2bea05c0bb04205608f97cd1ca701ea6cba7214e62c31b9f96d8ccf3bafcff"
+  },
+  "/home/pa31/GIT/FreeCAD/TeamRobot/Assembly/RealSense_braket.3mf": {
+   "bytes": 35615,
+   "sha256": "9f36670de53c6d88a6253d99a9d5a665432608f2f392ad0f5303d9525666c530"
   }
  },
  "dxl": {
@@ -175,7 +215,7 @@
   "solids": 6
  },
  "arm_step": {
-  "parts": 70,
+  "parts": 68,
   "base_bbox": [
    -35.25,
    11.25,
@@ -245,8 +285,8 @@
    ]
   ],
   "cg_step": [
-   108.05,
-   169.19,
+   124.34,
+   169.12,
    -0.25
   ]
  },
@@ -297,6 +337,246 @@
    169.0
   ]
  },
+ "gripper_camera": {
+  "source": "/home/pa31/GIT/FreeCAD/TeamRobot/Gripper_Camera",
+  "generated": "2026-10-21 12:41:31",
+  "names": [
+   "GripperCam_Bracket",
+   "GripperCam_UC684",
+   "M25x8_SHCS_GripCam_Top_1",
+   "M25x8_SHCS_GripCam_Top_2",
+   "M25x8_SHCS_GripCam_Side_1",
+   "M25x8_SHCS_GripCam_Side_2",
+   "M25x14_SHCS_GripCam_1",
+   "M25x14_SHCS_GripCam_2",
+   "M25x14_SHCS_GripCam_3",
+   "M25x14_SHCS_GripCam_4",
+   "M25_Nut_GripCam_1",
+   "M25_Nut_GripCam_2",
+   "M25_Nut_GripCam_3",
+   "M25_Nut_GripCam_4"
+  ],
+  "lens_front_world": [
+   2.200076956171415e-07,
+   376.25637747137307,
+   372.9455379345955
+  ],
+  "axis_world": [
+   1.43982048506075e-16,
+   0.9659258262890944,
+   -0.25881904510254117
+  ],
+  "tilt_deg": 15.0,
+  "camera_mass_g": 25.0,
+  "removed_arm_screws": [
+   "WBH_M2_5X007",
+   "WBH_M2_5X008"
+  ],
+  "arm_volume_removed": 119.2
+ },
+ "wrist_roll": {
+  "source": "/home/pa31/GIT/FreeCAD/TeamRobot/Wrist_Roll",
+  "generated": "2026-10-21 15:51:48",
+  "dx": 41.0,
+  "names": [
+   "Wrist_Roll_Motor",
+   "RW01_Roll_Bracket",
+   "M2x3_SHCS_Roll_Horn_1",
+   "M2x3_SHCS_Roll_Horn_2",
+   "M2x3_SHCS_Roll_Horn_3",
+   "M2x3_SHCS_Roll_Horn_4",
+   "M2x3_SHCS_Roll_Horn_5",
+   "M2x3_SHCS_Roll_Horn_6",
+   "M2x3_SHCS_Roll_Horn_7",
+   "M2x3_SHCS_Roll_Horn_8",
+   "M25x5_SHCS_Roll_R1",
+   "M25x5_SHCS_Roll_L1",
+   "M25x5_SHCS_Roll_R2",
+   "M25x5_SHCS_Roll_L2",
+   "M25x5_SHCS_Roll_R3",
+   "M25x5_SHCS_Roll_L3",
+   "M25x5_SHCS_Roll_R4",
+   "M25x5_SHCS_Roll_L4",
+   "M25x16_SHCS_Roll_Back_1",
+   "M25x16_SHCS_Roll_Back_2",
+   "M25x16_SHCS_Roll_Back_3",
+   "M25x16_SHCS_Roll_Back_4"
+  ],
+  "checks": {
+   "j4": {
+    "지금 (롤 없음)": {
+     "up": 110,
+     "down": -128,
+     "up_by": [
+      "FR12_S103"
+     ],
+     "down_by": [
+      "DC12_W-IDLE_ALT002"
+     ]
+    },
+    "롤 0°": {
+     "up": 110,
+     "down": -126,
+     "up_by": [
+      "FR12_S103"
+     ],
+     "down_by": [
+      "DC12_W-IDLE_ALT002"
+     ]
+    },
+    "롤 90°": {
+     "up": 110,
+     "down": -126,
+     "up_by": [
+      "FR12_S103"
+     ],
+     "down_by": [
+      "DC12_W-IDLE_ALT002"
+     ]
+    },
+    "롤 180°": {
+     "up": 110,
+     "down": -114,
+     "up_by": [
+      "FR12_S103"
+     ],
+     "down_by": [
+      "ILA-A01_OPEN"
+     ]
+    }
+   },
+   "yaw": {
+    "old": 143.5,
+    "roll0": 138.0,
+    "roll90": 133.5
+   },
+   "roll": {
+    "free": true,
+    "rmax": 106.84094630548525
+   },
+   "mass": {
+    "before": 335.79091861937064,
+    "after": 443.00144026734347,
+    "M_before": 0.2180518707437909,
+    "M_after": 0.4008209604433464,
+    "rw_g": 15.44123742220886
+   },
+   "tip": {
+    "old": 294.6,
+    "new": 335.6
+   }
+  }
+ },
+ "lds03": {
+  "scan": {
+   "LDS03_Front": {
+    "c": [
+     -0.0,
+     113.15,
+     48.5
+    ],
+    "x": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "LDS03_Rear": {
+    "c": [
+     0.0,
+     -113.15,
+     48.5
+    ],
+    "x": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   }
+  },
+  "mounts": {
+   "F": {
+    "screws": [
+     [
+      -113.0,
+      118.0
+     ],
+     [
+      -103.0,
+      118.0
+     ],
+     [
+      103.0,
+      118.0
+     ],
+     [
+      113.0,
+      118.0
+     ]
+    ],
+    "bar_x": 119.0,
+    "bar_y0": 113.5
+   },
+   "R": {
+    "screws": [
+     [
+      -91.5,
+      -123.12
+     ],
+     [
+      91.5,
+      -123.12
+     ]
+    ],
+    "bar_x": 95.53,
+    "bar_y0": 103.0
+   }
+  },
+  "rear_bar_x": 95.53,
+  "params": {
+   "LDS": {
+    "body": 39.7,
+    "body_h": 20.0,
+    "ear_out": 7.5,
+    "ear_w": 9.0,
+    "ear_t": 4.0,
+    "ear_y": 12.0,
+    "hole_d": 2.7,
+    "head_d": 36.0,
+    "gap_d": 33.0,
+    "gap_h": 1.0,
+    "H": 34.0,
+    "scan_z": 27.5,
+    "inset": 2.0
+   },
+   "LDSM": {
+    "t_bar": 4.0,
+    "t_web": 4.0,
+    "t_low": 4.0,
+    "fit": 0.1,
+    "lip_h": 4.0,
+    "w_c": 64.0,
+    "low_y0": 40.0,
+    "boss_d": 6.3,
+    "boss_h": 3.3,
+    "screw_L": 18.0,
+    "front_bar_x": 119.0,
+    "front_y0": 113.5,
+    "rear_y0": 103.0,
+    "ear_screw_L": 8.0
+   }
+  }
+ },
  "verify": {
   "dimension_checks": {
    "plate_X_250": true,
@@ -310,6 +590,8 @@
    "motors_left_3": true,
    "motors_right_3": true,
    "opencr_2": true,
+   "opencr_mesh_2_same_place": true,
+   "wheels_6_mesh_6_screws_24": true,
    "battery_2": true,
    "jetson_1": true,
    "tfmini_1": true,
@@ -335,12 +617,25 @@
    "top_seam_band_free_above_plate": true,
    "crossbar_between_profiles": true,
    "d435_2_front_rear": true,
+   "realsense_bracket_seat_on_crossbar": true,
+   "D435_Front_on_bracket_plate": true,
+   "D435_Rear_on_bracket_plate": true,
+   "d435_tilt_35": true,
+   "LDS03_Front_upside_down_under_top": true,
+   "LDS03_Rear_upside_down_under_top": true,
    "wall_L_H80_T7_L270_on_top": true,
    "wall_R_H80_T7_L270_on_top": true,
    "arm_rmx52_1_on_top_front": true,
    "arm_servo_gap_above_top_plate": true,
    "arm_holder_one_body_with_top_front": true,
+   "gripcam_1_bracket_1_fasteners_12": true,
+   "gripcam_bracket_moves_with_arm": true,
+   "gripcam_arm_top_screws_removed": true,
+   "wrist_roll_motor_1_bracket_1_fasteners_20": true,
+   "wrist_roll_gripper_moved_dx": true,
+   "wrist_roll_bracket_moves_with_arm": true,
    "top_no_motor_access_holes": true,
+   "fits_expected": true,
    "arm_yaw_home_pose_free_pm90": true,
    "print_fit_all": true
   },
@@ -358,28 +653,41 @@
   },
   "counts": {
    "motor": 6,
-   "fastener": 88,
+   "fastener": 155,
    "insert": 42,
    "wall": 2,
    "profile": 3,
-   "bracket": 11,
+   "bracket": 16,
    "camera": 2,
+   "wheel": 6,
    "board": 2,
    "sensor": 1,
    "jetson": 1,
    "battery": 2,
    "plate": 4,
-   "arm": 1
+   "arm": 1,
+   "gripcam": 1,
+   "rollmotor": 1,
+   "lidar": 2
   },
   "fastener_counts": {
-   "M25x8_SHCS": 24,
-   "M3x12_SHCS": 28,
+   "M25x8_SHCS": 32,
+   "M3x12_SHCS": 22,
    "M5x20_SHCS": 2,
    "M5x10_BHCS": 4,
+   "M3x10_BHCS": 1,
+   "UNC14x38_SHCS": 2,
+   "M2x3_SHCS_Wheel": 24,
    "Standoff_M3": 4,
    "PH_M3x8": 14,
    "PH_M2x6": 2,
-   "M25x6_SHCS": 10
+   "M3x18_SHCS": 6,
+   "M25x6_SHCS": 10,
+   "M25x14_SHCS": 4,
+   "M25_Nut": 8,
+   "M2x3_SHCS": 8,
+   "M25x5_SHCS": 8,
+   "M25x16_SHCS": 4
   },
   "orientation_checks": {
    "Y_is_270_front_back": true,
@@ -639,6 +947,46 @@
     "info": false
    },
    {
+    "screw": "M2x3_SHCS_Wheel_L1_45",
+    "target": "Motor_L1",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_L1_135",
+    "target": "Motor_L1",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_L1_225",
+    "target": "Motor_L1",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_L1_315",
+    "target": "Motor_L1",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
     "screw": "M25x8_SHCS_L2_1",
     "target": "Motor_L2",
     "overlap": 2.88,
@@ -676,6 +1024,46 @@
     "length_est": 1.79,
     "design_L": 1.675,
     "note": "물림 2 중 입구 모따기 0.325 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_L2_45",
+    "target": "Motor_L2",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_L2_135",
+    "target": "Motor_L2",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_L2_225",
+    "target": "Motor_L2",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_L2_315",
+    "target": "Motor_L2",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
     "info": false
    },
    {
@@ -719,6 +1107,46 @@
     "info": false
    },
    {
+    "screw": "M2x3_SHCS_Wheel_L3_45",
+    "target": "Motor_L3",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_L3_135",
+    "target": "Motor_L3",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_L3_225",
+    "target": "Motor_L3",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_L3_315",
+    "target": "Motor_L3",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
     "screw": "M25x8_SHCS_R1_1",
     "target": "Motor_R1",
     "overlap": 2.88,
@@ -756,6 +1184,46 @@
     "length_est": 1.79,
     "design_L": 1.675,
     "note": "물림 2 중 입구 모따기 0.325 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_R1_45",
+    "target": "Motor_R1",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_R1_135",
+    "target": "Motor_R1",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_R1_225",
+    "target": "Motor_R1",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_R1_315",
+    "target": "Motor_R1",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
     "info": false
    },
    {
@@ -799,6 +1267,46 @@
     "info": false
    },
    {
+    "screw": "M2x3_SHCS_Wheel_R2_45",
+    "target": "Motor_R2",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_R2_135",
+    "target": "Motor_R2",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_R2_225",
+    "target": "Motor_R2",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_R2_315",
+    "target": "Motor_R2",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
     "screw": "M25x8_SHCS_R3_1",
     "target": "Motor_R3",
     "overlap": 2.88,
@@ -839,6 +1347,46 @@
     "info": false
    },
    {
+    "screw": "M2x3_SHCS_Wheel_R3_45",
+    "target": "Motor_R3",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_R3_135",
+    "target": "Motor_R3",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_R3_225",
+    "target": "Motor_R3",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Wheel_R3_315",
+    "target": "Motor_R3",
+    "overlap": 0.683,
+    "expected": 0.565,
+    "length_est": 0.6,
+    "design_L": 0.5,
+    "note": "물림 0.8 중 혼 탭 입구 모따기 0.3 제외",
+    "info": false
+   },
+   {
     "screw": "M3x12_SHCS_FootL1_1",
     "target": "Insert_FootL1_1_B",
     "overlap": 8.639,
@@ -849,7 +1397,7 @@
     "info": false
    },
    {
-    "screw": "M3x12_SHCS_Top_FootL1_1",
+    "screw": "M3x18_SHCS_Top_FootL1_1",
     "target": "Insert_FootL1_1_T",
     "overlap": 8.639,
     "expected": 8.639,
@@ -869,7 +1417,7 @@
     "info": false
    },
    {
-    "screw": "M3x12_SHCS_Top_FootL1_2",
+    "screw": "M3x18_SHCS_Top_FootL1_2",
     "target": "Insert_FootL1_2_T",
     "overlap": 8.639,
     "expected": 8.639,
@@ -969,7 +1517,7 @@
     "info": false
    },
    {
-    "screw": "M3x12_SHCS_Top_LEnd",
+    "screw": "M3x18_SHCS_Top_LEnd",
     "target": "Insert_WallTopL_End",
     "overlap": 8.639,
     "expected": 8.639,
@@ -989,7 +1537,7 @@
     "info": false
    },
    {
-    "screw": "M3x12_SHCS_Top_FootR1_1",
+    "screw": "M3x18_SHCS_Top_FootR1_1",
     "target": "Insert_FootR1_1_T",
     "overlap": 8.639,
     "expected": 8.639,
@@ -1009,7 +1557,7 @@
     "info": false
    },
    {
-    "screw": "M3x12_SHCS_Top_FootR1_2",
+    "screw": "M3x18_SHCS_Top_FootR1_2",
     "target": "Insert_FootR1_2_T",
     "overlap": 8.639,
     "expected": 8.639,
@@ -1109,7 +1657,7 @@
     "info": false
    },
    {
-    "screw": "M3x12_SHCS_Top_REnd",
+    "screw": "M3x18_SHCS_Top_REnd",
     "target": "Insert_WallTopR_End",
     "overlap": 8.639,
     "expected": 8.639,
@@ -1136,6 +1684,26 @@
     "length_est": 11.0,
     "design_L": 11.0,
     "note": "",
+    "info": false
+   },
+   {
+    "screw": "UNC14x38_SHCS_D435_Front",
+    "target": "D435_Front",
+    "overlap": 142.987,
+    "expected": 142.987,
+    "length_est": 4.52,
+    "design_L": 4.515000000000001,
+    "note": "카메라 단순화 박스 (구멍 없음) 안 길이",
+    "info": false
+   },
+   {
+    "screw": "UNC14x38_SHCS_D435_Rear",
+    "target": "D435_Rear",
+    "overlap": 142.987,
+    "expected": 142.987,
+    "length_est": 4.52,
+    "design_L": 4.515000000000001,
+    "note": "카메라 단순화 박스 (구멍 없음) 안 길이",
     "info": false
    },
    {
@@ -1437,31 +2005,290 @@
     "design_L": 1.674999999999855,
     "note": "물림 2 중 입구 모따기 0.325 제외",
     "info": false
+   },
+   {
+    "screw": "M25x8_SHCS_GripCam_Top_1",
+    "target": "Arm_RMX52",
+    "overlap": 3.604,
+    "expected": 3.417,
+    "length_est": 2.24,
+    "design_L": 2.125,
+    "note": "물림 2.45 중 입구 모따기 0.325 제외",
+    "info": false
+   },
+   {
+    "screw": "M25x8_SHCS_GripCam_Top_2",
+    "target": "Arm_RMX52",
+    "overlap": 3.604,
+    "expected": 3.417,
+    "length_est": 2.24,
+    "design_L": 2.125,
+    "note": "물림 2.45 중 입구 모따기 0.325 제외",
+    "info": false
+   },
+   {
+    "screw": "M25x8_SHCS_GripCam_Side_1",
+    "target": "Arm_RMX52",
+    "overlap": 3.443,
+    "expected": 3.256,
+    "length_est": 2.14,
+    "design_L": 2.0250000429564636,
+    "note": "물림 2.35 중 입구 모따기 0.325 제외",
+    "info": false
+   },
+   {
+    "screw": "M25x8_SHCS_GripCam_Side_2",
+    "target": "Arm_RMX52",
+    "overlap": 3.443,
+    "expected": 3.256,
+    "length_est": 2.14,
+    "design_L": 2.0250000429564636,
+    "note": "물림 2.35 중 입구 모따기 0.325 제외",
+    "info": false
+   },
+   {
+    "screw": "M25x16_SHCS_Roll_Back_1",
+    "target": "Arm_RMX52",
+    "overlap": 7.062,
+    "expected": 6.875,
+    "length_est": 4.39,
+    "design_L": 4.275000002582459,
+    "note": "물림 4.28 중 입구 모따기 0.000 제외",
+    "info": false
+   },
+   {
+    "screw": "M25x16_SHCS_Roll_Back_2",
+    "target": "Arm_RMX52",
+    "overlap": 7.062,
+    "expected": 6.875,
+    "length_est": 4.39,
+    "design_L": 4.275000002582459,
+    "note": "물림 4.28 중 입구 모따기 0.000 제외",
+    "info": false
+   },
+   {
+    "screw": "M25x16_SHCS_Roll_Back_3",
+    "target": "Arm_RMX52",
+    "overlap": 7.062,
+    "expected": 6.875,
+    "length_est": 4.39,
+    "design_L": 4.275000002582459,
+    "note": "물림 4.28 중 입구 모따기 0.000 제외",
+    "info": false
+   },
+   {
+    "screw": "M25x16_SHCS_Roll_Back_4",
+    "target": "Arm_RMX52",
+    "overlap": 7.062,
+    "expected": 6.875,
+    "length_est": 4.39,
+    "design_L": 4.275000002582459,
+    "note": "물림 4.28 중 입구 모따기 0.000 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Roll_Horn_1",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 1.474,
+    "expected": 1.357,
+    "length_est": 1.3,
+    "design_L": 1.1999998752328054,
+    "note": "물림 1.20 중 입구 모따기 0.000 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Roll_Horn_2",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 1.474,
+    "expected": 1.357,
+    "length_est": 1.3,
+    "design_L": 1.1999998752328054,
+    "note": "물림 1.20 중 입구 모따기 0.000 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Roll_Horn_3",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 1.474,
+    "expected": 1.357,
+    "length_est": 1.3,
+    "design_L": 1.1999998752328054,
+    "note": "물림 1.20 중 입구 모따기 0.000 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Roll_Horn_4",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 1.474,
+    "expected": 1.357,
+    "length_est": 1.3,
+    "design_L": 1.1999998752328054,
+    "note": "물림 1.20 중 입구 모따기 0.000 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Roll_Horn_5",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 1.474,
+    "expected": 1.357,
+    "length_est": 1.3,
+    "design_L": 1.1999998752328054,
+    "note": "물림 1.20 중 입구 모따기 0.000 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Roll_Horn_6",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 1.474,
+    "expected": 1.357,
+    "length_est": 1.3,
+    "design_L": 1.1999998752328054,
+    "note": "물림 1.20 중 입구 모따기 0.000 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Roll_Horn_7",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 1.474,
+    "expected": 1.357,
+    "length_est": 1.3,
+    "design_L": 1.1999998752328054,
+    "note": "물림 1.20 중 입구 모따기 0.000 제외",
+    "info": false
+   },
+   {
+    "screw": "M2x3_SHCS_Roll_Horn_8",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 1.474,
+    "expected": 1.357,
+    "length_est": 1.3,
+    "design_L": 1.1999998752328054,
+    "note": "물림 1.20 중 입구 모따기 0.000 제외",
+    "info": false
+   },
+   {
+    "screw": "M25x5_SHCS_Roll_R1",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 3.524,
+    "expected": 3.337,
+    "length_est": 2.19,
+    "design_L": 2.0749999600608486,
+    "note": "물림 2.40 중 입구 모따기 0.325 제외",
+    "info": false
+   },
+   {
+    "screw": "M25x5_SHCS_Roll_L1",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 3.524,
+    "expected": 3.337,
+    "length_est": 2.19,
+    "design_L": 2.0749999600608486,
+    "note": "물림 2.40 중 입구 모따기 0.325 제외",
+    "info": false
+   },
+   {
+    "screw": "M25x5_SHCS_Roll_R2",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 3.524,
+    "expected": 3.337,
+    "length_est": 2.19,
+    "design_L": 2.0749999600608486,
+    "note": "물림 2.40 중 입구 모따기 0.325 제외",
+    "info": false
+   },
+   {
+    "screw": "M25x5_SHCS_Roll_L2",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 3.524,
+    "expected": 3.337,
+    "length_est": 2.19,
+    "design_L": 2.0749999600608486,
+    "note": "물림 2.40 중 입구 모따기 0.325 제외",
+    "info": false
+   },
+   {
+    "screw": "M25x5_SHCS_Roll_R3",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 3.524,
+    "expected": 3.337,
+    "length_est": 2.19,
+    "design_L": 2.0749999600608486,
+    "note": "물림 2.40 중 입구 모따기 0.325 제외",
+    "info": false
+   },
+   {
+    "screw": "M25x5_SHCS_Roll_L3",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 3.524,
+    "expected": 3.337,
+    "length_est": 2.19,
+    "design_L": 2.0749999600608486,
+    "note": "물림 2.40 중 입구 모따기 0.325 제외",
+    "info": false
+   },
+   {
+    "screw": "M25x5_SHCS_Roll_R4",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 3.524,
+    "expected": 3.337,
+    "length_est": 2.19,
+    "design_L": 2.0749999600608486,
+    "note": "물림 2.40 중 입구 모따기 0.325 제외",
+    "info": false
+   },
+   {
+    "screw": "M25x5_SHCS_Roll_L4",
+    "target": "Wrist_Roll_Motor",
+    "overlap": 3.524,
+    "expected": 3.337,
+    "length_est": 2.19,
+    "design_L": 2.0749999600608486,
+    "note": "물림 2.40 중 입구 모따기 0.325 제외",
+    "info": false
    }
   ],
   "engagement_mismatch": [],
-  "contacts": 272,
+  "contacts": 408,
+  "fits": [
+   {
+    "a": "Profile_Cross",
+    "b": "RealSense_Bracket",
+    "volume": 431.76,
+    "limit": 625.7,
+    "note": "RealSense 브래킷 선반이 프로파일 앞·뒤 면을 조이는 끼워맞춤 (프로파일 아랫면에서 한쪽 0.78)"
+   }
+  ],
   "arm": {
    "rot_min_z_above_holder": 7.0,
    "yaw_sweep_hits": [
     {
      "yaw": 150.0,
      "part": "Profile_L",
-     "volume": 1947.13
+     "volume": 8296.3
+    },
+    {
+     "yaw": 165.0,
+     "part": "Profile_L",
+     "volume": 556.48
+    },
+    {
+     "yaw": 195.0,
+     "part": "Profile_R",
+     "volume": 556.48
     },
     {
      "yaw": 210.0,
      "part": "Profile_R",
-     "volume": 1947.13
+     "volume": 8434.25
     }
    ],
    "yaw_free_deg": {
-    "left_plus": 142.0,
-    "right_minus": 142.0
+    "left_plus": 137.0,
+    "right_minus": 137.0
    },
-   "d435_front_fov_arm_mm3": 199201.0,
-   "j2_above_ground": 223.3,
-   "floor_reach_from_front_edge": 207.4
+   "d435_front_fov_arm_mm3": 376876.4,
+   "j2_above_ground": 223.8,
+   "floor_reach_from_front_edge": 216.6
   },
   "gaps": {
    "모터 L1-L2": {
@@ -1560,21 +2387,25 @@
     "gap": 0.2,
     "method": "exact"
    },
-   "바퀴 L1-L2 (참조)": {
-    "gap": 35.0,
+   "바퀴 L1-L2": {
+    "gap": 34.0,
     "method": "exact"
    },
-   "바퀴 L2-L3 (참조)": {
-    "gap": 35.0,
+   "바퀴 L2-L3": {
+    "gap": 34.0,
     "method": "exact"
    },
-   "바퀴 L1-하판 (참조)": {
-    "gap": 3.0,
+   "바퀴 L1-하판": {
+    "gap": 3.1,
     "method": "exact"
    },
-   "바퀴 R1-TFmini (참조)": {
-    "gap": 110.5,
+   "바퀴 R1-TFmini": {
+    "gap": 110.6,
     "method": "exact"
+   },
+   "바퀴 R2-Motor_R2 (혼 Ø8 허브 윗면에 앉음 -> 0)": {
+    "gap": 0.0,
+    "method": "bbox(하한)"
    },
    "Profile_R-SideWall_R": {
     "gap": 5.0,
@@ -1588,12 +2419,12 @@
     "gap": 31.75,
     "method": "exact"
    },
-   "Profile_R-바퀴 R3 (참조)": {
-    "gap": 8.0,
+   "Profile_R-바퀴 R3": {
+    "gap": 8.1,
     "method": "exact"
    },
-   "Profile_Collar_R-바퀴 R3 (참조)": {
-    "gap": 3.55,
+   "Profile_Collar_R-바퀴 R3": {
+    "gap": 3.65,
     "method": "exact"
    },
    "M5x20 머리 R-Motor_R3": {
@@ -1604,8 +2435,8 @@
     "gap": 0.1,
     "method": "exact"
    },
-   "SideWall_R(버팀벽)-바퀴 R1 (참조)": {
-    "gap": 9.0,
+   "SideWall_R(버팀벽)-바퀴 R1": {
+    "gap": 9.1,
     "method": "exact"
    },
    "SideWall_R(버팀벽)-M25 나사 (최근접)": {
@@ -1628,21 +2459,41 @@
     "gap": 0.0,
     "method": "bbox(하한)"
    },
-   "D435_Front-Profile_Cross (브래킷 자리)": {
-    "gap": 10.0,
+   "D435_Front-Profile_Cross": {
+    "gap": 42.219,
     "method": "exact"
    },
-   "D435_Rear-Profile_Cross (브래킷 자리)": {
-    "gap": 10.0,
+   "D435_Rear-Profile_Cross": {
+    "gap": 42.219,
     "method": "exact"
    },
    "D435_Front-Profile_R": {
-    "gap": 55.902,
+    "gap": 69.336,
     "method": "exact"
    },
-   "Corner_Bracket_R-D435_Front": {
-    "gap": 26.926,
+   "D435_Rear-Profile_R": {
+    "gap": 69.336,
     "method": "exact"
+   },
+   "RealSense_Bracket-Corner_Bracket_L": {
+    "gap": 47.48,
+    "method": "exact"
+   },
+   "RealSense_Bracket-Corner_Bracket_R": {
+    "gap": 52.52,
+    "method": "exact"
+   },
+   "RealSense_Bracket-TopPlate_Rear (퍽 컵)": {
+    "gap": 259.044,
+    "method": "exact"
+   },
+   "LDS03_Front-OpenCR_Top": {
+    "gap": 18.3,
+    "method": "exact"
+   },
+   "LDS03_Rear-Jetson_Top (bbox)": {
+    "gap": 8.799,
+    "method": "bbox(하한)"
    },
    "Profile_Collar_R-하판 옆·뒤 가장자리": {
     "gap": 0.55,
@@ -1653,7 +2504,7 @@
     "method": "bbox (높이)"
    },
    "RM-X52 (홈) - D435_Front": {
-    "gap": 202.3,
+    "gap": 174.63,
     "method": "bbox(하한)"
    },
    "RM-X52 (홈) - Profile_Cross": {
@@ -1665,44 +2516,13 @@
     "method": "bbox(하한)"
    }
   },
-  "wheel_ref_overlaps": [
-   {
-    "wheel": "L1",
-    "part": "Motor_L1",
-    "volume": 149.7
-   },
-   {
-    "wheel": "L2",
-    "part": "Motor_L2",
-    "volume": 149.7
-   },
-   {
-    "wheel": "L3",
-    "part": "Motor_L3",
-    "volume": 149.7
-   },
-   {
-    "wheel": "R1",
-    "part": "Motor_R1",
-    "volume": 149.7
-   },
-   {
-    "wheel": "R2",
-    "part": "Motor_R2",
-    "volume": 149.7
-   },
-   {
-    "wheel": "R3",
-    "part": "Motor_R3",
-    "volume": 149.7
-   }
-  ],
   "ground": {
    "shaft_z": -23.25000000000064,
-   "ground_z": -55.75000000000064,
+   "ground_z": -56.25000000000064,
    "lowest": -37.5,
    "lowest_part": "Motor_L1",
-   "clearance": 18.25000000000064,
+   "clearance": 18.75000000000064,
+   "connector_plug_above_ground": 3.7500000000006395,
    "wheel_d_min_for_connector": 68.49999999999872,
    "wheel_d_max_for_pitch": 95.0
   },
@@ -1976,15 +2796,204 @@
     "ok": true
    },
    {
+    "zone": "Zone_RealSenseClampTool",
+    "desc": "RealSense 브래킷 클램프 나사 공구 접근 공간 (위 Ø6 x 60)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_D435_Front_ScrewTool",
+    "desc": "D435_Front 1/4-20 나사 공구 접근 공간 (받침판 아래 Ø6 x 60, 3/16\" 육각 렌치)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
     "zone": "Zone_D435_Front_FOV",
-    "desc": "D435_Front 깊이 시야 87° x 58° (600 mm)",
+    "desc": "D435_Front 깊이 시야 87° x 58° (600 mm, 수평 아래 35°)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_D435_Rear_ScrewTool",
+    "desc": "D435_Rear 1/4-20 나사 공구 접근 공간 (받침판 아래 Ø6 x 60, 3/16\" 육각 렌치)",
     "expect": "free",
     "hits": [],
     "ok": true
    },
    {
     "zone": "Zone_D435_Rear_FOV",
-    "desc": "D435_Rear 깊이 시야 87° x 58° (600 mm)",
+    "desc": "D435_Rear 깊이 시야 87° x 58° (600 mm, 수평 아래 35°)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_L1_45",
+    "desc": "바퀴 L1 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_L1_135",
+    "desc": "바퀴 L1 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_L1_225",
+    "desc": "바퀴 L1 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_L1_315",
+    "desc": "바퀴 L1 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_L2_45",
+    "desc": "바퀴 L2 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_L2_135",
+    "desc": "바퀴 L2 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_L2_225",
+    "desc": "바퀴 L2 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_L2_315",
+    "desc": "바퀴 L2 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_L3_45",
+    "desc": "바퀴 L3 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_L3_135",
+    "desc": "바퀴 L3 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_L3_225",
+    "desc": "바퀴 L3 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_L3_315",
+    "desc": "바퀴 L3 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_R1_45",
+    "desc": "바퀴 R1 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_R1_135",
+    "desc": "바퀴 R1 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_R1_225",
+    "desc": "바퀴 R1 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_R1_315",
+    "desc": "바퀴 R1 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_R2_45",
+    "desc": "바퀴 R2 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_R2_135",
+    "desc": "바퀴 R2 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_R2_225",
+    "desc": "바퀴 R2 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_R2_315",
+    "desc": "바퀴 R2 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_R3_45",
+    "desc": "바퀴 R3 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_R3_135",
+    "desc": "바퀴 R3 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_R3_225",
+    "desc": "바퀴 R3 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_WheelScrewTool_R3_315",
+    "desc": "바퀴 R3 M2 나사 공구 공간 (Ø4, 바퀴 바깥에서)",
     "expect": "free",
     "hits": [],
     "ok": true
@@ -2359,280 +3368,3052 @@
     "expect": "free",
     "hits": [],
     "ok": true
+   },
+   {
+    "zone": "Zone_GripCamScrewTool_Top_1",
+    "desc": "집게 카메라 브래킷 Top_1 나사 공구 접근 공간 (Ø6 x 60, 위 나사는 USB 플러그를 꽂기 전에 조임)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_GripCamScrewTool_Top_2",
+    "desc": "집게 카메라 브래킷 Top_2 나사 공구 접근 공간 (Ø6 x 60, 위 나사는 USB 플러그를 꽂기 전에 조임)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_GripCamScrewTool_Side_1",
+    "desc": "집게 카메라 브래킷 Side_1 나사 공구 접근 공간 (Ø6 x 60, 위 나사는 USB 플러그를 꽂기 전에 조임)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_GripCamScrewTool_Side_2",
+    "desc": "집게 카메라 브래킷 Side_2 나사 공구 접근 공간 (Ø6 x 60, 위 나사는 USB 플러그를 꽂기 전에 조임)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_GripCamUSB",
+    "desc": "집게 카메라 뒷면 USB 플러그 + 케이블 굽힘 15 (플러그 외형 가정)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_GripCam_FOV",
+    "desc": "집게 카메라 시야 앞 80 mm (가로 ±52.3°, 세로 ±29.4°, 보수 가정). 손가락이 보이는 것은 의도",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M2x3_Horn_1",
+    "desc": "손목 롤 M2x3_SHCS_Roll_Horn_1 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M2x3_Horn_2",
+    "desc": "손목 롤 M2x3_SHCS_Roll_Horn_2 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M2x3_Horn_3",
+    "desc": "손목 롤 M2x3_SHCS_Roll_Horn_3 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M2x3_Horn_4",
+    "desc": "손목 롤 M2x3_SHCS_Roll_Horn_4 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M2x3_Horn_5",
+    "desc": "손목 롤 M2x3_SHCS_Roll_Horn_5 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M2x3_Horn_6",
+    "desc": "손목 롤 M2x3_SHCS_Roll_Horn_6 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M2x3_Horn_7",
+    "desc": "손목 롤 M2x3_SHCS_Roll_Horn_7 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M2x3_Horn_8",
+    "desc": "손목 롤 M2x3_SHCS_Roll_Horn_8 나사 공구 공간 (FR12_H104 를 J4 에 달기 전에 조이는 것을 권장)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M25x5_R1",
+    "desc": "손목 롤 M25x5_SHCS_Roll_R1 나사 공구 공간",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M25x5_L1",
+    "desc": "손목 롤 M25x5_SHCS_Roll_L1 나사 공구 공간",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M25x5_R2",
+    "desc": "손목 롤 M25x5_SHCS_Roll_R2 나사 공구 공간",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M25x5_L2",
+    "desc": "손목 롤 M25x5_SHCS_Roll_L2 나사 공구 공간",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M25x5_R3",
+    "desc": "손목 롤 M25x5_SHCS_Roll_R3 나사 공구 공간",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M25x5_L3",
+    "desc": "손목 롤 M25x5_SHCS_Roll_L3 나사 공구 공간",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M25x5_R4",
+    "desc": "손목 롤 M25x5_SHCS_Roll_R4 나사 공구 공간",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTool_M25x5_L4",
+    "desc": "손목 롤 M25x5_SHCS_Roll_L4 나사 공구 공간",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTTL_R",
+    "desc": "롤 모터 TTL 플러그 + 케이블 굽힘 (RW-01 창으로 나감)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_RollTTL_L",
+    "desc": "롤 모터 TTL 플러그 + 케이블 굽힘 (RW-01 창으로 나감)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_LDS03_EarScrewTool_F1",
+    "desc": "LDS-03 귀 나사 공구 접근 공간 (아래 Ø5 x 25, 2 mm 육각 렌치)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_LDS03_EarScrewTool_F2",
+    "desc": "LDS-03 귀 나사 공구 접근 공간 (아래 Ø5 x 25, 2 mm 육각 렌치)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_LDS03_Front_Scan",
+    "desc": "LDS03_Front 스캔면 바깥쪽 ±70° (600 mm, 두께 2, 벽 끝은 약 ±75.6°)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_LDS03_Front_Conn",
+    "desc": "LDS03_Front 커넥터 + 케이블 굽힘 15 mm (차체 안쪽, 가정)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_LDS03_EarScrewTool_R1",
+    "desc": "LDS-03 귀 나사 공구 접근 공간 (아래 Ø5 x 25, 2 mm 육각 렌치)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_LDS03_EarScrewTool_R2",
+    "desc": "LDS-03 귀 나사 공구 접근 공간 (아래 Ø5 x 25, 2 mm 육각 렌치)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_LDS03_Rear_Scan",
+    "desc": "LDS03_Rear 스캔면 바깥쪽 ±70° (600 mm, 두께 2, 벽 끝은 약 ±75.6°)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
+   },
+   {
+    "zone": "Zone_LDS03_Rear_Conn",
+    "desc": "LDS03_Rear 커넥터 + 케이블 굽힘 15 mm (차체 안쪽, 가정)",
+    "expect": "free",
+    "hits": [],
+    "ok": true
    }
   ],
   "fov": [
    {
     "cone": "FOV36",
     "full_angle": 3.6,
-    "ground_hit_mm": 803.5
+    "ground_hit_mm": 819.4
    },
    {
     "cone": "DIV60",
     "full_angle": 6.0,
-    "ground_hit_mm": 481.8
+    "ground_hit_mm": 491.3
    }
   ],
+  "d435_view": {
+   "D435_Front": {
+    "origin": [
+     -17.5,
+     -44.36,
+     446.99
+    ],
+    "axis": [
+     0.0,
+     0.8192,
+     -0.5736
+    ],
+    "tilt_deg": 35.0,
+    "height_above_ground": 503.2,
+    "floor_near_mm": 245.4,
+    "floor_far_mm": 4788.0,
+    "floor_near_past_plate_edge": 66.1,
+    "deck_edge_deg": 63.39,
+    "deck_in_view_deg": 0.61,
+    "self_view_mm3": {
+     "TopPlate_Front": 7124.7,
+     "SideWall_L": 6.8,
+     "SideWall_R": 6.8,
+     "LidarMount_F": 16065.8
+    }
+   },
+   "D435_Rear": {
+    "origin": [
+     17.5,
+     -197.14,
+     446.99
+    ],
+    "axis": [
+     0.0,
+     -0.8192,
+     -0.5736
+    ],
+    "tilt_deg": 35.0,
+    "height_above_ground": 503.2,
+    "floor_near_mm": 245.4,
+    "floor_far_mm": 4788.0,
+    "floor_near_past_plate_edge": 307.6,
+    "deck_edge_deg": 99.85,
+    "deck_in_view_deg": 0.0
+   }
+  },
+  "lds03_view": {
+   "LDS03_Front": {
+    "center": [
+     -0.0,
+     113.15,
+     48.5
+    ],
+    "height_above_ground": 104.8,
+    "open_half_deg": 76.1,
+    "blind_side_deg": 27.9
+   },
+   "LDS03_Rear": {
+    "center": [
+     0.0,
+     -113.15,
+     48.5
+    ],
+    "height_above_ground": 104.8,
+    "open_half_deg": 76.1,
+    "blind_side_deg": 27.9
+   }
+  },
   "mass": {
+   "items": {
+    "Motor_L1": {
+     "est": 82.0,
+     "full": 82.0,
+     "c": [
+      -109.391,
+      88.379,
+      -23.25
+     ],
+     "group": "motor"
+    },
+    "M25x8_SHCS_L1_1": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -103.0,
+      96.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_L1_2": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -115.0,
+      96.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_L1_3": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -103.0,
+      72.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_L1_4": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -115.0,
+      72.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "Motor_L2": {
+     "est": 82.0,
+     "full": 82.0,
+     "c": [
+      -109.391,
+      -11.621,
+      -23.25
+     ],
+     "group": "motor"
+    },
+    "M25x8_SHCS_L2_1": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -103.0,
+      -4.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_L2_2": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -115.0,
+      -4.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_L2_3": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -103.0,
+      -28.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_L2_4": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -115.0,
+      -28.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "Motor_L3": {
+     "est": 82.0,
+     "full": 82.0,
+     "c": [
+      -109.391,
+      -88.379,
+      -23.25
+     ],
+     "group": "motor"
+    },
+    "M25x8_SHCS_L3_1": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -103.0,
+      -96.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_L3_2": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -115.0,
+      -96.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_L3_3": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -103.0,
+      -72.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_L3_4": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -115.0,
+      -72.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "Motor_R1": {
+     "est": 82.0,
+     "full": 82.0,
+     "c": [
+      109.391,
+      88.379,
+      -23.25
+     ],
+     "group": "motor"
+    },
+    "M25x8_SHCS_R1_1": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      103.0,
+      96.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_R1_2": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      115.0,
+      96.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_R1_3": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      103.0,
+      72.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_R1_4": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      115.0,
+      72.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "Motor_R2": {
+     "est": 82.0,
+     "full": 82.0,
+     "c": [
+      109.391,
+      -11.621,
+      -23.25
+     ],
+     "group": "motor"
+    },
+    "M25x8_SHCS_R2_1": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      103.0,
+      -4.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_R2_2": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      115.0,
+      -4.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_R2_3": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      103.0,
+      -28.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_R2_4": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      115.0,
+      -28.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "Motor_R3": {
+     "est": 82.0,
+     "full": 82.0,
+     "c": [
+      109.391,
+      -88.379,
+      -23.25
+     ],
+     "group": "motor"
+    },
+    "M25x8_SHCS_R3_1": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      103.0,
+      -96.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_R3_2": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      115.0,
+      -96.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_R3_3": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      103.0,
+      -72.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_R3_4": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      115.0,
+      -72.0,
+      -4.359
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootL1_1_B": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -103.0,
+      118.0,
+      2.0
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_FootL1_1": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      -103.0,
+      118.0,
+      -3.025
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootL1_1_T": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -103.0,
+      118.0,
+      78.0
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootL1_2_B": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -113.0,
+      118.0,
+      2.0
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_FootL1_2": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      -113.0,
+      118.0,
+      -3.025
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootL1_2_T": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -113.0,
+      118.0,
+      78.0
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootL2_1_B": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -103.0,
+      34.0,
+      2.0
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_FootL2_1": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      -103.0,
+      34.0,
+      -3.025
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootL2_1_T": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -103.0,
+      34.0,
+      78.0
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootL2_2_B": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -113.0,
+      34.0,
+      2.0
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_FootL2_2": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      -113.0,
+      34.0,
+      -3.025
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootL2_2_T": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -113.0,
+      34.0,
+      78.0
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootL3_1_B": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -103.0,
+      -50.0,
+      2.0
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_FootL3_1": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      -103.0,
+      -50.0,
+      -3.025
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootL3_1_T": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -103.0,
+      -50.0,
+      78.0
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootL3_2_B": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -113.0,
+      -50.0,
+      2.0
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_FootL3_2": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      -113.0,
+      -50.0,
+      -3.025
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootL3_2_T": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -113.0,
+      -50.0,
+      78.0
+     ],
+     "group": "fastener"
+    },
+    "Insert_WallL_End": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -91.5,
+      -123.125,
+      2.0
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_WallL_End": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      -91.5,
+      -123.125,
+      -3.025
+     ],
+     "group": "fastener"
+    },
+    "Insert_WallTopL_End": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -91.5,
+      -123.125,
+      78.0
+     ],
+     "group": "fastener"
+    },
+    "SideWall_L": {
+     "est": 136.521,
+     "full": 250.291,
+     "c": [
+      -95.363,
+      8.727,
+      40.0
+     ],
+     "group": "wall"
+    },
+    "Insert_FootR1_1_B": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      103.0,
+      118.0,
+      2.0
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_FootR1_1": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      103.0,
+      118.0,
+      -3.025
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootR1_1_T": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      103.0,
+      118.0,
+      78.0
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootR1_2_B": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      113.0,
+      118.0,
+      2.0
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_FootR1_2": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      113.0,
+      118.0,
+      -3.025
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootR1_2_T": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      113.0,
+      118.0,
+      78.0
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootR2_1_B": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      103.0,
+      34.0,
+      2.0
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_FootR2_1": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      103.0,
+      34.0,
+      -3.025
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootR2_1_T": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      103.0,
+      34.0,
+      78.0
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootR2_2_B": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      113.0,
+      34.0,
+      2.0
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_FootR2_2": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      113.0,
+      34.0,
+      -3.025
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootR2_2_T": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      113.0,
+      34.0,
+      78.0
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootR3_1_B": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      103.0,
+      -50.0,
+      2.0
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_FootR3_1": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      103.0,
+      -50.0,
+      -3.025
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootR3_1_T": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      103.0,
+      -50.0,
+      78.0
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootR3_2_B": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      113.0,
+      -50.0,
+      2.0
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_FootR3_2": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      113.0,
+      -50.0,
+      -3.025
+     ],
+     "group": "fastener"
+    },
+    "Insert_FootR3_2_T": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      113.0,
+      -50.0,
+      78.0
+     ],
+     "group": "fastener"
+    },
+    "Insert_WallR_End": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      91.5,
+      -123.125,
+      2.0
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_WallR_End": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      91.5,
+      -123.125,
+      -3.025
+     ],
+     "group": "fastener"
+    },
+    "Insert_WallTopR_End": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      91.5,
+      -123.125,
+      78.0
+     ],
+     "group": "fastener"
+    },
+    "SideWall_R": {
+     "est": 136.521,
+     "full": 250.291,
+     "c": [
+      95.363,
+      8.727,
+      40.0
+     ],
+     "group": "wall"
+    },
+    "Profile_L": {
+     "est": 225.0,
+     "full": 225.0,
+     "c": [
+      -110.0,
+      -120.75,
+      225.0
+     ],
+     "group": "profile"
+    },
+    "M5x20_SHCS_Profile_L": {
+     "est": 5.31,
+     "full": 5.31,
+     "c": [
+      -110.0,
+      -120.75,
+      -4.243
+     ],
+     "group": "fastener"
+    },
+    "Profile_R": {
+     "est": 225.0,
+     "full": 225.0,
+     "c": [
+      110.0,
+      -120.75,
+      225.0
+     ],
+     "group": "profile"
+    },
+    "M5x20_SHCS_Profile_R": {
+     "est": 5.31,
+     "full": 5.31,
+     "c": [
+      110.0,
+      -120.75,
+      -4.243
+     ],
+     "group": "fastener"
+    },
+    "Profile_Cross": {
+     "est": 100.0,
+     "full": 100.0,
+     "c": [
+      -0.0,
+      -120.75,
+      440.0
+     ],
+     "group": "profile"
+    },
+    "Corner_Bracket_L": {
+     "est": 7.178,
+     "full": 9.224,
+     "c": [
+      -89.848,
+      -120.75,
+      419.848
+     ],
+     "group": "printed"
+    },
+    "M5x10_BHCS_Corner_Bracket_L_V": {
+     "est": 3.072,
+     "full": 3.072,
+     "c": [
+      -96.824,
+      -120.75,
+      412.5
+     ],
+     "group": "fastener"
+    },
+    "M5x10_BHCS_Corner_Bracket_L_H": {
+     "est": 3.072,
+     "full": 3.072,
+     "c": [
+      -82.5,
+      -120.75,
+      426.824
+     ],
+     "group": "fastener"
+    },
+    "Corner_Bracket_R": {
+     "est": 7.178,
+     "full": 9.224,
+     "c": [
+      89.848,
+      -120.75,
+      419.848
+     ],
+     "group": "printed"
+    },
+    "M5x10_BHCS_Corner_Bracket_R_V": {
+     "est": 3.072,
+     "full": 3.072,
+     "c": [
+      96.824,
+      -120.75,
+      412.5
+     ],
+     "group": "fastener"
+    },
+    "M5x10_BHCS_Corner_Bracket_R_H": {
+     "est": 3.072,
+     "full": 3.072,
+     "c": [
+      82.5,
+      -120.75,
+      426.824
+     ],
+     "group": "fastener"
+    },
+    "RealSense_Bracket": {
+     "est": 37.9,
+     "full": 62.042,
+     "c": [
+      -1.447,
+      -120.75,
+      444.862
+     ],
+     "group": "printed"
+    },
+    "M3x10_BHCS_RealSense": {
+     "est": 0.885,
+     "full": 0.885,
+     "c": [
+      -2.52,
+      -120.75,
+      452.174
+     ],
+     "group": "fastener"
+    },
+    "D435_Front": {
+     "est": 72.0,
+     "full": 72.0,
+     "c": [
+      -0.0,
+      -51.102,
+      451.706
+     ],
+     "group": "camera"
+    },
+    "UNC14x38_SHCS_D435_Front": {
+     "est": 5.924,
+     "full": 5.924,
+     "c": [
+      -0.0,
+      -63.092,
+      438.724
+     ],
+     "group": "fastener"
+    },
+    "D435_Rear": {
+     "est": 72.0,
+     "full": 72.0,
+     "c": [
+      0.0,
+      -190.398,
+      451.706
+     ],
+     "group": "camera"
+    },
+    "UNC14x38_SHCS_D435_Rear": {
+     "est": 5.924,
+     "full": 5.924,
+     "c": [
+      0.0,
+      -178.408,
+      438.724
+     ],
+     "group": "fastener"
+    },
+    "Wheel_L1": {
+     "est": 36.0,
+     "full": 36.0,
+     "c": [
+      -136.16,
+      100.0,
+      -23.25
+     ],
+     "group": "wheel"
+    },
+    "M2x3_SHCS_Wheel_L1_45": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      -130.466,
+      105.657,
+      -17.593
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_L1_135": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      -130.466,
+      94.343,
+      -17.593
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_L1_225": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      -130.466,
+      94.343,
+      -28.907
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_L1_315": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      -130.466,
+      105.657,
+      -28.907
+     ],
+     "group": "fastener"
+    },
+    "Wheel_L2": {
+     "est": 36.0,
+     "full": 36.0,
+     "c": [
+      -136.16,
+      -0.0,
+      -23.25
+     ],
+     "group": "wheel"
+    },
+    "M2x3_SHCS_Wheel_L2_45": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      -130.466,
+      5.657,
+      -17.593
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_L2_135": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      -130.466,
+      -5.657,
+      -17.593
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_L2_225": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      -130.466,
+      -5.657,
+      -28.907
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_L2_315": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      -130.466,
+      5.657,
+      -28.907
+     ],
+     "group": "fastener"
+    },
+    "Wheel_L3": {
+     "est": 36.0,
+     "full": 36.0,
+     "c": [
+      -136.16,
+      -100.0,
+      -23.25
+     ],
+     "group": "wheel"
+    },
+    "M2x3_SHCS_Wheel_L3_45": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      -130.466,
+      -94.343,
+      -17.593
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_L3_135": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      -130.466,
+      -105.657,
+      -17.593
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_L3_225": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      -130.466,
+      -105.657,
+      -28.907
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_L3_315": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      -130.466,
+      -94.343,
+      -28.907
+     ],
+     "group": "fastener"
+    },
+    "Wheel_R1": {
+     "est": 36.0,
+     "full": 36.0,
+     "c": [
+      136.16,
+      100.0,
+      -23.25
+     ],
+     "group": "wheel"
+    },
+    "M2x3_SHCS_Wheel_R1_45": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      130.466,
+      105.657,
+      -17.593
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_R1_135": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      130.466,
+      94.343,
+      -17.593
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_R1_225": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      130.466,
+      94.343,
+      -28.907
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_R1_315": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      130.466,
+      105.657,
+      -28.907
+     ],
+     "group": "fastener"
+    },
+    "Wheel_R2": {
+     "est": 36.0,
+     "full": 36.0,
+     "c": [
+      136.16,
+      -0.0,
+      -23.25
+     ],
+     "group": "wheel"
+    },
+    "M2x3_SHCS_Wheel_R2_45": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      130.466,
+      5.657,
+      -17.593
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_R2_135": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      130.466,
+      -5.657,
+      -17.593
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_R2_225": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      130.466,
+      -5.657,
+      -28.907
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_R2_315": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      130.466,
+      5.657,
+      -28.907
+     ],
+     "group": "fastener"
+    },
+    "Wheel_R3": {
+     "est": 36.0,
+     "full": 36.0,
+     "c": [
+      136.16,
+      -100.0,
+      -23.25
+     ],
+     "group": "wheel"
+    },
+    "M2x3_SHCS_Wheel_R3_45": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      130.466,
+      -94.343,
+      -17.593
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_R3_135": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      130.466,
+      -105.657,
+      -17.593
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_R3_225": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      130.466,
+      -105.657,
+      -28.907
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Wheel_R3_315": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      130.466,
+      -94.343,
+      -28.907
+     ],
+     "group": "fastener"
+    },
+    "OpenCR_Bottom": {
+     "est": 60.0,
+     "full": 60.0,
+     "c": [
+      0.228,
+      -0.072,
+      -22.91
+     ],
+     "group": "board"
+    },
+    "Insert_OpenCR_Bottom_1": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      48.0,
+      -33.0,
+      -7.0
+     ],
+     "group": "fastener"
+    },
+    "Standoff_M3_OpenCR_Bottom_1": {
+     "est": 1.808,
+     "full": 1.808,
+     "c": [
+      48.0,
+      -33.0,
+      -11.604
+     ],
+     "group": "fastener"
+    },
+    "PH_M3x8_OpenCR_Bottom_1": {
+     "est": 0.908,
+     "full": 0.908,
+     "c": [
+      48.0,
+      -33.0,
+      -17.358
+     ],
+     "group": "fastener"
+    },
+    "Insert_OpenCR_Bottom_2": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      48.0,
+      33.0,
+      -7.0
+     ],
+     "group": "fastener"
+    },
+    "Standoff_M3_OpenCR_Bottom_2": {
+     "est": 1.808,
+     "full": 1.808,
+     "c": [
+      48.0,
+      33.0,
+      -11.604
+     ],
+     "group": "fastener"
+    },
+    "PH_M3x8_OpenCR_Bottom_2": {
+     "est": 0.908,
+     "full": 0.908,
+     "c": [
+      48.0,
+      33.0,
+      -17.358
+     ],
+     "group": "fastener"
+    },
+    "Insert_OpenCR_Bottom_3": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -48.0,
+      -33.0,
+      -7.0
+     ],
+     "group": "fastener"
+    },
+    "Standoff_M3_OpenCR_Bottom_3": {
+     "est": 1.808,
+     "full": 1.808,
+     "c": [
+      -48.0,
+      -33.0,
+      -11.604
+     ],
+     "group": "fastener"
+    },
+    "PH_M3x8_OpenCR_Bottom_3": {
+     "est": 0.908,
+     "full": 0.908,
+     "c": [
+      -48.0,
+      -33.0,
+      -17.358
+     ],
+     "group": "fastener"
+    },
+    "Insert_OpenCR_Bottom_4": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -48.0,
+      33.0,
+      -7.0
+     ],
+     "group": "fastener"
+    },
+    "Standoff_M3_OpenCR_Bottom_4": {
+     "est": 1.808,
+     "full": 1.808,
+     "c": [
+      -48.0,
+      33.0,
+      -11.604
+     ],
+     "group": "fastener"
+    },
+    "PH_M3x8_OpenCR_Bottom_4": {
+     "est": 0.908,
+     "full": 0.908,
+     "c": [
+      -48.0,
+      33.0,
+      -17.358
+     ],
+     "group": "fastener"
+    },
+    "TFmini_Front": {
+     "est": 12.0,
+     "full": 12.0,
+     "c": [
+      0.0,
+      121.413,
+      -21.25
+     ],
+     "group": "sensor"
+    },
+    "Lidar_Bracket": {
+     "est": 6.097,
+     "full": 6.372,
+     "c": [
+      0.0,
+      103.216,
+      -15.088
+     ],
+     "group": "printed"
+    },
+    "Insert_Lidar_1": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -12.0,
+      96.5,
+      -7.0
+     ],
+     "group": "fastener"
+    },
+    "PH_M3x8_Lidar_1": {
+     "est": 0.908,
+     "full": 0.908,
+     "c": [
+      -12.0,
+      96.5,
+      -10.658
+     ],
+     "group": "fastener"
+    },
+    "Insert_Lidar_2": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      12.0,
+      96.5,
+      -7.0
+     ],
+     "group": "fastener"
+    },
+    "PH_M3x8_Lidar_2": {
+     "est": 0.908,
+     "full": 0.908,
+     "c": [
+      12.0,
+      96.5,
+      -10.658
+     ],
+     "group": "fastener"
+    },
+    "PH_M2x6_Lidar_1": {
+     "est": 0.264,
+     "full": 0.264,
+     "c": [
+      -14.0,
+      109.398,
+      -15.5
+     ],
+     "group": "fastener"
+    },
+    "PH_M2x6_Lidar_2": {
+     "est": 0.264,
+     "full": 0.264,
+     "c": [
+      14.0,
+      109.398,
+      -27.0
+     ],
+     "group": "fastener"
+    },
+    "Jetson_Top": {
+     "est": 176.0,
+     "full": 176.0,
+     "c": [
+      -0.897,
+      -80.372,
+      13.047
+     ],
+     "group": "jetson"
+    },
+    "Jetson_Clamp_RL": {
+     "est": 0.88,
+     "full": 0.88,
+     "c": [
+      -55.486,
+      -126.811,
+      3.53
+     ],
+     "group": "printed"
+    },
+    "Insert_JetClamp_RL": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -59.3,
+      -127.8,
+      -2.0
+     ],
+     "group": "fastener"
+    },
+    "PH_M3x8_JetClamp_RL": {
+     "est": 0.908,
+     "full": 0.908,
+     "c": [
+      -59.3,
+      -127.8,
+      2.658
+     ],
+     "group": "fastener"
+    },
+    "Jetson_Clamp_RR": {
+     "est": 0.933,
+     "full": 0.933,
+     "c": [
+      55.133,
+      -127.026,
+      3.594
+     ],
+     "group": "printed"
+    },
+    "Insert_JetClamp_RR": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      59.3,
+      -127.8,
+      -2.0
+     ],
+     "group": "fastener"
+    },
+    "PH_M3x8_JetClamp_RR": {
+     "est": 0.908,
+     "full": 0.908,
+     "c": [
+      59.3,
+      -127.8,
+      2.658
+     ],
+     "group": "fastener"
+    },
+    "Jetson_Clamp_FL": {
+     "est": 1.183,
+     "full": 1.183,
+     "c": [
+      -52.996,
+      -39.719,
+      3.817
+     ],
+     "group": "printed"
+    },
+    "Insert_JetClamp_FL": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -59.3,
+      -39.7,
+      -2.0
+     ],
+     "group": "fastener"
+    },
+    "PH_M3x8_JetClamp_FL": {
+     "est": 0.908,
+     "full": 0.908,
+     "c": [
+      -59.3,
+      -39.7,
+      2.658
+     ],
+     "group": "fastener"
+    },
+    "Jetson_Clamp_FR": {
+     "est": 1.183,
+     "full": 1.183,
+     "c": [
+      52.996,
+      -39.719,
+      3.817
+     ],
+     "group": "printed"
+    },
+    "Insert_JetClamp_FR": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      59.3,
+      -39.7,
+      -2.0
+     ],
+     "group": "fastener"
+    },
+    "PH_M3x8_JetClamp_FR": {
+     "est": 0.908,
+     "full": 0.908,
+     "c": [
+      59.3,
+      -39.7,
+      2.658
+     ],
+     "group": "fastener"
+    },
+    "OpenCR_Top": {
+     "est": 60.0,
+     "full": 60.0,
+     "c": [
+      0.228,
+      95.572,
+      13.91
+     ],
+     "group": "board"
+    },
+    "Insert_OpenCR_Top_1": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      48.0,
+      128.5,
+      6.0
+     ],
+     "group": "fastener"
+    },
+    "PH_M3x8_OpenCR_Top_1": {
+     "est": 0.908,
+     "full": 0.908,
+     "c": [
+      48.0,
+      128.5,
+      8.358
+     ],
+     "group": "fastener"
+    },
+    "Insert_OpenCR_Top_2": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      48.0,
+      62.5,
+      6.0
+     ],
+     "group": "fastener"
+    },
+    "PH_M3x8_OpenCR_Top_2": {
+     "est": 0.908,
+     "full": 0.908,
+     "c": [
+      48.0,
+      62.5,
+      8.358
+     ],
+     "group": "fastener"
+    },
+    "Insert_OpenCR_Top_3": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -48.0,
+      128.5,
+      6.0
+     ],
+     "group": "fastener"
+    },
+    "PH_M3x8_OpenCR_Top_3": {
+     "est": 0.908,
+     "full": 0.908,
+     "c": [
+      -48.0,
+      128.5,
+      8.358
+     ],
+     "group": "fastener"
+    },
+    "Insert_OpenCR_Top_4": {
+     "est": 0.26,
+     "full": 0.26,
+     "c": [
+      -48.0,
+      62.5,
+      6.0
+     ],
+     "group": "fastener"
+    },
+    "PH_M3x8_OpenCR_Top_4": {
+     "est": 0.908,
+     "full": 0.908,
+     "c": [
+      -48.0,
+      62.5,
+      8.358
+     ],
+     "group": "fastener"
+    },
+    "Battery_1": {
+     "est": 106.0,
+     "full": 106.0,
+     "c": [
+      -0.0,
+      -10.0,
+      13.0
+     ],
+     "group": "battery"
+    },
+    "Battery_Strap_1a": {
+     "est": 2.828,
+     "full": 2.828,
+     "c": [
+      -22.0,
+      -10.0,
+      12.95
+     ],
+     "group": "strap"
+    },
+    "Battery_Strap_1b": {
+     "est": 2.828,
+     "full": 2.828,
+     "c": [
+      22.0,
+      -10.0,
+      12.95
+     ],
+     "group": "strap"
+    },
+    "Battery_2": {
+     "est": 106.0,
+     "full": 106.0,
+     "c": [
+      -0.0,
+      35.0,
+      13.0
+     ],
+     "group": "battery"
+    },
+    "Battery_Strap_2a": {
+     "est": 2.828,
+     "full": 2.828,
+     "c": [
+      -22.0,
+      35.0,
+      12.95
+     ],
+     "group": "strap"
+    },
+    "Battery_Strap_2b": {
+     "est": 2.828,
+     "full": 2.828,
+     "c": [
+      22.0,
+      35.0,
+      12.95
+     ],
+     "group": "strap"
+    },
+    "BasePlate_Front": {
+     "est": 174.473,
+     "full": 347.576,
+     "c": [
+      -0.166,
+      72.701,
+      -4.271
+     ],
+     "group": "plate"
+    },
+    "BasePlate_Rear": {
+     "est": 216.925,
+     "full": 422.976,
+     "c": [
+      -0.137,
+      -65.344,
+      -3.433
+     ],
+     "group": "plate"
+    },
+    "TopPlate_Front": {
+     "est": 176.437,
+     "full": 357.529,
+     "c": [
+      0.0,
+      73.212,
+      85.412
+     ],
+     "group": "plate"
+    },
+    "TopPlate_Rear": {
+     "est": 539.668,
+     "full": 1207.736,
+     "c": [
+      0.0,
+      -67.988,
+      104.156
+     ],
+     "group": "plate"
+    },
+    "M3x18_SHCS_Top_FootL1_1": {
+     "est": 1.558,
+     "full": 1.558,
+     "c": [
+      -103.0,
+      118.0,
+      87.77
+     ],
+     "group": "fastener"
+    },
+    "M3x18_SHCS_Top_FootL1_2": {
+     "est": 1.558,
+     "full": 1.558,
+     "c": [
+      -113.0,
+      118.0,
+      87.77
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_Top_FootL2_1": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      -103.0,
+      34.0,
+      83.025
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_Top_FootL2_2": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      -113.0,
+      34.0,
+      83.025
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_Top_FootL3_1": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      -103.0,
+      -50.0,
+      83.025
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_Top_FootL3_2": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      -113.0,
+      -50.0,
+      83.025
+     ],
+     "group": "fastener"
+    },
+    "M3x18_SHCS_Top_LEnd": {
+     "est": 1.558,
+     "full": 1.558,
+     "c": [
+      -91.5,
+      -123.125,
+      87.77
+     ],
+     "group": "fastener"
+    },
+    "M3x18_SHCS_Top_FootR1_1": {
+     "est": 1.558,
+     "full": 1.558,
+     "c": [
+      103.0,
+      118.0,
+      87.77
+     ],
+     "group": "fastener"
+    },
+    "M3x18_SHCS_Top_FootR1_2": {
+     "est": 1.558,
+     "full": 1.558,
+     "c": [
+      113.0,
+      118.0,
+      87.77
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_Top_FootR2_1": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      103.0,
+      34.0,
+      83.025
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_Top_FootR2_2": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      113.0,
+      34.0,
+      83.025
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_Top_FootR3_1": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      103.0,
+      -50.0,
+      83.025
+     ],
+     "group": "fastener"
+    },
+    "M3x12_SHCS_Top_FootR3_2": {
+     "est": 1.225,
+     "full": 1.225,
+     "c": [
+      113.0,
+      -50.0,
+      83.025
+     ],
+     "group": "fastener"
+    },
+    "M3x18_SHCS_Top_REnd": {
+     "est": 1.558,
+     "full": 1.558,
+     "c": [
+      91.5,
+      -123.125,
+      87.77
+     ],
+     "group": "fastener"
+    },
+    "Arm_RMX52": {
+     "est": 700.0,
+     "full": 700.0,
+     "c": [
+      -0.246,
+      224.336,
+      254.122
+     ],
+     "group": "arm"
+    },
+    "M25x6_SHCS_ArmL_1": {
+     "est": 0.543,
+     "full": 0.543,
+     "c": [
+      -17.691,
+      72.0,
+      102.0
+     ],
+     "group": "fastener"
+    },
+    "M25x6_SHCS_ArmL_2": {
+     "est": 0.543,
+     "full": 0.543,
+     "c": [
+      -17.691,
+      72.0,
+      114.0
+     ],
+     "group": "fastener"
+    },
+    "M25x6_SHCS_ArmL_3": {
+     "est": 0.543,
+     "full": 0.543,
+     "c": [
+      -17.691,
+      96.0,
+      102.0
+     ],
+     "group": "fastener"
+    },
+    "M25x6_SHCS_ArmL_4": {
+     "est": 0.543,
+     "full": 0.543,
+     "c": [
+      -17.691,
+      96.0,
+      114.0
+     ],
+     "group": "fastener"
+    },
+    "M25x6_SHCS_ArmR_1": {
+     "est": 0.543,
+     "full": 0.543,
+     "c": [
+      17.691,
+      72.0,
+      102.0
+     ],
+     "group": "fastener"
+    },
+    "M25x6_SHCS_ArmR_2": {
+     "est": 0.543,
+     "full": 0.543,
+     "c": [
+      17.691,
+      72.0,
+      114.0
+     ],
+     "group": "fastener"
+    },
+    "M25x6_SHCS_ArmR_3": {
+     "est": 0.543,
+     "full": 0.543,
+     "c": [
+      17.691,
+      96.0,
+      102.0
+     ],
+     "group": "fastener"
+    },
+    "M25x6_SHCS_ArmR_4": {
+     "est": 0.543,
+     "full": 0.543,
+     "c": [
+      17.691,
+      96.0,
+      114.0
+     ],
+     "group": "fastener"
+    },
+    "M25x6_SHCS_ArmB_1": {
+     "est": 0.543,
+     "full": 0.543,
+     "c": [
+      -8.0,
+      61.309,
+      114.0
+     ],
+     "group": "fastener"
+    },
+    "M25x6_SHCS_ArmB_2": {
+     "est": 0.543,
+     "full": 0.543,
+     "c": [
+      8.0,
+      61.309,
+      114.0
+     ],
+     "group": "fastener"
+    },
+    "GripperCam_Bracket": {
+     "est": 14.371,
+     "full": 17.739,
+     "c": [
+      0.273,
+      340.653,
+      356.364
+     ],
+     "group": "printed"
+    },
+    "GripperCam_UC684": {
+     "est": 25.0,
+     "full": 25.0,
+     "c": [
+      -0.189,
+      358.83,
+      377.081
+     ],
+     "group": "gripcam"
+    },
+    "M25x8_SHCS_GripCam_Top_1": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -8.0,
+      328.0,
+      334.941
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_GripCam_Top_2": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      8.0,
+      328.0,
+      334.941
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_GripCam_Side_1": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      18.541,
+      340.0,
+      323.5
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_GripCam_Side_2": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -18.541,
+      340.0,
+      323.5
+     ],
+     "group": "fastener"
+    },
+    "M25x14_SHCS_GripCam_1": {
+     "est": 0.852,
+     "full": 0.852,
+     "c": [
+      14.0,
+      346.945,
+      366.306
+     ],
+     "group": "fastener"
+    },
+    "M25x14_SHCS_GripCam_2": {
+     "est": 0.852,
+     "full": 0.852,
+     "c": [
+      14.0,
+      354.192,
+      393.352
+     ],
+     "group": "fastener"
+    },
+    "M25x14_SHCS_GripCam_3": {
+     "est": 0.852,
+     "full": 0.852,
+     "c": [
+      -14.0,
+      346.945,
+      366.306
+     ],
+     "group": "fastener"
+    },
+    "M25x14_SHCS_GripCam_4": {
+     "est": 0.852,
+     "full": 0.852,
+     "c": [
+      -14.0,
+      354.192,
+      393.352
+     ],
+     "group": "fastener"
+    },
+    "M25_Nut_GripCam_1": {
+     "est": 0.263,
+     "full": 0.263,
+     "c": [
+      14.0,
+      339.792,
+      368.223
+     ],
+     "group": "fastener"
+    },
+    "M25_Nut_GripCam_2": {
+     "est": 0.263,
+     "full": 0.263,
+     "c": [
+      14.0,
+      347.038,
+      395.269
+     ],
+     "group": "fastener"
+    },
+    "M25_Nut_GripCam_3": {
+     "est": 0.263,
+     "full": 0.263,
+     "c": [
+      -14.0,
+      339.792,
+      368.223
+     ],
+     "group": "fastener"
+    },
+    "M25_Nut_GripCam_4": {
+     "est": 0.263,
+     "full": 0.263,
+     "c": [
+      -14.0,
+      347.038,
+      395.269
+     ],
+     "group": "fastener"
+    },
+    "Wrist_Roll_Motor": {
+     "est": 82.0,
+     "full": 82.0,
+     "c": [
+      -0.0,
+      294.073,
+      307.192
+     ],
+     "group": "rollmotor"
+    },
+    "RW01_Roll_Bracket": {
+     "est": 14.037,
+     "full": 15.441,
+     "c": [
+      -0.0,
+      306.893,
+      307.259
+     ],
+     "group": "printed"
+    },
+    "M2x3_SHCS_Roll_Horn_1": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      0.0,
+      274.234,
+      287.5
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Roll_Horn_2": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      -5.657,
+      274.234,
+      289.843
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Roll_Horn_3": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      5.657,
+      274.234,
+      289.843
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Roll_Horn_4": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      -8.0,
+      274.234,
+      295.5
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Roll_Horn_5": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      8.0,
+      274.234,
+      295.5
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Roll_Horn_6": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      -5.657,
+      274.234,
+      301.157
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Roll_Horn_7": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      5.657,
+      274.234,
+      301.157
+     ],
+     "group": "fastener"
+    },
+    "M2x3_SHCS_Roll_Horn_8": {
+     "est": 0.252,
+     "full": 0.252,
+     "c": [
+      0.0,
+      274.234,
+      303.5
+     ],
+     "group": "fastener"
+    },
+    "M25x5_SHCS_Roll_R1": {
+     "est": 0.505,
+     "full": 0.505,
+     "c": [
+      16.669,
+      289.0,
+      299.5
+     ],
+     "group": "fastener"
+    },
+    "M25x5_SHCS_Roll_L1": {
+     "est": 0.505,
+     "full": 0.505,
+     "c": [
+      -16.669,
+      289.0,
+      299.5
+     ],
+     "group": "fastener"
+    },
+    "M25x5_SHCS_Roll_R2": {
+     "est": 0.505,
+     "full": 0.505,
+     "c": [
+      16.669,
+      289.0,
+      323.5
+     ],
+     "group": "fastener"
+    },
+    "M25x5_SHCS_Roll_L2": {
+     "est": 0.505,
+     "full": 0.505,
+     "c": [
+      -16.669,
+      289.0,
+      323.5
+     ],
+     "group": "fastener"
+    },
+    "M25x5_SHCS_Roll_R3": {
+     "est": 0.505,
+     "full": 0.505,
+     "c": [
+      16.669,
+      301.0,
+      299.5
+     ],
+     "group": "fastener"
+    },
+    "M25x5_SHCS_Roll_L3": {
+     "est": 0.505,
+     "full": 0.505,
+     "c": [
+      -16.669,
+      301.0,
+      299.5
+     ],
+     "group": "fastener"
+    },
+    "M25x5_SHCS_Roll_R4": {
+     "est": 0.505,
+     "full": 0.505,
+     "c": [
+      16.669,
+      301.0,
+      323.5
+     ],
+     "group": "fastener"
+    },
+    "M25x5_SHCS_Roll_L4": {
+     "est": 0.505,
+     "full": 0.505,
+     "c": [
+      -16.669,
+      301.0,
+      323.5
+     ],
+     "group": "fastener"
+    },
+    "M25x16_SHCS_Roll_Back_1": {
+     "est": 0.929,
+     "full": 0.929,
+     "c": [
+      -11.0,
+      319.491,
+      287.5
+     ],
+     "group": "fastener"
+    },
+    "M25x16_SHCS_Roll_Back_2": {
+     "est": 0.929,
+     "full": 0.929,
+     "c": [
+      11.0,
+      319.491,
+      287.5
+     ],
+     "group": "fastener"
+    },
+    "M25x16_SHCS_Roll_Back_3": {
+     "est": 0.929,
+     "full": 0.929,
+     "c": [
+      -11.0,
+      319.491,
+      327.5
+     ],
+     "group": "fastener"
+    },
+    "M25x16_SHCS_Roll_Back_4": {
+     "est": 0.929,
+     "full": 0.929,
+     "c": [
+      11.0,
+      319.491,
+      327.5
+     ],
+     "group": "fastener"
+    },
+    "LDS03_Front": {
+     "est": 42.0,
+     "full": 42.0,
+     "c": [
+      -0.0,
+      113.146,
+      60.864
+     ],
+     "group": "lidar"
+    },
+    "LidarMount_F": {
+     "est": 38.772,
+     "full": 50.201,
+     "c": [
+      -0.0,
+      125.169,
+      86.821
+     ],
+     "group": "printed"
+    },
+    "M25x8_SHCS_LDS_F1": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -22.85,
+      101.15,
+      73.359
+     ],
+     "group": "fastener"
+    },
+    "M25_Nut_LDS_F1": {
+     "est": 0.263,
+     "full": 0.263,
+     "c": [
+      -22.85,
+      101.15,
+      78.8
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_LDS_F2": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      22.85,
+      125.15,
+      73.359
+     ],
+     "group": "fastener"
+    },
+    "M25_Nut_LDS_F2": {
+     "est": 0.263,
+     "full": 0.263,
+     "c": [
+      22.85,
+      125.15,
+      78.8
+     ],
+     "group": "fastener"
+    },
+    "LDS03_Rear": {
+     "est": 42.0,
+     "full": 42.0,
+     "c": [
+      0.0,
+      -113.146,
+      60.864
+     ],
+     "group": "lidar"
+    },
+    "LidarMount_R": {
+     "est": 40.286,
+     "full": 53.169,
+     "c": [
+      0.0,
+      -121.688,
+      87.137
+     ],
+     "group": "printed"
+    },
+    "M25x8_SHCS_LDS_R1": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      22.85,
+      -101.15,
+      73.359
+     ],
+     "group": "fastener"
+    },
+    "M25_Nut_LDS_R1": {
+     "est": 0.263,
+     "full": 0.263,
+     "c": [
+      22.85,
+      -101.15,
+      78.8
+     ],
+     "group": "fastener"
+    },
+    "M25x8_SHCS_LDS_R2": {
+     "est": 0.62,
+     "full": 0.62,
+     "c": [
+      -22.85,
+      -125.15,
+      73.359
+     ],
+     "group": "fastener"
+    },
+    "M25_Nut_LDS_R2": {
+     "est": 0.263,
+     "full": 0.263,
+     "c": [
+      -22.85,
+      -125.15,
+      78.8
+     ],
+     "group": "fastener"
+    }
+   },
    "full": {
     "case": "PLA 채움 100% (상한)",
-    "total_g": 5447.7,
+    "total_g": 6038.3,
     "cg": [
      -0.08,
-     -1.55,
-     108.74
+     8.24,
+     109.83
     ],
-    "cg_height_above_ground": 164.5,
+    "cg_height_above_ground": 166.1,
     "groups_g": {
      "하판·윗판 4조각 (PLA)": 2335.8,
      "좌우 벽 x2 (PLA)": 500.6,
-     "프린팅 브래킷·클립 (PLA)": 29.0,
+     "프린팅 브래킷·클립 (PLA)": 227.6,
      "모터 XM430 x6": 492.0,
      "2020 프로파일 x3": 550.0,
-     "D435 x2 + 브래킷 가정": 200.0,
+     "D435 x2 (72 g 사용자)": 144.0,
      "배터리 LB-012 x2": 212.0,
      "Jetson Orin Nano 키트": 176.0,
      "OpenCR x2": 120.0,
      "TFmini Plus": 12.0,
      "벨크로 스트랩": 11.3,
-     "나사·인서트·스페이서": 108.9,
-     "RM-X52 매니퓰레이터": 700.0
+     "나사·인서트·스페이서": 150.0,
+     "RM-X52 매니퓰레이터": 700.0,
+     "집게 카메라 UC-684 (무게 가정)": 25.0,
+     "손목 롤 모터 XM430-W350-T": 82.0,
+     "바퀴 x6 (사용자 36 g)": 216.0,
+     "LDS-03 x2 (42 g 공식)": 84.0
     },
     "wheel_loads_N": {
-     "L1": 8.71,
-     "L2": 8.91,
-     "L3": 9.12,
-     "R1": 8.7,
-     "R2": 8.9,
-     "R3": 9.11
+     "L1": 11.1,
+     "L2": 9.88,
+     "L3": 8.66,
+     "R1": 11.09,
+     "R2": 9.87,
+     "R3": 8.65
     },
     "tip_deg": {
-     "side_deg": 40.0,
-     "front_deg": 31.7,
-     "rear_deg": 30.9
+     "side_deg": 39.5,
+     "front_deg": 28.9,
+     "rear_deg": 33.1
     }
    },
    "est": {
     "case": "PLA 추정 (외벽 1.2 + 채움 25%)",
-    "total_g": 3987.4,
+    "total_g": 4524.8,
     "cg": [
      -0.09,
-     5.79,
-     124.88
+     18.29,
+     122.5
     ],
-    "cg_height_above_ground": 180.6,
+    "cg_height_above_ground": 178.7,
     "groups_g": {
      "하판·윗판 4조각 (PLA)": 1107.5,
      "좌우 벽 x2 (PLA)": 273.0,
-     "프린팅 브래킷·클립 (PLA)": 24.6,
+     "프린팅 브래킷·클립 (PLA)": 170.0,
      "모터 XM430 x6": 492.0,
      "2020 프로파일 x3": 550.0,
-     "D435 x2 + 브래킷 가정": 200.0,
+     "D435 x2 (72 g 사용자)": 144.0,
      "배터리 LB-012 x2": 212.0,
      "Jetson Orin Nano 키트": 176.0,
      "OpenCR x2": 120.0,
      "TFmini Plus": 12.0,
      "벨크로 스트랩": 11.3,
-     "나사·인서트·스페이서": 108.9,
-     "RM-X52 매니퓰레이터": 700.0
+     "나사·인서트·스페이서": 150.0,
+     "RM-X52 매니퓰레이터": 700.0,
+     "집게 카메라 UC-684 (무게 가정)": 25.0,
+     "손목 롤 모터 XM430-W350-T": 82.0,
+     "바퀴 x6 (사용자 36 g)": 216.0,
+     "LDS-03 x2 (42 g 공식)": 84.0
     },
     "wheel_loads_N": {
-     "L1": 7.09,
-     "L2": 6.52,
-     "L3": 5.96,
-     "R1": 7.08,
-     "R2": 6.52,
-     "R3": 5.95
+     "L1": 9.43,
+     "L2": 7.4,
+     "L3": 5.37,
+     "R1": 9.42,
+     "R2": 7.39,
+     "R3": 5.36
     },
     "tip_deg": {
-     "side_deg": 37.4,
-     "front_deg": 27.5,
-     "rear_deg": 30.4
+     "side_deg": 37.5,
+     "front_deg": 24.6,
+     "rear_deg": 33.5
     }
    },
    "arm_scenarios": {
     "full": [
      {
       "pose": "홈 자세 (STEP), 앞",
-      "total_g": 5447.7,
+      "total_g": 6038.3,
       "cg": [
        -0.08,
-       -1.55,
-       108.74
+       8.24,
+       109.83
       ],
-      "h": 164.5,
-      "side_deg": 40.0,
-      "front_deg": 31.7,
-      "rear_deg": 30.9,
-      "front_tip_accel_g": 0.62,
-      "rear_tip_accel_g": 0.6
+      "h": 166.1,
+      "side_deg": 39.5,
+      "front_deg": 28.9,
+      "rear_deg": 33.1,
+      "front_tip_accel_g": 0.55,
+      "rear_tip_accel_g": 0.65
      },
      {
       "pose": "앞으로 수평 최대",
-      "total_g": 5447.7,
+      "total_g": 6038.3,
       "cg": [
        -0.08,
-       8.6,
-       97.03
+       20.16,
+       95.95
       ],
-      "h": 152.8,
-      "side_deg": 42.1,
-      "front_deg": 30.9,
-      "rear_deg": 35.4,
-      "front_tip_accel_g": 0.6,
-      "rear_tip_accel_g": 0.71
+      "h": 152.2,
+      "side_deg": 42.0,
+      "front_deg": 27.7,
+      "rear_deg": 38.3,
+      "front_tip_accel_g": 0.53,
+      "rear_tip_accel_g": 0.79
      },
      {
       "pose": "앞으로 수평 최대 + 짐 200 g",
-      "total_g": 5647.7,
+      "total_g": 6238.3,
       "cg": [
-       -0.07,
-       25.29,
-       99.53
+       -0.08,
+       36.21,
+       98.24
       ],
-      "h": 155.3,
+      "h": 154.5,
       "side_deg": 41.6,
-      "front_deg": 25.7,
-      "rear_deg": 38.9,
-      "front_tip_accel_g": 0.48,
-      "rear_tip_accel_g": 0.81
+      "front_deg": 22.4,
+      "rear_deg": 41.4,
+      "front_tip_accel_g": 0.41,
+      "rear_tip_accel_g": 0.88
      },
      {
       "pose": "앞으로 수평 최대 + 짐 500 g",
-      "total_g": 5947.7,
+      "total_g": 6538.3,
       "cg": [
-       -0.07,
-       48.23,
-       102.96
+       -0.08,
+       58.46,
+       101.42
       ],
-      "h": 158.7,
+      "h": 157.7,
       "side_deg": 41.0,
-      "front_deg": 18.1,
-      "rear_deg": 43.0,
-      "front_tip_accel_g": 0.33,
-      "rear_tip_accel_g": 0.93
+      "front_deg": 14.8,
+      "rear_deg": 45.1,
+      "front_tip_accel_g": 0.26,
+      "rear_tip_accel_g": 1.0
      },
      {
       "pose": "옆으로 수평 최대 + 짐 200 g",
-      "total_g": 5647.7,
+      "total_g": 6238.3,
       "cg": [
-       -36.85,
-       -11.54,
-       99.53
+       -44.56,
+       -8.32,
+       98.24
       ],
-      "h": 155.3,
-      "side_deg": 33.1,
-      "front_deg": 35.7,
-      "rear_deg": 29.7,
-      "front_tip_accel_g": 0.72,
-      "rear_tip_accel_g": 0.57
+      "h": 154.5,
+      "side_deg": 31.0,
+      "front_deg": 35.0,
+      "rear_deg": 30.7,
+      "front_tip_accel_g": 0.7,
+      "rear_tip_accel_g": 0.59
      },
      {
       "pose": "뒤로 수평 최대",
-      "total_g": 5447.7,
+      "total_g": 6038.3,
       "cg": [
-       -0.01,
-       -39.81,
-       97.03
+       -0.03,
+       -43.91,
+       95.95
       ],
-      "h": 152.8,
-      "side_deg": 42.1,
-      "front_deg": 42.5,
-      "rear_deg": 21.5,
-      "front_tip_accel_g": 0.92,
-      "rear_tip_accel_g": 0.39
+      "h": 152.2,
+      "side_deg": 42.0,
+      "front_deg": 43.4,
+      "rear_deg": 20.2,
+      "front_tip_accel_g": 0.95,
+      "rear_tip_accel_g": 0.37
      }
     ],
     "est": [
      {
       "pose": "홈 자세 (STEP), 앞",
-      "total_g": 3987.4,
+      "total_g": 4524.8,
       "cg": [
        -0.09,
-       5.79,
-       124.88
+       18.29,
+       122.5
       ],
-      "h": 180.6,
-      "side_deg": 37.4,
-      "front_deg": 27.5,
-      "rear_deg": 30.4,
-      "front_tip_accel_g": 0.52,
-      "rear_tip_accel_g": 0.59
+      "h": 178.7,
+      "side_deg": 37.5,
+      "front_deg": 24.6,
+      "rear_deg": 33.5,
+      "front_tip_accel_g": 0.46,
+      "rear_tip_accel_g": 0.66
      },
      {
       "pose": "앞으로 수평 최대",
-      "total_g": 3987.4,
+      "total_g": 4524.8,
       "cg": [
        -0.09,
-       19.65,
-       108.89
+       34.08,
+       104.1
       ],
-      "h": 164.6,
-      "side_deg": 40.0,
-      "front_deg": 26.0,
-      "rear_deg": 36.0,
-      "front_tip_accel_g": 0.49,
-      "rear_tip_accel_g": 0.73
+      "h": 160.4,
+      "side_deg": 40.5,
+      "front_deg": 22.3,
+      "rear_deg": 39.9,
+      "front_tip_accel_g": 0.41,
+      "rear_tip_accel_g": 0.84
      },
      {
       "pose": "앞으로 수평 최대 + 짐 200 g",
-      "total_g": 4187.4,
+      "total_g": 4724.8,
       "cg": [
        -0.09,
-       41.64,
-       111.69
+       54.69,
+       106.79
       ],
-      "h": 167.4,
-      "side_deg": 39.5,
-      "front_deg": 19.2,
-      "rear_deg": 40.2,
-      "front_tip_accel_g": 0.35,
-      "rear_tip_accel_g": 0.85
+      "h": 163.0,
+      "side_deg": 40.1,
+      "front_deg": 15.5,
+      "rear_deg": 43.5,
+      "front_tip_accel_g": 0.28,
+      "rear_tip_accel_g": 0.95
      },
      {
       "pose": "앞으로 수평 최대 + 짐 500 g",
-      "total_g": 4487.4,
+      "total_g": 5024.8,
       "cg": [
        -0.08,
-       70.95,
-       115.42
+       82.53,
+       110.41
       ],
-      "h": 171.2,
-      "side_deg": 38.9,
-      "front_deg": 9.6,
-      "rear_deg": 45.0,
-      "front_tip_accel_g": 0.17,
-      "rear_tip_accel_g": 1.0
+      "h": 166.7,
+      "side_deg": 39.4,
+      "front_deg": 6.0,
+      "rear_deg": 47.6,
+      "front_tip_accel_g": 0.11,
+      "rear_tip_accel_g": 1.1
      },
      {
       "pose": "옆으로 수평 최대 + 짐 200 g",
-      "total_g": 4187.4,
+      "total_g": 4724.8,
       "cg": [
-       -49.69,
-       -8.04,
-       111.69
+       -58.47,
+       -3.76,
+       106.79
       ],
-      "h": 167.4,
-      "side_deg": 27.8,
-      "front_deg": 32.8,
-      "rear_deg": 28.8,
+      "h": 163.0,
+      "side_deg": 25.8,
+      "front_deg": 32.5,
+      "rear_deg": 30.6,
       "front_tip_accel_g": 0.64,
-      "rear_tip_accel_g": 0.55
+      "rear_tip_accel_g": 0.59
      },
      {
       "pose": "뒤로 수평 최대",
-      "total_g": 3987.4,
+      "total_g": 4524.8,
       "cg": [
-       -0.0,
-       -46.49,
-       108.89
+       -0.02,
+       -50.7,
+       104.1
       ],
-      "h": 164.6,
-      "side_deg": 40.0,
-      "front_deg": 41.7,
-      "rear_deg": 18.0,
-      "front_tip_accel_g": 0.89,
-      "rear_tip_accel_g": 0.32
+      "h": 160.4,
+      "side_deg": 40.5,
+      "front_deg": 43.2,
+      "rear_deg": 17.1,
+      "front_tip_accel_g": 0.94,
+      "rear_tip_accel_g": 0.31
      }
     ]
    },
@@ -2652,6 +6433,10 @@
     "Corner_Bracket_R": {
      "full": 9.2,
      "est": 7.2
+    },
+    "RealSense_Bracket": {
+     "full": 62.0,
+     "est": 37.9
     },
     "Lidar_Bracket": {
      "full": 6.4,
@@ -2688,11 +6473,27 @@
     "TopPlate_Rear": {
      "full": 1207.7,
      "est": 539.7
+    },
+    "GripperCam_Bracket": {
+     "full": 17.7,
+     "est": 14.4
+    },
+    "RW01_Roll_Bracket": {
+     "full": 15.4,
+     "est": 14.0
+    },
+    "LidarMount_F": {
+     "full": 50.2,
+     "est": 38.8
+    },
+    "LidarMount_R": {
+     "full": 53.2,
+     "est": 40.3
     }
    },
    "assumptions": {
-    "ground_z": -55.75000000000064,
-    "track_half": 138.0,
+    "ground_z": -56.25000000000064,
+    "track_half": 137.2,
     "pitch": 100.0,
     "catalog_g": {
      "motor": 82.0,
@@ -2700,8 +6501,12 @@
      "sensor": 12.0,
      "battery": 106.0,
      "jetson": 176.0,
-     "camera": 75.0,
-     "arm": 700.0
+     "camera": 72.0,
+     "arm": 700.0,
+     "wheel": 36.0,
+     "lidar": 42.0,
+     "gripcam": 25.0,
+     "rollmotor": 82.0
     },
     "density": {
      "pla": 1.24,
@@ -2712,16 +6517,7 @@
     },
     "print_shell": 1.2,
     "print_infill": 0.25,
-    "extra": [
-     [
-      "D435_Front_Bracket (가정)",
-      25.0
-     ],
-     [
-      "D435_Rear_Bracket (가정)",
-      25.0
-     ]
-    ],
+    "extra": [],
     "note": "바퀴·배선·커넥터·T너트 제외. 구매 부품은 형상 부피 중심에 공식 질량"
    }
   },
@@ -2769,6 +6565,17 @@
     "name": "Corner_Bracket_R",
     "up": "y",
     "how": "옆면(보강 면)을 베드에 (다리·보강·키가 모두 층과 나란, 서포트 없음)"
+   },
+   {
+    "theta": 0.0,
+    "ex": 152.08,
+    "ey": 27.0,
+    "height": 60.0,
+    "margin": 103.92,
+    "fits": true,
+    "name": "RealSense_Bracket",
+    "up": "-x",
+    "how": "팀원 3MF 자세: 받침판 +X 끝 옆면을 베드에 (높이 60)"
    },
    {
     "theta": 0.0,
@@ -2868,6 +6675,50 @@
     "name": "TopPlate_Rear",
     "up": "z",
     "how": "아랫면을 베드에 (뒤 조각 칼라·퍽 컵, 앞 조각 RM-X52 홀더는 위로 서포트 없이)"
+   },
+   {
+    "theta": 0.0,
+    "ex": 34.38,
+    "ey": 81.47,
+    "height": 39.8,
+    "margin": 174.53,
+    "fits": true,
+    "name": "GripperCam_Bracket",
+    "up": "x",
+    "how": "왼쪽(-X, 팔 홈 자세 기준) 귀판 바깥면을 베드에 눕혀서 (세로판·바닥 이음이 층 안, 위쪽 귀판 아래만 서포트)"
+   },
+   {
+    "theta": 0.0,
+    "ex": 33.7,
+    "ey": 46.5,
+    "height": 33.0,
+    "margin": 209.5,
+    "fits": true,
+    "name": "RW01_Roll_Bracket",
+    "up": "-y",
+    "how": "앞판 바깥면을 베드에 (날개 2장이 세워짐, 서포트 없음, 커넥터 창 윗변만 다리)"
+   },
+   {
+    "theta": 0.0,
+    "ex": 238.0,
+    "ey": 17.0,
+    "height": 44.1,
+    "margin": 18.0,
+    "fits": true,
+    "name": "LidarMount_F",
+    "up": "-y",
+    "how": "앞 턱 바깥면을 베드에 (막대·앞면 벽·아래 판이 세워짐, 서포트 없음)"
+   },
+   {
+    "theta": 0.0,
+    "ex": 191.06,
+    "ey": 17.0,
+    "height": 44.1,
+    "margin": 64.94,
+    "fits": true,
+    "name": "LidarMount_R",
+    "up": "y",
+    "how": "뒤 턱 바깥면을 베드에 (막대·앞면 벽·아래 판이 세워짐, 서포트 없음)"
    }
   ],
   "all_ok": true
@@ -3407,29 +7258,120 @@
    ]
   },
   {
+   "name": "RealSense_Bracket",
+   "cat": "bracket",
+   "status": "팀원 설계 (PLA 출력, STL 그대로)",
+   "bbox": [
+    -30.0,
+    30.0,
+    -196.789,
+    -44.711,
+    428.0,
+    455.0
+   ]
+  },
+  {
    "name": "D435_Front",
    "cat": "camera",
-   "status": "단순화 형상 (외형·무게 공식, 위치 가정)",
+   "status": "단순화 형상 (외형 공식, 무게 72 g 사용자), 위치 = 팀원 브래킷",
    "bbox": [
     -45.0,
     45.0,
-    -100.75,
-    -75.75,
-    427.5,
-    452.5
+    -68.531,
+    -33.672,
+    434.283,
+    469.13
    ]
   },
   {
    "name": "D435_Rear",
    "cat": "camera",
-   "status": "단순화 형상 (외형·무게 공식, 위치 가정)",
+   "status": "단순화 형상 (외형 공식, 무게 72 g 사용자), 위치 = 팀원 브래킷",
    "bbox": [
     -45.0,
     45.0,
-    -165.75,
-    -140.75,
-    427.5,
-    452.5
+    -207.828,
+    -172.969,
+    434.283,
+    469.13
+   ]
+  },
+  {
+   "name": "Wheel_L1",
+   "cat": "wheel",
+   "status": "사용자 STL 바퀴 (Ø66 x 18.2, 36 g)",
+   "bbox": [
+    -146.3,
+    -128.1,
+    67.048,
+    132.952,
+    -56.25,
+    9.75
+   ]
+  },
+  {
+   "name": "Wheel_L2",
+   "cat": "wheel",
+   "status": "사용자 STL 바퀴 (Ø66 x 18.2, 36 g)",
+   "bbox": [
+    -146.3,
+    -128.1,
+    -32.952,
+    32.952,
+    -56.25,
+    9.75
+   ]
+  },
+  {
+   "name": "Wheel_L3",
+   "cat": "wheel",
+   "status": "사용자 STL 바퀴 (Ø66 x 18.2, 36 g)",
+   "bbox": [
+    -146.3,
+    -128.1,
+    -132.952,
+    -67.048,
+    -56.25,
+    9.75
+   ]
+  },
+  {
+   "name": "Wheel_R1",
+   "cat": "wheel",
+   "status": "사용자 STL 바퀴 (Ø66 x 18.2, 36 g)",
+   "bbox": [
+    128.1,
+    146.3,
+    67.048,
+    132.952,
+    -56.25,
+    9.75
+   ]
+  },
+  {
+   "name": "Wheel_R2",
+   "cat": "wheel",
+   "status": "사용자 STL 바퀴 (Ø66 x 18.2, 36 g)",
+   "bbox": [
+    128.1,
+    146.3,
+    -32.952,
+    32.952,
+    -56.25,
+    9.75
+   ]
+  },
+  {
+   "name": "Wheel_R3",
+   "cat": "wheel",
+   "status": "사용자 STL 바퀴 (Ø66 x 18.2, 36 g)",
+   "bbox": [
+    128.1,
+    146.3,
+    -132.952,
+    -67.048,
+    -56.25,
+    9.75
    ]
   },
   {
@@ -3442,7 +7384,7 @@
     -37.5,
     37.5,
     -32.7,
-    -13.8
+    -13.1
    ]
   },
   {
@@ -3675,7 +7617,7 @@
     56.7,
     58.0,
     133.0,
-    4.8,
+    4.1,
     23.7
    ]
   },
@@ -3869,26 +7811,130 @@
     -64.3,
     64.3,
     64.75,
-    394.6,
+    435.6,
     91.0,
-    335.25
+    333.3
+   ]
+  },
+  {
+   "name": "GripperCam_Bracket",
+   "cat": "bracket",
+   "status": "설계 (PLA 출력, ../Gripper_Camera)",
+   "bbox": [
+    -19.9,
+    19.9,
+    322.0,
+    356.374,
+    319.0,
+    400.471
+   ]
+  },
+  {
+   "name": "GripperCam_UC684",
+   "cat": "gripcam",
+   "status": "공식 STEP 형상 (Arducam), 무게 가정",
+   "bbox": [
+    -19.127,
+    19.127,
+    342.172,
+    378.068,
+    360.324,
+    397.892
+   ]
+  },
+  {
+   "name": "Wrist_Roll_Motor",
+   "cat": "rollmotor",
+   "status": "공식 STEP 형상 (RM-X52 의 XM430-W350-T 형상 복사)",
+   "bbox": [
+    -14.25,
+    14.25,
+    271.6,
+    312.0,
+    284.25,
+    330.75
+   ]
+  },
+  {
+   "name": "RW01_Roll_Bracket",
+   "cat": "bracket",
+   "status": "사용자 설계 + 커넥터 창 (PLA 출력, ../Wrist_Roll)",
+   "bbox": [
+    -16.85,
+    16.85,
+    284.0,
+    317.0,
+    284.25,
+    330.75
+   ]
+  },
+  {
+   "name": "LDS03_Front",
+   "cat": "lidar",
+   "status": "단순화 형상 (외형·무게 공식, 머리·스캔 높이·귀 가정)",
+   "bbox": [
+    -27.317,
+    27.35,
+    93.0,
+    133.0,
+    42.0,
+    76.0
+   ]
+  },
+  {
+   "name": "LidarMount_F",
+   "cat": "bracket",
+   "status": "설계 (PLA 출력, 2026-10-22)",
+   "bbox": [
+    -119.0,
+    119.0,
+    95.0,
+    139.1,
+    76.0,
+    93.0
+   ]
+  },
+  {
+   "name": "LDS03_Rear",
+   "cat": "lidar",
+   "status": "단순화 형상 (외형·무게 공식, 머리·스캔 높이·귀 가정)",
+   "bbox": [
+    -27.35,
+    27.317,
+    -133.0,
+    -93.0,
+    42.0,
+    76.0
+   ]
+  },
+  {
+   "name": "LidarMount_R",
+   "cat": "bracket",
+   "status": "설계 (PLA 출력, 2026-10-22)",
+   "bbox": [
+    -95.53,
+    95.53,
+    -139.1,
+    -95.0,
+    76.0,
+    93.0
    ]
   }
  ],
  "step_export": {
   "path": "/home/pa31/GIT/FreeCAD/TeamRobot/6WD_Chassis/TeamRobot_6WD_Chassis.step",
-  "bytes": 71854796,
-  "top_objects": 165,
-  "solids_model": 1730,
+  "bytes": 78308672,
+  "top_objects": 247,
+  "solids_model": 1948,
   "bbox_model": [
-   -132.7,
-   132.7,
-   -165.75,
-   394.6,
-   -37.5,
-   452.5
+   -146.3,
+   146.3,
+   -207.828,
+   435.6,
+   -56.25,
+   469.13
   ],
-  "volume_model": 3817845.95,
+  "volume_model": 4407445.681,
   "per_object": {
    "Motor_L1": {
     "solids": 18,
@@ -4910,40 +8956,448 @@
      435.0
     ]
    },
+   "RealSense_Bracket": {
+    "solids": 1,
+    "volume": 50033.5189,
+    "bbox": [
+     -30.0,
+     30.0,
+     -196.789,
+     -44.711,
+     428.0,
+     455.0
+    ]
+   },
+   "M3x10_BHCS_RealSense": {
+    "solids": 1,
+    "volume": 112.7899,
+    "bbox": [
+     -5.368,
+     0.328,
+     -123.6,
+     -117.908,
+     445.0,
+     456.65
+    ]
+   },
    "D435_Front": {
     "solids": 1,
-    "volume": 56250.0,
+    "volume": 56362.5,
     "bbox": [
      -45.0,
      45.0,
-     -100.75,
-     -75.75,
-     427.5,
-     452.5
+     -68.531,
+     -33.672,
+     434.283,
+     469.13
+    ]
+   },
+   "UNC14x38_SHCS_D435_Front": {
+    "solids": 1,
+    "volume": 754.5984,
+    "bbox": [
+     -4.753,
+     4.765,
+     -70.634,
+     -55.029,
+     430.792,
+     448.347
     ]
    },
    "D435_Rear": {
     "solids": 1,
-    "volume": 56250.0,
+    "volume": 56362.5,
     "bbox": [
      -45.0,
      45.0,
-     -165.75,
-     -140.75,
-     427.5,
-     452.5
+     -207.828,
+     -172.969,
+     434.283,
+     469.13
+    ]
+   },
+   "UNC14x38_SHCS_D435_Rear": {
+    "solids": 1,
+    "volume": 754.5984,
+    "bbox": [
+     -4.765,
+     4.753,
+     -186.471,
+     -170.866,
+     430.792,
+     448.347
+    ]
+   },
+   "Wheel_L1": {
+    "solids": 1,
+    "volume": 44776.7902,
+    "bbox": [
+     -146.3,
+     -128.1,
+     67.048,
+     132.952,
+     -56.25,
+     9.75
+    ]
+   },
+   "M2x3_SHCS_Wheel_L1_45": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -132.2,
+     -127.2,
+     103.757,
+     107.557,
+     -19.493,
+     -15.693
+    ]
+   },
+   "M2x3_SHCS_Wheel_L1_135": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -132.2,
+     -127.2,
+     92.443,
+     96.243,
+     -19.493,
+     -15.693
+    ]
+   },
+   "M2x3_SHCS_Wheel_L1_225": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -132.2,
+     -127.2,
+     92.443,
+     96.243,
+     -30.807,
+     -27.007
+    ]
+   },
+   "M2x3_SHCS_Wheel_L1_315": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -132.2,
+     -127.2,
+     103.757,
+     107.557,
+     -30.807,
+     -27.007
+    ]
+   },
+   "Wheel_L2": {
+    "solids": 1,
+    "volume": 44776.7902,
+    "bbox": [
+     -146.3,
+     -128.1,
+     -32.952,
+     32.952,
+     -56.25,
+     9.75
+    ]
+   },
+   "M2x3_SHCS_Wheel_L2_45": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -132.2,
+     -127.2,
+     3.757,
+     7.557,
+     -19.493,
+     -15.693
+    ]
+   },
+   "M2x3_SHCS_Wheel_L2_135": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -132.2,
+     -127.2,
+     -7.557,
+     -3.757,
+     -19.493,
+     -15.693
+    ]
+   },
+   "M2x3_SHCS_Wheel_L2_225": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -132.2,
+     -127.2,
+     -7.557,
+     -3.757,
+     -30.807,
+     -27.007
+    ]
+   },
+   "M2x3_SHCS_Wheel_L2_315": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -132.2,
+     -127.2,
+     3.757,
+     7.557,
+     -30.807,
+     -27.007
+    ]
+   },
+   "Wheel_L3": {
+    "solids": 1,
+    "volume": 44776.7902,
+    "bbox": [
+     -146.3,
+     -128.1,
+     -132.952,
+     -67.048,
+     -56.25,
+     9.75
+    ]
+   },
+   "M2x3_SHCS_Wheel_L3_45": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -132.2,
+     -127.2,
+     -96.243,
+     -92.443,
+     -19.493,
+     -15.693
+    ]
+   },
+   "M2x3_SHCS_Wheel_L3_135": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -132.2,
+     -127.2,
+     -107.557,
+     -103.757,
+     -19.493,
+     -15.693
+    ]
+   },
+   "M2x3_SHCS_Wheel_L3_225": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -132.2,
+     -127.2,
+     -107.557,
+     -103.757,
+     -30.807,
+     -27.007
+    ]
+   },
+   "M2x3_SHCS_Wheel_L3_315": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -132.2,
+     -127.2,
+     -96.243,
+     -92.443,
+     -30.807,
+     -27.007
+    ]
+   },
+   "Wheel_R1": {
+    "solids": 1,
+    "volume": 44776.7902,
+    "bbox": [
+     128.1,
+     146.3,
+     67.048,
+     132.952,
+     -56.25,
+     9.75
+    ]
+   },
+   "M2x3_SHCS_Wheel_R1_45": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     127.2,
+     132.2,
+     103.757,
+     107.557,
+     -19.493,
+     -15.693
+    ]
+   },
+   "M2x3_SHCS_Wheel_R1_135": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     127.2,
+     132.2,
+     92.443,
+     96.243,
+     -19.493,
+     -15.693
+    ]
+   },
+   "M2x3_SHCS_Wheel_R1_225": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     127.2,
+     132.2,
+     92.443,
+     96.243,
+     -30.807,
+     -27.007
+    ]
+   },
+   "M2x3_SHCS_Wheel_R1_315": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     127.2,
+     132.2,
+     103.757,
+     107.557,
+     -30.807,
+     -27.007
+    ]
+   },
+   "Wheel_R2": {
+    "solids": 1,
+    "volume": 44776.7902,
+    "bbox": [
+     128.1,
+     146.3,
+     -32.952,
+     32.952,
+     -56.25,
+     9.75
+    ]
+   },
+   "M2x3_SHCS_Wheel_R2_45": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     127.2,
+     132.2,
+     3.757,
+     7.557,
+     -19.493,
+     -15.693
+    ]
+   },
+   "M2x3_SHCS_Wheel_R2_135": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     127.2,
+     132.2,
+     -7.557,
+     -3.757,
+     -19.493,
+     -15.693
+    ]
+   },
+   "M2x3_SHCS_Wheel_R2_225": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     127.2,
+     132.2,
+     -7.557,
+     -3.757,
+     -30.807,
+     -27.007
+    ]
+   },
+   "M2x3_SHCS_Wheel_R2_315": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     127.2,
+     132.2,
+     3.757,
+     7.557,
+     -30.807,
+     -27.007
+    ]
+   },
+   "Wheel_R3": {
+    "solids": 1,
+    "volume": 44776.7902,
+    "bbox": [
+     128.1,
+     146.3,
+     -132.952,
+     -67.048,
+     -56.25,
+     9.75
+    ]
+   },
+   "M2x3_SHCS_Wheel_R3_45": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     127.2,
+     132.2,
+     -96.243,
+     -92.443,
+     -19.493,
+     -15.693
+    ]
+   },
+   "M2x3_SHCS_Wheel_R3_135": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     127.2,
+     132.2,
+     -107.557,
+     -103.757,
+     -19.493,
+     -15.693
+    ]
+   },
+   "M2x3_SHCS_Wheel_R3_225": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     127.2,
+     132.2,
+     -107.557,
+     -103.757,
+     -30.807,
+     -27.007
+    ]
+   },
+   "M2x3_SHCS_Wheel_R3_315": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     127.2,
+     132.2,
+     -96.243,
+     -92.443,
+     -30.807,
+     -27.007
     ]
    },
    "OpenCR_Bottom": {
     "solids": 1,
-    "volume": 141941.0187,
+    "volume": 149273.5615,
     "bbox": [
      -53.7,
      56.7,
      -37.5,
      37.5,
      -32.7,
-     -13.8
+     -13.1
     ]
    },
    "Insert_OpenCR_Bottom_1": {
@@ -5344,13 +9798,13 @@
    },
    "OpenCR_Top": {
     "solids": 1,
-    "volume": 141941.0187,
+    "volume": 149273.5615,
     "bbox": [
      -53.7,
      56.7,
      58.0,
      133.0,
-     4.8,
+     4.1,
      23.7
     ]
    },
@@ -5570,28 +10024,28 @@
      169.0
     ]
    },
-   "M3x12_SHCS_Top_FootL1_1": {
+   "M3x18_SHCS_Top_FootL1_1": {
     "solids": 1,
-    "volume": 156.0979,
+    "volume": 198.5094,
     "bbox": [
      -105.75,
      -100.25,
      115.25,
      120.75,
-     73.6,
-     88.6
+     75.0,
+     96.0
     ]
    },
-   "M3x12_SHCS_Top_FootL1_2": {
+   "M3x18_SHCS_Top_FootL1_2": {
     "solids": 1,
-    "volume": 156.0979,
+    "volume": 198.5094,
     "bbox": [
      -115.75,
      -110.25,
      115.25,
      120.75,
-     73.6,
-     88.6
+     75.0,
+     96.0
     ]
    },
    "M3x12_SHCS_Top_FootL2_1": {
@@ -5642,40 +10096,40 @@
      88.6
     ]
    },
-   "M3x12_SHCS_Top_LEnd": {
+   "M3x18_SHCS_Top_LEnd": {
     "solids": 1,
-    "volume": 156.0979,
+    "volume": 198.5094,
     "bbox": [
      -94.25,
      -88.75,
      -125.875,
      -120.375,
-     73.6,
-     88.6
+     75.0,
+     96.0
     ]
    },
-   "M3x12_SHCS_Top_FootR1_1": {
+   "M3x18_SHCS_Top_FootR1_1": {
     "solids": 1,
-    "volume": 156.0979,
+    "volume": 198.5094,
     "bbox": [
      100.25,
      105.75,
      115.25,
      120.75,
-     73.6,
-     88.6
+     75.0,
+     96.0
     ]
    },
-   "M3x12_SHCS_Top_FootR1_2": {
+   "M3x18_SHCS_Top_FootR1_2": {
     "solids": 1,
-    "volume": 156.0979,
+    "volume": 198.5094,
     "bbox": [
      110.25,
      115.75,
      115.25,
      120.75,
-     73.6,
-     88.6
+     75.0,
+     96.0
     ]
    },
    "M3x12_SHCS_Top_FootR2_1": {
@@ -5726,28 +10180,28 @@
      88.6
     ]
    },
-   "M3x12_SHCS_Top_REnd": {
+   "M3x18_SHCS_Top_REnd": {
     "solids": 1,
-    "volume": 156.0979,
+    "volume": 198.5094,
     "bbox": [
      88.75,
      94.25,
      -125.875,
      -120.375,
-     73.6,
-     88.6
+     75.0,
+     96.0
     ]
    },
    "Arm_RMX52": {
-    "solids": 72,
-    "volume": 360160.0899,
+    "solids": 70,
+    "volume": 360040.8853,
     "bbox": [
      -64.3,
      64.3,
      64.75,
-     394.6,
+     435.6,
      91.0,
-     335.25
+     333.3
     ]
    },
    "M25x6_SHCS_ArmL_1": {
@@ -5868,6 +10322,582 @@
      66.75,
      111.75,
      116.25
+    ]
+   },
+   "GripperCam_Bracket": {
+    "solids": 1,
+    "volume": 14305.5135,
+    "bbox": [
+     -19.9,
+     19.9,
+     322.0,
+     356.374,
+     319.0,
+     400.471
+    ]
+   },
+   "GripperCam_UC684": {
+    "solids": 138,
+    "volume": 6493.0561,
+    "bbox": [
+     -19.127,
+     19.127,
+     342.172,
+     378.068,
+     360.324,
+     397.892
+    ]
+   },
+   "M25x8_SHCS_GripCam_Top_1": {
+    "solids": 1,
+    "volume": 79.0307,
+    "bbox": [
+     -10.25,
+     -5.75,
+     325.756,
+     330.244,
+     328.3,
+     338.8
+    ]
+   },
+   "M25x8_SHCS_GripCam_Top_2": {
+    "solids": 1,
+    "volume": 79.0307,
+    "bbox": [
+     5.75,
+     10.25,
+     325.756,
+     330.244,
+     328.3,
+     338.8
+    ]
+   },
+   "M25x8_SHCS_GripCam_Side_1": {
+    "solids": 1,
+    "volume": 79.0307,
+    "bbox": [
+     11.9,
+     22.4,
+     337.75,
+     342.25,
+     321.256,
+     325.744
+    ]
+   },
+   "M25x8_SHCS_GripCam_Side_2": {
+    "solids": 1,
+    "volume": 79.0307,
+    "bbox": [
+     -22.4,
+     -11.9,
+     337.75,
+     342.25,
+     321.256,
+     325.744
+    ]
+   },
+   "M25x14_SHCS_GripCam_1": {
+    "solids": 1,
+    "volume": 108.4831,
+    "bbox": [
+     11.75,
+     16.25,
+     336.942,
+     353.781,
+     362.466,
+     370.099
+    ]
+   },
+   "M25x14_SHCS_GripCam_2": {
+    "solids": 1,
+    "volume": 108.4831,
+    "bbox": [
+     11.75,
+     16.25,
+     344.189,
+     361.028,
+     389.512,
+     397.145
+    ]
+   },
+   "M25x14_SHCS_GripCam_3": {
+    "solids": 1,
+    "volume": 108.4831,
+    "bbox": [
+     -16.25,
+     -11.75,
+     336.942,
+     353.781,
+     362.466,
+     370.099
+    ]
+   },
+   "M25x14_SHCS_GripCam_4": {
+    "solids": 1,
+    "volume": 108.4831,
+    "bbox": [
+     -16.25,
+     -11.75,
+     344.189,
+     361.028,
+     389.512,
+     397.145
+    ]
+   },
+   "M25_Nut_GripCam_1": {
+    "solids": 1,
+    "volume": 33.4838,
+    "bbox": [
+     11.5,
+     16.5,
+     338.078,
+     341.505,
+     365.176,
+     371.27
+    ]
+   },
+   "M25_Nut_GripCam_2": {
+    "solids": 1,
+    "volume": 33.4838,
+    "bbox": [
+     11.5,
+     16.5,
+     345.325,
+     348.752,
+     392.222,
+     398.316
+    ]
+   },
+   "M25_Nut_GripCam_3": {
+    "solids": 1,
+    "volume": 33.4838,
+    "bbox": [
+     -16.5,
+     -11.5,
+     338.078,
+     341.505,
+     365.176,
+     371.27
+    ]
+   },
+   "M25_Nut_GripCam_4": {
+    "solids": 1,
+    "volume": 33.4838,
+    "bbox": [
+     -16.5,
+     -11.5,
+     345.325,
+     348.752,
+     392.222,
+     398.316
+    ]
+   },
+   "Wrist_Roll_Motor": {
+    "solids": 2,
+    "volume": 42451.6124,
+    "bbox": [
+     -14.25,
+     14.25,
+     271.6,
+     312.0,
+     284.25,
+     330.75
+    ]
+   },
+   "RW01_Roll_Bracket": {
+    "solids": 1,
+    "volume": 12452.6108,
+    "bbox": [
+     -16.85,
+     16.85,
+     284.0,
+     317.0,
+     284.25,
+     330.75
+    ]
+   },
+   "M2x3_SHCS_Roll_Horn_1": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -1.9,
+     1.9,
+     272.5,
+     277.5,
+     285.6,
+     289.4
+    ]
+   },
+   "M2x3_SHCS_Roll_Horn_2": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -7.557,
+     -3.757,
+     272.5,
+     277.5,
+     287.943,
+     291.743
+    ]
+   },
+   "M2x3_SHCS_Roll_Horn_3": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     3.757,
+     7.557,
+     272.5,
+     277.5,
+     287.943,
+     291.743
+    ]
+   },
+   "M2x3_SHCS_Roll_Horn_4": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -9.9,
+     -6.1,
+     272.5,
+     277.5,
+     293.6,
+     297.4
+    ]
+   },
+   "M2x3_SHCS_Roll_Horn_5": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     6.1,
+     9.9,
+     272.5,
+     277.5,
+     293.6,
+     297.4
+    ]
+   },
+   "M2x3_SHCS_Roll_Horn_6": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -7.557,
+     -3.757,
+     272.5,
+     277.5,
+     299.257,
+     303.057
+    ]
+   },
+   "M2x3_SHCS_Roll_Horn_7": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     3.757,
+     7.557,
+     272.5,
+     277.5,
+     299.257,
+     303.057
+    ]
+   },
+   "M2x3_SHCS_Roll_Horn_8": {
+    "solids": 1,
+    "volume": 32.1071,
+    "bbox": [
+     -1.9,
+     1.9,
+     272.5,
+     277.5,
+     301.6,
+     305.4
+    ]
+   },
+   "M25x5_SHCS_Roll_R1": {
+    "solids": 1,
+    "volume": 64.3045,
+    "bbox": [
+     11.85,
+     19.35,
+     286.755,
+     291.25,
+     297.251,
+     301.749
+    ]
+   },
+   "M25x5_SHCS_Roll_L1": {
+    "solids": 1,
+    "volume": 64.3045,
+    "bbox": [
+     -19.35,
+     -11.85,
+     286.75,
+     291.245,
+     297.251,
+     301.749
+    ]
+   },
+   "M25x5_SHCS_Roll_R2": {
+    "solids": 1,
+    "volume": 64.3045,
+    "bbox": [
+     11.85,
+     19.35,
+     286.755,
+     291.25,
+     321.251,
+     325.749
+    ]
+   },
+   "M25x5_SHCS_Roll_L2": {
+    "solids": 1,
+    "volume": 64.3045,
+    "bbox": [
+     -19.35,
+     -11.85,
+     286.75,
+     291.245,
+     321.251,
+     325.749
+    ]
+   },
+   "M25x5_SHCS_Roll_R3": {
+    "solids": 1,
+    "volume": 64.3045,
+    "bbox": [
+     11.85,
+     19.35,
+     298.755,
+     303.25,
+     297.251,
+     301.749
+    ]
+   },
+   "M25x5_SHCS_Roll_L3": {
+    "solids": 1,
+    "volume": 64.3045,
+    "bbox": [
+     -19.35,
+     -11.85,
+     298.75,
+     303.245,
+     297.251,
+     301.749
+    ]
+   },
+   "M25x5_SHCS_Roll_R4": {
+    "solids": 1,
+    "volume": 64.3045,
+    "bbox": [
+     11.85,
+     19.35,
+     298.755,
+     303.25,
+     321.251,
+     325.749
+    ]
+   },
+   "M25x5_SHCS_Roll_L4": {
+    "solids": 1,
+    "volume": 64.3045,
+    "bbox": [
+     -19.35,
+     -11.85,
+     298.75,
+     303.245,
+     321.251,
+     325.749
+    ]
+   },
+   "M25x16_SHCS_Roll_Back_1": {
+    "solids": 1,
+    "volume": 118.3006,
+    "bbox": [
+     -13.25,
+     -8.759,
+     312.1,
+     330.6,
+     285.252,
+     289.748
+    ]
+   },
+   "M25x16_SHCS_Roll_Back_2": {
+    "solids": 1,
+    "volume": 118.3006,
+    "bbox": [
+     8.75,
+     13.241,
+     312.1,
+     330.6,
+     285.252,
+     289.748
+    ]
+   },
+   "M25x16_SHCS_Roll_Back_3": {
+    "solids": 1,
+    "volume": 118.3006,
+    "bbox": [
+     -13.25,
+     -8.759,
+     312.1,
+     330.6,
+     325.252,
+     329.748
+    ]
+   },
+   "M25x16_SHCS_Roll_Back_4": {
+    "solids": 1,
+    "volume": 118.3006,
+    "bbox": [
+     8.75,
+     13.241,
+     312.1,
+     330.6,
+     325.252,
+     329.748
+    ]
+   },
+   "LDS03_Front": {
+    "solids": 1,
+    "volume": 45921.4858,
+    "bbox": [
+     -27.317,
+     27.35,
+     93.0,
+     133.0,
+     42.0,
+     76.0
+    ]
+   },
+   "LidarMount_F": {
+    "solids": 1,
+    "volume": 40484.8074,
+    "bbox": [
+     -119.0,
+     119.0,
+     95.0,
+     139.1,
+     76.0,
+     93.0
+    ]
+   },
+   "M25x8_SHCS_LDS_F1": {
+    "solids": 1,
+    "volume": 79.0307,
+    "bbox": [
+     -25.1,
+     -20.6,
+     98.906,
+     103.394,
+     69.5,
+     80.0
+    ]
+   },
+   "M25_Nut_LDS_F1": {
+    "solids": 1,
+    "volume": 33.4838,
+    "bbox": [
+     -25.35,
+     -20.35,
+     98.263,
+     104.037,
+     77.8,
+     79.8
+    ]
+   },
+   "M25x8_SHCS_LDS_F2": {
+    "solids": 1,
+    "volume": 79.0307,
+    "bbox": [
+     20.6,
+     25.1,
+     122.906,
+     127.394,
+     69.5,
+     80.0
+    ]
+   },
+   "M25_Nut_LDS_F2": {
+    "solids": 1,
+    "volume": 33.4838,
+    "bbox": [
+     20.35,
+     25.35,
+     122.263,
+     128.037,
+     77.8,
+     79.8
+    ]
+   },
+   "LDS03_Rear": {
+    "solids": 1,
+    "volume": 45921.4858,
+    "bbox": [
+     -27.35,
+     27.317,
+     -133.0,
+     -93.0,
+     42.0,
+     76.0
+    ]
+   },
+   "LidarMount_R": {
+    "solids": 1,
+    "volume": 42878.4495,
+    "bbox": [
+     -95.53,
+     95.53,
+     -139.1,
+     -95.0,
+     76.0,
+     93.0
+    ]
+   },
+   "M25x8_SHCS_LDS_R1": {
+    "solids": 1,
+    "volume": 79.0307,
+    "bbox": [
+     20.6,
+     25.1,
+     -103.394,
+     -98.906,
+     69.5,
+     80.0
+    ]
+   },
+   "M25_Nut_LDS_R1": {
+    "solids": 1,
+    "volume": 33.4838,
+    "bbox": [
+     20.35,
+     25.35,
+     -104.037,
+     -98.263,
+     77.8,
+     79.8
+    ]
+   },
+   "M25x8_SHCS_LDS_R2": {
+    "solids": 1,
+    "volume": 79.0307,
+    "bbox": [
+     -25.1,
+     -20.6,
+     -127.394,
+     -122.906,
+     69.5,
+     80.0
+    ]
+   },
+   "M25_Nut_LDS_R2": {
+    "solids": 1,
+    "volume": 33.4838,
+    "bbox": [
+     -25.35,
+     -20.35,
+     -128.037,
+     -122.263,
+     77.8,
+     79.8
     ]
    }
   }
@@ -6028,6 +11058,54 @@
    "facets": 9172,
    "solid": true,
    "ok": true
+  },
+  {
+   "name": "GripperCam_Bracket",
+   "file": "GripperCam_Bracket.stl",
+   "bed": [
+    81.47,
+    34.38
+   ],
+   "height": 39.8,
+   "facets": 3592,
+   "solid": true,
+   "ok": true
+  },
+  {
+   "name": "RW01_Roll_Bracket",
+   "file": "RW01_Roll_Bracket.stl",
+   "bed": [
+    33.7,
+    46.5
+   ],
+   "height": 33.0,
+   "facets": 5328,
+   "solid": true,
+   "ok": true
+  },
+  {
+   "name": "LidarMount_F",
+   "file": "LidarMount_F.stl",
+   "bed": [
+    238.0,
+    17.0
+   ],
+   "height": 44.1,
+   "facets": 2996,
+   "solid": true,
+   "ok": true
+  },
+  {
+   "name": "LidarMount_R",
+   "file": "LidarMount_R.stl",
+   "bed": [
+    191.06,
+    17.0
+   ],
+   "height": 44.1,
+   "facets": 1836,
+   "solid": true,
+   "ok": true
   }
  ],
  "images": [
@@ -6042,7 +11120,15 @@
   "/home/pa31/GIT/FreeCAD/TeamRobot/6WD_Chassis/preview_detail_top_collar.png",
   "/home/pa31/GIT/FreeCAD/TeamRobot/6WD_Chassis/preview_detail_plate_split.png",
   "/home/pa31/GIT/FreeCAD/TeamRobot/6WD_Chassis/preview_detail_crossbar.png",
-  "/home/pa31/GIT/FreeCAD/TeamRobot/6WD_Chassis/preview_detail_arm_holder.png"
+  "/home/pa31/GIT/FreeCAD/TeamRobot/6WD_Chassis/preview_detail_realsense.png",
+  "/home/pa31/GIT/FreeCAD/TeamRobot/6WD_Chassis/preview_detail_arm_holder.png",
+  "/home/pa31/GIT/FreeCAD/TeamRobot/6WD_Chassis/preview_detail_gripcam.png"
  ],
- "elapsed_s": 343.0
+ "urdf_source": {
+  "path": "/home/pa31/GIT/FreeCAD/TeamRobot/URDF/urdf_source.json",
+  "items": 246,
+  "parts": 68,
+  "mass_total_g": 4524.8
+ },
+ "elapsed_s": 468.3
 }

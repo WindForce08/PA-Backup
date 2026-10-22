@@ -53,13 +53,15 @@ for k_, m_ in dm['items'].items():
 
 DENS = dict(steel=7.85, brass=8.50, al=2.70, nylon=1.15)
 CATALOG = {'E01': (82, 'ROBOTIS e-Manual'), 'E02': (60, 'ROBOTIS e-Manual'), 'E03': (176, 'NVIDIA SP-11324 0.175 kg, 실측 176 g'),
-           'E04': (12, 'Benewake 데이터시트'), 'E05': (106, 'ROBOTIS 판매 페이지'), 'E06': (75, 'D400 데이터시트 337029-017'),
-           'E07': (700, 'ROBOTIS e-Manual 0.70 kg'), 'S01': (225, '0.5 kg/m x 0.45 m'), 'S02': (100, '0.5 kg/m x 0.2 m')}
+           'E04': (12, 'Benewake 데이터시트'), 'E05': (106, 'ROBOTIS 판매 페이지'), 'E06': (72, '사용자 값 (2026-10-22), 데이터시트 337029-017 은 75 g'),
+           'E07': (700, 'ROBOTIS e-Manual 0.70 kg'), 'S01': (225, '0.5 kg/m x 0.45 m'), 'S02': (100, '0.5 kg/m x 0.2 m'),
+           'T01': (36, '사용자 지정 (타이어 + 휠)'), 'E10': (42, 'ROBOTIS e-Manual LDS-03')}
 MAT = {'F09': 'brass', 'N01': 'brass', 'S04': 'nylon'}
 LINKS = {'E01': 'https://emanual.robotis.com/docs/en/dxl/x/xm430-w210/',
          'E02': 'https://emanual.robotis.com/docs/en/parts/controller/opencr10/',
          'E06': 'https://www.intelrealsense.com/depth-camera-d435/',
-         'E07': 'https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/'}
+         'E07': 'https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/',
+         'E10': 'https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_03/'}
 UNIT = {'S01': '개', 'S02': '개', 'C01': '-', 'C02': '롤', 'L05': '식', 'L06': '식'}
 
 
@@ -104,7 +106,8 @@ pg = V['mass']['printed_parts_g']
 SET = 'Bambu Lab X2D 0.4 노즐, 0.20mm Standard, Bambu PLA Matte, 외벽 5, 채움 40% grid (3MF에 들어 있음). 무게 추정은 외벽 1.2 mm + 채움 25%'
 import sys
 sys.path.insert(0, HERE)
-from make_print_3mf import PLATES     # 판 구성 (3MF 파일 이름 ↔ 부품)
+sys.dont_write_bytecode = True
+from make_print_3mf import PLATES, USER_KEEP     # 판 구성 (3MF 파일 이름 ↔ 부품), 사용자가 고친 3MF
 SLR = os.path.join(HERE, '3MF', 'slice_report.json')
 SL = json.load(open(SLR, encoding='utf-8'))['files'] if os.path.exists(SLR) else {}
 
@@ -119,6 +122,10 @@ def slice_info(objs):
         pl = (SL.get(fn + '.3mf') or {}).get('plates') or [{}]
         t, g = pl[0].get('time_s'), pl[0].get('grams')
         s = f'3MF/{fn}.3mf - {pn}'
+        if fn in USER_KEEP:
+            out.append(s + (' (사용자가 Bambu Studio 에서 고친 파일)' if os.path.exists(os.path.join(HERE, '3MF', fn + '.3mf'))
+                            else ' → 사용자가 직접 나눈 파일 (STL/ 폴더)'))
+            continue
         if t is not None:
             hm = f'{int(t // 3600)}시간 {int(t % 3600 // 60)}분' if t >= 3600 else f'{int(t // 60)}분'
             s += f' · Bambu Studio 슬라이스 {hm}, {g:.0f} g' + (f' (판 전체, 부품 {n}개)' if n > 1 else '')
@@ -145,18 +152,39 @@ PRN = [
      ['Corner_Bracket_L', 'Corner_Bracket_R'], 2,
      '가로 프로파일 양 끝 아래, 세로 프로파일 안쪽 면과 가로 프로파일 아랫면을 잇습니다. 다리마다 M5x10 버튼머리 + T너트. '
      '키가 프로파일 홈에 들어가 위치를 맞추고 돌지 않게 합니다. 보강은 가장자리에만 있어 가운데로 나사 머리와 렌치가 들어갑니다. 흔들리면 앞·뒤 면에 하나씩 더 달 수 있습니다.'),
+    ('P09', 'GripperCam_Bracket', '집게 카메라 브래킷', 'RM-X52 집게 위, 카메라 E08 광축 15° 아래', ['GripperCam_Bracket'], 1,
+     '바닥은 집게 윗판(IRB)에 얹어 원래 M2.5x5 자리에 M2.5x8 2개, 옆 귀판은 IRB 옆벽 빈 구멍에 M2.5x8 2개 (모두 F01). 세로판 4, 받침 기둥 Ø5 x 4, '
+     '카메라는 M2.5x14 + 너트 (F11, N03). 뒷면 커넥터는 세로판 창으로 들어가고 USB 플러그는 나사를 다 조인 뒤 꽂습니다. 설계·검사는 ../Gripper_Camera.'),
+    ('P10', 'RW01_Roll_Bracket', '손목 롤 RW-01 브래킷', '사용자 설계 RW-01 롤 컵 브래킷 + 롤 모터 TTL 커넥터 창 2', ['RW01_Roll_Bracket'], 1,
+     '날개 2장이 손목 롤 모터 (E09) 몸통 양옆을 M2.5x5 8개로 잡고, 앞판에 집게 서보 뒷면을 M2.5x16 4개로 답니다 (앞판 안쪽 카운터보어, 롤 모터를 넣기 전에 조임). '
+     '롤 모터 혼은 FR12_H104 에 M2x3 8개. 날개 창으로 롤 모터 TTL 플러그를 꽂습니다. 설계·검사는 ../Wrist_Roll.'),
+    ('P11', 'RealSense_Bracket', 'RealSense D435 브래킷 (팀원)', '가로 2020 위 끼워맞춤 클램프 + 35° 받침판 2 (D435 앞·뒤)', ['RealSense_Bracket'], 1,
+     '팀원 설계. 선반 2장이 가로 프로파일 앞·뒤 면을 조이며 (끝에서 한쪽 0.79 좁고 걸림 턱) 위에서 눌러 끼우고, 등판 가운데 Ø4.0 에 M3x10 버튼머리 + M3 T너트 (F16, N04). '
+     '양 끝 받침판 (두께 5, 수평 아래 35°) 의 Ø6.5 구멍으로 1/4-20 UNC x 3/8" (F15) 를 아래에서 넣어 D435 아랫면 삼각대 구멍에 조입니다. 받침판 턱 사이 25.7 에 카메라 (깊이 25.05) 가 들어가 '
+     '렌즈가 바깥 (앞·뒤) 을 봅니다. 받침판이 클램프보다 2.52 옆이라 카메라가 차체 가운데 오도록 클램프를 X −2.52 에 둡니다 (Params.RsBracketX).'),
+    ('P12', 'LidarMount_F / LidarMount_R', 'LDS-03 볼트 고정 브래킷 (앞·뒤)', '윗판 위 막대 + 윗판 끝 앞 턱 + 앞면 벽 + 아래 판 (라이다 거꾸로)',
+     ['LidarMount_F', 'LidarMount_R'], 2,
+     '윗판의 기존 나사 자리를 그대로 씁니다: 앞은 버팀벽 L1/R1 위 발 4개, 뒤는 벽 뒤 끝 2개. 막대 아래 위치핀 Ø6.3 x 3.3 이 윗판 카운터보어 (Ø6.5 x 3.4) 에 들어가고, '
+     '기존 M3x12 대신 M3x18 (F17) 로 같은 황동 인서트에 조입니다 (물림 4). 가운데에서 윗판 끝을 감아 내려와 아래 판에 LDS-03 (E10) 를 거꾸로 '
+     'M2.5x8 (F01) + 너트 (N03) 4개로 답니다. 앞 막대는 RM-X52 맨 아래 서보 앞 (틈 2.25), 뒤 막대는 위 칼라 사이·퍽 컵 받침 앞 1 mm. 턱 바깥면을 베드에 놓고 서포트 없이 출력.'),
 ]
+# 다른 사람이 출력 파일을 가진 부품: STL/3MF 대신 그 파일과 설정·슬라이스 값
+EXT_PRINT = {'P11': dict(use='팀원 출력 파일: ../RealSense_bracket.stl, ../Assembly/RealSense_braket.3mf (이 폴더 STL/·3MF/ 에는 없음)',
+                         setting='팀원 3MF: Bambu Lab A1 0.4 노즐, 0.28mm Extra Draft, 벽 2, 채움 15%',
+                         slice='팀원 3MF Bambu Studio 슬라이스 1시간 26분, 37.9 g (2026-10-22)')}
 for pid, files, name, spec, objs, q, note in PRN:
     m = M[pid]
     f0 = fit[objs[0]]
     fl = fit.get('Jetson_Clamp_FL') if pid == 'P07' else f0
     ms = [pg[o] for o in objs if o in pg]
     items.append(dict(id=pid, cat='출력', name=name, spec=spec, dims=f"모델 {m['bbox'][0]:g} x {m['bbox'][1]:g} x {m['bbox'][2]:g}",
-                      mat='PLA', qty=q, unit='개', spare=0, use=f'STL: {", ".join(o + ".stl" for o in objs)}', mate='', status='출력',
+                      mat='PLA', qty=q, unit='개', spare=0, use=EXT_PRINT[pid]['use'] if pid in EXT_PRINT else f'STL: {", ".join(o + ".stl" for o in objs)}',
+                      mate='', status='출력',
                       sk='print', note=note, proxy=False, ref=False, part_img=m.get('part_img'), loc_img=m.get('loc_img'), stl=m.get('mesh'),
                       bbox=m.get('bbox'), inst=m.get('instances', []), view=m.get('view'), link=None,
                       print=dict(how=fl['how'], bed=f"{fl['ex']:.1f} x {fl['ey']:.1f}", height=fl['height'], theta=fl['theta'], margin=fl['margin'],
-                                 setting=SET, slice=slice_info(objs)),
+                                 setting=EXT_PRINT[pid]['setting'] if pid in EXT_PRINT else SET,
+                                 slice=EXT_PRINT[pid]['slice'] if pid in EXT_PRINT else slice_info(objs)),
                       mass=dict(each_full=round(sum(x['full'] for x in ms) / len(ms), 1), each_est=round(sum(x['est'] for x in ms) / len(ms), 1),
                                 src='PLA 1.24 g/cm³, 채움 100% / 추정')))
 ms = V['mass']['est']

@@ -1,0 +1,56 @@
+열기 /home/pa31/GIT/FreeCAD/TeamRobot/6WD_Chassis/TeamRobot_6WD_Chassis.FCStd 16.3s 8460 객체
+보이는 실제 형상 235 / 숨길 객체 270
+F01 28 개 ['M25x8_SHCS_L1_1', 'M25x8_SHCS_L1_2', 'M25x8_SHCS_L1_3'] 10.8s 284
+F02 28 개 ['M3x12_SHCS_FootL1_1', 'M3x12_SHCS_FootL1_2', 'M3x12_SHCS_FootL2_1'] 0.7s 288
+F05 2 개 ['M5x20_SHCS_Profile_L', 'M5x20_SHCS_Profile_R'] 0.3s 324
+F06 4 개 ['M5x10_BHCS_Corner_Bracket_L_V', 'M5x10_BHCS_Corner_Bracket_L_H', 'M5x10_BHCS_Corner_Bracket_R_V'] 0.4s 336
+F07 14 개 ['PH_M3x8_OpenCR_Bottom_1', 'PH_M3x8_OpenCR_Bottom_2', 'PH_M3x8_OpenCR_Bottom_3'] 0.5s 292
+F08 2 개 ['PH_M2x6_Lidar_1', 'PH_M2x6_Lidar_2'] 0.4s 284
+F09 4 개 ['Standoff_M3_OpenCR_Bottom_1', 'Standoff_M3_OpenCR_Bottom_2', 'Standoff_M3_OpenCR_Bottom_3'] 0.4s 308
+F10 10 개 ['M25x6_SHCS_ArmL_1', 'M25x6_SHCS_ArmL_2', 'M25x6_SHCS_ArmL_3'] 0.6s 284
+F11 4 개 ['M25x14_SHCS_GripCam_1', 'M25x14_SHCS_GripCam_2', 'M25x14_SHCS_GripCam_3'] 0.4s 284
+F12 8 개 ['M2x3_SHCS_Roll_Horn_1', 'M2x3_SHCS_Roll_Horn_2', 'M2x3_SHCS_Roll_Horn_3'] 0.4s 284
+F13 8 개 ['M25x5_SHCS_Roll_R1', 'M25x5_SHCS_Roll_L1', 'M25x5_SHCS_Roll_R2'] 0.4s 284
+F14 4 개 ['M25x16_SHCS_Roll_Back_1', 'M25x16_SHCS_Roll_Back_2', 'M25x16_SHCS_Roll_Back_3'] 0.4s 284
+N01 42 개 ['Insert_FootL1_1_B', 'Insert_FootL1_1_T', 'Insert_FootL1_2_B'] 0.9s 288
+N02 4 개 ['M5x10_BHCS_Corner_Bracket_L_V', 'M5x10_BHCS_Corner_Bracket_L_H', 'M5x10_BHCS_Corner_Bracket_R_V'] 0.3s 
+N03 4 개 ['M25_Nut_GripCam_1', 'M25_Nut_GripCam_2', 'M25_Nut_GripCam_3'] 0.4s 168
+W01 8 개 ['PH_M3x8_OpenCR_Bottom_1', 'PH_M3x8_OpenCR_Bottom_2', 'PH_M3x8_OpenCR_Bottom_3'] 0.3s 
+W02 2 개 ['M5x20_SHCS_Profile_L', 'M5x20_SHCS_Profile_R'] 0.3s 
+S01 2 개 ['Profile_L', 'Profile_R'] 0.4s 288
+S02 1 개 ['Profile_Cross'] 0.3s 288
+S04 4 개 ['Battery_Strap_1a', 'Battery_Strap_1b', 'Battery_Strap_2a'] 0.3s 32
+E01 6 개 ['Motor_L1', 'Motor_L2', 'Motor_L3'] 1.3s 25710
+E02 2 개 ['OpenCR_Bottom', 'OpenCR_Top'] 0.5s 59999
+E03 1 개 ['Jetson_Top'] 89.1s 66006
+E04 1 개 ['TFmini_Front'] 0.4s 332
+E05 2 개 ['Battery_1', 'Battery_2'] 0.4s 12
+E06 2 개 ['D435_Front', 'D435_Rear'] 0.4s 12
+E07 1 개 ['Arm_RMX52'] 9.3s 59998
+E08 1 개 ['GripperCam_UC684'] 1.7s 36162
+E09 1 개 ['Wrist_Roll_Motor'] 0.5s 12132
+L01 9 개 ['Motor_L1', 'Motor_L2', 'Motor_L3'] 1.6s 
+L02 1 개 ['OpenCR_Bottom'] 0.4s 
+L03 3 개 ['D435_Front', 'D435_Rear', 'Jetson_Top'] 10.1s 
+L04 3 개 ['OpenCR_Bottom', 'Jetson_Top', 'OpenCR_Top'] 10.2s 
+L05 4 개 ['OpenCR_Bottom', 'OpenCR_Top', 'Battery_1'] 0.3s 
+L06 1 개 ['Jetson_Top'] 10.2s 
+L07 2 개 ['Jetson_Top', 'GripperCam_UC684'] 10.5s 
+L08 2 개 ['Arm_RMX52', 'Wrist_Roll_Motor'] 1.1s 
+T01 6 개 ['Wheel_L1', 'Wheel_L2', 'Wheel_L3'] 0.4s 21672
+T02 2 개 ['D435_Front', 'D435_Rear'] 0.2s 
+T04 24 개 ['M2x3_SHCS_Wheel_L1_45', 'M2x3_SHCS_Wheel_L1_135', 'M2x3_SHCS_Wheel_L1_225'] 0.8s 284
+T05 2 개 ['Battery_1', 'Battery_2'] 0.3s 
+C01 기존 그림 사용 preview_detail_plate_split.png
+C02 15 개 ['SideWall_L', 'SideWall_R', 'Corner_Bracket_L'] 0.6s 
+P01 1 개 ['BasePlate_Front'] 0.5s 6604
+P02 1 개 ['BasePlate_Rear'] 0.6s 8556
+P03 1 개 ['TopPlate_Front'] 0.4s 6086
+P04 1 개 ['TopPlate_Rear'] 0.5s 3644
+P05 2 개 ['SideWall_L', 'SideWall_R'] 0.4s 2682
+P06 1 개 ['Lidar_Bracket'] 0.4s 612
+P07 4 개 ['Jetson_Clamp_RL', 'Jetson_Clamp_RR', 'Jetson_Clamp_FL'] 0.5s 192
+P08 2 개 ['Corner_Bracket_L', 'Corner_Bracket_R'] 0.4s 380
+P09 1 개 ['GripperCam_Bracket'] 0.4s 1864
+P10 1 개 ['RW01_Roll_Bracket'] 0.4s 2740
+완료 204.0s, 파일 92 그림 + 38 STL, 26.0 MB

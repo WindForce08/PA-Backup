@@ -1,0 +1,198 @@
+solid OpenSCAD_Model
+  facet normal 1 -0 0
+    outer loop
+      vertex 2.5 10.8 80
+      vertex 2.5 16.7 71
+      vertex 2.5 16.7 80
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 2.5 16.7 71
+      vertex 2.5 10.8 80
+      vertex 2.5 10.8 71
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex -2.5 16.7 80
+      vertex 2.5 10.8 80
+      vertex 2.5 16.7 80
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 2.5 10.8 80
+      vertex -2.5 16.7 80
+      vertex -2.5 10.8 80
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -3.5 9.95 71
+      vertex -2.5 10.8 71
+      vertex -2.5 9.95 71
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex -2.5 10.8 71
+      vertex -3.5 9.95 71
+      vertex -2.5 16.7 71
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -3.5 17.55 71
+      vertex -2.5 16.7 71
+      vertex -3.5 9.95 71
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -2.5 16.7 71
+      vertex -3.5 17.55 71
+      vertex -2.5 17.55 71
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -2.5 10.8 71
+      vertex 2.5 16.7 71
+      vertex 2.5 10.8 71
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex 2.5 16.7 71
+      vertex -2.5 10.8 71
+      vertex -2.5 16.7 71
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -3.5 9.95 71
+      vertex -3.5 17.55 81.3
+      vertex -3.5 17.55 71
+    endloop
+  endfacet
+  facet normal -1 -0 0
+    outer loop
+      vertex -3.5 17.55 81.3
+      vertex -3.5 9.95 71
+      vertex -3.5 9.95 81.3
+    endloop
+  endfacet
+  facet normal 0 1 -0
+    outer loop
+      vertex 2.5 16.7 71
+      vertex -2.5 16.7 80
+      vertex 2.5 16.7 80
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -2.5 16.7 80
+      vertex 2.5 16.7 71
+      vertex -2.5 16.7 71
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -2.5 10.8 71
+      vertex 2.5 10.8 80
+      vertex -2.5 10.8 80
+    endloop
+  endfacet
+  facet normal 0 -1 -0
+    outer loop
+      vertex 2.5 10.8 80
+      vertex -2.5 10.8 71
+      vertex 2.5 10.8 71
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex -2.5 17.55 81.3
+      vertex -2.5 16.7 80
+      vertex -2.5 17.55 71
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex -2.5 17.55 81.3
+      vertex -2.5 10.8 80
+      vertex -2.5 16.7 80
+    endloop
+  endfacet
+  facet normal 1 -0 0
+    outer loop
+      vertex -2.5 9.95 81.3
+      vertex -2.5 10.8 80
+      vertex -2.5 17.55 81.3
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex -2.5 9.95 71
+      vertex -2.5 10.8 80
+      vertex -2.5 9.95 81.3
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex -2.5 10.8 80
+      vertex -2.5 9.95 71
+      vertex -2.5 10.8 71
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex -2.5 17.55 71
+      vertex -2.5 16.7 80
+      vertex -2.5 16.7 71
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex -3.5 17.55 81.3
+      vertex -2.5 9.95 81.3
+      vertex -2.5 17.55 81.3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex -2.5 9.95 81.3
+      vertex -3.5 17.55 81.3
+      vertex -3.5 9.95 81.3
+    endloop
+  endfacet
+  facet normal 0 1 -0
+    outer loop
+      vertex -2.5 17.55 71
+      vertex -3.5 17.55 81.3
+      vertex -2.5 17.55 81.3
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -3.5 17.55 81.3
+      vertex -2.5 17.55 71
+      vertex -3.5 17.55 71
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -3.5 9.95 71
+      vertex -2.5 9.95 81.3
+      vertex -3.5 9.95 81.3
+    endloop
+  endfacet
+  facet normal 0 -1 -0
+    outer loop
+      vertex -2.5 9.95 81.3
+      vertex -3.5 9.95 71
+      vertex -2.5 9.95 71
+    endloop
+  endfacet
+endsolid OpenSCAD_Model

@@ -1,0 +1,476 @@
+<title>6WD 로버 부품 도감</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* layout: 머리(로봇 그림 + 핵심 수치) → 고정 필터 줄 → 부품 카드 격자. 카드를 누르면 오른쪽(휴대폰은 아래)에서 상세 시트가 열림 */
+:root {
+  --bg: #F3F4F6; --surface: #FFFFFF; --ink: #15181C; --muted: #5C6570; --line: #DCE0E5;
+  --accent: #D35E1A; --accent-soft: #FBE6D6; --well: #F1F3F5; --well-line: #E1E5EA;
+  --ok: #2B7A4B; --ok-bg: #E2F1E7; --rec: #2C679B; --rec-bg: #E2ECF6; --check: #9A6200; --check-bg: #FBEFD3;
+  --tbd: #5F6672; --tbd-bg: #E9ECEF; --print: #9A4A12; --print-bg: #FAE6D7;
+  --c-fast: #3F6EA8; --c-str: #4C7C58; --c-ele: #7653A6; --c-wire: #2B8585; --c-tbd: #737A85; --c-con: #957328; --c-print: #C0561A;
+  --shadow: 0 1px 2px rgba(20, 24, 28, .06), 0 6px 20px rgba(20, 24, 28, .06);
+  --f-ui: "IBM Plex Sans KR", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111316; --surface: #1A1D21; --ink: #E7EAEE; --muted: #9AA3AD; --line: #2B3036;
+    --accent: #F07A35; --accent-soft: #3A2416; --well: #EEF0F3; --well-line: #3A4048;
+    --ok: #7FD19B; --ok-bg: #16301F; --rec: #8DBBE8; --rec-bg: #172636; --check: #F2C46A; --check-bg: #33270F;
+    --tbd: #B3BAC4; --tbd-bg: #262B31; --print: #F4A26C; --print-bg: #3A2416;
+    --c-fast: #86A9D8; --c-str: #8CC09A; --c-ele: #B49BDB; --c-wire: #73C6C6; --c-tbd: #A8AFB9; --c-con: #D4B36A; --c-print: #F08A4A;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111316; --surface: #1A1D21; --ink: #E7EAEE; --muted: #9AA3AD; --line: #2B3036;
+  --accent: #F07A35; --accent-soft: #3A2416; --well: #EEF0F3; --well-line: #3A4048;
+  --ok: #7FD19B; --ok-bg: #16301F; --rec: #8DBBE8; --rec-bg: #172636; --check: #F2C46A; --check-bg: #33270F;
+  --tbd: #B3BAC4; --tbd-bg: #262B31; --print: #F4A26C; --print-bg: #3A2416;
+  --c-fast: #86A9D8; --c-str: #8CC09A; --c-ele: #B49BDB; --c-wire: #73C6C6; --c-tbd: #A8AFB9; --c-con: #D4B36A; --c-print: #F08A4A;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-ui); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+/* 머리 */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: center; padding-block: 36px 24px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+h1 { font-size: clamp(30px, 4.2vw, 44px); line-height: 1.15; margin: 0 0 12px; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 60ch; margin: 0 0 22px; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.fig { background: var(--surface); padding: 12px 14px; min-width: 0; }
+.fig b { display: block; font-family: var(--f-mono); font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.fig span { font-size: 12.5px; color: var(--muted); }
+.hero-img { margin: 0; background: var(--well); border: 1px solid var(--well-line); border-radius: var(--r); padding: 14px; display: flex; flex-direction: column; align-items: center; }
+.hero-img img { max-height: 420px; width: auto; }
+.hero-img figcaption { font-size: 12px; color: #5C6570; margin-top: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: -1px; }
+
+/* 필터 줄 */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); padding-block: 12px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.bar-in { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.chip { font: inherit; font-size: 13.5px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip .n { font-family: var(--f-mono); font-size: 12px; opacity: .7; margin-left: 4px; }
+.tools { display: flex; gap: 10px; align-items: center; margin-left: auto; flex-wrap: wrap; }
+.toggle { font-size: 13.5px; display: flex; gap: 6px; align-items: center; color: var(--muted); cursor: pointer; }
+.toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
+.search { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 7px 10px; width: 260px; max-width: 100%; }
+.count { font-size: 13px; color: var(--muted); }
+
+/* 카드 */
+.group-h { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 10px; }
+.group-h h2 { font-size: 18px; margin: 0; }
+.group-h p { margin: 0; font-size: 13px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.card { font: inherit; text-align: left; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 0; cursor: pointer; display: flex; flex-direction: column; overflow: hidden; min-width: 0; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.card:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-1px); }
+.card:focus-visible, .chip:focus-visible, .search:focus-visible, .tab:focus-visible, .ibtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.thumb { position: relative; background: var(--well); aspect-ratio: 4 / 3; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--well-line); }
+.thumb img { position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); max-width: none; object-fit: contain; }
+.thumb .flag { position: absolute; left: 8px; bottom: 8px; font-size: 11px; background: rgba(255, 255, 255, .92); color: #3A4048; border: 1px solid #D6DBE1; border-radius: 6px; padding: 1px 6px; }
+.thumb .noimg { font-size: 13px; color: #6B7380; text-align: center; padding: 0 12px; }
+.cbody { padding: 11px 13px 13px; display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.ctop { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.code { font-family: var(--f-mono); font-weight: 500; }
+.cat { font-size: 11.5px; padding: 0 7px; border-radius: 5px; border: 1px solid currentColor; line-height: 18px; }
+.cname { font-weight: 600; font-size: 15px; line-height: 1.35; }
+.cspec { font-size: 13px; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
+.cfoot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; font-size: 13px; }
+.qty { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.pill { font-size: 12px; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.pill.ok { color: var(--ok); background: var(--ok-bg); } .pill.rec { color: var(--rec); background: var(--rec-bg); }
+.pill.check { color: var(--check); background: var(--check-bg); } .pill.tbd { color: var(--tbd); background: var(--tbd-bg); }
+.pill.opt { color: var(--tbd); background: transparent; border: 1px solid var(--line); } .pill.print { color: var(--print); background: var(--print-bg); }
+.k-체결 { color: var(--c-fast); } .k-구조 { color: var(--c-str); } .k-전자 { color: var(--c-ele); } .k-배선 { color: var(--c-wire); }
+.k-미정 { color: var(--c-tbd); } .k-소모품 { color: var(--c-con); } .k-출력 { color: var(--c-print); }
+.empty { padding: 40px 0; text-align: center; color: var(--muted); }
+
+/* 상세 시트 */
+.sheet { position: fixed; inset: 0; z-index: 40; display: flex; justify-content: flex-end; }
+.scrim { position: absolute; inset: 0; background: rgba(12, 14, 17, .45); }
+.panel { position: relative; width: min(760px, 100%); height: 100%; background: var(--surface); box-shadow: -10px 0 40px rgba(0, 0, 0, .18); display: flex; flex-direction: column; overflow: hidden;
+  padding-top: env(safe-area-inset-top, 0px); padding-right: env(safe-area-inset-right, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.phead { display: flex; gap: 12px; align-items: flex-start; padding: 18px 22px 14px; border-bottom: 1px solid var(--line); }
+.phead .t { flex: 1; min-width: 0; }
+.phead h2 { margin: 4px 0 2px; font-size: 21px; line-height: 1.3; text-wrap: balance; }
+.phead .s { margin: 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.pbtns { display: flex; gap: 6px; }
+.ibtn { font: inherit; font-size: 15px; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.ibtn:disabled { opacity: .35; cursor: default; }
+.pscroll { overflow-y: auto; padding: 16px 22px 28px; display: flex; flex-direction: column; gap: 16px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.tab { font: inherit; font-size: 14px; background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; color: var(--muted); cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.media { position: relative; background: var(--well); border: 1px solid var(--well-line); border-radius: var(--r); aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; overflow: hidden; max-width: 100%; }
+.media img { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); max-width: none; object-fit: contain; }
+.media canvas { width: 100% !important; height: 100% !important; display: block; touch-action: none; }
+.media .msg { color: #5C6570; font-size: 14px; padding: 20px; text-align: center; }
+.cap { font-size: 13px; color: var(--muted); margin: -8px 0 0; }
+.cap i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-right: 5px; vertical-align: 0; }
+dl.spec { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); margin: 0; border-top: 1px solid var(--line); }
+dl.spec dt, dl.spec dd { padding: 9px 0; border-bottom: 1px solid var(--line); margin: 0; font-size: 14px; }
+dl.spec dt { color: var(--muted); padding-right: 12px; }
+dl.spec dd { overflow-wrap: anywhere; }
+dl.spec .sub { display: block; color: var(--muted); font-size: 12.5px; }
+details.inst { font-size: 13px; color: var(--muted); }
+details.inst summary { cursor: pointer; color: var(--ink); }
+details.inst p { font-family: var(--f-mono); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; margin: 8px 0 0; }
+a { color: var(--rec); }
+footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+footer p { margin: 4px 0; max-width: 90ch; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 20px; padding-block: 22px 12px; }
+  .hero-img img { max-height: 300px; }
+  .tools { margin-left: 0; width: 100%; }
+  .search { flex: 1; width: auto; }
+}
+@media (max-width: 640px) {
+  .sheet { align-items: flex-end; }
+  .panel { height: 92%; border-radius: 14px 14px 0 0; padding-left: env(safe-area-inset-left, 0px); }
+  .phead { padding: 14px 16px 12px; }
+  .pscroll { padding: 14px 16px 24px; }
+  dl.spec { grid-template-columns: 7.2em minmax(0, 1fr); }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+  .cname { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">TeamRobot · 6WD 로버 · 모델 2026-10-20 17:29</p>
+      <h1>6WD 로버 부품 도감</h1>
+      <p class="lede">사야 하는 부품 34품목과 3D 프린팅 부품 8종을 한곳에 모았습니다. 카드를 누르면 부품 그림, 로봇에서의 자리, 3D 모델, 규격과 체결 정보를 볼 수 있습니다.</p>
+      <div class="figs">
+        <div class="fig"><b>34</b><span>구매 품목</span></div>
+        <div class="fig"><b>8</b><span>3D 프린팅 부품</span></div>
+        <div class="fig"><b>144</b><span>체결 부품 (여유 포함 177)</span></div>
+        <div class="fig"><b>165</b><span>모델 속 실제 부품</span></div>
+        <div class="fig"><b>11</b><span>미정·확인 필요 품목</span></div>
+      </div>
+    </div>
+    <figure class="hero-img">
+      <img src="img/robot.png" alt="TeamRobot 6WD 로버 전체 모델: 하판·벽·윗판, 2020 프로파일 마스트와 D435 두 대, 앞쪽 RM-X52 팔" width="831" height="1098">
+      <figcaption>전체 무게 추정 3987 g (채움 100% 5448 g), 출력물 PLA 약 1.41 kg</figcaption>
+    </figure>
+  </header>
+
+  <div class="bar">
+    <div class="bar-in">
+      <div class="chips" id="chips" role="group" aria-label="구분"></div>
+      <div class="tools">
+        <label class="toggle" for="only-open"><input type="checkbox" id="only-open"> 미정·확인 필요만</label>
+        <input class="search" id="q" type="search" placeholder="이름·규격·번호 검색 (예: M3, F02, 케이블)" aria-label="검색">
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+  </div>
+
+  <p class="legend"><span><i></i>위치 그림의 주황색 = 그 부품이 들어가는 자리</span><span>회색 반투명 = 나머지 로봇</span><span>“모델 없음” = 모델에서 생략한 구매품 (상대 부품 자리를 표시)</span></p>
+  <main id="list"></main>
+
+  <footer>
+    <p>근거: FreeCAD 모델 TeamRobot_6WD_Chassis (build_rover.py), BOM_purchased_parts.csv, build_report.json. 그림과 3D는 모델에서 바로 만들었습니다 (make_catalog_assets.py, make_catalog_page.py).</p>
+    <p>나사·인서트·스페이서·프로파일·OpenCR·TFmini·배터리·D435는 공식 치수로 만든 단순화 형상입니다. XM430, Jetson, RM-X52는 공식 STEP 형상입니다. 무게는 공식 자료 또는 모델 부피 x 밀도로 계산했습니다.</p>
+    <p>D435 브래킷은 팀원이 만들고 있어서 이 도감에 넣지 않았습니다.</p>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+  <div class="scrim" id="scrim"></div>
+  <section class="panel">
+    <div class="phead">
+      <div class="t">
+        <div class="ctop"><span class="code" id="d-code"></span><span class="cat" id="d-cat"></span><span class="pill" id="d-status"></span></div>
+        <h2 id="d-title"></h2>
+        <p class="s" id="d-spec"></p>
+      </div>
+      <div class="pbtns">
+        <button class="ibtn" id="d-prev" type="button" aria-label="이전 부품">‹</button>
+        <button class="ibtn" id="d-next" type="button" aria-label="다음 부품">›</button>
+        <button class="ibtn" id="d-close" type="button" aria-label="닫기">✕</button>
+      </div>
+    </div>
+    <div class="pscroll" id="d-scroll">
+      <div class="tabs" role="tablist" id="d-tabs"></div>
+      <div class="media" id="d-media"></div>
+      <p class="cap" id="d-cap"></p>
+      <dl class="spec" id="d-dl"></dl>
+      <details class="inst" id="d-inst" hidden><summary></summary><p></p></details>
+    </div>
+  </section>
+</div>
+
+<script type="application/json" id="data">{"items": [{"id": "F01", "cat": "체결", "name": "렌치볼트", "spec": "ISO 4762 (DIN 912) M2.5 x 8", "dims": "머리 Ø4.5 x 2.5, 육각 렌치 2", "mat": "강", "qty": 24, "unit": "개", "spare": 3, "use": "모터 6 x 4", "mate": "XM430 측면 M2.5 탭 (깊이 3.0) / 물림 2.0", "status": "확정", "sk": "ok", "note": "하판 윗면 카운터보어 Ø5.5 x 3. 8보다 길면 탭 바닥에 닿음", "proxy": false, "ref": false, "part_img": "img/F01_part.png", "loc_img": "img/F01_loc.png", "stl": "mesh/F01.json", "bbox": [4.5, 4.49, 10.5], "inst": ["M25x8_SHCS_L1_1", "M25x8_SHCS_L1_2", "M25x8_SHCS_L1_3", "M25x8_SHCS_L1_4", "M25x8_SHCS_L2_1", "M25x8_SHCS_L2_2", "M25x8_SHCS_L2_3", "M25x8_SHCS_L2_4", "M25x8_SHCS_L3_1", "M25x8_SHCS_L3_2", "M25x8_SHCS_L3_3", "M25x8_SHCS_L3_4", "M25x8_SHCS_R1_1", "M25x8_SHCS_R1_2", "M25x8_SHCS_R1_3", "M25x8_SHCS_R1_4", "M25x8_SHCS_R2_1", "M25x8_SHCS_R2_2", "M25x8_SHCS_R2_3", "M25x8_SHCS_R2_4", "M25x8_SHCS_R3_1", "M25x8_SHCS_R3_2", "M25x8_SHCS_R3_3", "M25x8_SHCS_R3_4"], "view": "bottom", "link": null, "mass": {"each": 0.62, "src": "모델 부피 x steel 7.85 g/cm³ (단순화 형상)"}}, {"id": "F02", "cat": "체결", "name": "렌치볼트", "spec": "ISO 4762 M3 x 12", "dims": "머리 Ø5.5 x 3, 렌치 2.5", "mat": "강", "qty": 28, "unit": "개", "spare": 3, "use": "하판 아래 → 버팀벽 아래 발 12 + 벽 뒤 끝 2, 윗판 위 → 버팀벽 위 발 12 + 벽 뒤 끝 2", "mate": "버팀벽 발 / 벽 뒤 끝 M3 인서트 / 4", "status": "확정", "sk": "ok", "note": "하판 아랫면·윗판 윗면 카운터보어 Ø6.5 x 3.4. 버팀벽 나사는 웹 중심선 위 (벽 바깥 면에서 8, 18)", "proxy": false, "ref": false, "part_img": "img/F02_part.png", "loc_img": "img/F02_loc.png", "stl": "mesh/F02.json", "bbox": [5.5, 5.5, 15.0], "inst": ["M3x12_SHCS_FootL1_1", "M3x12_SHCS_FootL1_2", "M3x12_SHCS_FootL2_1", "M3x12_SHCS_FootL2_2", "M3x12_SHCS_FootL3_1", "M3x12_SHCS_FootL3_2", "M3x12_SHCS_WallL_End", "M3x12_SHCS_FootR1_1", "M3x12_SHCS_FootR1_2", "M3x12_SHCS_FootR2_1", "M3x12_SHCS_FootR2_2", "M3x12_SHCS_FootR3_1", "M3x12_SHCS_FootR3_2", "M3x12_SHCS_WallR_End", "M3x12_SHCS_Top_FootL1_1", "M3x12_SHCS_Top_FootL1_2", "M3x12_SHCS_Top_FootL2_1", "M3x12_SHCS_Top_FootL2_2", "M3x12_SHCS_Top_FootL3_1", "M3x12_SHCS_Top_FootL3_2", "M3x12_SHCS_Top_LEnd", "M3x12_SHCS_Top_FootR1_1", "M3x12_SHCS_Top_FootR1_2", "M3x12_SHCS_Top_FootR2_1", "M3x12_SHCS_Top_FootR2_2", "M3x12_SHCS_Top_FootR3_1", "M3x12_SHCS_Top_FootR3_2", "M3x12_SHCS_Top_REnd"], "view": "top", "link": null, "mass": {"each": 1.23, "src": "모델 부피 x steel 7.85 g/cm³ (단순화 형상)"}}, {"id": "F05", "cat": "체결", "name": "렌치볼트", "spec": "ISO 4762 M5 x 20", "dims": "머리 Ø8.5 x 5, 렌치 4", "mat": "강", "qty": 2, "unit": "개", "spare": 2, "use": "세로 프로파일 고정 (좌우 1) - 프로파일당 유일한 고정 나사", "mate": "프로파일 아래 끝 M5 탭 / 11 (와셔 넣으면 9.8)", "status": "확정", "sk": "ok", "note": "하판 아래에서. 하판 구멍 Ø5.5. 머리가 하판 아래로 5 돌출. 회전·흔들림은 하판 뒤 조각과 한 몸인 칼라(T홈 키 4)가 잡고, 윗판 칼라가 높이 80~114에서 한 번 더 받침", "proxy": false, "ref": false, "part_img": "img/F05_part.png", "loc_img": "img/F05_loc.png", "stl": "mesh/F05.json", "bbox": [8.49, 8.49, 25.0], "inst": ["M5x20_SHCS_Profile_L", "M5x20_SHCS_Profile_R"], "view": "top", "link": null, "mass": {"each": 5.31, "src": "모델 부피 x steel 7.85 g/cm³ (단순화 형상)"}}, {"id": "F06", "cat": "체결", "name": "버튼머리 볼트", "spec": "ISO 7380 M5 x 10", "dims": "머리 Ø9.5 x 2.75, 렌치 3", "mat": "강", "qty": 4, "unit": "개", "spare": 2, "use": "PLA 출력 코너 브래킷 2 x 2", "mate": "2020 T너트 (N02) / 약 3.2", "status": "확정", "sk": "ok", "note": "출력 브래킷 두께 5 + 홈 립 1.8 + T너트 약 3.2. 길이 8이면 T너트 물림이 모자람 (2026-10-20 브래킷 출력품으로 바꾸며 8 → 10)", "proxy": false, "ref": false, "part_img": "img/F06_part.png", "loc_img": "img/F06_loc.png", "stl": "mesh/F06.json", "bbox": [12.75, 9.5, 9.5], "inst": ["M5x10_BHCS_Corner_Bracket_L_V", "M5x10_BHCS_Corner_Bracket_L_H", "M5x10_BHCS_Corner_Bracket_R_V", "M5x10_BHCS_Corner_Bracket_R_H"], "view": "top", "link": null, "mass": {"each": 3.07, "src": "모델 부피 x steel 7.85 g/cm³ (단순화 형상)"}}, {"id": "F07", "cat": "체결", "name": "냄비머리 십자 나사", "spec": "ISO 7045 PH M3 x 8", "dims": "머리 Ø5.6 x 2.4, 십자 No.1", "mat": "강", "qty": 14, "unit": "개", "spare": 2, "use": "OpenCR 하단 4 (보드→스페이서), OpenCR 상단 4 (보드→하판 일체 기둥 인서트), Jetson 클램프 4, 라이다 브래킷 2", "mate": "스페이서 암나사 / 6.3, 하판 M3 인서트 / 4", "status": "확정", "sk": "ok", "note": "", "proxy": false, "ref": false, "part_img": "img/F07_part.png", "loc_img": "img/F07_loc.png", "stl": "mesh/F07.json", "bbox": [5.6, 5.6, 10.4], "inst": ["PH_M3x8_OpenCR_Bottom_1", "PH_M3x8_OpenCR_Bottom_2", "PH_M3x8_OpenCR_Bottom_3", "PH_M3x8_OpenCR_Bottom_4", "PH_M3x8_Lidar_1", "PH_M3x8_Lidar_2", "PH_M3x8_JetClamp_RL", "PH_M3x8_JetClamp_RR", "PH_M3x8_JetClamp_FL", "PH_M3x8_JetClamp_FR", "PH_M3x8_OpenCR_Top_1", "PH_M3x8_OpenCR_Top_2", "PH_M3x8_OpenCR_Top_3", "PH_M3x8_OpenCR_Top_4"], "view": "top", "link": null, "mass": {"each": 0.91, "src": "모델 부피 x steel 7.85 g/cm³ (단순화 형상)"}}, {"id": "F08", "cat": "체결", "name": "냄비머리 십자 나사", "spec": "ISO 7045 PH M2 x 6", "dims": "머리 Ø3.8 x 1.3, 십자 No.0", "mat": "강", "qty": 2, "unit": "개", "spare": 2, "use": "라이다 브래킷 → TFmini Plus", "mate": "TFmini 뒷면 M2 탭 (깊이 4) / 3", "status": "확정", "sk": "ok", "note": "브래킷 구멍 Ø2.4", "proxy": false, "ref": false, "part_img": "img/F08_part.png", "loc_img": "img/F08_loc.png", "stl": "mesh/F08.json", "bbox": [3.8, 7.3, 3.8], "inst": ["PH_M2x6_Lidar_1", "PH_M2x6_Lidar_2"], "view": "bottom", "link": null, "mass": {"each": 0.26, "src": "모델 부피 x steel 7.85 g/cm³ (단순화 형상)"}}, {"id": "F09", "cat": "체결", "name": "수-암 육각 스페이서", "spec": "M3, 몸통 8 + 수나사 6", "dims": "육각 대변 5.5", "mat": "황동", "qty": 4, "unit": "개", "spare": 2, "use": "OpenCR 하단 4 (상단은 하판 일체 출력 기둥으로 바뀜)", "mate": "수나사 → 하판 M3 인서트 / 4", "status": "확정", "sk": "ok", "note": "보드 구멍 Ø4", "proxy": false, "ref": false, "part_img": "img/F09_part.png", "loc_img": "img/F09_loc.png", "stl": "mesh/F09.json", "bbox": [5.5, 6.35, 14.0], "inst": ["Standoff_M3_OpenCR_Bottom_1", "Standoff_M3_OpenCR_Bottom_2", "Standoff_M3_OpenCR_Bottom_3", "Standoff_M3_OpenCR_Bottom_4"], "view": "bottom", "link": null, "mass": {"each": 1.81, "src": "모델 부피 x brass 8.5 g/cm³ (단순화 형상)"}}, {"id": "F10", "cat": "체결", "name": "렌치볼트", "spec": "ISO 4762 M2.5 x 6", "dims": "머리 Ø4.5 x 2.5, 육각 렌치 2", "mat": "강", "qty": 10, "unit": "개", "spare": 2, "use": "RM-X52 홀더 귀판 2 x 4 + 뒤 벽 2 (윗판 앞 조각과 한 몸)", "mate": "맨 아래 XM430 측면·뒤 끝면 M2.5 탭 (깊이 3.0) / 물림 2.0", "status": "확정", "sk": "ok", "note": "귀판·뒤 벽 두께 4 (패드 포함). 8 이상은 탭 바닥에 닿음. 홀더 구멍 Ø2.9", "proxy": false, "ref": false, "part_img": "img/F10_part.png", "loc_img": "img/F10_loc.png", "stl": "mesh/F10.json", "bbox": [8.5, 4.5, 4.5], "inst": ["M25x6_SHCS_ArmL_1", "M25x6_SHCS_ArmL_2", "M25x6_SHCS_ArmL_3", "M25x6_SHCS_ArmL_4", "M25x6_SHCS_ArmR_1", "M25x6_SHCS_ArmR_2", "M25x6_SHCS_ArmR_3", "M25x6_SHCS_ArmR_4", "M25x6_SHCS_ArmB_1", "M25x6_SHCS_ArmB_2"], "view": "top", "link": null, "mass": {"each": 0.54, "src": "모델 부피 x steel 7.85 g/cm³ (단순화 형상)"}}, {"id": "N01", "cat": "체결", "name": "M3 열압입 인서트", "spec": "M3 x 길이 4, 외경 약 4.5 (널링)", "dims": "모델 구멍 Ø4.0 (하판·OpenCR 기둥·버팀벽 발 깊이 7, 벽 뒤 끝 깊이 10)", "mat": "황동", "qty": 42, "unit": "개", "spare": 9, "use": "하판 윗면 4 (Jetson 클램프), 하판 OpenCR 기둥 위 4, 하판 아랫면 6 (OpenCR 하단 4, 라이다 2), 버팀벽 발 24 (아래 12, 위 12), 벽 뒤 끝 4 (아래 2, 위 2)", "mate": "M3 나사·스페이서 42곳 (인서트마다 1개) / 4", "status": "규격 확인 필요", "sk": "check", "note": "제품 권장 구멍이 Ø4.0이 아니면 build_rover.py INS 수정. 시험 출력 실패 대비 여유분 권장", "proxy": false, "ref": false, "part_img": "img/N01_part.png", "loc_img": "img/N01_loc.png", "stl": "mesh/N01.json", "bbox": [4.0, 3.99, 4.0], "inst": ["Insert_FootL1_1_B", "Insert_FootL1_1_T", "Insert_FootL1_2_B", "Insert_FootL1_2_T", "Insert_FootL2_1_B", "Insert_FootL2_1_T", "Insert_FootL2_2_B", "Insert_FootL2_2_T", "Insert_FootL3_1_B", "Insert_FootL3_1_T", "Insert_FootL3_2_B", "Insert_FootL3_2_T", "Insert_WallL_End", "Insert_WallTopL_End", "Insert_FootR1_1_B", "Insert_FootR1_1_T", "Insert_FootR1_2_B", "Insert_FootR1_2_T", "Insert_FootR2_1_B", "Insert_FootR2_1_T", "Insert_FootR2_2_B", "Insert_FootR2_2_T", "Insert_FootR3_1_B", "Insert_FootR3_1_T", "Insert_FootR3_2_B", "Insert_FootR3_2_T", "Insert_WallR_End", "Insert_WallTopR_End", "Insert_OpenCR_Bottom_1", "Insert_OpenCR_Bottom_2", "Insert_OpenCR_Bottom_3", "Insert_OpenCR_Bottom_4", "Insert_Lidar_1", "Insert_Lidar_2", "Insert_JetClamp_RL", "Insert_JetClamp_RR", "Insert_JetClamp_FL", "Insert_JetClamp_FR", "Insert_OpenCR_Top_1", "Insert_OpenCR_Top_2", "Insert_OpenCR_Top_3", "Insert_OpenCR_Top_4"], "view": "top", "link": null, "mass": {"each": 0.26, "src": "모델 부피 x brass 8.5 g/cm³ (단순화 형상)"}}, {"id": "N02", "cat": "체결", "name": "M5 T너트 (2020용)", "spec": "2020 슬롯 6 (입구 6.2)용 M5", "dims": "해머헤드 또는 드롭인형", "mat": "강", "qty": 4, "unit": "개", "spare": 2, "use": "PLA 출력 코너 브래킷 2 x 2 (세로 프로파일 안쪽 슬롯 2, 가로 프로파일 아랫면 슬롯 2)", "mate": "F06 / -", "status": "확정 (모델에는 생략)", "sk": "ok", "note": "조립 후 끼울 수 있는 드롭인형이 편리", "proxy": true, "ref": false, "part_img": null, "loc_img": "img/N02_loc.png", "stl": null, "bbox": null, "inst": ["M5x10_BHCS_Corner_Bracket_L_V", "M5x10_BHCS_Corner_Bracket_L_H", "M5x10_BHCS_Corner_Bracket_R_V", "M5x10_BHCS_Corner_Bracket_R_H"], "view": "top", "link": null}, {"id": "W01", "cat": "체결", "name": "평와셔", "spec": "ISO 7089 M3", "dims": "Ø3.2 x Ø7 x 0.5", "mat": "강", "qty": 8, "unit": "개", "spare": 2, "use": "OpenCR 하단 4 + 상단 4 (PH M3 머리 아래)", "mate": "-", "status": "권장", "sk": "rec", "note": "보드 구멍 Ø4에 머리 Ø5.6이라 걸림 폭 0.8", "proxy": true, "ref": false, "part_img": null, "loc_img": "img/W01_loc.png", "stl": null, "bbox": null, "inst": ["PH_M3x8_OpenCR_Bottom_1", "PH_M3x8_OpenCR_Bottom_2", "PH_M3x8_OpenCR_Bottom_3", "PH_M3x8_OpenCR_Bottom_4", "PH_M3x8_OpenCR_Top_1", "PH_M3x8_OpenCR_Top_2", "PH_M3x8_OpenCR_Top_3", "PH_M3x8_OpenCR_Top_4"], "view": "top", "link": null}, {"id": "W02", "cat": "체결", "name": "큰 와셔 (펜더 와셔)", "spec": "ISO 7093 M5", "dims": "Ø5.3 x Ø15 x 1.2", "mat": "강", "qty": 2, "unit": "개", "spare": 2, "use": "세로 프로파일 M5 머리 아래 (좌우 1)", "mate": "-", "status": "권장", "sk": "rec", "note": "PLA 하판 눌림(크리프) 방지", "proxy": true, "ref": false, "part_img": null, "loc_img": "img/W02_loc.png", "stl": null, "bbox": null, "inst": ["M5x20_SHCS_Profile_L", "M5x20_SHCS_Profile_R"], "view": "top", "link": null}, {"id": "S01", "cat": "구조", "name": "2020 알루미늄 프로파일 (세로)", "spec": "20 x 20, 슬롯 6 (입구 6.2), 중심 Ø4.2 (MISUMI HFS5-2020 급)", "dims": "길이 450", "mat": "알루미늄", "qty": 2, "unit": "개", "spare": 0, "use": "좌우 뒤 모서리, 중심 (±110, −120.75)", "mate": "아래 끝 M5 탭 (F05)", "status": "확정", "sk": "ok", "note": "가공: 아래 끝 중심 구멍 M5 x 0.8 탭, 깊이 13 이상. 0.5 kg/m (225 g)", "proxy": false, "ref": false, "part_img": "img/S01_part.png", "loc_img": "img/S01_loc.png", "stl": "mesh/S01.json", "bbox": [20.0, 20.0, 450.0], "inst": ["Profile_L", "Profile_R"], "view": "top", "link": null, "mass": {"each": 225, "src": "0.5 kg/m x 0.45 m"}}, {"id": "S02", "cat": "구조", "name": "2020 알루미늄 프로파일 (가로)", "spec": "위와 같음", "dims": "길이 200 (세로 프로파일 안쪽 면 사이)", "mat": "알루미늄", "qty": 1, "unit": "개", "spare": 0, "use": "세로 프로파일 사이, 윗면 Z 450", "mate": "PLA 출력 코너 브래킷 (도감 P08) + F06·N02", "status": "확정 (높이는 가정)", "sk": "ok", "note": "세로 프로파일을 세운 뒤 안쪽 면 사이를 실측해 절단. 100 g", "proxy": false, "ref": false, "part_img": "img/S02_part.png", "loc_img": "img/S02_loc.png", "stl": "mesh/S02.json", "bbox": [200.0, 20.0, 20.0], "inst": ["Profile_Cross"], "view": "top", "link": null, "mass": {"each": 100, "src": "0.5 kg/m x 0.2 m"}}, {"id": "S04", "cat": "구조", "name": "벨크로 스트랩", "spec": "폭 15", "dims": "길이 약 200 (둘레 약 145 + 겹침)", "mat": "나일론", "qty": 4, "unit": "개", "spare": 0, "use": "배터리 2 x 2", "mate": "-", "status": "확정", "sk": "ok", "note": "하판 윗면 스트랩 홈(폭 16, 깊이 1.5)으로 배터리와 크래들 벽 아래를 지나감 (크래들은 하판과 한 몸)", "proxy": false, "ref": false, "part_img": "img/S04_part.png", "loc_img": "img/S04_loc.png", "stl": "mesh/S04.json", "bbox": [15.0, 42.1, 28.6], "inst": ["Battery_Strap_1a", "Battery_Strap_1b", "Battery_Strap_2a", "Battery_Strap_2b"], "view": "top", "link": null, "mass": {"each": 2.83, "src": "모델 부피 x nylon 1.15 g/cm³ (단순화 형상)"}}, {"id": "E01", "cat": "전자", "name": "DYNAMIXEL XM430-W210-T", "spec": "ROBOTIS", "dims": "28.5 x 46.5 x 34, 82 g", "mat": "-", "qty": 6, "unit": "개", "spare": 0, "use": "하판 아래 좌우 3 (축 Y +100 / 0 / −100)", "mate": "F01", "status": "확정", "sk": "ok", "note": "입력 10.0~14.8 V (권장 12 V). 혼 HN12-N101 M2 탭 8 (PCD 16)", "proxy": false, "ref": false, "part_img": "img/E01_part.png", "loc_img": "img/E01_loc.png", "stl": "mesh/E01.json", "bbox": [42.7, 46.5, 28.5], "inst": ["Motor_L1", "Motor_L2", "Motor_L3", "Motor_R1", "Motor_R2", "Motor_R3"], "view": "bottom", "link": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w210/", "mass": {"each": 82, "src": "ROBOTIS e-Manual"}}, {"id": "E02", "cat": "전자", "name": "OpenCR 1.0", "spec": "ROBOTIS", "dims": "105 x 75 x 1.7 (PCB), 60 g", "mat": "-", "qty": 2, "unit": "개", "spare": 0, "use": "하판 아래 (0, 0), 하판 위 (0, 95.5)", "mate": "F07 + F09", "status": "확정", "sk": "ok", "note": "입력 5~24 V", "proxy": false, "ref": false, "part_img": "img/E02_part.png", "loc_img": "img/E02_loc.png", "stl": "mesh/E02.json", "bbox": [110.4, 75.0, 18.9], "inst": ["OpenCR_Bottom", "OpenCR_Top"], "view": "top", "link": "https://emanual.robotis.com/docs/en/parts/controller/opencr10/", "mass": {"each": 60, "src": "ROBOTIS e-Manual"}}, {"id": "E03", "cat": "전자", "name": "Jetson Orin Nano 개발자 키트", "spec": "NVIDIA", "dims": "103 x 90.5 x 34.77, 176 g", "mat": "-", "qty": 1, "unit": "개", "spare": 0, "use": "하판 위 뒤쪽", "mate": "Jetson 클램프 4 (출력) + F07", "status": "확정", "sk": "ok", "note": "전원 어댑터 19 V 별도", "proxy": false, "ref": false, "part_img": "img/E03_part.png", "loc_img": "img/E03_loc.png", "stl": "mesh/E03.json", "bbox": [103.0, 90.88, 34.77], "inst": ["Jetson_Top"], "view": "top", "link": null, "mass": {"each": 176, "src": "NVIDIA SP-11324 0.175 kg, 실측 176 g"}}, {"id": "E04", "cat": "전자", "name": "TFmini Plus", "spec": "Benewake", "dims": "35 x 18.5 x 21, 12 g", "mat": "-", "qty": 1, "unit": "개", "spare": 0, "use": "하판 아래 앞 가운데", "mate": "F08 (라이다 브래킷)", "status": "확정", "sk": "ok", "note": "", "proxy": false, "ref": false, "part_img": "img/E04_part.png", "loc_img": "img/E04_loc.png", "stl": "mesh/E04.json", "bbox": [35.0, 21.0, 18.5], "inst": ["TFmini_Front"], "view": "bottom", "link": null, "mass": {"each": 12, "src": "Benewake 데이터시트"}}, {"id": "E05", "cat": "전자", "name": "Li-Po 배터리 LB-012", "spec": "ROBOTIS 11.1 V 1800 mAh", "dims": "88 x 35 x 26, 106 g", "mat": "-", "qty": 2, "unit": "개", "spare": 0, "use": "하판 위 (0, −10), (0, 35)", "mate": "크래들 + S04", "status": "확정", "sk": "ok", "note": "직렬/병렬 미정", "proxy": false, "ref": false, "part_img": "img/E05_part.png", "loc_img": "img/E05_loc.png", "stl": "mesh/E05.json", "bbox": [88.0, 35.0, 26.0], "inst": ["Battery_1", "Battery_2"], "view": "top", "link": null, "mass": {"each": 106, "src": "ROBOTIS 판매 페이지"}}, {"id": "E06", "cat": "전자", "name": "Intel RealSense D435", "spec": "Intel / RealSense", "dims": "90 x 25 x 25, 75 g", "mat": "-", "qty": 2, "unit": "개", "spare": 0, "use": "가로 프로파일 앞·뒤 (렌즈 ±Y)", "mate": "팀원 브래킷: 뒷면 M3 2개 (권장 토크 0.4 N·m), 아랫면 1/4-20 UNC 1개", "status": "확정 (위치 가정)", "sk": "ok", "note": "USB 케이블 2 별도", "proxy": false, "ref": false, "part_img": "img/E06_part.png", "loc_img": "img/E06_loc.png", "stl": "mesh/E06.json", "bbox": [90.0, 25.0, 25.0], "inst": ["D435_Front", "D435_Rear"], "view": "top", "link": "https://www.intelrealsense.com/depth-camera-d435/", "mass": {"each": 75, "src": "D400 데이터시트 337029-017"}}, {"id": "E07", "cat": "전자", "name": "OpenMANIPULATOR-X RM-X52-TNM", "spec": "ROBOTIS (XM430-W350-T x 5)", "dims": "5 자유도 (팔 4 + 집게 1), 0.70 kg, 도달 380, 짐 최대 500 g", "mat": "-", "qty": 1, "unit": "개", "spare": 0, "use": "윗판 앞 조각 홀더 (요축 0, 100), 팔 = 앞", "mate": "F10", "status": "확정", "sk": "ok", "note": "입력 12 V. 컨트롤러·전원 별도 (상단 OpenCR 사용 가능). 앞으로 다 뻗고 무거운 짐을 든 채 주행 금지", "proxy": false, "ref": false, "part_img": "img/E07_part.png", "loc_img": "img/E07_loc.png", "stl": "mesh/E07.json", "bbox": [128.6, 329.85, 244.25], "inst": ["Arm_RMX52"], "view": "top", "link": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/", "mass": {"each": 700, "src": "ROBOTIS e-Manual 0.70 kg"}}, {"id": "L01", "cat": "배선", "name": "DYNAMIXEL TTL 케이블", "spec": "ROBOTIS Robot Cable-X3P (JST EH 3핀)", "dims": "길이 미정 (약 150~250)", "mat": "-", "qty": 7, "unit": "개", "spare": 0, "use": "바퀴 모터 6 → 하단 OpenCR (또는 허브), RM-X52 맨 아래 서보 → 상단 OpenCR 1", "mate": "XM430 TTL 커넥터", "status": "확인 필요", "sk": "check", "note": "서보 기본 구성품에 케이블이 들어 있는지 확인. 바퀴 모터는 아래쪽 커넥터만 쓸 수 있음 (위쪽은 하판에 가려짐). RM-X52 관절 사이 케이블은 키트 포함", "proxy": true, "ref": false, "part_img": null, "loc_img": "img/L01_loc.png", "stl": null, "bbox": null, "inst": ["Motor_L1", "Motor_L2", "Motor_L3", "Motor_R1", "Motor_R2", "Motor_R3", "OpenCR_Bottom", "OpenCR_Top", "Arm_RMX52"], "view": "top", "link": null}, {"id": "L02", "cat": "배선", "name": "TTL 분배 허브", "spec": "DYNAMIXEL TTL (3핀) 허브", "dims": "-", "mat": "-", "qty": 1, "unit": "개", "spare": 0, "use": "하단 OpenCR 옆 (위치 미정)", "mate": "L01", "status": "미정", "sk": "tbd", "note": "하단 OpenCR TTL 포트 3개 < 바퀴 모터 6개 (데이지 체인 불가) → 허브 또는 배선 방식 결정 필요", "proxy": true, "ref": false, "part_img": null, "loc_img": "img/L02_loc.png", "stl": null, "bbox": null, "inst": ["OpenCR_Bottom"], "view": "bottom", "link": null}, {"id": "L03", "cat": "배선", "name": "USB 케이블", "spec": "USB 3 Type-C ↔ Type-A", "dims": "길이 약 0.6~1 m (카메라 높이 약 440)", "mat": "-", "qty": 2, "unit": "개", "spare": 0, "use": "D435 x 2 → Jetson", "mate": "-", "status": "확인 필요", "sk": "check", "note": "길이는 배선 경로를 정한 뒤 결정. D435는 USB 3 연결 필요", "proxy": true, "ref": false, "part_img": null, "loc_img": "img/L03_loc.png", "stl": null, "bbox": null, "inst": ["D435_Front", "D435_Rear", "Jetson_Top"], "view": "top", "link": null}, {"id": "L04", "cat": "배선", "name": "USB 케이블", "spec": "Micro-B ↔ Type-A", "dims": "길이 약 0.3", "mat": "-", "qty": 2, "unit": "개", "spare": 0, "use": "OpenCR x 2 → Jetson", "mate": "-", "status": "확인 필요", "sk": "check", "note": "", "proxy": true, "ref": false, "part_img": null, "loc_img": "img/L04_loc.png", "stl": null, "bbox": null, "inst": ["OpenCR_Bottom", "Jetson_Top", "OpenCR_Top"], "view": "top", "link": null}, {"id": "L05", "cat": "배선", "name": "전원 배선 부품", "spec": "커넥터·전선·전원 스위치·퓨즈", "dims": "-", "mat": "-", "qty": null, "unit": "식", "spare": null, "use": "배터리 2 → OpenCR 2 (XM430 11개 전원)", "mate": "-", "status": "미정", "sk": "tbd", "note": "배터리 직렬/병렬 미정. XM430 11개 (바퀴 6 + 팔 5) 동시 부하 전류 확인", "proxy": true, "ref": false, "part_img": null, "loc_img": "img/L05_loc.png", "stl": null, "bbox": null, "inst": ["OpenCR_Bottom", "OpenCR_Top", "Battery_1", "Battery_2"], "view": "top", "link": null}, {"id": "L06", "cat": "배선", "name": "Jetson 전원", "spec": "19 V 어댑터 (키트 포함) 또는 배터리용 DC-DC 컨버터", "dims": "-", "mat": "-", "qty": null, "unit": "식", "spare": null, "use": "Jetson Orin Nano", "mate": "-", "status": "미정", "sk": "tbd", "note": "주행 중 배터리로 쓰려면 DC-DC 필요. 입력 범위는 NVIDIA 사양서로 확인", "proxy": true, "ref": false, "part_img": null, "loc_img": "img/L06_loc.png", "stl": null, "bbox": null, "inst": ["Jetson_Top"], "view": "top", "link": null}, {"id": "T01", "cat": "미정", "name": "바퀴", "spec": "-", "dims": "지름 68.5~95 권장", "mat": "-", "qty": 6, "unit": "개", "spare": 0, "use": "XM430 혼", "mate": "M2 나사 (혼 PCD 16)", "status": "미정", "sk": "tbd", "note": "혼 면 밖으로 Ø8 x 2 + Ø4.5 x 2.7 돌출을 피할 것", "proxy": false, "ref": true, "part_img": "img/T01_part.png", "loc_img": "img/T01_loc.png", "stl": "mesh/T01.json", "bbox": [20.0, 64.98, 64.95], "inst": ["WheelRef_L1", "WheelRef_L2", "WheelRef_L3", "WheelRef_R1", "WheelRef_R2", "WheelRef_R3"], "view": "top", "link": null}, {"id": "T02", "cat": "미정", "name": "D435 브래킷 고정 나사", "spec": "M3 / 1/4-20 UNC", "dims": "길이는 브래킷 두께에 따름", "mat": "강", "qty": null, "unit": "개", "spare": null, "use": "D435 x 2", "mate": "-", "status": "미정 (팀원)", "sk": "tbd", "note": "", "proxy": true, "ref": false, "part_img": null, "loc_img": "img/T02_loc.png", "stl": null, "bbox": null, "inst": ["D435_Front", "D435_Rear"], "view": "top", "link": null}, {"id": "T04", "cat": "미정", "name": "바퀴 고정 나사", "spec": "M2 (XM430 혼 탭, PCD 16)", "dims": "길이는 바퀴 허브 두께에 따름", "mat": "강", "qty": null, "unit": "개", "spare": null, "use": "바퀴 6", "mate": "XM430 혼 M2 탭 (혼당 8)", "status": "미정 (바퀴 선정 후)", "sk": "tbd", "note": "", "proxy": true, "ref": false, "part_img": null, "loc_img": "img/T04_loc.png", "stl": null, "bbox": null, "inst": ["WheelRef_L1", "WheelRef_L2", "WheelRef_L3", "WheelRef_R1", "WheelRef_R2", "WheelRef_R3"], "view": "top", "link": null}, {"id": "T05", "cat": "미정", "name": "LiPo 충전기", "spec": "3S (11.1 V) 밸런스 충전기", "dims": "-", "mat": "-", "qty": 1, "unit": "개", "spare": 0, "use": "LB-012 x 2", "mate": "-", "status": "확인 필요", "sk": "check", "note": "LB-012 커넥터에 맞는 것. ROBOTIS 전용 충전기 여부 확인", "proxy": true, "ref": false, "part_img": null, "loc_img": "img/T05_loc.png", "stl": null, "bbox": null, "inst": ["Battery_1", "Battery_2"], "view": "top", "link": null}, {"id": "C01", "cat": "소모품", "name": "접착제 (선택)", "spec": "CA 또는 에폭시", "dims": "-", "mat": "-", "qty": null, "unit": "-", "spare": null, "use": "하판·윗판 주먹장 3곳씩", "mate": "-", "status": "선택", "sk": "opt", "note": "분해가 필요 없을 때만", "proxy": true, "ref": false, "part_img": null, "loc_img": "img/C01_loc.png", "stl": null, "bbox": null, "inst": [], "view": null, "link": null}, {"id": "C02", "cat": "소모품", "name": "PLA 필라멘트", "spec": "1.75 mm (출력 설정: PLA Matte, X2D)", "dims": "1 kg 롤", "mat": "PLA", "qty": 3, "unit": "롤", "spare": 0, "use": "출력 부품 13개 (3MF/ 판 7개)", "mate": "-", "status": "권장", "sk": "rec", "note": "Bambu Studio 슬라이스 합계 1.84 kg (X2D, PLA Matte, 외벽 5, 채움 40%, 3MF/slice_report.txt). 모델 추정 1.41 kg (외벽 1.2 + 채움 25%), 채움 100%면 2.87 kg. 수량 = 슬라이스 무게의 1.5배를 1 kg 롤로 올림 (다시 출력·실패 여유)", "proxy": true, "ref": false, "part_img": null, "loc_img": "img/C02_loc.png", "stl": null, "bbox": null, "inst": ["SideWall_L", "SideWall_R", "Corner_Bracket_L", "Corner_Bracket_R", "Lidar_Bracket", "Jetson_Clamp_RL", "Jetson_Clamp_RR", "Jetson_Clamp_FL", "Jetson_Clamp_FR", "BasePlate_Front", "BasePlate_Rear", "TopPlate_Front", "TopPlate_Rear"], "view": "top", "link": null}, {"id": "P01", "cat": "출력", "name": "하판 앞 조각", "spec": "배터리 크래들 2·상단 OpenCR 기둥 4와 한 몸", "dims": "모델 250 x 130.5 x 22", "mat": "PLA", "qty": 1, "unit": "개", "spare": 0, "use": "STL: BasePlate_Front.stl", "mate": "", "status": "출력", "sk": "print", "note": "앞 조각의 주먹장 3개 (X 0, ±65) 가 뒤 조각 소켓에 위에서 끼워집니다. 모터 M2.5 구멍·카운터보어, 벽 고정 M3 통과, 인서트 구멍 (Ø4.0 x 7).", "proxy": false, "ref": false, "part_img": "img/P01_part.png", "loc_img": "img/P01_loc.png", "stl": "mesh/P01.json", "bbox": [250.0, 130.5, 22.0], "inst": ["BasePlate_Front"], "view": "top", "link": null, "print": {"how": "아랫면을 베드에 (구멍은 모두 수직, 뒤 조각의 칼라는 위로 서포트 없이)", "bed": "250.0 x 130.5", "height": 22.0, "theta": 0.0, "margin": 6.0, "setting": "Bambu Lab X2D 0.4 노즐, 0.20mm Standard, Bambu PLA Matte, 외벽 5, 채움 40% grid (3MF에 들어 있음). 무게 추정은 외벽 1.2 mm + 채움 25%", "slice": "3MF/01_BasePlate_Front.3mf - 하판 앞 조각 · Bambu Studio 슬라이스 3시간 21분, 213 g"}, "mass": {"each_full": 347.6, "each_est": 174.5, "src": "PLA 1.24 g/cm³, 채움 100% / 추정"}}, {"id": "P02", "cat": "출력", "name": "하판 뒤 조각", "spec": "프로파일 칼라 2·배터리 크래들 1과 한 몸", "dims": "모델 250 x 147.35 x 34", "mat": "PLA", "qty": 1, "unit": "개", "spare": 0, "use": "STL: BasePlate_Rear.stl", "mate": "", "status": "출력", "sk": "print", "note": "칼라는 높이 25, 벽 3.5, T홈 키 4개 (틈 0.15). 가운데 주먹장 자리는 배터리 크래들 앞 벽을 폭 17.3 끊었습니다. 프로파일 M5 통과 2.", "proxy": false, "ref": false, "part_img": "img/P02_part.png", "loc_img": "img/P02_loc.png", "stl": "mesh/P02.json", "bbox": [250.0, 147.35, 34.0], "inst": ["BasePlate_Rear"], "view": "top", "link": null, "print": {"how": "아랫면을 베드에 (구멍은 모두 수직, 뒤 조각의 칼라는 위로 서포트 없이)", "bed": "250.0 x 147.3", "height": 34.0, "theta": 0.0, "margin": 6.0, "setting": "Bambu Lab X2D 0.4 노즐, 0.20mm Standard, Bambu PLA Matte, 외벽 5, 채움 40% grid (3MF에 들어 있음). 무게 추정은 외벽 1.2 mm + 채움 25%", "slice": "3MF/02_BasePlate_Rear.3mf - 하판 뒤 조각 · Bambu Studio 슬라이스 4시간 41분, 271 g"}, "mass": {"each_full": 423.0, "each_est": 216.9, "src": "PLA 1.24 g/cm³, 채움 100% / 추정"}}, {"id": "P03", "cat": "출력", "name": "윗판 앞 조각", "spec": "RM-X52 홀더와 한 몸", "dims": "모델 250 x 130.5 x 40", "mat": "PLA", "qty": 1, "unit": "개", "spare": 0, "use": "STL: TopPlate_Front.stl", "mate": "", "status": "출력", "sk": "print", "note": "RM-X52 홀더: 귀판 2 + 뒤 벽 (U자), 높이 31, 패드 Ø6.4 (조립 틈 0.1), 커넥터 창, M2.5x6 10개. 바로 옆에 케이블 장공 14 x 10 두 개.", "proxy": false, "ref": false, "part_img": "img/P03_part.png", "loc_img": "img/P03_loc.png", "stl": "mesh/P03.json", "bbox": [250.0, 130.5, 40.0], "inst": ["TopPlate_Front"], "view": "top", "link": null, "print": {"how": "아랫면을 베드에 (뒤 조각 칼라·퍽 컵, 앞 조각 RM-X52 홀더는 위로 서포트 없이)", "bed": "250.0 x 130.5", "height": 40.0, "theta": 0.0, "margin": 6.0, "setting": "Bambu Lab X2D 0.4 노즐, 0.20mm Standard, Bambu PLA Matte, 외벽 5, 채움 40% grid (3MF에 들어 있음). 무게 추정은 외벽 1.2 mm + 채움 25%", "slice": "3MF/03_TopPlate_Front.3mf - 윗판 앞 조각 (RM-X52 홀더) · Bambu Studio 슬라이스 3시간 20분, 219 g"}, "mass": {"each_full": 357.5, "each_est": 176.4, "src": "PLA 1.24 g/cm³, 채움 100% / 추정"}}, {"id": "P04", "cat": "출력", "name": "윗판 뒤 조각", "spec": "위 프로파일 칼라 2 + 퍽 보관 컵 12 (2단)와 한 몸", "dims": "모델 250 x 147.35 x 89", "mat": "PLA", "qty": 1, "unit": "개", "spare": 0, "use": "STL: TopPlate_Rear.stl", "mate": "", "status": "출력", "sk": "print", "note": "퍽 컵: 사용자 컵 형상 (40 x 40 x 40, 안쪽 위 38 → 바닥 32) 6개씩 2줄. 앞 줄은 윗판 위, 뒤 줄은 받침 40 위 (맨 위 Z 169). 두 줄 사이에 벽 고정 나사와 케이블 장공 14 x 10 두 개. 지름 32 이하 퍽이 바닥까지 들어갑니다. 세로 프로파일 위에서 내려 끼우므로 가로 프로파일보다 먼저 올립니다. 벽 고정 M3x12는 위에서 (카운터보어 Ø6.5 x 3.4).", "proxy": false, "ref": false, "part_img": "img/P04_part.png", "loc_img": "img/P04_loc.png", "stl": "mesh/P04.json", "bbox": [250.0, 147.35, 89.0], "inst": ["TopPlate_Rear"], "view": "top", "link": null, "print": {"how": "아랫면을 베드에 (뒤 조각 칼라·퍽 컵, 앞 조각 RM-X52 홀더는 위로 서포트 없이)", "bed": "250.0 x 147.3", "height": 89.0, "theta": 0.0, "margin": 6.0, "setting": "Bambu Lab X2D 0.4 노즐, 0.20mm Standard, Bambu PLA Matte, 외벽 5, 채움 40% grid (3MF에 들어 있음). 무게 추정은 외벽 1.2 mm + 채움 25%", "slice": "3MF/04_TopPlate_Rear.3mf - 윗판 뒤 조각 (칼라·퍽 컵) · Bambu Studio 슬라이스 10시간 55분, 754 g"}, "mass": {"each_full": 1207.7, "each_est": 539.7, "src": "PLA 1.24 g/cm³, 채움 100% / 추정"}}, {"id": "P05", "cat": "출력", "name": "좌우 벽", "spec": "벽 판 7 x 270 x 80 + 버팀벽 3개씩 (한 몸, 좌우 거울상)", "dims": "모델 31 x 270 x 80", "mat": "PLA", "qty": 2, "unit": "개", "spare": 0, "use": "STL: SideWall_L.stl, SideWall_R.stl", "mate": "", "status": "출력", "sk": "print", "note": "버팀벽: 웹 5 x 24 x 80, 위·아래 발 24 x 24 x 8, 모깎기 R3. 발마다 M3 인서트 2개. 안쪽 면을 베드에 눕혀 45°로 출력.", "proxy": false, "ref": false, "part_img": "img/P05_part.png", "loc_img": "img/P05_loc.png", "stl": "mesh/P05.json", "bbox": [31.0, 270.0, 80.0], "inst": ["SideWall_L", "SideWall_R"], "view": "top", "link": null, "print": {"how": "안쪽 면을 베드에 눕히고 45° (버팀벽이 위로, 서포트 없음)", "bed": "247.5 x 247.5", "height": 31.0, "theta": 45.0, "margin": 8.51, "setting": "Bambu Lab X2D 0.4 노즐, 0.20mm Standard, Bambu PLA Matte, 외벽 5, 채움 40% grid (3MF에 들어 있음). 무게 추정은 외벽 1.2 mm + 채움 25%", "slice": "3MF/05_SideWall_L.3mf - 왼쪽 벽 (45°) · Bambu Studio 슬라이스 2시간 59분, 175 g / 3MF/06_SideWall_R.3mf - 오른쪽 벽 (45°) · Bambu Studio 슬라이스 2시간 59분, 175 g"}, "mass": {"each_full": 250.3, "each_est": 136.5, "src": "PLA 1.24 g/cm³, 채움 100% / 추정"}}, {"id": "P06", "cat": "출력", "name": "TFmini Plus 브래킷", "spec": "Γ형, 두께 3", "dims": "모델 40 x 25 x 21.5", "mat": "PLA", "qty": 1, "unit": "개", "spare": 0, "use": "STL: Lidar_Bracket.stl", "mate": "", "status": "출력", "sk": "print", "note": "하판 아랫면 인서트에 PH M3x8 2개, 센서 뒷면 M2 탭에 PH M2x6 2개.", "proxy": false, "ref": false, "part_img": "img/P06_part.png", "loc_img": "img/P06_loc.png", "stl": "mesh/P06.json", "bbox": [40.0, 25.0, 21.5], "inst": ["Lidar_Bracket"], "view": "bottom", "link": null, "print": {"how": "플랜지(윗면)를 베드에 뒤집어서 (서포트 없음)", "bed": "40.0 x 25.0", "height": 21.5, "theta": 0.0, "margin": 216.0, "setting": "Bambu Lab X2D 0.4 노즐, 0.20mm Standard, Bambu PLA Matte, 외벽 5, 채움 40% grid (3MF에 들어 있음). 무게 추정은 외벽 1.2 mm + 채움 25%", "slice": "3MF/07_Small_Parts.3mf - 작은 부품 7개 · Bambu Studio 슬라이스 50분, 28 g (판 전체, 부품 7개)"}, "mass": {"each_full": 6.4, "each_est": 6.1, "src": "PLA 1.24 g/cm³, 채움 100% / 추정"}}, {"id": "P07", "cat": "출력", "name": "Jetson 코너 클램프", "spec": "벽 + 립 (테두리를 0.2 틈으로 누름) + 나사 탭", "dims": "모델 13.8 x 13.3 x 8.7", "mat": "PLA", "qty": 4, "unit": "개", "spare": 0, "use": "STL: Jetson_Clamp_FL.stl, Jetson_Clamp_FR.stl, Jetson_Clamp_RL.stl, Jetson_Clamp_RR.stl", "mate": "", "status": "출력", "sk": "print", "note": "뒤쪽 두 개는 I/O 커넥터를 피해 팔 길이가 짧습니다. 하판 윗면 인서트에 PH M3x8.", "proxy": false, "ref": false, "part_img": "img/P07_part.png", "loc_img": "img/P07_loc.png", "stl": "mesh/P07.json", "bbox": [13.8, 13.3, 8.7], "inst": ["Jetson_Clamp_RL", "Jetson_Clamp_RR", "Jetson_Clamp_FL", "Jetson_Clamp_FR"], "view": "top", "link": null, "print": {"how": "바닥을 베드에 (립 아래 서포트)", "bed": "22.3 x 13.3", "height": 8.7, "theta": 0.0, "margin": 233.7, "setting": "Bambu Lab X2D 0.4 노즐, 0.20mm Standard, Bambu PLA Matte, 외벽 5, 채움 40% grid (3MF에 들어 있음). 무게 추정은 외벽 1.2 mm + 채움 25%", "slice": "3MF/07_Small_Parts.3mf - 작은 부품 7개 · Bambu Studio 슬라이스 50분, 28 g (판 전체, 부품 7개)"}, "mass": {"each_full": 1.1, "each_est": 1.1, "src": "PLA 1.24 g/cm³, 채움 100% / 추정"}}, {"id": "P08", "cat": "출력", "name": "2020 코너 브래킷", "spec": "두께 5, 다리 30, 옆 보강 2 (두께 3), 홈 키 6 x 1.2", "dims": "모델 31.2 x 20 x 31.2", "mat": "PLA", "qty": 2, "unit": "개", "spare": 0, "use": "STL: Corner_Bracket_L.stl, Corner_Bracket_R.stl", "mate": "", "status": "출력", "sk": "print", "note": "가로 프로파일 양 끝 아래, 세로 프로파일 안쪽 면과 가로 프로파일 아랫면을 잇습니다. 다리마다 M5x10 버튼머리 + T너트. 키가 프로파일 홈에 들어가 위치를 맞추고 돌지 않게 합니다. 보강은 가장자리에만 있어 가운데로 나사 머리와 렌치가 들어갑니다. 흔들리면 앞·뒤 면에 하나씩 더 달 수 있습니다.", "proxy": false, "ref": false, "part_img": "img/P08_part.png", "loc_img": "img/P08_loc.png", "stl": "mesh/P08.json", "bbox": [31.2, 20.0, 31.2], "inst": ["Corner_Bracket_L", "Corner_Bracket_R"], "view": "top", "link": null, "print": {"how": "옆면(보강 면)을 베드에 (다리·보강·키가 모두 층과 나란, 서포트 없음)", "bed": "31.2 x 31.2", "height": 20.0, "theta": 0.0, "margin": 224.8, "setting": "Bambu Lab X2D 0.4 노즐, 0.20mm Standard, Bambu PLA Matte, 외벽 5, 채움 40% grid (3MF에 들어 있음). 무게 추정은 외벽 1.2 mm + 채움 25%", "slice": "3MF/07_Small_Parts.3mf - 작은 부품 7개 · Bambu Studio 슬라이스 50분, 28 g (판 전체, 부품 7개)"}, "mass": {"each_full": 9.2, "each_est": 7.2, "src": "PLA 1.24 g/cm³, 채움 100% / 추정"}}], "cats": ["체결", "구조", "전자", "배선", "미정", "소모품", "출력"], "summary": {"buy": 34, "printed": 8, "fasteners": 144, "fasteners_buy": 177, "parts": 165, "mass_est": 3987, "mass_full": 5448, "print_est": 1.41, "tbd": 11, "generated": "2026-10-20 17:29"}}</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const ITEMS = D.items, CATS = D.cats;
+  const GROUP_NOTE = { '체결': '나사·인서트·와셔·T너트', '구조': '프로파일·브래킷·스트랩', '전자': '서보·보드·센서·배터리·팔', '배선': '케이블·허브·전원',
+    '미정': '아직 정하지 않은 것', '소모품': '필라멘트·접착제', '출력': 'PLA 3D 프린팅 (STL/ 폴더)' };
+  const $ = (s, el) => (el || document).querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const st = { cat: 'all', open: false, q: '' };
+  try { const c = localStorage.getItem('catalog-cat'); if (c && (c === 'all' || CATS.includes(c))) st.cat = c; } catch (e) {}
+  let shown = [], cur = null, tab = 'part';
+
+  function qtyText(it) {
+    if (it.qty == null) return '수량 미정';
+    return it.qty + ' ' + (it.unit === '-' ? '' : it.unit);
+  }
+  function match(it) {
+    if (st.cat !== 'all' && it.cat !== st.cat) return false;
+    if (st.open && !(it.sk === 'tbd' || it.sk === 'check')) return false;
+    if (st.q) {
+      const hay = [it.id, it.name, it.spec, it.dims, it.use, it.note, it.mate, it.cat].join(' ').toLowerCase();
+      if (!st.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false;
+    }
+    return true;
+  }
+  function chips() {
+    const n = c => ITEMS.filter(it => c === 'all' || it.cat === c).length;
+    $('#chips').innerHTML = ['all'].concat(CATS).map(c =>
+      `<button type="button" class="chip" data-c="${c}" aria-pressed="${st.cat === c}">${c === 'all' ? '전체' : c}<span class="n">${n(c)}</span></button>`).join('');
+  }
+  function card(it) {
+    const img = it.part_img || it.loc_img;
+    const flag = it.proxy ? '<span class="flag">모델 없음 · 자리만 표시</span>' : (it.ref ? '<span class="flag">참조 형상</span>' : '');
+    const buy = it.spare ? ` · 구매 ${it.qty + it.spare}` : '';
+    return `<button type="button" class="card" data-id="${it.id}" aria-label="${esc(it.id + ' ' + it.name)}">
+      <div class="thumb">${img ? `<img src="${img}" alt="" loading="lazy">` : '<span class="noimg">그림 없음</span>'}${flag}</div>
+      <div class="cbody">
+        <div class="ctop"><span class="code">${it.id}</span><span class="cat k-${it.cat}">${it.cat}</span></div>
+        <div class="cname">${esc(it.name)}</div>
+        <div class="cspec">${esc(it.spec)}</div>
+        <div class="cfoot"><span class="qty">${esc(qtyText(it))}${buy}</span><span class="pill ${it.sk}">${esc(it.status)}</span></div>
+      </div></button>`;
+  }
+  function render() {
+    shown = ITEMS.filter(match);
+    const cats = st.cat === 'all' ? CATS : [st.cat];
+    let html = '';
+    for (const c of cats) {
+      const g = shown.filter(it => it.cat === c);
+      if (!g.length) continue;
+      html += `<div class="group-h"><h2 class="k-${c}">${c}</h2><p>${GROUP_NOTE[c] || ''} · ${g.length}</p></div><div class="grid">${g.map(card).join('')}</div>`;
+    }
+    $('#list').innerHTML = html || '<p class="empty">조건에 맞는 부품이 없습니다. 검색어를 지우거나 구분을 “전체”로 바꿔 보세요.</p>';
+    $('#count').textContent = `${shown.length} / ${ITEMS.length}`;
+    chips();
+  }
+
+  // ---- 상세 ----
+  function row(k, v, sub) { return v || sub ? `<dt>${k}</dt><dd>${v || ''}${sub ? `<span class="sub">${sub}</span>` : ''}</dd>` : ''; }
+  function fmt(n) { return Number(n).toLocaleString('ko-KR', { maximumFractionDigits: 2 }); }
+  function details(it) {
+    let h = '';
+    h += row('규격', esc(it.spec));
+    h += row('주요 치수 (mm)', esc(it.dims));
+    h += row('재질', esc(it.mat));
+    if (it.cat === '출력') h += row('출력 수량', esc(qtyText(it)));
+    else h += row('수량', it.qty == null ? '미정' : `<span class="mono">${it.qty}</span> ${esc(it.unit === '-' ? '' : it.unit)}`,
+      it.spare ? `여유 ${it.spare} 포함 구매 ${it.qty + it.spare} (나사·와셔 10%, 인서트 20%, 최소 2)` : '');
+    if (it.proxy) h += row('모델', '모델에 없음', '위치 그림은 함께 쓰이는 부품을 표시합니다');
+    else if (it.inst && it.inst.length) h += row('모델', `${it.inst.length}개`, it.ref ? '참조 형상 (사양 미정)' : '');
+    if (it.bbox && !it.proxy) h += row('모델 크기', `<span class="mono">${it.bbox.map(fmt).join(' x ')}</span> mm`, 'X x Y x Z, 조립 상태 방향');
+    if (it.mass) {
+      if (it.mass.each != null) {
+        const tot = it.qty ? ` · 합계 ${fmt(it.mass.each * it.qty)} g` : '';
+        h += row('무게', `<span class="mono">${fmt(it.mass.each)}</span> g / 개${tot}`, esc(it.mass.src));
+      } else {
+        h += row('무게', `채움 100% <span class="mono">${fmt(it.mass.each_full)}</span> g` + (it.mass.each_est != null ? ` · 추정 <span class="mono">${fmt(it.mass.each_est)}</span> g` : ''), esc(it.mass.src));
+      }
+    }
+    if (it.print) {
+      h += row('출력 자세', esc(it.print.how), `베드 위 ${it.print.bed} mm, 높이 ${fmt(it.print.height)} mm, 베드 회전 ${fmt(it.print.theta)}°, 256 베드 여유 ${fmt(it.print.margin)} mm`);
+      h += row('출력 설정', esc(it.print.setting));
+      if (it.print.slice) h += row('출력 파일', esc(it.print.slice));
+    }
+    h += row(it.cat === '출력' ? '파일' : '사용 위치', esc(it.use));
+    h += row('체결 상대 / 물림', esc(it.mate === '-' ? '' : it.mate));
+    h += row('상태', `<span class="pill ${it.sk}">${esc(it.status)}</span>`);
+    h += row('비고', esc(it.note));
+    if (it.link) h += row('공식 자료', `<a href="${it.link}" target="_blank" rel="noopener">${esc(it.link.replace(/^https?:\/\//, ''))}</a>`);
+    return h;
+  }
+  function tabsFor(it) {
+    const t = [];
+    if (it.part_img) t.push(['part', '부품']);
+    if (it.loc_img) t.push(['loc', it.id === 'C01' ? '이음부' : '위치']);
+    if (it.stl) t.push(['3d', '3D']);
+    return t;
+  }
+  function caption(it, t) {
+    if (t === 'part') return '모델의 첫 번째 인스턴스. 실제 색·모양은 제품마다 다를 수 있습니다';
+    if (t === 'loc') {
+      if (it.id === 'C01') return '하판 이음부 (위에서 본 모습). 주먹장 3곳에 접착제를 바름';
+      const n = it.inst ? it.inst.length : 0;
+      const side = it.view === 'bottom' ? '하판 아래에서 본 모습' : '앞 오른쪽 위에서 본 모습';
+      return it.proxy ? `<i></i>주황색 = 함께 쓰이는 부품 ${n}개 (이 부품은 모델에 없음) · ${side}` : `<i></i>주황색 = 이 부품 ${n}개 · ${side}`;
+    }
+    return '드래그해서 돌리고, 휠이나 두 손가락으로 확대합니다. 단위 mm, 조립 상태 방향';
+  }
+  function setTab(t) {
+    tab = t;
+    for (const b of document.querySelectorAll('#d-tabs .tab')) b.setAttribute('aria-selected', String(b.dataset.t === t));
+    stop3d();
+    const it = cur, m = $('#d-media');
+    if (t === '3d') { m.innerHTML = '<p class="msg">3D 모델을 불러오는 중…</p>'; show3d(it); }
+    else {
+      const src = t === 'part' ? it.part_img : it.loc_img;
+      m.innerHTML = `<img src="${src}" alt="${esc(it.name + (t === 'part' ? ' 그림' : ' 위치'))}">`;
+    }
+    $('#d-cap').innerHTML = caption(it, t);
+  }
+  function open(id, keepTab) {
+    const it = ITEMS.find(x => x.id === id);
+    if (!it) return;
+    cur = it;
+    $('#d-code').textContent = it.id;
+    const c = $('#d-cat'); c.textContent = it.cat; c.className = 'cat k-' + it.cat;
+    const p = $('#d-status'); p.textContent = it.status; p.className = 'pill ' + it.sk;
+    $('#d-title').textContent = it.name;
+    $('#d-spec').textContent = it.spec;
+    const ts = tabsFor(it);
+    $('#d-tabs').innerHTML = ts.map(([k, l]) => `<button type="button" class="tab" role="tab" data-t="${k}" aria-selected="false">${l}</button>`).join('');
+    $('#d-dl').innerHTML = details(it);
+    const ins = $('#d-inst');
+    if (it.inst && it.inst.length && !it.proxy) {
+      ins.hidden = false;
+      ins.querySelector('summary').textContent = `모델 객체 이름 ${it.inst.length}개`;
+      ins.querySelector('p').textContent = it.inst.join(', ');
+    } else ins.hidden = true;
+    const list = shown.length ? shown : ITEMS, i = list.findIndex(x => x.id === id);
+    $('#d-prev').disabled = i <= 0; $('#d-next').disabled = i < 0 || i >= list.length - 1;
+    const want = keepTab && ts.some(x => x[0] === tab) ? tab : (ts[0] ? ts[0][0] : null);
+    $('#sheet').hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    if (want) setTab(want); else { $('#d-media').innerHTML = '<p class="msg">그림 없음</p>'; $('#d-cap').textContent = ''; }
+    $('#d-scroll').scrollTop = 0;
+    try { history.replaceState(null, '', '#' + it.id); } catch (e) {}
+    $('#d-close').focus({ preventScroll: true });
+  }
+  function close() {
+    stop3d();
+    $('#sheet').hidden = true;
+    document.documentElement.style.overflow = '';
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    const c = cur && document.querySelector(`.card[data-id="${cur.id}"]`);
+    if (c) c.focus({ preventScroll: true });
+    cur = null;
+  }
+  function step(d) {
+    const list = shown.length ? shown : ITEMS, i = list.findIndex(x => x.id === cur.id);
+    const n = list[i + d];
+    if (n) open(n.id, true);
+  }
+
+  // ---- 3D (three.js, 3D 탭을 처음 열 때만 불러옴) ----
+  const T = 'https://cdn.jsdelivr.net/npm/three@0.128.0/';
+  let threeP = null, V3 = null;
+  function load(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error(src)); document.head.appendChild(s); }); }
+  function loadThree() {
+    if (!threeP) threeP = load(T + 'build/three.min.js').then(() => load(T + 'examples/js/controls/OrbitControls.js'));
+    return threeP;
+  }
+  function stop3d() {
+    if (!V3) return;
+    V3.stopped = true;
+    cancelAnimationFrame(V3.raf);
+    if (V3.ro) V3.ro.disconnect();
+    if (V3.geo) V3.geo.dispose();
+    if (V3.renderer) V3.renderer.dispose();
+    V3 = null;
+  }
+  function show3d(it) {
+    const box = $('#d-media');
+    const me = V3 = { stopped: false };
+    loadThree().then(() => {
+      if (me.stopped || cur !== it) return;
+      const THREE = window.THREE;
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(35, 4 / 3, 0.1, 20000);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x8a94a3, 0.95));
+      const dl = new THREE.DirectionalLight(0xffffff, 0.75); dl.position.set(1, 1.6, 1.2); scene.add(dl);
+      const dl2 = new THREE.DirectionalLight(0xffffff, 0.25); dl2.position.set(-1.2, 0.4, -1); scene.add(dl2);
+      const controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      Object.assign(me, { renderer, scene, camera, controls });
+      box.innerHTML = '';
+      box.appendChild(renderer.domElement);
+      const fit = () => { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+      fit();
+      me.ro = new ResizeObserver(fit); me.ro.observe(box);
+      fetch(it.stl).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(m => {
+        if (me.stopped) return;
+        const bin = atob(m.pos), u8 = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        const q = new Int16Array(u8.buffer), pos = new Float32Array(q.length);
+        for (let i = 0; i < q.length; i++) { const k = i % 3; pos[i] = q[i] * m.s[k] + m.o[k]; }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        geo.rotateX(-Math.PI / 2);
+        geo.computeBoundingSphere();
+        const c = geo.boundingSphere.center, r = geo.boundingSphere.radius || 10;
+        geo.translate(-c.x, -c.y, -c.z);
+        geo.computeVertexNormals();
+        me.geo = geo;
+        const col = it.cat === '출력' ? 0xd99a6c : 0xb4bcc6;
+        scene.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: col, metalness: 0.12, roughness: 0.55 })));
+        camera.near = r / 100; camera.far = r * 100;
+        camera.position.set(r * 1.55, r * 1.05, r * 1.85);
+        camera.updateProjectionMatrix();
+        controls.target.set(0, 0, 0); controls.update();
+      }).catch(() => { if (!me.stopped) box.innerHTML = '<p class="msg">3D 파일을 불러오지 못했습니다.</p>'; });
+      const tick = () => { if (me.stopped) return; controls.update(); renderer.render(scene, camera); me.raf = requestAnimationFrame(tick); };
+      tick();
+    }).catch(() => { if (!me.stopped) box.innerHTML = '<p class="msg">3D 보기를 불러오지 못했습니다. 인터넷 연결을 확인하세요.</p>'; });
+  }
+
+  // ---- 이벤트 ----
+  document.addEventListener('click', e => {
+    const ch = e.target.closest('.chip');
+    if (ch) { st.cat = ch.dataset.c; try { localStorage.setItem('catalog-cat', st.cat); } catch (er) {} render(); return; }
+    const cd = e.target.closest('.card');
+    if (cd) { open(cd.dataset.id); return; }
+    const tb = e.target.closest('#d-tabs .tab');
+    if (tb) { setTab(tb.dataset.t); return; }
+  });
+  $('#only-open').addEventListener('change', e => { st.open = e.target.checked; render(); });
+  $('#q').addEventListener('input', e => { st.q = e.target.value.trim(); render(); });
+  $('#scrim').addEventListener('click', close);
+  $('#d-close').addEventListener('click', close);
+  $('#d-prev').addEventListener('click', () => step(-1));
+  $('#d-next').addEventListener('click', () => step(1));
+  document.addEventListener('keydown', e => {
+    if ($('#sheet').hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft' && e.target.tagName !== 'INPUT') step(-1);
+    else if (e.key === 'ArrowRight' && e.target.tagName !== 'INPUT') step(1);
+  });
+  render();
+  const h = (location.hash || '').slice(1);
+  if (h && ITEMS.some(x => x.id === h)) open(h);
+})();
+</script>

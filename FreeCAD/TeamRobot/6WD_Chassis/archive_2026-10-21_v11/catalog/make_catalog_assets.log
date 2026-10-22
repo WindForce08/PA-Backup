@@ -1,0 +1,45 @@
+열기 /home/pa31/GIT/FreeCAD/TeamRobot/6WD_Chassis/TeamRobot_6WD_Chassis.FCStd 15.3s 8208 객체
+보이는 실제 형상 175 / 숨길 객체 210
+F01 24 개 ['M25x8_SHCS_L1_1', 'M25x8_SHCS_L1_2', 'M25x8_SHCS_L1_3'] 10.4s 284
+F02 28 개 ['M3x12_SHCS_FootL1_1', 'M3x12_SHCS_FootL1_2', 'M3x12_SHCS_FootL2_1'] 0.8s 288
+F05 2 개 ['M5x20_SHCS_Profile_L', 'M5x20_SHCS_Profile_R'] 0.3s 324
+F06 4 개 ['M5x10_BHCS_Corner_Bracket_L_V', 'M5x10_BHCS_Corner_Bracket_L_H', 'M5x10_BHCS_Corner_Bracket_R_V'] 0.4s 336
+F07 14 개 ['PH_M3x8_OpenCR_Bottom_1', 'PH_M3x8_OpenCR_Bottom_2', 'PH_M3x8_OpenCR_Bottom_3'] 0.5s 292
+F08 2 개 ['PH_M2x6_Lidar_1', 'PH_M2x6_Lidar_2'] 0.4s 284
+F09 4 개 ['Standoff_M3_OpenCR_Bottom_1', 'Standoff_M3_OpenCR_Bottom_2', 'Standoff_M3_OpenCR_Bottom_3'] 0.4s 308
+F10 10 개 ['M25x6_SHCS_ArmL_1', 'M25x6_SHCS_ArmL_2', 'M25x6_SHCS_ArmL_3'] 0.5s 284
+N01 42 개 ['Insert_FootL1_1_B', 'Insert_FootL1_1_T', 'Insert_FootL1_2_B'] 0.9s 288
+N02 4 개 ['M5x10_BHCS_Corner_Bracket_L_V', 'M5x10_BHCS_Corner_Bracket_L_H', 'M5x10_BHCS_Corner_Bracket_R_V'] 0.3s 
+W01 8 개 ['PH_M3x8_OpenCR_Bottom_1', 'PH_M3x8_OpenCR_Bottom_2', 'PH_M3x8_OpenCR_Bottom_3'] 0.3s 
+W02 2 개 ['M5x20_SHCS_Profile_L', 'M5x20_SHCS_Profile_R'] 0.2s 
+S01 2 개 ['Profile_L', 'Profile_R'] 0.4s 288
+S02 1 개 ['Profile_Cross'] 0.3s 288
+S04 4 개 ['Battery_Strap_1a', 'Battery_Strap_1b', 'Battery_Strap_2a'] 0.3s 32
+E01 6 개 ['Motor_L1', 'Motor_L2', 'Motor_L3'] 1.3s 25710
+E02 2 개 ['OpenCR_Bottom', 'OpenCR_Top'] 0.4s 760
+E03 1 개 ['Jetson_Top'] 92.1s 66006
+E04 1 개 ['TFmini_Front'] 3.9s 332
+E05 2 개 ['Battery_1', 'Battery_2'] 2.0s 12
+E06 2 개 ['D435_Front', 'D435_Rear'] 2.0s 12
+E07 1 개 ['Arm_RMX52'] 11.4s 60000
+L01 9 개 ['Motor_L1', 'Motor_L2', 'Motor_L3'] 1.8s 
+L02 1 개 ['OpenCR_Bottom'] 0.9s 
+L03 3 개 ['D435_Front', 'D435_Rear', 'Jetson_Top'] 10.2s 
+L04 3 개 ['OpenCR_Bottom', 'Jetson_Top', 'OpenCR_Top'] 11.0s 
+L05 4 개 ['OpenCR_Bottom', 'OpenCR_Top', 'Battery_1'] 0.9s 
+L06 1 개 ['Jetson_Top'] 10.2s 
+T01 6 개 ['WheelRef_L1', 'WheelRef_L2', 'WheelRef_L3'] 0.4s 328
+T02 2 개 ['D435_Front', 'D435_Rear'] 0.2s 
+T04 6 개 ['WheelRef_L1', 'WheelRef_L2', 'WheelRef_L3'] 0.3s 
+T05 2 개 ['Battery_1', 'Battery_2'] 0.2s 
+C01 기존 그림 사용 preview_detail_plate_split.png
+C02 13 개 ['SideWall_L', 'SideWall_R', 'Corner_Bracket_L'] 0.5s 
+P01 1 개 ['BasePlate_Front'] 0.5s 6604
+P02 1 개 ['BasePlate_Rear'] 0.6s 8556
+P03 1 개 ['TopPlate_Front'] 0.4s 6086
+P04 1 개 ['TopPlate_Rear'] 0.6s 3644
+P05 2 개 ['SideWall_L', 'SideWall_R'] 0.4s 2682
+P06 1 개 ['Lidar_Bracket'] 0.4s 612
+P07 4 개 ['Jetson_Clamp_RL', 'Jetson_Clamp_RR', 'Jetson_Clamp_FL'] 0.5s 192
+P08 2 개 ['Corner_Bracket_L', 'Corner_Bracket_R'] 0.3s 380
+완료 198.7s, 파일 71 그림 + 28 STL, 16.7 MB

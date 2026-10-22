@@ -1,0 +1,1152 @@
+{
+ "generated": "2026-10-21 18:12",
+ "source": "TeamRobot_6WD_Chassis.FCStd",
+ "items": {
+  "F01": {
+   "id": "F01",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "M25x8_SHCS_L1_1",
+    "M25x8_SHCS_L1_2",
+    "M25x8_SHCS_L1_3",
+    "M25x8_SHCS_L1_4",
+    "M25x8_SHCS_L2_1",
+    "M25x8_SHCS_L2_2",
+    "M25x8_SHCS_L2_3",
+    "M25x8_SHCS_L2_4",
+    "M25x8_SHCS_L3_1",
+    "M25x8_SHCS_L3_2",
+    "M25x8_SHCS_L3_3",
+    "M25x8_SHCS_L3_4",
+    "M25x8_SHCS_R1_1",
+    "M25x8_SHCS_R1_2",
+    "M25x8_SHCS_R1_3",
+    "M25x8_SHCS_R1_4",
+    "M25x8_SHCS_R2_1",
+    "M25x8_SHCS_R2_2",
+    "M25x8_SHCS_R2_3",
+    "M25x8_SHCS_R2_4",
+    "M25x8_SHCS_R3_1",
+    "M25x8_SHCS_R3_2",
+    "M25x8_SHCS_R3_3",
+    "M25x8_SHCS_R3_4",
+    "M25x8_SHCS_GripCam_Top_1",
+    "M25x8_SHCS_GripCam_Top_2",
+    "M25x8_SHCS_GripCam_Side_1",
+    "M25x8_SHCS_GripCam_Side_2"
+   ],
+   "view": "top",
+   "loc_img": "img/F01_loc.png",
+   "part_img": "img/F01_part.png",
+   "stl": "stl/F01.stl",
+   "facets": 284,
+   "deflection": 0.02,
+   "bbox": [
+    4.5,
+    4.49,
+    10.5
+   ],
+   "volume_mm3": 79.0
+  },
+  "F02": {
+   "id": "F02",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "M3x12_SHCS_FootL1_1",
+    "M3x12_SHCS_FootL1_2",
+    "M3x12_SHCS_FootL2_1",
+    "M3x12_SHCS_FootL2_2",
+    "M3x12_SHCS_FootL3_1",
+    "M3x12_SHCS_FootL3_2",
+    "M3x12_SHCS_WallL_End",
+    "M3x12_SHCS_FootR1_1",
+    "M3x12_SHCS_FootR1_2",
+    "M3x12_SHCS_FootR2_1",
+    "M3x12_SHCS_FootR2_2",
+    "M3x12_SHCS_FootR3_1",
+    "M3x12_SHCS_FootR3_2",
+    "M3x12_SHCS_WallR_End",
+    "M3x12_SHCS_Top_FootL1_1",
+    "M3x12_SHCS_Top_FootL1_2",
+    "M3x12_SHCS_Top_FootL2_1",
+    "M3x12_SHCS_Top_FootL2_2",
+    "M3x12_SHCS_Top_FootL3_1",
+    "M3x12_SHCS_Top_FootL3_2",
+    "M3x12_SHCS_Top_LEnd",
+    "M3x12_SHCS_Top_FootR1_1",
+    "M3x12_SHCS_Top_FootR1_2",
+    "M3x12_SHCS_Top_FootR2_1",
+    "M3x12_SHCS_Top_FootR2_2",
+    "M3x12_SHCS_Top_FootR3_1",
+    "M3x12_SHCS_Top_FootR3_2",
+    "M3x12_SHCS_Top_REnd"
+   ],
+   "view": "top",
+   "loc_img": "img/F02_loc.png",
+   "part_img": "img/F02_part.png",
+   "stl": "stl/F02.stl",
+   "facets": 288,
+   "deflection": 0.02,
+   "bbox": [
+    5.5,
+    5.5,
+    15.0
+   ],
+   "volume_mm3": 156.1
+  },
+  "F05": {
+   "id": "F05",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "M5x20_SHCS_Profile_L",
+    "M5x20_SHCS_Profile_R"
+   ],
+   "view": "top",
+   "loc_img": "img/F05_loc.png",
+   "part_img": "img/F05_part.png",
+   "stl": "stl/F05.stl",
+   "facets": 324,
+   "deflection": 0.02,
+   "bbox": [
+    8.49,
+    8.49,
+    25.0
+   ],
+   "volume_mm3": 676.4
+  },
+  "F06": {
+   "id": "F06",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "M5x10_BHCS_Corner_Bracket_L_V",
+    "M5x10_BHCS_Corner_Bracket_L_H",
+    "M5x10_BHCS_Corner_Bracket_R_V",
+    "M5x10_BHCS_Corner_Bracket_R_H"
+   ],
+   "view": "top",
+   "loc_img": "img/F06_loc.png",
+   "part_img": "img/F06_part.png",
+   "stl": "stl/F06.stl",
+   "facets": 336,
+   "deflection": 0.02,
+   "bbox": [
+    12.75,
+    9.5,
+    9.5
+   ],
+   "volume_mm3": 391.3
+  },
+  "F07": {
+   "id": "F07",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "PH_M3x8_OpenCR_Bottom_1",
+    "PH_M3x8_OpenCR_Bottom_2",
+    "PH_M3x8_OpenCR_Bottom_3",
+    "PH_M3x8_OpenCR_Bottom_4",
+    "PH_M3x8_Lidar_1",
+    "PH_M3x8_Lidar_2",
+    "PH_M3x8_JetClamp_RL",
+    "PH_M3x8_JetClamp_RR",
+    "PH_M3x8_JetClamp_FL",
+    "PH_M3x8_JetClamp_FR",
+    "PH_M3x8_OpenCR_Top_1",
+    "PH_M3x8_OpenCR_Top_2",
+    "PH_M3x8_OpenCR_Top_3",
+    "PH_M3x8_OpenCR_Top_4"
+   ],
+   "view": "top",
+   "loc_img": "img/F07_loc.png",
+   "part_img": "img/F07_part.png",
+   "stl": "stl/F07.stl",
+   "facets": 292,
+   "deflection": 0.02,
+   "bbox": [
+    5.6,
+    5.6,
+    10.4
+   ],
+   "volume_mm3": 115.7
+  },
+  "F08": {
+   "id": "F08",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "PH_M2x6_Lidar_1",
+    "PH_M2x6_Lidar_2"
+   ],
+   "view": "bottom",
+   "loc_img": "img/F08_loc.png",
+   "part_img": "img/F08_part.png",
+   "stl": "stl/F08.stl",
+   "facets": 284,
+   "deflection": 0.02,
+   "bbox": [
+    3.8,
+    7.3,
+    3.8
+   ],
+   "volume_mm3": 33.6
+  },
+  "F09": {
+   "id": "F09",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "Standoff_M3_OpenCR_Bottom_1",
+    "Standoff_M3_OpenCR_Bottom_2",
+    "Standoff_M3_OpenCR_Bottom_3",
+    "Standoff_M3_OpenCR_Bottom_4"
+   ],
+   "view": "bottom",
+   "loc_img": "img/F09_loc.png",
+   "part_img": "img/F09_part.png",
+   "stl": "stl/F09.stl",
+   "facets": 308,
+   "deflection": 0.02,
+   "bbox": [
+    5.5,
+    6.35,
+    14.0
+   ],
+   "volume_mm3": 212.7
+  },
+  "F10": {
+   "id": "F10",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "M25x6_SHCS_ArmL_1",
+    "M25x6_SHCS_ArmL_2",
+    "M25x6_SHCS_ArmL_3",
+    "M25x6_SHCS_ArmL_4",
+    "M25x6_SHCS_ArmR_1",
+    "M25x6_SHCS_ArmR_2",
+    "M25x6_SHCS_ArmR_3",
+    "M25x6_SHCS_ArmR_4",
+    "M25x6_SHCS_ArmB_1",
+    "M25x6_SHCS_ArmB_2"
+   ],
+   "view": "top",
+   "loc_img": "img/F10_loc.png",
+   "part_img": "img/F10_part.png",
+   "stl": "stl/F10.stl",
+   "facets": 284,
+   "deflection": 0.02,
+   "bbox": [
+    8.5,
+    4.5,
+    4.5
+   ],
+   "volume_mm3": 69.2
+  },
+  "F11": {
+   "id": "F11",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "M25x14_SHCS_GripCam_1",
+    "M25x14_SHCS_GripCam_2",
+    "M25x14_SHCS_GripCam_3",
+    "M25x14_SHCS_GripCam_4"
+   ],
+   "view": "top",
+   "loc_img": "img/F11_loc.png",
+   "part_img": "img/F11_part.png",
+   "stl": "stl/F11.stl",
+   "facets": 284,
+   "deflection": 0.02,
+   "bbox": [
+    4.5,
+    16.84,
+    7.63
+   ],
+   "volume_mm3": 108.5
+  },
+  "F12": {
+   "id": "F12",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "M2x3_SHCS_Roll_Horn_1",
+    "M2x3_SHCS_Roll_Horn_2",
+    "M2x3_SHCS_Roll_Horn_3",
+    "M2x3_SHCS_Roll_Horn_4",
+    "M2x3_SHCS_Roll_Horn_5",
+    "M2x3_SHCS_Roll_Horn_6",
+    "M2x3_SHCS_Roll_Horn_7",
+    "M2x3_SHCS_Roll_Horn_8"
+   ],
+   "view": "top",
+   "loc_img": "img/F12_loc.png",
+   "part_img": "img/F12_part.png",
+   "stl": "stl/F12.stl",
+   "facets": 284,
+   "deflection": 0.02,
+   "bbox": [
+    3.8,
+    5.0,
+    3.8
+   ],
+   "volume_mm3": 32.1
+  },
+  "F13": {
+   "id": "F13",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "M25x5_SHCS_Roll_R1",
+    "M25x5_SHCS_Roll_L1",
+    "M25x5_SHCS_Roll_R2",
+    "M25x5_SHCS_Roll_L2",
+    "M25x5_SHCS_Roll_R3",
+    "M25x5_SHCS_Roll_L3",
+    "M25x5_SHCS_Roll_R4",
+    "M25x5_SHCS_Roll_L4"
+   ],
+   "view": "top",
+   "loc_img": "img/F13_loc.png",
+   "part_img": "img/F13_part.png",
+   "stl": "stl/F13.stl",
+   "facets": 284,
+   "deflection": 0.02,
+   "bbox": [
+    7.5,
+    4.49,
+    4.5
+   ],
+   "volume_mm3": 64.3
+  },
+  "F14": {
+   "id": "F14",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "M25x16_SHCS_Roll_Back_1",
+    "M25x16_SHCS_Roll_Back_2",
+    "M25x16_SHCS_Roll_Back_3",
+    "M25x16_SHCS_Roll_Back_4"
+   ],
+   "view": "top",
+   "loc_img": "img/F14_loc.png",
+   "part_img": "img/F14_part.png",
+   "stl": "stl/F14.stl",
+   "facets": 284,
+   "deflection": 0.02,
+   "bbox": [
+    4.49,
+    18.5,
+    4.5
+   ],
+   "volume_mm3": 118.3
+  },
+  "N01": {
+   "id": "N01",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "Insert_FootL1_1_B",
+    "Insert_FootL1_1_T",
+    "Insert_FootL1_2_B",
+    "Insert_FootL1_2_T",
+    "Insert_FootL2_1_B",
+    "Insert_FootL2_1_T",
+    "Insert_FootL2_2_B",
+    "Insert_FootL2_2_T",
+    "Insert_FootL3_1_B",
+    "Insert_FootL3_1_T",
+    "Insert_FootL3_2_B",
+    "Insert_FootL3_2_T",
+    "Insert_WallL_End",
+    "Insert_WallTopL_End",
+    "Insert_FootR1_1_B",
+    "Insert_FootR1_1_T",
+    "Insert_FootR1_2_B",
+    "Insert_FootR1_2_T",
+    "Insert_FootR2_1_B",
+    "Insert_FootR2_1_T",
+    "Insert_FootR2_2_B",
+    "Insert_FootR2_2_T",
+    "Insert_FootR3_1_B",
+    "Insert_FootR3_1_T",
+    "Insert_FootR3_2_B",
+    "Insert_FootR3_2_T",
+    "Insert_WallR_End",
+    "Insert_WallTopR_End",
+    "Insert_OpenCR_Bottom_1",
+    "Insert_OpenCR_Bottom_2",
+    "Insert_OpenCR_Bottom_3",
+    "Insert_OpenCR_Bottom_4",
+    "Insert_Lidar_1",
+    "Insert_Lidar_2",
+    "Insert_JetClamp_RL",
+    "Insert_JetClamp_RR",
+    "Insert_JetClamp_FL",
+    "Insert_JetClamp_FR",
+    "Insert_OpenCR_Top_1",
+    "Insert_OpenCR_Top_2",
+    "Insert_OpenCR_Top_3",
+    "Insert_OpenCR_Top_4"
+   ],
+   "view": "top",
+   "loc_img": "img/N01_loc.png",
+   "part_img": "img/N01_part.png",
+   "stl": "stl/N01.stl",
+   "facets": 288,
+   "deflection": 0.02,
+   "bbox": [
+    4.0,
+    3.99,
+    4.0
+   ],
+   "volume_mm3": 30.6,
+   "mass_each_g": 0.26
+  },
+  "N02": {
+   "id": "N02",
+   "proxy": true,
+   "ref": false,
+   "instances": [
+    "M5x10_BHCS_Corner_Bracket_L_V",
+    "M5x10_BHCS_Corner_Bracket_L_H",
+    "M5x10_BHCS_Corner_Bracket_R_V",
+    "M5x10_BHCS_Corner_Bracket_R_H"
+   ],
+   "view": "top",
+   "loc_img": "img/N02_loc.png"
+  },
+  "N03": {
+   "id": "N03",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "M25_Nut_GripCam_1",
+    "M25_Nut_GripCam_2",
+    "M25_Nut_GripCam_3",
+    "M25_Nut_GripCam_4"
+   ],
+   "view": "top",
+   "loc_img": "img/N03_loc.png",
+   "part_img": "img/N03_part.png",
+   "stl": "stl/N03.stl",
+   "facets": 168,
+   "deflection": 0.02,
+   "bbox": [
+    5.0,
+    3.43,
+    6.09
+   ],
+   "volume_mm3": 33.5
+  },
+  "W01": {
+   "id": "W01",
+   "proxy": true,
+   "ref": false,
+   "instances": [
+    "PH_M3x8_OpenCR_Bottom_1",
+    "PH_M3x8_OpenCR_Bottom_2",
+    "PH_M3x8_OpenCR_Bottom_3",
+    "PH_M3x8_OpenCR_Bottom_4",
+    "PH_M3x8_OpenCR_Top_1",
+    "PH_M3x8_OpenCR_Top_2",
+    "PH_M3x8_OpenCR_Top_3",
+    "PH_M3x8_OpenCR_Top_4"
+   ],
+   "view": "top",
+   "loc_img": "img/W01_loc.png"
+  },
+  "W02": {
+   "id": "W02",
+   "proxy": true,
+   "ref": false,
+   "instances": [
+    "M5x20_SHCS_Profile_L",
+    "M5x20_SHCS_Profile_R"
+   ],
+   "view": "top",
+   "loc_img": "img/W02_loc.png"
+  },
+  "S01": {
+   "id": "S01",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "Profile_L",
+    "Profile_R"
+   ],
+   "view": "top",
+   "loc_img": "img/S01_loc.png",
+   "part_img": "img/S01_part.png",
+   "stl": "stl/S01.stl",
+   "facets": 288,
+   "deflection": 0.225,
+   "bbox": [
+    20.0,
+    20.0,
+    450.0
+   ],
+   "volume_mm3": 87113.5
+  },
+  "S02": {
+   "id": "S02",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "Profile_Cross"
+   ],
+   "view": "top",
+   "loc_img": "img/S02_loc.png",
+   "part_img": "img/S02_part.png",
+   "stl": "stl/S02.stl",
+   "facets": 288,
+   "deflection": 0.101,
+   "bbox": [
+    200.0,
+    20.0,
+    20.0
+   ],
+   "volume_mm3": 38717.1
+  },
+  "S04": {
+   "id": "S04",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "Battery_Strap_1a",
+    "Battery_Strap_1b",
+    "Battery_Strap_2a",
+    "Battery_Strap_2b"
+   ],
+   "view": "top",
+   "loc_img": "img/S04_loc.png",
+   "part_img": "img/S04_part.png",
+   "stl": "stl/S04.stl",
+   "facets": 32,
+   "deflection": 0.027,
+   "bbox": [
+    15.0,
+    42.1,
+    28.6
+   ],
+   "volume_mm3": 2458.8,
+   "mass_each_g": 2.83
+  },
+  "E01": {
+   "id": "E01",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "Motor_L1",
+    "Motor_L2",
+    "Motor_L3",
+    "Motor_R1",
+    "Motor_R2",
+    "Motor_R3"
+   ],
+   "view": "bottom",
+   "loc_img": "img/E01_loc.png",
+   "part_img": "img/E01_part.png",
+   "stl": "stl/E01.stl",
+   "facets": 25710,
+   "deflection": 0.035,
+   "bbox": [
+    42.7,
+    46.5,
+    28.5
+   ],
+   "volume_mm3": 44894.8
+  },
+  "E02": {
+   "id": "E02",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "OpenCR_Bottom",
+    "OpenCR_Top"
+   ],
+   "view": "top",
+   "loc_img": "img/E02_loc.png",
+   "part_img": "img/E02_part.png",
+   "stl": "stl/E02.stl",
+   "facets": 59999,
+   "deflection": 0.0,
+   "bbox": [
+    110.4,
+    75.0,
+    19.6
+   ],
+   "volume_mm3": 149273.6
+  },
+  "E03": {
+   "id": "E03",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "Jetson_Top"
+   ],
+   "view": "top",
+   "loc_img": "img/E03_loc.png",
+   "part_img": "img/E03_part.png",
+   "stl": "stl/E03.stl",
+   "facets": 66006,
+   "deflection": 4.548,
+   "bbox": [
+    103.0,
+    90.88,
+    34.77
+   ],
+   "volume_mm3": 71034.2
+  },
+  "E04": {
+   "id": "E04",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "TFmini_Front"
+   ],
+   "view": "bottom",
+   "loc_img": "img/E04_loc.png",
+   "part_img": "img/E04_part.png",
+   "stl": "stl/E04.stl",
+   "facets": 332,
+   "deflection": 0.022,
+   "bbox": [
+    35.0,
+    21.0,
+    18.5
+   ],
+   "volume_mm3": 13455.3
+  },
+  "E05": {
+   "id": "E05",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "Battery_1",
+    "Battery_2"
+   ],
+   "view": "top",
+   "loc_img": "img/E05_loc.png",
+   "part_img": "img/E05_part.png",
+   "stl": "stl/E05.stl",
+   "facets": 12,
+   "deflection": 0.049,
+   "bbox": [
+    88.0,
+    35.0,
+    26.0
+   ],
+   "volume_mm3": 80080.0
+  },
+  "E06": {
+   "id": "E06",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "D435_Front",
+    "D435_Rear"
+   ],
+   "view": "top",
+   "loc_img": "img/E06_loc.png",
+   "part_img": "img/E06_part.png",
+   "stl": "stl/E06.stl",
+   "facets": 12,
+   "deflection": 0.048,
+   "bbox": [
+    90.0,
+    25.0,
+    25.0
+   ],
+   "volume_mm3": 56250.0
+  },
+  "E07": {
+   "id": "E07",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "Arm_RMX52"
+   ],
+   "view": "top",
+   "loc_img": "img/E07_loc.png",
+   "part_img": "img/E07_part.png",
+   "stl": "stl/E07.stl",
+   "facets": 59998,
+   "deflection": 14.764,
+   "bbox": [
+    128.6,
+    370.85,
+    242.3
+   ],
+   "volume_mm3": 360040.9
+  },
+  "E08": {
+   "id": "E08",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "GripperCam_UC684"
+   ],
+   "view": "top",
+   "loc_img": "img/E08_loc.png",
+   "part_img": "img/E08_part.png",
+   "stl": "stl/E08.stl",
+   "facets": 36162,
+   "deflection": 0.032,
+   "bbox": [
+    38.25,
+    35.89,
+    37.57
+   ],
+   "volume_mm3": 6493.1
+  },
+  "E09": {
+   "id": "E09",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "Wrist_Roll_Motor"
+   ],
+   "view": "top",
+   "loc_img": "img/E09_loc.png",
+   "part_img": "img/E09_part.png",
+   "stl": "stl/E09.stl",
+   "facets": 12132,
+   "deflection": 0.034,
+   "bbox": [
+    28.5,
+    40.4,
+    46.5
+   ],
+   "volume_mm3": 42451.6
+  },
+  "L01": {
+   "id": "L01",
+   "proxy": true,
+   "ref": false,
+   "instances": [
+    "Motor_L1",
+    "Motor_L2",
+    "Motor_L3",
+    "Motor_R1",
+    "Motor_R2",
+    "Motor_R3",
+    "OpenCR_Bottom",
+    "OpenCR_Top",
+    "Arm_RMX52"
+   ],
+   "view": "top",
+   "loc_img": "img/L01_loc.png"
+  },
+  "L02": {
+   "id": "L02",
+   "proxy": true,
+   "ref": false,
+   "instances": [
+    "OpenCR_Bottom"
+   ],
+   "view": "bottom",
+   "loc_img": "img/L02_loc.png"
+  },
+  "L03": {
+   "id": "L03",
+   "proxy": true,
+   "ref": false,
+   "instances": [
+    "D435_Front",
+    "D435_Rear",
+    "Jetson_Top"
+   ],
+   "view": "top",
+   "loc_img": "img/L03_loc.png"
+  },
+  "L04": {
+   "id": "L04",
+   "proxy": true,
+   "ref": false,
+   "instances": [
+    "OpenCR_Bottom",
+    "Jetson_Top",
+    "OpenCR_Top"
+   ],
+   "view": "top",
+   "loc_img": "img/L04_loc.png"
+  },
+  "L05": {
+   "id": "L05",
+   "proxy": true,
+   "ref": false,
+   "instances": [
+    "OpenCR_Bottom",
+    "OpenCR_Top",
+    "Battery_1",
+    "Battery_2"
+   ],
+   "view": "top",
+   "loc_img": "img/L05_loc.png"
+  },
+  "L06": {
+   "id": "L06",
+   "proxy": true,
+   "ref": false,
+   "instances": [
+    "Jetson_Top"
+   ],
+   "view": "top",
+   "loc_img": "img/L06_loc.png"
+  },
+  "L07": {
+   "id": "L07",
+   "proxy": true,
+   "ref": false,
+   "instances": [
+    "Jetson_Top",
+    "GripperCam_UC684"
+   ],
+   "view": "top",
+   "loc_img": "img/L07_loc.png"
+  },
+  "L08": {
+   "id": "L08",
+   "proxy": true,
+   "ref": false,
+   "instances": [
+    "Arm_RMX52",
+    "Wrist_Roll_Motor"
+   ],
+   "view": "top",
+   "loc_img": "img/L08_loc.png"
+  },
+  "T01": {
+   "id": "T01",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_L3",
+    "Wheel_R1",
+    "Wheel_R2",
+    "Wheel_R3"
+   ],
+   "view": "top",
+   "loc_img": "img/T01_loc.png",
+   "part_img": "img/T01_part.png",
+   "stl": "stl/T01.stl",
+   "facets": 21672,
+   "deflection": 0.0,
+   "bbox": [
+    18.2,
+    65.9,
+    66.0
+   ],
+   "volume_mm3": 44776.8
+  },
+  "T02": {
+   "id": "T02",
+   "proxy": true,
+   "ref": false,
+   "instances": [
+    "D435_Front",
+    "D435_Rear"
+   ],
+   "view": "top",
+   "loc_img": "img/T02_loc.png"
+  },
+  "T04": {
+   "id": "T04",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "M2x3_SHCS_Wheel_L1_45",
+    "M2x3_SHCS_Wheel_L1_135",
+    "M2x3_SHCS_Wheel_L1_225",
+    "M2x3_SHCS_Wheel_L1_315",
+    "M2x3_SHCS_Wheel_L2_45",
+    "M2x3_SHCS_Wheel_L2_135",
+    "M2x3_SHCS_Wheel_L2_225",
+    "M2x3_SHCS_Wheel_L2_315",
+    "M2x3_SHCS_Wheel_L3_45",
+    "M2x3_SHCS_Wheel_L3_135",
+    "M2x3_SHCS_Wheel_L3_225",
+    "M2x3_SHCS_Wheel_L3_315",
+    "M2x3_SHCS_Wheel_R1_45",
+    "M2x3_SHCS_Wheel_R1_135",
+    "M2x3_SHCS_Wheel_R1_225",
+    "M2x3_SHCS_Wheel_R1_315",
+    "M2x3_SHCS_Wheel_R2_45",
+    "M2x3_SHCS_Wheel_R2_135",
+    "M2x3_SHCS_Wheel_R2_225",
+    "M2x3_SHCS_Wheel_R2_315",
+    "M2x3_SHCS_Wheel_R3_45",
+    "M2x3_SHCS_Wheel_R3_135",
+    "M2x3_SHCS_Wheel_R3_225",
+    "M2x3_SHCS_Wheel_R3_315"
+   ],
+   "view": "bottom",
+   "loc_img": "img/T04_loc.png",
+   "part_img": "img/T04_part.png",
+   "stl": "stl/T04.stl",
+   "facets": 284,
+   "deflection": 0.02,
+   "bbox": [
+    5.0,
+    3.8,
+    3.8
+   ],
+   "volume_mm3": 32.1
+  },
+  "T05": {
+   "id": "T05",
+   "proxy": true,
+   "ref": false,
+   "instances": [
+    "Battery_1",
+    "Battery_2"
+   ],
+   "view": "top",
+   "loc_img": "img/T05_loc.png"
+  },
+  "C01": {
+   "id": "C01",
+   "proxy": true,
+   "ref": false,
+   "loc_img": "img/C01_loc.png",
+   "instances": []
+  },
+  "C02": {
+   "id": "C02",
+   "proxy": true,
+   "ref": false,
+   "instances": [
+    "SideWall_L",
+    "SideWall_R",
+    "Corner_Bracket_L",
+    "Corner_Bracket_R",
+    "Lidar_Bracket",
+    "Jetson_Clamp_RL",
+    "Jetson_Clamp_RR",
+    "Jetson_Clamp_FL",
+    "Jetson_Clamp_FR",
+    "BasePlate_Front",
+    "BasePlate_Rear",
+    "TopPlate_Front",
+    "TopPlate_Rear",
+    "GripperCam_Bracket",
+    "RW01_Roll_Bracket"
+   ],
+   "view": "top",
+   "loc_img": "img/C02_loc.png"
+  },
+  "P01": {
+   "id": "P01",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "BasePlate_Front"
+   ],
+   "view": "top",
+   "loc_img": "img/P01_loc.png",
+   "part_img": "img/P01_part.png",
+   "stl": "stl/P01.stl",
+   "facets": 6604,
+   "deflection": 0.141,
+   "bbox": [
+    250.0,
+    130.5,
+    22.0
+   ],
+   "volume_mm3": 280303.2
+  },
+  "P02": {
+   "id": "P02",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "BasePlate_Rear"
+   ],
+   "view": "top",
+   "loc_img": "img/P02_loc.png",
+   "part_img": "img/P02_part.png",
+   "stl": "stl/P02.stl",
+   "facets": 8556,
+   "deflection": 0.146,
+   "bbox": [
+    250.0,
+    147.35,
+    34.0
+   ],
+   "volume_mm3": 341109.7
+  },
+  "P03": {
+   "id": "P03",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "TopPlate_Front"
+   ],
+   "view": "top",
+   "loc_img": "img/P03_loc.png",
+   "part_img": "img/P03_part.png",
+   "stl": "stl/P03.stl",
+   "facets": 6086,
+   "deflection": 0.142,
+   "bbox": [
+    250.0,
+    130.5,
+    40.0
+   ],
+   "volume_mm3": 288329.5
+  },
+  "P04": {
+   "id": "P04",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "TopPlate_Rear"
+   ],
+   "view": "top",
+   "loc_img": "img/P04_loc.png",
+   "part_img": "img/P04_part.png",
+   "stl": "stl/P04.stl",
+   "facets": 3644,
+   "deflection": 0.152,
+   "bbox": [
+    250.0,
+    147.35,
+    89.0
+   ],
+   "volume_mm3": 973980.5
+  },
+  "P05": {
+   "id": "P05",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "SideWall_L",
+    "SideWall_R"
+   ],
+   "view": "top",
+   "loc_img": "img/P05_loc.png",
+   "part_img": "img/P05_part.png",
+   "stl": "stl/P05.stl",
+   "facets": 2682,
+   "deflection": 0.142,
+   "bbox": [
+    31.0,
+    270.0,
+    80.0
+   ],
+   "volume_mm3": 201847.9
+  },
+  "P06": {
+   "id": "P06",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "Lidar_Bracket"
+   ],
+   "view": "bottom",
+   "loc_img": "img/P06_loc.png",
+   "part_img": "img/P06_part.png",
+   "stl": "stl/P06.stl",
+   "facets": 612,
+   "deflection": 0.026,
+   "bbox": [
+    40.0,
+    25.0,
+    21.5
+   ],
+   "volume_mm3": 5138.4
+  },
+  "P07": {
+   "id": "P07",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "Jetson_Clamp_RL",
+    "Jetson_Clamp_RR",
+    "Jetson_Clamp_FL",
+    "Jetson_Clamp_FR"
+   ],
+   "view": "top",
+   "loc_img": "img/P07_loc.png",
+   "part_img": "img/P07_part.png",
+   "stl": "stl/P07.stl",
+   "facets": 192,
+   "deflection": 0.02,
+   "bbox": [
+    13.8,
+    13.3,
+    8.7
+   ],
+   "volume_mm3": 709.9
+  },
+  "P08": {
+   "id": "P08",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "Corner_Bracket_L",
+    "Corner_Bracket_R"
+   ],
+   "view": "top",
+   "loc_img": "img/P08_loc.png",
+   "part_img": "img/P08_part.png",
+   "stl": "stl/P08.stl",
+   "facets": 380,
+   "deflection": 0.024,
+   "bbox": [
+    31.2,
+    20.0,
+    31.2
+   ],
+   "volume_mm3": 7438.9
+  },
+  "P09": {
+   "id": "P09",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "GripperCam_Bracket"
+   ],
+   "view": "top",
+   "loc_img": "img/P09_loc.png",
+   "part_img": "img/P09_part.png",
+   "stl": "stl/P09.stl",
+   "facets": 1864,
+   "deflection": 0.048,
+   "bbox": [
+    39.8,
+    34.37,
+    81.47
+   ],
+   "volume_mm3": 14305.5
+  },
+  "P10": {
+   "id": "P10",
+   "proxy": false,
+   "ref": false,
+   "instances": [
+    "RW01_Roll_Bracket"
+   ],
+   "view": "top",
+   "loc_img": "img/P10_loc.png",
+   "part_img": "img/P10_part.png",
+   "stl": "stl/P10.stl",
+   "facets": 2740,
+   "deflection": 0.033,
+   "bbox": [
+    33.7,
+    33.0,
+    46.5
+   ],
+   "volume_mm3": 12452.6
+  }
+ }
+}

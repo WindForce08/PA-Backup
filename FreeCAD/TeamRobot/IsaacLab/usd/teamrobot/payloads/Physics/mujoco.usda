@@ -1,0 +1,245 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "teamrobot_6wd"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    subLayers = [
+        @./physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "teamrobot_6wd"
+{
+    over "Physics"
+    {
+        over "wheel_fl_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "wheel_ml_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "wheel_rl_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "wheel_fr_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "wheel_mr_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "wheel_rr_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "joint1" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "joint2" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "joint3" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "joint4" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "wrist_roll_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "gripper_left_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "gripper_right_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        def MjcActuator "wheel_fl_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 3
+            uniform double mjc:forceRange:min = -3
+            custom rel mjc:target
+            append rel mjc:target = </teamrobot_6wd/Physics/wheel_fl_joint>
+        }
+
+        def MjcActuator "wheel_ml_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 3
+            uniform double mjc:forceRange:min = -3
+            custom rel mjc:target
+            append rel mjc:target = </teamrobot_6wd/Physics/wheel_ml_joint>
+        }
+
+        def MjcActuator "wheel_rl_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 3
+            uniform double mjc:forceRange:min = -3
+            custom rel mjc:target
+            append rel mjc:target = </teamrobot_6wd/Physics/wheel_rl_joint>
+        }
+
+        def MjcActuator "wheel_fr_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 3
+            uniform double mjc:forceRange:min = -3
+            custom rel mjc:target
+            append rel mjc:target = </teamrobot_6wd/Physics/wheel_fr_joint>
+        }
+
+        def MjcActuator "wheel_mr_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 3
+            uniform double mjc:forceRange:min = -3
+            custom rel mjc:target
+            append rel mjc:target = </teamrobot_6wd/Physics/wheel_mr_joint>
+        }
+
+        def MjcActuator "wheel_rr_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 3
+            uniform double mjc:forceRange:min = -3
+            custom rel mjc:target
+            append rel mjc:target = </teamrobot_6wd/Physics/wheel_rr_joint>
+        }
+
+        def MjcActuator "joint1_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.33161255717277527, -0.014835298992693424, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 4.099999904632568
+            uniform double mjc:forceRange:min = -4.099999904632568
+            uniform double[] mjc:gainPrm = [0.33161255717277527, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </teamrobot_6wd/Physics/joint1>
+        }
+
+        def MjcActuator "joint2_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.33161255717277527, -0.014835298992693424, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 4.099999904632568
+            uniform double mjc:forceRange:min = -4.099999904632568
+            uniform double[] mjc:gainPrm = [0.33161255717277527, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </teamrobot_6wd/Physics/joint2>
+        }
+
+        def MjcActuator "joint3_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.33161255717277527, -0.014835298992693424, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 4.099999904632568
+            uniform double mjc:forceRange:min = -4.099999904632568
+            uniform double[] mjc:gainPrm = [0.33161255717277527, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </teamrobot_6wd/Physics/joint3>
+        }
+
+        def MjcActuator "joint4_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.33161255717277527, -0.014835298992693424, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 4.099999904632568
+            uniform double mjc:forceRange:min = -4.099999904632568
+            uniform double[] mjc:gainPrm = [0.33161255717277527, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </teamrobot_6wd/Physics/joint4>
+        }
+
+        def MjcActuator "wrist_roll_joint_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.33161255717277527, -0.014835298992693424, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 4.099999904632568
+            uniform double mjc:forceRange:min = -4.099999904632568
+            uniform double[] mjc:gainPrm = [0.33161255717277527, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </teamrobot_6wd/Physics/wrist_roll_joint>
+        }
+
+        def MjcActuator "gripper_left_joint_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -400, -10, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 20
+            uniform double mjc:forceRange:min = -20
+            uniform double[] mjc:gainPrm = [400, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </teamrobot_6wd/Physics/gripper_left_joint>
+        }
+
+        def MjcActuator "gripper_right_joint_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -400, -10, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 20
+            uniform double mjc:forceRange:min = -20
+            uniform double[] mjc:gainPrm = [400, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </teamrobot_6wd/Physics/gripper_right_joint>
+        }
+    }
+}
+
