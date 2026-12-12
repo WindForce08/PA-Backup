@@ -1,0 +1,16 @@
+# PA-Backup 상위 저장소 무시 규칙 (2026-12-12)
+# 변경 파일이 1만 개를 넘어 VS Code git 기능이 꺼지는 것을 막기 위해 추가.
+# 이미 추적 중인 파일은 이 규칙과 상관없이 계속 백업된다.
+
+# colcon / 빌드 결과 (다시 만들 수 있음)
+build/
+install/
+log/
+# 단, 실물 시험 기록 안의 Pi 로그는 백업한다
+!LogiCat/simulation/records/**/log/
+
+# Pi로 보낸 코드 사본 (커밋 해시로 다시 만들 수 있음)
+LogiCat/real_*/pi_src_*/
+
+# FreeCAD 하판 설계 옛 판 보관본 (새로 생기는 파일만 무시, 이미 추적 중인 것은 유지)
+FreeCAD/TeamRobot/6WD_Chassis/archive_*/
