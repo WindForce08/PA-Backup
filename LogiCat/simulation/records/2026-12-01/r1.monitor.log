@@ -1,0 +1,6 @@
+sim    1.2 s  wall     1 s  true (1.83, 0.77)  path 0.4 m  map free 9.4 m2 known 10.5 m2  status exploration_started
+sim   37.6 s  wall    30 s  true (3.66, 3.03)  path 3.6 m  map free 24.1 m2 known 27.2 m2  status exploration_started
+sim   75.1 s  wall    60 s  true (3.66, 3.03)  path 3.6 m  map free 31.7 m2 known 36.9 m2  status exploration_started
+END: stalled: moved < 5 cm in 60 sim-s; sim 76.3 s, wall 61 s, path 3.6 m
+status log: [(-3.1, 'exploration_started')]
+map->world t=(-2.541, 2.761) yaw=-74.42 deg

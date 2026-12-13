@@ -1,0 +1,13 @@
+[INFO] [launch]: All log files can be found below /home/windforce08/.ros/log/2026-12-01-21-25-38-285896-windforce08-rbp4-12547
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [explore-1]: process started with pid [12587]
+[explore-1] [INFO] [1796127940.178894937] [explore_node]: Waiting for costmap to become available, topic: /global_costmap/static_layer
+[explore-1] [INFO] [1796127942.326466869] [explore_node]: Waiting to connect to move_base nav2 server
+[explore-1] [INFO] [1796127942.327588822] [explore_node]: Connected to move_base nav2 server
+[explore-1] [WARN] [1796127972.383110335] [explore_node]: All frontiers traversed/tried out, stopping.
+[explore-1] [INFO] [1796127972.383375628] [explore_node]: Exploration stopped.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [explore-1]: sending signal 'SIGINT' to process[explore-1]
+[explore-1] [INFO] [1796128085.058832404] [rclcpp]: signal_handler(signum=2)
+[explore-1] [INFO] [1796128085.062966108] [explore_node]: Exploration stopped.
+[INFO] [explore-1]: process has finished cleanly [pid 12587]

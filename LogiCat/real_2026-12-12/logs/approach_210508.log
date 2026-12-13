@@ -1,0 +1,31 @@
+21:05:08   arm #770023 state 0 phase 'move' holding True gripper +0.0215
+21:05:08   arm #770023 state 1 phase 'move' holding True gripper +0.0215
+21:05:10   arm #771080 state 0 phase 'move' holding False gripper -0.0100
+21:05:11   arm #771080 state 1 phase 'move' holding False gripper -0.0100
+21:05:11 observe pose: SUCCEEDED
+21:05:17   det unknown 0.95 posture 2 partial False base (+0.357, -0.138) h 0.046
+21:05:17   det unknown 0.53 posture 2 partial False base (+0.293, -0.098) h 0.048
+21:05:17 search: nothing, turn 30 deg (1/11)
+21:05:22 search: nothing, turn 30 deg (2/11)
+21:05:27 search: nothing, turn 30 deg (3/11)
+21:05:32 search: nothing, turn 30 deg (4/11)
+21:05:37 search: nothing, turn 30 deg (5/11)
+21:05:48   det unknown 0.75 posture 2 partial True base (+0.638, +0.252) h 0.024
+21:05:48   det unknown 0.61 posture 2 partial True base (+0.595, +0.182) h 0.025
+21:05:48 search: nothing, turn 30 deg (6/11)
+21:05:53   det unknown 0.00 posture 0 partial True base (+0.359, +0.239) h 0.198
+21:05:53   det unknown 0.00 posture 0 partial False base (+0.151, +0.016) h 0.054
+21:05:53 search: nothing, turn 30 deg (7/11)
+21:05:58   det unknown 0.00 posture 0 partial True base (+0.413, +0.092) h 0.188
+21:05:58   det unknown 0.00 posture 0 partial True base (+0.299, +0.230) h 0.219
+21:05:58   det unknown 0.00 posture 0 partial True base (+0.115, +0.187) h 0.199
+21:05:58   det carton  0.51 posture 1 partial False base (+0.163, +0.114) h 0.120
+21:05:58   det can     0.93 posture 2 partial True base (+0.274, -0.029) h 0.052
+21:05:58   det carton  0.57 posture 1 partial False base (+0.190, +0.090) h 0.098
+21:05:58   det unknown 0.00 posture 0 partial True base (+0.185, -0.009) h 0.080
+21:05:58 round 1: can at base (+0.274, -0.029), 0.276 m
+21:05:59   turn -13.2 deg -> -13.5
+21:06:01   forward +0.014 m -> 0.015
+21:06:03   det unknown 0.00 posture 0 partial True base (+0.353, +0.177) h 0.226
+21:06:03   det unknown 0.96 posture 2 partial False base (+0.271, +0.039) h 0.052
+21:06:03   lost the object after moving

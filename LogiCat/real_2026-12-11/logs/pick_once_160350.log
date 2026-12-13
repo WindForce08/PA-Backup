@@ -1,0 +1,7 @@
+  phase: detect
+  phase: turn
+  phase: approach
+  phase: push
+  phase: close
+  phase: lift
+result: success True, fault - , gripper -0.0100 m

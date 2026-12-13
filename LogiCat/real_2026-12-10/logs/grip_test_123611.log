@@ -1,0 +1,9 @@
+시작 그리퍼 +0.0215 m
+GRIP close (캔): SUCCEEDED 1.6 s  holding True  그리퍼 +0.0046 m
+1 s 뒤 그리퍼 +0.0046 m (빈 것 기준 <= -0.0010)
+--- 40 s 동안 지켜봄: 캔을 빼 보세요
+  0.02 s  잡음  그리퍼 +0.0046 m
+ 10.97 s  빈 것  그리퍼 -0.0024 m
+ 11.47 s  → G2 판정 (빈 것 0.5 s 넘음)
+그리퍼 범위 -0.0031 ~ +0.0046 m, /joint_states 최대 끊김 0.26 s
+GRIP close 다시 (control 판정 확인): SUCCEEDED 1.4 s  holding False  그리퍼 -0.0030 m

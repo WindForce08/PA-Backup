@@ -1,0 +1,7 @@
+시작: odom x -0.000 y -0.000 yaw +0.0deg | wheel L -0.003 R +0.000 rad
+== 앞으로 0.05 m/s 2 s
+앞 뒤: odom x +0.101 y +0.000 yaw -0.1deg | wheel L +3.076 R +3.068 rad
+   변화: odom x +0.101 m, 바퀴 L +3.08 R +3.07 rad (둘 다 +, 약 +2.0 rad 이면 정상: 0.1 m / r 0.033)
+== 왼쪽 회전 0.3 rad/s 1.7 s
+회전 뒤: odom x +0.102 y +0.000 yaw +30.1deg | wheel L +0.784 R +5.369 rad
+   변화: yaw +30.2 deg (+ 약 29 이면 정상), 바퀴 L -2.29 R +2.30 rad (L -, R + 이면 정상)

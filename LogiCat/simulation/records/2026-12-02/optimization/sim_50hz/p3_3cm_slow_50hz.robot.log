@@ -1,0 +1,295 @@
+[INFO] [launch]: All log files can be found below /home/pa31/.ros/log/2026-12-02-18-32-03-123959-pa31-Legion-Pro-5-16IAX10-66398
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [66453]
+[INFO] [ros2_control_node-2]: process started with pid [66454]
+[INFO] [spawner-3]: process started with pid [66455]
+[robot_state_publisher-1] [INFO] [1796203923.291558456] [robot_state_publisher]: Robot initialized
+[ros2_control_node-2] [INFO] [1796203923.308423310] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[ros2_control_node-2] [INFO] [1796203923.317491908] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[ros2_control_node-2] [INFO] [1796203923.317560308] [controller_manager]: update rate is 50 Hz
+[ros2_control_node-2] [INFO] [1796203923.317566232] [controller_manager]: Overruns handling is : enabled
+[ros2_control_node-2] [INFO] [1796203923.317570502] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[ros2_control_node-2] [WARN] [1796203923.317650798] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[ros2_control_node-2] [INFO] [1796203923.467132784] [controller_manager]: Received robot description from topic.
+[ros2_control_node-2] [INFO] [1796203923.467191691] [controller_manager]: Enforcing command limits is enabled...
+[ros2_control_node-2] [INFO] [1796203923.469713172] [controller_manager]: Using JointLimiter for joint 'wheel_right_joint' in hardware 'IsaacWheel' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [24.5]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: false [nan]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796203923.469741446] [controller_manager]: Creating JointSaturationLimiter for joint 'wheel_right_joint' in hardware 'IsaacWheel'
+[ros2_control_node-2] [INFO] [1796203923.469759128] [controller_manager]: Using JointLimiter for joint 'wheel_left_joint' in hardware 'IsaacWheel' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [24.5]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: false [nan]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796203923.469763684] [controller_manager]: Creating JointSaturationLimiter for joint 'wheel_left_joint' in hardware 'IsaacWheel'
+[ros2_control_node-2] [INFO] [1796203923.469771559] [controller_manager]: Using JointLimiter for joint 'joint3' in hardware 'IsaacArm' : '  has position limits: true [-0.942478, 1.5708]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796203923.469775547] [controller_manager]: Creating JointSaturationLimiter for joint 'joint3' in hardware 'IsaacArm'
+[ros2_control_node-2] [INFO] [1796203923.469781486] [controller_manager]: Using JointLimiter for joint 'joint2' in hardware 'IsaacArm' : '  has position limits: true [-2.13628, 1.5708]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796203923.469785271] [controller_manager]: Creating JointSaturationLimiter for joint 'joint2' in hardware 'IsaacArm'
+[ros2_control_node-2] [INFO] [1796203923.469791505] [controller_manager]: Using JointLimiter for joint 'gripper_left_joint' in hardware 'IsaacArm' : '  has position limits: true [-0.01, 0.019]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796203923.469795308] [controller_manager]: Creating JointSaturationLimiter for joint 'gripper_left_joint' in hardware 'IsaacArm'
+[ros2_control_node-2] [INFO] [1796203923.469801236] [controller_manager]: Using JointLimiter for joint 'joint4' in hardware 'IsaacArm' : '  has position limits: true [-1.79071, 2.04204]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796203923.469804871] [controller_manager]: Creating JointSaturationLimiter for joint 'joint4' in hardware 'IsaacArm'
+[ros2_control_node-2] [INFO] [1796203923.469812577] [controller_manager]: Using JointLimiter for joint 'joint1' in hardware 'IsaacArm' : '  has position limits: true [-2.82743, 2.82743]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796203923.469835681] [controller_manager]: Creating JointSaturationLimiter for joint 'joint1' in hardware 'IsaacArm'
+[ros2_control_node-2] [INFO] [1796203923.470916529] [controller_manager]: Loading hardware 'IsaacWheel' 
+[ros2_control_node-2] [INFO] [1796203923.477405920] [controller_manager]: Loaded hardware 'IsaacWheel' from plugin 'topic_based_ros2_control/TopicBasedSystem'
+[ros2_control_node-2] [INFO] [1796203923.477892018] [controller_manager]: Initialize hardware 'IsaacWheel' 
+[ros2_control_node-2] [INFO] [1796203923.490413517] [controller_manager]: Successful initialization of hardware 'IsaacWheel'
+[ros2_control_node-2] [INFO] [1796203923.490900424] [controller_manager]: Loading hardware 'IsaacArm' 
+[ros2_control_node-2] [INFO] [1796203923.490930160] [controller_manager]: Loaded hardware 'IsaacArm' from plugin 'topic_based_ros2_control/TopicBasedSystem'
+[ros2_control_node-2] [INFO] [1796203923.490966408] [controller_manager]: Initialize hardware 'IsaacArm' 
+[ros2_control_node-2] [INFO] [1796203923.499207853] [controller_manager]: Successful initialization of hardware 'IsaacArm'
+[ros2_control_node-2] [INFO] [1796203923.499370107] [controller_manager]: Activating component 'IsaacArm'.
+[ros2_control_node-2] [INFO] [1796203923.499390271] [resource_manager]: 'configure' hardware 'IsaacArm' 
+[ros2_control_node-2] [INFO] [1796203923.499394480] [resource_manager]: Successful 'configure' of hardware 'IsaacArm'
+[ros2_control_node-2] [INFO] [1796203923.499399792] [resource_manager]: 'activate' hardware 'IsaacArm' 
+[ros2_control_node-2] [INFO] [1796203923.499407341] [resource_manager]: Successful 'activate' of hardware 'IsaacArm'
+[ros2_control_node-2] [INFO] [1796203923.499471782] [controller_manager]: Activating component 'IsaacWheel'.
+[ros2_control_node-2] [INFO] [1796203923.499476454] [resource_manager]: 'configure' hardware 'IsaacWheel' 
+[ros2_control_node-2] [INFO] [1796203923.499478510] [resource_manager]: Successful 'configure' of hardware 'IsaacWheel'
+[ros2_control_node-2] [INFO] [1796203923.499480587] [resource_manager]: 'activate' hardware 'IsaacWheel' 
+[ros2_control_node-2] [INFO] [1796203923.499483082] [resource_manager]: Successful 'activate' of hardware 'IsaacWheel'
+[ros2_control_node-2] [INFO] [1796203923.499491843] [controller_manager]: Registering statistics for : IsaacArm
+[ros2_control_node-2] [INFO] [1796203923.499536819] [controller_manager]: Registering statistics for : IsaacWheel
+[ros2_control_node-2] [INFO] [1796203923.499568787] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[spawner-3] [INFO] [1796203923.630015195] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-3] [INFO] [1796203924.221307884] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1796203924.224652999] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[ros2_control_node-2] [INFO] [1796203924.224682652] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1796203924.226669109] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: '--ros-args --param use_sim_time:=true --ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-3] [INFO] [1796203924.253888571] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1796203924.335473761] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1796203924.335648584] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. Will try to publish all available state interfaces of the URDF joints.
+[spawner-3] [INFO] [1796203924.356643386] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for diff_drive_controller
+[spawner-3] [INFO] [1796203924.359925433] [spawner_joint_state_broadcaster]: Setting controller param "params_file" to "['/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml']" for diff_drive_controller
+[ros2_control_node-2] [INFO] [1796203924.365892067] [controller_manager]: Loading controller : 'diff_drive_controller' of type 'diff_drive_controller/DiffDriveController'
+[ros2_control_node-2] [INFO] [1796203924.365919810] [controller_manager]: Loading controller 'diff_drive_controller'
+[ros2_control_node-2] [INFO] [1796203924.379073844] [controller_manager]: Controller 'diff_drive_controller' node arguments: '--ros-args --params-file /home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml --param use_sim_time:=true --ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-3] [INFO] [1796203924.386561103] [spawner_joint_state_broadcaster]: Loaded diff_drive_controller
+[ros2_control_node-2] [INFO] [1796203924.386750480] [controller_manager]: Configuring controller: 'diff_drive_controller'
+[ros2_control_node-2] [WARN] [1796203924.389334958] [diff_drive_controller]: Please use tilde ('~') character in 'tf_frame_prefix' as it replaced with node namespace
+[spawner-3] [INFO] [1796203924.412568841] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for arm_controller
+[spawner-3] [INFO] [1796203924.415834786] [spawner_joint_state_broadcaster]: Setting controller param "params_file" to "['/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml']" for arm_controller
+[ros2_control_node-2] [INFO] [1796203924.420692326] [controller_manager]: Loading controller : 'arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-2] [INFO] [1796203924.420740532] [controller_manager]: Loading controller 'arm_controller'
+[ros2_control_node-2] [INFO] [1796203924.425332341] [controller_manager]: Controller 'arm_controller' node arguments: '--ros-args --params-file /home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml --param use_sim_time:=true --ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-3] [INFO] [1796203924.437355613] [spawner_joint_state_broadcaster]: Loaded arm_controller
+[ros2_control_node-2] [INFO] [1796203924.437528261] [controller_manager]: Configuring controller: 'arm_controller'
+[ros2_control_node-2] [INFO] [1796203924.437664771] [arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ros2_control_node-2] [INFO] [1796203924.437692163] [arm_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[ros2_control_node-2] [INFO] [1796203924.437714233] [arm_controller]: Using 'splines' interpolation method.
+[ros2_control_node-2] [INFO] [1796203924.439531067] [arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[ros2_control_node-2] [INFO] [1796203924.444688822] [arm_controller]: Setting initial scaling factor to 1.000000
+[ros2_control_node-2] [INFO] [1796203924.444707991] [arm_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[spawner-3] [INFO] [1796203924.471167709] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for gripper_controller
+[spawner-3] [INFO] [1796203924.474192644] [spawner_joint_state_broadcaster]: Setting controller param "params_file" to "['/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml']" for gripper_controller
+[ros2_control_node-2] [INFO] [1796203924.478949439] [controller_manager]: Loading controller : 'gripper_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-2] [INFO] [1796203924.478982619] [controller_manager]: Loading controller 'gripper_controller'
+[ros2_control_node-2] [INFO] [1796203924.479070263] [controller_manager]: Controller 'gripper_controller' node arguments: '--ros-args --params-file /home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml --param use_sim_time:=true --ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-3] [INFO] [1796203924.495057845] [spawner_joint_state_broadcaster]: Loaded gripper_controller
+[ros2_control_node-2] [INFO] [1796203924.495240052] [controller_manager]: Configuring controller: 'gripper_controller'
+[ros2_control_node-2] [INFO] [1796203924.495345625] [gripper_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ros2_control_node-2] [INFO] [1796203924.495361626] [gripper_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[ros2_control_node-2] [INFO] [1796203924.495369096] [gripper_controller]: Using 'splines' interpolation method.
+[ros2_control_node-2] [INFO] [1796203924.496352497] [gripper_controller]: Action status changes will be monitored at 20.00 Hz.
+[ros2_control_node-2] [INFO] [1796203924.498868025] [gripper_controller]: Setting initial scaling factor to 1.000000
+[ros2_control_node-2] [INFO] [1796203924.498882969] [gripper_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[ros2_control_node-2] [INFO] [1796203924.520619573] [controller_manager]: Activating controllers: [ joint_state_broadcaster diff_drive_controller arm_controller gripper_controller ]
+[ros2_control_node-2] [INFO] [1796203924.552474438] [controller_manager]: Requested controller switch from non-realtime loop
+[ros2_control_node-2] [INFO] [1796203924.552707299] [controller_manager]: Successfully switched controllers!
+[spawner-3] [INFO] [1796203924.577599946] [spawner_joint_state_broadcaster]: Configured and activated all the parsed controllers list : ['joint_state_broadcaster', 'diff_drive_controller', 'arm_controller', 'gripper_controller']!
+[INFO] [spawner-3]: process has finished cleanly [pid 66455]
+[ros2_control_node-2] [WARN] [1796203924.819568520] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203925.620681252] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203926.412950709] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203927.195749296] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203927.986230596] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203928.787792422] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203929.579368772] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203930.374747692] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203931.159403940] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203931.959145948] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203932.753899464] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203933.567483495] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203934.359172223] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203935.174869698] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203936.032879701] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203936.933632322] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203937.768402476] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203938.695577128] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203939.630629286] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203940.500977008] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203941.360791935] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203942.361875919] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203943.301620799] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203944.118109129] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203944.958852010] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203945.826101526] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203946.639085963] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203947.480366373] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203948.348704732] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203949.172731113] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203950.010485245] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203950.868960143] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203951.722999360] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796203952.577348130] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204119.875197513] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204123.902715789] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204124.727645851] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204128.265497795] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204129.091552559] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204129.919355857] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204130.734581139] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204131.562895679] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204132.380985273] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204133.196936277] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204134.017895575] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204134.845188996] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204135.657338394] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204136.487614581] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204137.301668577] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204138.141785249] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204139.000830387] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204139.813029981] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204140.645590410] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204141.491655361] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204142.332412770] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204143.183692812] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204144.007421578] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204144.866913810] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204145.730332532] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204146.604247552] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204147.455803697] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204148.293272817] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204149.132976706] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204149.968397984] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204150.802729123] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204151.638364033] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204152.498144025] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204153.352848368] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204154.211882286] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204155.143350895] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204156.042499819] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204156.936700925] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204157.970494897] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204158.948446140] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204159.891144839] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204160.870063048] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204161.769326314] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204162.659144151] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204163.535733613] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204164.416353135] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204165.320472463] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204166.149221519] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204167.042885802] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204167.932127284] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204168.841642364] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204169.714372309] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204170.557267829] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204171.392582537] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204172.278290906] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204173.161548212] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204174.021301362] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204174.871232603] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204175.743528076] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204176.586247628] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204177.435817302] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204178.286047416] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204179.193469003] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204180.065278099] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204181.003723150] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204181.895384000] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204182.945556287] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204183.922884946] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204184.919388187] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204185.912320881] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204186.794592593] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204187.652937279] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204188.546780973] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204189.431448912] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204190.295064230] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204191.165786182] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204192.078168271] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204193.084576387] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204193.990490263] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204194.983668975] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204195.831144272] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204196.692395571] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204197.531121248] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204198.404763881] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204199.273912002] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204200.131902999] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204200.994341575] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204201.839543788] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204202.690199946] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204203.541878184] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204204.472886580] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204205.351145635] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796204206.201663061] [diff_drive_controller]: Velocity command timed out. Braking.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ros2_control_node-2]: sending signal 'SIGINT' to process[ros2_control_node-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[ros2_control_node-2] [INFO] [1796204206.660758149] [rclcpp]: signal_handler(signum=2)
+[ros2_control_node-2] [INFO] [1796204206.660835364] [controller_manager]: Shutdown request received....
+[ros2_control_node-2] [INFO] [1796204206.660871386] [controller_manager]: Shutting down all controllers in the controller manager.
+[ros2_control_node-2] [INFO] [1796204206.660887412] [controller_manager]: Deactivating controller 'gripper_controller'
+[ros2_control_node-2] [INFO] [1796204206.660937231] [controller_manager]: Shutting down controller 'gripper_controller'
+[ros2_control_node-2] [INFO] [1796204206.661075937] [controller_manager]: Deactivating controller 'arm_controller'
+[ros2_control_node-2] [INFO] [1796204206.661099468] [controller_manager]: Shutting down controller 'arm_controller'
+[ros2_control_node-2] [INFO] [1796204206.661134379] [controller_manager]: Deactivating controller 'diff_drive_controller'
+[ros2_control_node-2] [INFO] [1796204206.661163578] [controller_manager]: Shutting down controller 'diff_drive_controller'
+[ros2_control_node-2] [INFO] [1796204206.661193660] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1796204206.661208882] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1796204206.661236952] [resource_manager]: 'deactivate' hardware 'IsaacArm' 
+[ros2_control_node-2] [INFO] [1796204206.661248806] [resource_manager]: Successful 'deactivate' of hardware 'IsaacArm'
+[ros2_control_node-2] [INFO] [1796204206.661251819] [resource_manager]: 'shutdown' hardware 'IsaacArm' 
+[ros2_control_node-2] [INFO] [1796204206.661253870] [resource_manager]: Successful 'shutdown' of hardware 'IsaacArm'
+[robot_state_publisher-1] [INFO] [1796204206.661139848] [rclcpp]: signal_handler(signum=2)
+[ros2_control_node-2] [INFO] [1796204206.661292566] [resource_manager]: 'deactivate' hardware 'IsaacWheel' 
+[ros2_control_node-2] [INFO] [1796204206.661295764] [resource_manager]: Successful 'deactivate' of hardware 'IsaacWheel'
+[ros2_control_node-2] [INFO] [1796204206.661297168] [resource_manager]: 'shutdown' hardware 'IsaacWheel' 
+[ros2_control_node-2] [INFO] [1796204206.661298810] [resource_manager]: Successful 'shutdown' of hardware 'IsaacWheel'
+[ros2_control_node-2] [INFO] [1796204206.661308840] [controller_manager]: Shutting down the controller manager.
+[ros2_control_node-2] [INFO] [1796204206.663641629] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-2] [INFO] [1796204206.663653107] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[ros2_control_node-2] [INFO] [1796204206.664477362] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-2] [INFO] [1796204206.664487228] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 66453]
+[INFO] [ros2_control_node-2]: process has finished cleanly [pid 66454]

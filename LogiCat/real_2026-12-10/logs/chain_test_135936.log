@@ -1,0 +1,1 @@
+map -> base_footprint 없음: Lookup would require extrapolation into the past.  Requested time 1796878778.357862 but the earliest data is at time 1796878778.364062, when looking up transform from frame [base_footprint] to frame [map]

@@ -1,0 +1,4 @@
+14:40:11 미션 State: WAIT | phase: route | hw: IDLE | placed: 0/1 
+14:40:11 HW 0->2 H4: monitor: H05 diff_drive_controller inactive
+14:46:56 HW 2->0 H6: /hw/reset
+14:46:56 HW 0->2 H4: monitor: H05 /scan silent 0.59 s; H05 /joint_states silent 0.50 s

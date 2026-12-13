@@ -1,0 +1,9 @@
+# 2026-12-11 13:44:41 opencr_recover.sh ping
+접속: windforce08@windforce08-rbp4.local
+ID 200 Model Number 20480 (정상 20480)
+ping rc=0
+-- tmux
+no server running on /tmp/tmux-1000/default
+-- /dev/ttyACM0
+crw-rw---- 1 root dialout 166, 0 Dec 11 13:44 /dev/ttyACM0
+남은 사용: 없음

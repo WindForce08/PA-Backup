@@ -1,0 +1,33 @@
+control_master 기다리는 중
+시작 관절 [-0.003, -0.443, -1.062, +1.991]  odom x +0.383 y +0.003 yaw +1.2°
+
+== A STRAIGHT +0.30 m 중 1.5 s 뒤 STOP
+   STOP 보낼 때 속도 0.060 m/s
+   STRAIGHT id 696976: CANCELED detail 'stopped by goal 696977'
+   STOP id 696977: SUCCEEDED detail 'stopped'
+   멈춤까지 0.69 s, 그동안 8.0 mm / +0.0°, 마지막 0 아닌 /cmd_vel 은 명령 -0.00 s 뒤
+
+== B STRAIGHT +0.30 m 중 1.0 s 뒤 SPIN +45° 로 바꿈
+   STRAIGHT id 696978: CANCELED detail 'replaced by goal 696979'
+   SPIN +45° id 696979: SUCCEEDED detail ''
+   바꾼 뒤 회전 +44.0° (목표 +45°)
+   되돌림 SPIN -45° id 696980: SUCCEEDED detail ''
+
+== C SPIN +90° 중 1.0 s 뒤 /estop
+   /estop 보낼 때 각속도 0.590 rad/s
+   SPIN id 696981: CANCELED detail 'estop'
+   멈춤까지 0.59 s, 그동안 0.1 mm / +6.4°, 마지막 0 아닌 /cmd_vel 은 명령 -0.01 s 뒤
+
+== D 팔 drive → carry 중 0.7 s 뒤 /estop
+   준비 POSE drive id 696982: SUCCEEDED phase 'move'
+   POSE carry id 696983: CANCELED phase 'move'
+   시작 [-0.003, -0.443, -1.060, +1.992]
+   estop 때 [-0.003, -0.469, -0.982, +1.931] (그때까지 최대 4.5°)
+   1.5 s 뒤 [-0.003, -0.466, -0.971, +1.934] (estop 뒤 더 간 것 최대 0.6°)
+   되돌림 POSE drive id 696984: SUCCEEDED phase 'move'
+
+== E REVERSE 0.20 m (앞을 본 채 뒤로)
+   REVERSE id 696985: SUCCEEDED detail ''
+   4.3 s, 앞뒤 -187 mm (목표 -200), 옆 -0 mm, 방향 -0.2°
+
+결과: A 통과  B 통과  C 통과  D 통과  E 통과

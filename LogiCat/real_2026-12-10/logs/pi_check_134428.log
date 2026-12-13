@@ -1,0 +1,76 @@
+# 2026-12-11 13:44:28 pi_check.sh PI_IP=10.2.150.157  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_check_134428.log
+
+######## 1) 기본 점검
+== 접속됨: windforce08@windforce08-rbp4.local
+== 시계 차이 (Pi − PC, 10번 중 왕복이 가장 짧은 것)
+  차이 +104.7 ms (오차 ±11.0 ms) → **넘음: 시계 맞추기 필요 (사람/승인)**
+== 장치·프로세스 (읽기만)
+-- 시각·켜진 시간
+2026-12-11 13:44:35 KST
+ 13:44:35 up 5 min,  1 user,  load average: 0.01, 0.10, 0.07
+-- 시계 동기화
+NTPSynchronized=yes
+TimeUSec=Fri 2026-12-11 13:44:35 KST
+-- 장치
+crw-rw---- 1 root dialout 166, 0 Sep 16 23:55 /dev/ttyACM0
+crw-rw---- 1 root dialout 188, 0 Sep 16 23:55 /dev/ttyUSB0
+-- /dev/ttyACM0·ttyUSB0을 연 프로세스 (내 사용자 것만 보임)
+  없음
+-- fuser
+-- tmux 세션
+no server running on /tmp/tmux-1000/default
+-- ROS·OpenCR 관련 프로세스
+  없음
+-- 이 셸의 ROS_DOMAIN_ID (.bashrc 기준): 없음
+
+######## 2) Pi 환경
+-- 디스크 (홈)
+/dev/mmcblk0p2   29G   16G   13G  56% /
+-- apt hold 수 (12-09 에 사용자가 23개 걸어 둠, 업그레이드 금지)
+23
+-- 압축 영상 플러그인 (/detect 가 compressed 토픽을 받음)
+  ros-lyrical-compressed-depth-image-transport 6.2.6-1resolute.20261126.041939
+  ros-lyrical-compressed-image-transport 6.2.6-1resolute.20261126.042000
+-- 지도
+-rw-rw-r-- 1 windforce08 windforce08 7033 Dec  9 21:24 maze_20261209.pgm
+-rw-rw-r-- 1 windforce08 windforce08  135 Dec  9 21:24 maze_20261209.yaml
+-- 위치 추정 설정 (my_robot.env, START 는 로봇 놓은 자리에 맞춰야 함)
+6:WS_SETUP=/home/windforce08/LogiCat/install/setup.bash   # 12-09 windforce08
+20:MAP=/home/windforce08/maps/maze_20261209.yaml   # 12-09: 미로 지도를 만든 뒤 여기에 둔다
+21:START_X=-0.125                 # AMCL initial pose: where the robot stands on that map at start
+22:START_Y=0.086                 # (a map made by SLAM from the start spot: 0 0 0)
+23:START_YAW=-4.1               # deg
+-- .bashrc 의 ROS 설정 (waffle_mpx 를 먼저 잡는 줄이 있으면 bringup 은 새 tmux bash -c 로)
+118:source ~/waffle_mpx/src/tools/lyrical_env.bash; export ROS_DOMAIN_ID=31
+
+######## 3) OpenCR
+# 2026-12-11 13:44:41 opencr_recover.sh ping
+접속: windforce08@windforce08-rbp4.local
+ID 200 Model Number 20480 (정상 20480)
+ping rc=0
+-- tmux
+no server running on /tmp/tmux-1000/default
+-- /dev/ttyACM0
+crw-rw---- 1 root dialout 166, 0 Dec 11 13:44 /dev/ttyACM0
+남은 사용: 없음
+
+######## 4) Pi 코드 판 (최신 main 과 비교)
+# 2026-12-11 13:44:51 pi_sync.sh preview REF=origin/main (f964efb) PI_IP=10.2.150.157  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_preview_134451.log
+맞출 폴더 (Pi 에 있는 것만): logicat_interfaces logicat_mission tools turtlebot3_manipulation_bringup turtlebot3_manipulation_description turtlebot3_manipulation_hardware vendor yawcomp_localization_kit
+== Pi src 판 기록
+  .from_commit_sync: 3d48135 mission: approach margin of its own reachable approach headings start turn sees recorded objects (pi_sync 2026-12-11 13:36:02)
+  yawcomp_localization_kit/.from_commit: c613710
+== 바뀔 파일 (새 판 f964efb 기준, -c 내용 비교)
+  내용이 바뀌거나 새로 생기는 파일 24 개 (권한만 바뀌는 것은 뺌). 패키지별:
+        20 logicat_mission
+         3 yawcomp_localization_kit
+         1 turtlebot3_manipulation_description
+  전체 목록: /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_files_f964efb.txt
+== Pi 에만 있는 파일 (지우지 않음, 참고)
+  0 개. 패키지별:
+== 바뀌는 패키지의 Pi 빌드 여부 (COLCON_IGNORE·install)
+   logicat_mission: install 있음  
+   turtlebot3_manipulation_description: install 있음  
+   yawcomp_localization_kit: 패키지 아님
+
+# 끝 13:45:01. 이 점검은 Pi 에 아무것도 쓰지 않았다.

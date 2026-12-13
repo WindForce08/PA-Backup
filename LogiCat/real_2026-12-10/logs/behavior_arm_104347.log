@@ -1,0 +1,20 @@
+control_master 기다리는 중 (/arm/goal 구독자)
+시작 관절 [-0.003, -0.445, -1.062, +1.988] grip +0.0100  odom x -0.000 y +0.000 yaw +0.0°
+== 팔 POSE observe (id 670271)
+   → SUCCEEDED (1.1 s) holding True grip +0.0100  단계 move
+   관절 [-0.003, -0.443, -1.060, +1.989] grip +0.0100
+== 팔 PICK x 0.18 y 0.0 h 0.12 (그립 높이 0.084 m) (id 670272)
+   → SUCCEEDED (7.8 s) holding True grip -0.0029  단계 open → approach → descend → close → lift → verify
+   관절 [-0.003, +0.104, +0.503, +0.038] grip -0.0030
+== 팔 POSE carry (id 670273)
+   → SUCCEEDED (1.9 s) holding True grip -0.0029  단계 move
+   관절 [-0.003, -0.994, +0.713, +0.302] grip -0.0030
+== 팔 POSE bin_look (id 670274)
+   → SUCCEEDED (1.1 s) holding True grip -0.0029  단계 move
+   관절 [-0.003, -0.992, +0.726, +0.303] grip -0.0030
+== 팔 PLACE bin_can x 0.2 (id 670275)
+   → SUCCEEDED (6.1 s) holding True grip +0.0215  단계 reach → descend → release → retract
+   관절 [-0.003, +0.209, -0.126, +0.001] grip +0.0215
+== 팔 POSE drive (id 670276)
+   → SUCCEEDED (3.5 s) holding True grip +0.0215  단계 move
+   관절 [-0.003, -0.443, -1.062, +1.986] grip +0.0215

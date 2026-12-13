@@ -1,0 +1,12 @@
+# 2026-12-11 14:44:39 pi_sync.sh build REF=28c8404 (28c8404) PI_IP=10.2.150.157  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_build_144439.log
+맞출 폴더 (Pi 에 있는 것만): logicat_interfaces logicat_mission tools turtlebot3_manipulation_bringup turtlebot3_manipulation_description turtlebot3_manipulation_hardware vendor yawcomp_localization_kit
+colcon build --symlink-install --packages-select turtlebot3_manipulation_description turtlebot3_manipulation_hardware turtlebot3_manipulation_bringup
+Starting >>> turtlebot3_manipulation_description
+Finished <<< turtlebot3_manipulation_description [0.90s]
+Starting >>> turtlebot3_manipulation_hardware
+Finished <<< turtlebot3_manipulation_hardware [31.9s]
+Starting >>> turtlebot3_manipulation_bringup
+Finished <<< turtlebot3_manipulation_bringup [0.51s]
+
+Summary: 3 packages finished [34.4s]
+build rc=0

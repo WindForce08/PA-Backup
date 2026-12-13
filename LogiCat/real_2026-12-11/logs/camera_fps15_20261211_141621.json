@@ -1,0 +1,194 @@
+{
+ "label": "fps15",
+ "profile": "rgb_camera 640,480,15, depth_module 640,480,15",
+ "phases": {
+  "idle": {
+   "seconds": 30.0,
+   "scan": {
+    "hz": 10.05,
+    "max_gap": 0.317,
+    "gaps_over": 0
+   },
+   "joints": {
+    "hz": 20.91,
+    "max_gap": 0.317,
+    "gaps_over": 0
+   },
+   "ping": {
+    "avg": 10.2,
+    "p95": 19.8,
+    "max": 38.8,
+    "lost": 0,
+    "n": 149
+   },
+   "rx_mbit": {
+    "avg": 0.71,
+    "max": 3.66
+   },
+   "pi_top": {
+    "load": "0.90, 0.40, 0.15",
+    "procs": [
+     [
+      "realsense2_came",
+      32.4
+     ],
+     [
+      "ros2_control_no",
+      21.6
+     ]
+    ]
+   }
+  },
+  "color": {
+   "seconds": 30.1,
+   "scan": {
+    "hz": 10.01,
+    "max_gap": 0.254,
+    "gaps_over": 0
+   },
+   "joints": {
+    "hz": 20.98,
+    "max_gap": 0.251,
+    "gaps_over": 0
+   },
+   "color": {
+    "hz": 14.9,
+    "max_gap": 0.472,
+    "gaps_over": 0,
+    "kb": 29.6,
+    "delay_med": 0.08,
+    "delay_max": 0.437
+   },
+   "ping": {
+    "avg": 14.8,
+    "p95": 43.3,
+    "max": 75.0,
+    "lost": 0,
+    "n": 150
+   },
+   "rx_mbit": {
+    "avg": 4.31,
+    "max": 7.03
+   },
+   "pi_top": {
+    "load": "1.75, 0.70, 0.26",
+    "procs": [
+     [
+      "realsense2_came",
+      48.0
+     ],
+     [
+      "ros2_control_no",
+      21.6
+     ]
+    ]
+   }
+  },
+  "detect": {
+   "seconds": 60.1,
+   "scan": {
+    "hz": 10.03,
+    "max_gap": 0.27,
+    "gaps_over": 0
+   },
+   "joints": {
+    "hz": 21.05,
+    "max_gap": 0.237,
+    "gaps_over": 0
+   },
+   "ping": {
+    "avg": 34.6,
+    "p95": 69.1,
+    "max": 129.0,
+    "lost": 0,
+    "n": 299
+   },
+   "rx_mbit": {
+    "avg": 11.38,
+    "max": 12.02
+   },
+   "detect": {
+    "n": 140,
+    "avg": 0.43,
+    "max": 0.59,
+    "capture_avg": 0.42,
+    "capture_max": 0.57,
+    "faults": {}
+   },
+   "pi_top": {
+    "load": "1.59, 0.81, 0.32",
+    "procs": [
+     [
+      "realsense2_came",
+      82.4
+     ],
+     [
+      "ros2_control_no",
+      19.6
+     ]
+    ]
+   }
+  },
+  "both": {
+   "seconds": 60.4,
+   "scan": {
+    "hz": 10.02,
+    "max_gap": 1.138,
+    "gaps_over": 1
+   },
+   "joints": {
+    "hz": 20.78,
+    "max_gap": 1.066,
+    "gaps_over": 1
+   },
+   "color": {
+    "hz": 14.9,
+    "max_gap": 1.098,
+    "gaps_over": 1,
+    "kb": 48.3,
+    "delay_med": 0.114,
+    "delay_max": 1.153
+   },
+   "ping": {
+    "avg": 69.3,
+    "p95": 106.0,
+    "max": 775.0,
+    "lost": 9,
+    "n": 307
+   },
+   "rx_mbit": {
+    "avg": 17.46,
+    "max": 20.18
+   },
+   "detect": {
+    "n": 136,
+    "avg": 0.44,
+    "max": 1.44,
+    "capture_avg": 0.43,
+    "capture_max": 1.44,
+    "faults": {}
+   },
+   "pi_top": {
+    "load": "1.59, 0.96, 0.41",
+    "procs": [
+     [
+      "realsense2_came",
+      83.2
+     ],
+     [
+      "ros2_control_no",
+      17.8
+     ],
+     [
+      "kworker/u17:3-uvcvideo",
+      4.0
+     ],
+     [
+      "single_coin_d4_",
+      3.0
+     ]
+    ]
+   }
+  }
+ }
+}

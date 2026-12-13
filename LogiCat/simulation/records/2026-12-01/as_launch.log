@@ -1,0 +1,1048 @@
+[INFO] [launch]: All log files can be found below /home/pa31/.ros/log/2026-12-01-13-59-52-190787-pa31-Legion-Pro-5-16IAX10-455598
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [online_node-1]: process started with pid [455678]
+[INFO] [cartographer_occupancy_grid_node-2]: process started with pid [455679]
+[INFO] [component_container-3]: process started with pid [455680]
+[INFO] [explore-4]: process started with pid [455681]
+[explore-4] [INFO] [1796101193.200255508] [explore_node]: Waiting for costmap to become available, topic: /global_costmap/static_layer
+[online_node-1] [INFO] [1796101193.212935235] [cartographer logger]: I20261201 13:59:53.-2147483648 455678 configuration_file_resolver.cc:41] Found '/tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/turtlebot3_2d.lua' for 'turtlebot3_2d.lua'.
+[online_node-1] [INFO] [1796101193.213195957] [cartographer logger]: I20261201 13:59:53.-2147483648 455678 configuration_file_resolver.cc:41] Found '/tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/map_builder.lua' for 'map_builder.lua'.
+[online_node-1] [INFO] [1796101193.213223748] [cartographer logger]: I20261201 13:59:53.-2147483648 455678 configuration_file_resolver.cc:41] Found '/tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/map_builder.lua' for 'map_builder.lua'.
+[online_node-1] [INFO] [1796101193.213264132] [cartographer logger]: I20261201 13:59:53.-2147483648 455678 configuration_file_resolver.cc:41] Found '/tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/pose_graph.lua' for 'pose_graph.lua'.
+[online_node-1] [INFO] [1796101193.213277617] [cartographer logger]: I20261201 13:59:53.-2147483648 455678 configuration_file_resolver.cc:41] Found '/tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/pose_graph.lua' for 'pose_graph.lua'.
+[online_node-1] [INFO] [1796101193.213374396] [cartographer logger]: I20261201 13:59:53.-2147483648 455678 configuration_file_resolver.cc:41] Found '/tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/trajectory_builder.lua' for 'trajectory_builder.lua'.
+[online_node-1] [INFO] [1796101193.213388219] [cartographer logger]: I20261201 13:59:53.-2147483648 455678 configuration_file_resolver.cc:41] Found '/tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/trajectory_builder.lua' for 'trajectory_builder.lua'.
+[online_node-1] [INFO] [1796101193.213413796] [cartographer logger]: I20261201 13:59:53.-2147483648 455678 configuration_file_resolver.cc:41] Found '/tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/trajectory_builder_2d.lua' for 'trajectory_builder_2d.lua'.
+[online_node-1] [INFO] [1796101193.213426800] [cartographer logger]: I20261201 13:59:53.-2147483648 455678 configuration_file_resolver.cc:41] Found '/tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/trajectory_builder_2d.lua' for 'trajectory_builder_2d.lua'.
+[online_node-1] [INFO] [1796101193.213511956] [cartographer logger]: I20261201 13:59:53.-2147483648 455678 configuration_file_resolver.cc:41] Found '/tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/trajectory_builder_3d.lua' for 'trajectory_builder_3d.lua'.
+[online_node-1] [INFO] [1796101193.213527830] [cartographer logger]: I20261201 13:59:53.-2147483648 455678 configuration_file_resolver.cc:41] Found '/tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/trajectory_builder_3d.lua' for 'trajectory_builder_3d.lua'.
+[online_node-1] [INFO] [1796101193.228048838] [cartographer logger]: I20261201 13:59:53.-2147483648 455678 map_builder_bridge.cpp:136] Added trajectory with ID '0'.
+[online_node-1] [WARN] [1796101193.498435893] [cartographer logger]: W20261201 13:59:53.-2147483648 455678 tf_bridge.cpp:53] "imu_link" passed to lookupTransform argument target_frame does not exist. 
+[online_node-1] [INFO] [1796101193.639873528] [cartographer logger]: I20261201 13:59:53.-2147483648 455678 ordered_multi_queue.cc:172] All sensor data for trajectory 0 is available starting at '639316979933507601'.
+[online_node-1] [INFO] [1796101193.639903745] [cartographer logger]: I20261201 13:59:53.-2147483648 455678 local_trajectory_builder_2d.cc:312] Extrapolator not yet initialized.
+[online_node-1] [WARN] [1796101193.640203715] [cartographer logger]: W20261201 13:59:53.-2147483648 455678 pose_extrapolator.cc:168] Queue too short for velocity estimation. Queue duration: 0 s
+[online_node-1] [INFO] [1796101193.640923490] [cartographer logger]: I20261201 13:59:53.-2147483648 455678 pose_graph_2d.cc:148] Inserted submap (0, 0).
+[component_container-3] [INFO] [1796101193.702842682] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libcontroller_server_core.so
+[component_container-3] [INFO] [1796101193.709109720] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container-3] [INFO] [1796101193.709138311] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container-3] [INFO] [1796101193.717627071] [controller_server]: 
+[component_container-3] 	controller_server lifecycle node launched. 
+[component_container-3] 	Waiting on external lifecycle transitions to activate
+[component_container-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-3] [INFO] [1796101193.723239908] [controller_server]: Creating controller server
+[component_container-3] [INFO] [1796101193.728439924] [local_costmap.local_costmap]: 
+[component_container-3] 	local_costmap lifecycle node launched. 
+[component_container-3] 	Waiting on external lifecycle transitions to activate
+[component_container-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-3] [INFO] [1796101193.728810590] [local_costmap.local_costmap]: Creating Costmap
+[component_container-3] [INFO] [1796101193.729133117] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libnav2_lifecycle_manager_core.so
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+[component_container-3] [INFO] [1796101193.730174497] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container-3] [INFO] [1796101193.730184994] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container-3] [INFO] [1796101193.735895430] [lifecycle_manager_nav2]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_nav2' in container '/nav2_container'
+[component_container-3] [INFO] [1796101193.736340814] [lifecycle_manager_nav2]: [34m[1mCreating and initializing lifecycle publishers[0m[0m
+[component_container-3] [INFO] [1796101193.736440269] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libsmoother_server_core.so
+[component_container-3] [INFO] [1796101193.738500723] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container-3] [INFO] [1796101193.738519527] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container-3] [INFO] [1796101193.739118468] [lifecycle_manager_nav2]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[component_container-3] [INFO] [1796101193.749619093] [smoother_server]: 
+[component_container-3] 	smoother_server lifecycle node launched. 
+[component_container-3] 	Waiting on external lifecycle transitions to activate
+[component_container-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-3] [INFO] [1796101193.751182987] [smoother_server]: Creating smoother server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+[component_container-3] [INFO] [1796101193.752874251] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libplanner_server_core.so
+[component_container-3] [INFO] [1796101193.753682422] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container-3] [INFO] [1796101193.753691550] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container-3] [INFO] [1796101193.758625153] [planner_server]: 
+[component_container-3] 	planner_server lifecycle node launched. 
+[component_container-3] 	Waiting on external lifecycle transitions to activate
+[component_container-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-3] [INFO] [1796101193.759881697] [planner_server]: Creating
+[component_container-3] [INFO] [1796101193.764971957] [global_costmap.global_costmap]: 
+[component_container-3] 	global_costmap lifecycle node launched. 
+[component_container-3] 	Waiting on external lifecycle transitions to activate
+[component_container-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-3] [INFO] [1796101193.765243641] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+[component_container-3] [INFO] [1796101193.766677082] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libroute_server_core.so
+[component_container-3] [INFO] [1796101193.768279324] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[component_container-3] [INFO] [1796101193.768287417] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[component_container-3] [INFO] [1796101193.773873536] [route_server]: 
+[component_container-3] 	route_server lifecycle node launched. 
+[component_container-3] 	Waiting on external lifecycle transitions to activate
+[component_container-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/route_server' in container '/nav2_container'
+[component_container-3] [INFO] [1796101193.775603207] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libbehavior_server_core.so
+[component_container-3] [INFO] [1796101193.776912667] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container-3] [INFO] [1796101193.776942362] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container-3] [INFO] [1796101193.782205488] [behavior_server]: 
+[component_container-3] 	behavior_server lifecycle node launched. 
+[component_container-3] 	Waiting on external lifecycle transitions to activate
+[component_container-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+[component_container-3] [INFO] [1796101193.784905952] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libbt_navigator_core.so
+[component_container-3] [INFO] [1796101193.787257761] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container-3] [INFO] [1796101193.787271739] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container-3] [INFO] [1796101193.792639833] [bt_navigator]: 
+[component_container-3] 	bt_navigator lifecycle node launched. 
+[component_container-3] 	Waiting on external lifecycle transitions to activate
+[component_container-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-3] [INFO] [1796101193.793934448] [bt_navigator]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+[component_container-3] [INFO] [1796101193.795182827] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libwaypoint_follower_core.so
+[component_container-3] [INFO] [1796101193.796127193] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container-3] [INFO] [1796101193.796135464] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container-3] [INFO] [1796101193.801668603] [waypoint_follower]: 
+[component_container-3] 	waypoint_follower lifecycle node launched. 
+[component_container-3] 	Waiting on external lifecycle transitions to activate
+[component_container-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-3] [INFO] [1796101193.802929341] [waypoint_follower]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+[component_container-3] [INFO] [1796101193.805273576] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libvelocity_smoother_core.so
+[component_container-3] [INFO] [1796101193.806191592] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container-3] [INFO] [1796101193.806199569] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container-3] [INFO] [1796101193.811613940] [velocity_smoother]: 
+[component_container-3] 	velocity_smoother lifecycle node launched. 
+[component_container-3] 	Waiting on external lifecycle transitions to activate
+[component_container-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+[component_container-3] [INFO] [1796101193.813262011] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libcollision_monitor_core.so
+[component_container-3] [INFO] [1796101193.815800647] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container-3] [INFO] [1796101193.815810368] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container-3] [INFO] [1796101193.821484569] [collision_monitor]: 
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'
+[component_container-3] 	collision_monitor lifecycle node launched. 
+[component_container-3] 	Waiting on external lifecycle transitions to activate
+[component_container-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-3] [INFO] [1796101193.823199081] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libopennav_docking_core.so
+[component_container-3] [INFO] [1796101193.825322152] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[component_container-3] [INFO] [1796101193.825332726] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[component_container-3] [INFO] [1796101193.831554078] [docking_server]: 
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/docking_server' in container '/nav2_container'
+[component_container-3] 	docking_server lifecycle node launched. 
+[component_container-3] 	Waiting on external lifecycle transitions to activate
+[component_container-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-3] [INFO] [1796101193.831581133] [docking_server]: Creating docking_server
+[component_container-3] [INFO] [1796101193.833202953] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libopennav_following_core.so
+[component_container-3] [INFO] [1796101193.834482435] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<opennav_following::FollowingServer>
+[component_container-3] [INFO] [1796101193.834493845] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<opennav_following::FollowingServer>
+[component_container-3] [INFO] [1796101193.840683482] [following_server]: 
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/following_server' in container '/nav2_container'
+[component_container-3] 	following_server lifecycle node launched. 
+[component_container-3] 	Waiting on external lifecycle transitions to activate
+[component_container-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-3] [INFO] [1796101193.840707510] [following_server]: Creating following_server
+[component_container-3] [INFO] [1796101193.860224675] [lifecycle_manager_nav2]: [34m[1mCreating and initializing lifecycle service servers[0m[0m
+[component_container-3] [INFO] [1796101193.870738827] [lifecycle_manager_nav2]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container-3] [INFO] [1796101193.870778783] [lifecycle_manager_nav2]: [34m[1mConfiguring controller_server[0m[0m
+[component_container-3] [INFO] [1796101193.871060998] [controller_server]: Configuring controller interface
+[component_container-3] [INFO] [1796101193.871093697] [local_costmap.local_costmap]: Configuring
+[component_container-3] [INFO] [1796101193.876066384] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[component_container-3] [INFO] [1796101193.878454667] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[component_container-3] [INFO] [1796101193.882365169] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[component_container-3] [INFO] [1796101193.882383039] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[component_container-3] [INFO] [1796101193.882512325] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[component_container-3] [INFO] [1796101193.882517595] [local_costmap.local_costmap]: Using costmap filter "keepout_filter"
+[component_container-3] [INFO] [1796101193.885625294] [local_costmap.local_costmap]: Initialized costmap filter "keepout_filter"
+[component_container-3] [INFO] [1796101193.902138734] [controller_server]: Controller frequency set to 20.0000Hz
+[component_container-3] [INFO] [1796101193.902168720] [controller_server]: getting progress checker plugins..
+[component_container-3] [INFO] [1796101193.902192923] [controller_server]: getting goal checker plugins..
+[component_container-3] [INFO] [1796101193.902205923] [controller_server]: getting controller plugins..
+[component_container-3] [INFO] [1796101193.902227747] [controller_server]: getting path handler plugins..
+[component_container-3] [INFO] [1796101193.902799042] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[component_container-3] [INFO] [1796101193.902812139] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[component_container-3] [INFO] [1796101193.903186615] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[component_container-3] [INFO] [1796101193.903192829] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[component_container-3] [INFO] [1796101193.903680965] [controller_server]: Created path handler : PathHandler of type nav2_controller::FeasiblePathHandler
+[component_container-3] [INFO] [1796101193.903687066] [controller_server]: Controller Server has PathHandler  path handlers available.
+[component_container-3] [INFO] [1796101193.904388190] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[component_container-3] [INFO] [1796101193.905366517] [controller_server]: Loaded motion model plugin: mppi::DiffDriveMotionModel
+[component_container-3] [INFO] [1796101193.905378869] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[component_container-3] [INFO] [1796101193.906917621] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[component_container-3] [INFO] [1796101193.906935663] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[component_container-3] [WARN] [1796101193.907033090] [controller_server]: Inconsistent configuration in collision checking. Please verify the robot's shape settings in both the costmap and the cost critic.
+[component_container-3] [INFO] [1796101193.907037095] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on circular cost.
+[component_container-3] [INFO] [1796101193.907043211] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[component_container-3] [INFO] [1796101193.907083588] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[component_container-3] [INFO] [1796101193.907087127] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[component_container-3] [INFO] [1796101193.907133229] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[component_container-3] [INFO] [1796101193.907151111] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[component_container-3] [INFO] [1796101193.907217890] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[component_container-3] [INFO] [1796101193.907221971] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[component_container-3] [INFO] [1796101193.907265174] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[component_container-3] [INFO] [1796101193.907323957] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[component_container-3] [INFO] [1796101193.907327650] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[component_container-3] [INFO] [1796101193.907369896] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[component_container-3] [INFO] [1796101193.907373820] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[component_container-3] [INFO] [1796101193.908159580] [controller_server]: Loaded trajectory validator plugin: mppi::DefaultOptimalTrajectoryValidator
+[component_container-3] [INFO] [1796101193.911527802] [controller_server]: Optimizer reset
+[component_container-3] [INFO] [1796101193.914316066] [MPPIController]: Configured MPPI Controller: FollowPath
+[component_container-3] [INFO] [1796101193.914330715] [controller_server]: Controller Server has FollowPath  controllers available.
+[component_container-3] [INFO] [1796101193.922245836] [lifecycle_manager_nav2]: [34m[1mConfiguring smoother_server[0m[0m
+[component_container-3] [INFO] [1796101193.922437477] [smoother_server]: Configuring smoother server
+[component_container-3] [INFO] [1796101193.926527439] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[component_container-3] [INFO] [1796101193.926678118] [smoother_server]: Created smoother : route_smoother of type nav2_smoother::SimpleSmoother
+[component_container-3] [INFO] [1796101193.926756242] [smoother_server]: Smoother Server has simple_smoother route_smoother  smoothers available.
+[component_container-3] [INFO] [1796101193.931261541] [lifecycle_manager_nav2]: [34m[1mConfiguring planner_server[0m[0m
+[component_container-3] [INFO] [1796101193.931374733] [planner_server]: Configuring
+[component_container-3] [INFO] [1796101193.931407665] [global_costmap.global_costmap]: Configuring
+[component_container-3] [INFO] [1796101193.935181813] [global_costmap.global_costmap]: Using plugin "static_layer"
+[component_container-3] [INFO] [1796101193.935517102] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[component_container-3] [INFO] [1796101193.936158909] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[component_container-3] [INFO] [1796101193.936171874] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[component_container-3] [INFO] [1796101193.936282115] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[component_container-3] [INFO] [1796101193.937463200] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[component_container-3] [INFO] [1796101193.937477925] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[component_container-3] [INFO] [1796101193.937602939] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[component_container-3] [INFO] [1796101193.937610376] [global_costmap.global_costmap]: Using costmap filter "keepout_filter"
+[component_container-3] [INFO] [1796101193.938602201] [global_costmap.global_costmap]: Initialized costmap filter "keepout_filter"
+[component_container-3] [INFO] [1796101193.938614976] [global_costmap.global_costmap]: Using costmap filter "speed_filter"
+[component_container-3] [INFO] [1796101193.939356605] [global_costmap.global_costmap]: Initialized costmap filter "speed_filter"
+[component_container-3] [INFO] [1796101193.951889739] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[component_container-3] [INFO] [1796101193.951921128] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[component_container-3] [INFO] [1796101193.952031702] [planner_server]: Planner Server has GridBased  planners available.
+[component_container-3] [INFO] [1796101193.961203693] [lifecycle_manager_nav2]: [34m[1mConfiguring route_server[0m[0m
+[component_container-3] [INFO] [1796101193.961338471] [route_server]: Configuring
+[component_container-3] [INFO] [1796101193.976155442] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[component_container-3] [INFO] [1796101193.976185508] [route_server]: Configuring geojson graph file loader
+[component_container-3] [INFO] [1796101193.976191695] [route_server]: No graph file provided to load yet.
+[component_container-3] [INFO] [1796101193.977882542] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[component_container-3] [INFO] [1796101193.977911948] [route_server]: Configuring distance scorer.
+[component_container-3] [INFO] [1796101193.977972766] [route_server]: Created edge cost function plugin CostmapScorer of type nav2_route::CostmapScorer
+[component_container-3] [INFO] [1796101193.977976488] [route_server]: Configuring costmap scorer.
+[component_container-3] [INFO] [1796101193.979551522] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[component_container-3] [INFO] [1796101193.979562979] [route_server]: Configuring Adjust speed limit operation.
+[component_container-3] [INFO] [1796101193.980257394] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[component_container-3] [INFO] [1796101193.980269948] [route_server]: Configuring Rerouting service operation.
+[component_container-3] [INFO] [1796101193.981190463] [route_server]: Created route operation CollisionMonitor of type nav2_route::CollisionMonitor
+[component_container-3] [INFO] [1796101193.981223526] [route_server]: Using costmap topic: local_costmap/costmap_raw instead of server costmap topic: global_costmap/costmap_raw for CollisionMonitor.
+[component_container-3] [INFO] [1796101193.983005757] [lifecycle_manager_nav2]: [34m[1mConfiguring behavior_server[0m[0m
+[component_container-3] [INFO] [1796101193.983122128] [behavior_server]: Configuring
+[component_container-3] [INFO] [1796101193.984593761] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[component_container-3] [INFO] [1796101193.985515367] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[component_container-3] [INFO] [1796101193.986277345] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[component_container-3] [INFO] [1796101193.986993924] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[component_container-3] [INFO] [1796101193.988189685] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[component_container-3] [INFO] [1796101193.990539709] [behavior_server]: Configuring spin
+[component_container-3] [INFO] [1796101193.995297906] [behavior_server]: Configuring backup
+[component_container-3] [INFO] [1796101193.999569934] [behavior_server]: Configuring drive_on_heading
+[component_container-3] [INFO] [1796101194.003867135] [behavior_server]: Configuring assisted_teleop
+[component_container-3] [INFO] [1796101194.009841399] [behavior_server]: Configuring wait
+[component_container-3] [INFO] [1796101194.015054944] [lifecycle_manager_nav2]: [34m[1mConfiguring velocity_smoother[0m[0m
+[component_container-3] [INFO] [1796101194.015191085] [velocity_smoother]: Configuring velocity smoother
+[component_container-3] [INFO] [1796101194.018232288] [lifecycle_manager_nav2]: [34m[1mConfiguring collision_monitor[0m[0m
+[component_container-3] [INFO] [1796101194.018338708] [collision_monitor]: Configuring
+[component_container-3] [INFO] [1796101194.020067409] [collision_monitor]: [scan]: Creating Scan
+[component_container-3] [INFO] [1796101194.023931218] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[component_container-3] [INFO] [1796101194.024010394] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[component_container-3] [INFO] [1796101194.024181670] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[component_container-3] [INFO] [1796101194.029848158] [collision_monitor]: Collision monitor is enabled at startup.
+[component_container-3] [INFO] [1796101194.030149130] [lifecycle_manager_nav2]: [34m[1mConfiguring bt_navigator[0m[0m
+[component_container-3] [INFO] [1796101194.030259509] [bt_navigator]: Configuring
+[component_container-3] [INFO] [1796101194.032759012] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[component_container-3] [INFO] [1796101194.034649772] [bt_navigator]: Error_code parameters were set to: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose route spin smoother undock_robot wait
+[component_container-3] [INFO] [1796101194.045819228] [bt_navigator_navigate_to_pose_rclcpp_node]: 
+[component_container-3] 	bt_navigator_navigate_to_pose_rclcpp_node lifecycle node launched. 
+[component_container-3] 	Waiting on external lifecycle transitions to activate
+[component_container-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-3] [INFO] [1796101194.089627611] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[component_container-3] [INFO] [1796101194.090940271] [bt_navigator]: Error_code parameters were set to: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose route spin smoother undock_robot wait
+[component_container-3] [INFO] [1796101194.100459285] [bt_navigator_navigate_through_poses_rclcpp_node]: 
+[component_container-3] 	bt_navigator_navigate_through_poses_rclcpp_node lifecycle node launched. 
+[component_container-3] 	Waiting on external lifecycle transitions to activate
+[component_container-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-3] [INFO] [1796101194.107384521] [lifecycle_manager_nav2]: [34m[1mConfiguring waypoint_follower[0m[0m
+[component_container-3] [INFO] [1796101194.107521696] [waypoint_follower]: Configuring
+[component_container-3] [INFO] [1796101194.125398063] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[component_container-3] [INFO] [1796101194.125819080] [lifecycle_manager_nav2]: [34m[1mConfiguring docking_server[0m[0m
+[component_container-3] [INFO] [1796101194.125946979] [docking_server]: Configuring docking_server
+[component_container-3] [INFO] [1796101194.126142780] [docking_server]: Controller frequency set to 50.0000Hz
+[component_container-3] [INFO] [1796101194.143578230] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[component_container-3] [WARN] [1796101194.146093821] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[component_container-3] [INFO] [1796101194.146116856] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[component_container-3] [WARN] [1796101194.147290674] [nav2::interfaces]: [1] Message was dropped on topic [odom] due to queue size or network constraints.
+[component_container-3] [INFO] [1796101194.147454066] [lifecycle_manager_nav2]: [34m[1mConfiguring following_server[0m[0m
+[component_container-3] [INFO] [1796101194.147569362] [following_server]: Configuring following_server
+[component_container-3] [INFO] [1796101194.147794498] [following_server]: Controller frequency set to 50.0000Hz
+[component_container-3] [WARN] [1796101194.155433291] [nav2::interfaces]: [1] Message was dropped on topic [odom] due to queue size or network constraints.
+[component_container-3] [INFO] [1796101194.155646988] [lifecycle_manager_nav2]: [34m[1mActivating controller_server[0m[0m
+[component_container-3] [INFO] [1796101194.155758491] [controller_server]: Activating
+[component_container-3] [INFO] [1796101194.155781541] [local_costmap.local_costmap]: Activating
+[component_container-3] [INFO] [1796101194.155788736] [local_costmap.local_costmap]: Checking transform
+[component_container-3] [INFO] [1796101194.155887724] [local_costmap.local_costmap]: start
+[component_container-3] [INFO] [1796101194.156811437] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_costmap_filter_info" topic for filter info...
+[component_container-3] [INFO] [1796101194.358235532] [MPPIController]: Activated MPPI Controller: FollowPath
+[component_container-3] [INFO] [1796101194.358518992] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[component_container-3] [INFO] [1796101194.613186886] [lifecycle_manager_nav2]: Server controller_server connected with bond.
+[component_container-3] [INFO] [1796101194.613214971] [lifecycle_manager_nav2]: [34m[1mActivating smoother_server[0m[0m
+[component_container-3] [INFO] [1796101194.613456326] [smoother_server]: Activating
+[component_container-3] [INFO] [1796101194.613475938] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[component_container-3] [INFO] [1796101194.634041557] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 127 X 124 at 0.050000 m/pix
+[component_container-3] [WARN] [1796101194.634084904] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-3] Map origin: (-3, -3) | Resolution: 0
+[component_container-3] [INFO] [1796101194.866817515] [lifecycle_manager_nav2]: Server smoother_server connected with bond.
+[component_container-3] [INFO] [1796101194.866852492] [lifecycle_manager_nav2]: [34m[1mActivating planner_server[0m[0m
+[component_container-3] [INFO] [1796101194.867105061] [planner_server]: Activating
+[component_container-3] [INFO] [1796101194.867145833] [global_costmap.global_costmap]: Activating
+[component_container-3] [INFO] [1796101194.867151172] [global_costmap.global_costmap]: Checking transform
+[component_container-3] [INFO] [1796101194.867230227] [global_costmap.global_costmap]: start
+[component_container-3] [INFO] [1796101194.868038557] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/keepout_costmap_filter_info" topic for filter info...
+[component_container-3] [INFO] [1796101194.868718306] [global_costmap.global_costmap]: SpeedFilter: Subscribing to "/speed_costmap_filter_info" topic for filter info...
+[component_container-3] [INFO] [1796101195.869626200] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[component_container-3] [INFO] [1796101195.871705134] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[component_container-3] [INFO] [1796101196.126101697] [lifecycle_manager_nav2]: Server planner_server connected with bond.
+[component_container-3] [INFO] [1796101196.126135856] [lifecycle_manager_nav2]: [34m[1mActivating route_server[0m[0m
+[component_container-3] [INFO] [1796101196.126582668] [route_server]: Activating
+[component_container-3] [INFO] [1796101196.126724970] [route_server]: Creating bond (route_server) to lifecycle manager.
+[component_container-3] [INFO] [1796101196.381235255] [lifecycle_manager_nav2]: Server route_server connected with bond.
+[component_container-3] [INFO] [1796101196.381267166] [lifecycle_manager_nav2]: [34m[1mActivating behavior_server[0m[0m
+[component_container-3] [INFO] [1796101196.381518544] [behavior_server]: Activating
+[component_container-3] [INFO] [1796101196.381535301] [behavior_server]: Activating spin
+[component_container-3] [INFO] [1796101196.381547698] [behavior_server]: Activating backup
+[component_container-3] [INFO] [1796101196.381554341] [behavior_server]: Activating drive_on_heading
+[component_container-3] [INFO] [1796101196.381560373] [behavior_server]: Activating assisted_teleop
+[component_container-3] [INFO] [1796101196.381566535] [behavior_server]: Activating wait
+[component_container-3] [INFO] [1796101196.381572585] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[component_container-3] [INFO] [1796101196.635274157] [lifecycle_manager_nav2]: Server behavior_server connected with bond.
+[component_container-3] [INFO] [1796101196.635309586] [lifecycle_manager_nav2]: [34m[1mActivating velocity_smoother[0m[0m
+[component_container-3] [INFO] [1796101196.635619757] [velocity_smoother]: Activating
+[component_container-3] [INFO] [1796101196.635695873] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[component_container-3] [INFO] [1796101196.890072249] [lifecycle_manager_nav2]: Server velocity_smoother connected with bond.
+[component_container-3] [INFO] [1796101196.890102859] [lifecycle_manager_nav2]: [34m[1mActivating collision_monitor[0m[0m
+[component_container-3] [INFO] [1796101196.890381715] [collision_monitor]: Activating
+[component_container-3] [INFO] [1796101196.890431532] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[component_container-3] [INFO] [1796101197.144598878] [lifecycle_manager_nav2]: Server collision_monitor connected with bond.
+[component_container-3] [INFO] [1796101197.144632881] [lifecycle_manager_nav2]: [34m[1mActivating bt_navigator[0m[0m
+[component_container-3] [INFO] [1796101197.144896582] [bt_navigator]: Activating
+[component_container-3] [INFO] [1796101197.176007018] [bt_navigator]: Created BT from ID: NavigateToPoseWReplanningAndRecovery
+[component_container-3] [INFO] [1796101197.209606570] [bt_navigator]: Created BT from ID: NavigateThroughPosesWReplanningAndRecovery
+[component_container-3] [INFO] [1796101197.210265890] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[explore-4] [INFO] [1796101197.217723243] [explore_node]: Waiting to connect to move_base nav2 server
+[explore-4] [INFO] [1796101197.218005219] [explore_node]: Connected to move_base nav2 server
+[component_container-3] [INFO] [1796101197.243138423] [bt_navigator]: Begin navigating from current location (0.00, 0.01) to (0.08, 0.09)
+[component_container-3] [INFO] [1796101197.244207023] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101197.466538891] [lifecycle_manager_nav2]: Server bt_navigator connected with bond.
+[component_container-3] [INFO] [1796101197.466571419] [lifecycle_manager_nav2]: [34m[1mActivating waypoint_follower[0m[0m
+[component_container-3] [INFO] [1796101197.466844665] [waypoint_follower]: Activating
+[component_container-3] [INFO] [1796101197.466857450] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[component_container-3] [INFO] [1796101197.721468808] [lifecycle_manager_nav2]: Server waypoint_follower connected with bond.
+[component_container-3] [INFO] [1796101197.721503853] [lifecycle_manager_nav2]: [34m[1mActivating docking_server[0m[0m
+[component_container-3] [INFO] [1796101197.721812609] [docking_server]: Activating docking_server
+[component_container-3] [INFO] [1796101197.729164617] [docking_server]: Creating bond (docking_server) to lifecycle manager.
+[component_container-3] [WARN] [1796101197.874734329] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.5860 Hz Waited 0.630074s for costmap update.
+[component_container-3] [WARN] [1796101197.894031398] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[component_container-3] [WARN] [1796101197.894099642] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[component_container-3] [WARN] [1796101197.894108006] [controller_server]: No path handler was specified in parameter 'current_path_handler'. Server will use only plugin loaded PathHandler . This warning will appear once.
+[component_container-3] [INFO] [1796101197.894244908] [controller_server]: Received a goal, begin computing control effort.
+[component_container-3] [INFO] [1796101197.894380202] [controller_server]: Reached the goal!
+[component_container-3] [INFO] [1796101197.894836156] [controller_server]: Optimizer reset
+[component_container-3] [INFO] [1796101197.914104268] [bt_navigator]: Goal succeeded
+[component_container-3] [INFO] [1796101197.939144970] [bt_navigator]: Begin navigating from current location (0.00, 0.01) to (2.19, 1.62)
+[component_container-3] [INFO] [1796101197.939950037] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101197.959963515] [controller_server]: Received a goal, begin computing control effort.
+[component_container-3] [INFO] [1796101197.983773192] [lifecycle_manager_nav2]: Server docking_server connected with bond.
+[component_container-3] [INFO] [1796101197.983826892] [lifecycle_manager_nav2]: [34m[1mActivating following_server[0m[0m
+[component_container-3] [INFO] [1796101197.984162930] [following_server]: Activating following_server
+[component_container-3] [INFO] [1796101197.986321743] [following_server]: Creating bond (following_server) to lifecycle manager.
+[component_container-3] [INFO] [1796101198.241289343] [lifecycle_manager_nav2]: Server following_server connected with bond.
+[component_container-3] [INFO] [1796101198.241324148] [lifecycle_manager_nav2]: [34m[1mManaged nodes are active[0m[0m
+[component_container-3] [INFO] [1796101198.241354841] [lifecycle_manager_nav2]: [34m[1mCreating bond timer...[0m[0m
+[component_container-3] [INFO] [1796101199.867349343] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 127 X 127 at 0.050000 m/pix
+[component_container-3] [WARN] [1796101199.867396981] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-3] Map origin: (-3, -3) | Resolution: 0
+[component_container-3] [INFO] [1796101201.242517356] [bt_navigator]: Begin navigating from current location (0.10, 0.06) to (1.05, 2.12)
+[component_container-3] [ERROR] [1796101201.242560643] [NavigatorMutex]: Major error! Navigation requested while another navigation task is in progress! This likely occurred from an incorrectimplementation of a navigator plugin.
+[component_container-3] [INFO] [1796101201.249887553] [bt_navigator]: Received goal preemption request
+[component_container-3] [INFO] [1796101201.249987341] [bt_navigator]: Begin navigating from current location (0.10, 0.06) to (1.05, 2.12)
+[component_container-3] [INFO] [1796101201.867367511] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 128 X 127 at 0.050000 m/pix
+[component_container-3] [WARN] [1796101201.867408294] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-3] Map origin: (-3, -3) | Resolution: 0
+[component_container-3] [INFO] [1796101201.989932810] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101202.010083906] [controller_server]: Passing new path to controller.
+[component_container-3] [INFO] [1796101203.243227720] [bt_navigator]: Begin navigating from current location (0.10, 0.06) to (1.06, 2.14)
+[component_container-3] [ERROR] [1796101203.243274694] [NavigatorMutex]: Major error! Navigation requested while another navigation task is in progress! This likely occurred from an incorrectimplementation of a navigator plugin.
+[component_container-3] [INFO] [1796101203.249886711] [bt_navigator]: Received goal preemption request
+[component_container-3] [INFO] [1796101203.249999301] [bt_navigator]: Begin navigating from current location (0.10, 0.06) to (1.06, 2.14)
+[component_container-3] [INFO] [1796101204.030014029] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101204.060086582] [controller_server]: Passing new path to controller.
+[component_container-3] [INFO] [1796101205.242479151] [bt_navigator]: Begin navigating from current location (0.11, 0.08) to (1.04, 2.16)
+[component_container-3] [ERROR] [1796101205.242518223] [NavigatorMutex]: Major error! Navigation requested while another navigation task is in progress! This likely occurred from an incorrectimplementation of a navigator plugin.
+[component_container-3] [INFO] [1796101205.249890843] [bt_navigator]: Received goal preemption request
+[component_container-3] [INFO] [1796101205.250007700] [bt_navigator]: Begin navigating from current location (0.11, 0.08) to (1.04, 2.16)
+[component_container-3] [INFO] [1796101205.867343519] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 128 X 128 at 0.050000 m/pix
+[component_container-3] [WARN] [1796101205.867371086] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-3] Map origin: (-3, -3) | Resolution: 0
+[component_container-3] [INFO] [1796101206.069960898] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101206.110082841] [controller_server]: Passing new path to controller.
+[online_node-1] [INFO] [1796101206.372063552] [cartographer logger]: I20261201 14:00:06.-2147483648 455678 pose_graph_2d.cc:148] Inserted submap (0, 1).
+[online_node-1] [INFO] [1796101206.372150109] [cartographer logger]: I20261201 14:00:06.-2147483648 455750 pose_graph_2d.cc:538] Remaining work items in queue: 0
+[online_node-1] [INFO] [1796101206.372217974] [cartographer logger]: I20261201 14:00:06.-2147483648 455750 constraint_builder_2d.cc:290] 0 computations resulted in 0 additional constraints.
+[online_node-1] [INFO] [1796101206.372227385] [cartographer logger]: I20261201 14:00:06.-2147483648 455750 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 0
+[component_container-3] [INFO] [1796101207.867365448] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 143 X 142 at 0.050000 m/pix
+[component_container-3] [WARN] [1796101207.867409822] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-3] Map origin: (-3, -3) | Resolution: 0
+[online_node-1] [INFO] [1796101208.251900693] [cartographer logger]: I20261201 14:00:08.-2147483648 455678 collated_trajectory_builder.cc:81] odom rate: 48.59 Hz 2.06e-02 s +/- 1.04e-02 s (pulsed at 101.83% real time)
+[online_node-1] [INFO] [1796101208.251924397] [cartographer logger]: I20261201 14:00:08.-2147483648 455678 collated_trajectory_builder.cc:81] scan rate: 10.00 Hz 1.00e-01 s +/- 1.50e-04 s (pulsed at 101.85% real time)
+[component_container-3] [INFO] [1796101209.242921405] [bt_navigator]: Begin navigating from current location (0.26, 0.25) to (0.12, 0.14)
+[component_container-3] [ERROR] [1796101209.242961657] [NavigatorMutex]: Major error! Navigation requested while another navigation task is in progress! This likely occurred from an incorrectimplementation of a navigator plugin.
+[component_container-3] [INFO] [1796101209.249957089] [bt_navigator]: Received goal preemption request
+[component_container-3] [INFO] [1796101209.250064920] [bt_navigator]: Begin navigating from current location (0.26, 0.25) to (0.12, 0.14)
+[component_container-3] [INFO] [1796101209.867441581] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 144 X 142 at 0.050000 m/pix
+[component_container-3] [WARN] [1796101209.867486194] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-3] Map origin: (-3, -3) | Resolution: 0
+[component_container-3] [INFO] [1796101210.119993504] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101210.160099553] [controller_server]: Passing new path to controller.
+[component_container-3] [INFO] [1796101211.242506973] [bt_navigator]: Begin navigating from current location (0.27, 0.19) to (-0.19, 0.19)
+[component_container-3] [ERROR] [1796101211.242544863] [NavigatorMutex]: Major error! Navigation requested while another navigation task is in progress! This likely occurred from an incorrectimplementation of a navigator plugin.
+[component_container-3] [INFO] [1796101211.249934162] [bt_navigator]: Received goal preemption request
+[component_container-3] [INFO] [1796101211.250017778] [bt_navigator]: Begin navigating from current location (0.27, 0.19) to (-0.19, 0.19)
+[component_container-3] [INFO] [1796101212.130400730] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101212.160076964] [controller_server]: Passing new path to controller.
+[component_container-3] [INFO] [1796101215.242523517] [bt_navigator]: Begin navigating from current location (0.28, 0.16) to (-0.16, 0.18)
+[component_container-3] [ERROR] [1796101215.242566890] [NavigatorMutex]: Major error! Navigation requested while another navigation task is in progress! This likely occurred from an incorrectimplementation of a navigator plugin.
+[component_container-3] [INFO] [1796101215.249868949] [bt_navigator]: Received goal preemption request
+[component_container-3] [INFO] [1796101215.249951188] [bt_navigator]: Begin navigating from current location (0.28, 0.16) to (-0.16, 0.18)
+[online_node-1] [INFO] [1796101215.672131613] [cartographer logger]: I20261201 14:00:15.-2147483648 455678 pose_graph_2d.cc:148] Inserted submap (0, 2).
+[online_node-1] [INFO] [1796101215.674679812] [cartographer logger]: I20261201 14:00:15.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 180) with 206 points on submap (0, 0) differs by translation 0.21 rotation 0.545 with score 77.5%.
+[online_node-1] [INFO] [1796101215.772264710] [cartographer logger]: I20261201 14:00:15.-2147483648 455748 pose_graph_2d.cc:538] Remaining work items in queue: 0
+[online_node-1] [INFO] [1796101215.772293716] [cartographer logger]: I20261201 14:00:15.-2147483648 455748 constraint_builder_2d.cc:290] 1 computations resulted in 1 additional constraints.
+[online_node-1] [INFO] [1796101215.772317061] [cartographer logger]: I20261201 14:00:15.-2147483648 455748 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 1  Min: 0.775393  Max: 0.775393  Mean: 0.775393
+[online_node-1] [INFO] [1796101215.973404398] [cartographer logger]: I20261201 14:00:15.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 183) with 211 points on submap (0, 0) differs by translation 0.22 rotation 0.202 with score 85.6%.
+[component_container-3] [INFO] [1796101216.189949564] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101216.210081636] [controller_server]: Passing new path to controller.
+[online_node-1] [INFO] [1796101216.473327378] [cartographer logger]: I20261201 14:00:16.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 186) with 204 points on submap (0, 0) differs by translation 0.23 rotation 0.181 with score 86.1%.
+[component_container-3] [INFO] [1796101216.867346479] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 146 X 148 at 0.050000 m/pix
+[component_container-3] [WARN] [1796101216.867374180] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-3] Map origin: (-3, -3) | Resolution: 0
+[online_node-1] [INFO] [1796101216.873252405] [cartographer logger]: I20261201 14:00:16.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 190) with 208 points on submap (0, 0) differs by translation 0.23 rotation 0.233 with score 86.4%.
+[online_node-1] [INFO] [1796101217.173373947] [cartographer logger]: I20261201 14:00:17.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 193) with 205 points on submap (0, 0) differs by translation 0.23 rotation 0.274 with score 85.7%.
+[component_container-3] [WARN] [1796101217.240852258] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[component_container-3] [INFO] [1796101217.241122116] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101217.242432084] [bt_navigator]: Begin navigating from current location (0.21, 0.35) to (0.70, 0.23)
+[component_container-3] [ERROR] [1796101217.242454750] [NavigatorMutex]: Major error! Navigation requested while another navigation task is in progress! This likely occurred from an incorrectimplementation of a navigator plugin.
+[component_container-3] [INFO] [1796101217.249976208] [bt_navigator]: Received goal preemption request
+[component_container-3] [INFO] [1796101217.250064558] [bt_navigator]: Begin navigating from current location (0.21, 0.35) to (0.70, 0.23)
+[online_node-1] [INFO] [1796101217.473395175] [cartographer logger]: I20261201 14:00:17.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 196) with 203 points on submap (0, 0) differs by translation 0.23 rotation 0.236 with score 86.0%.
+[component_container-3] [WARN] [1796101217.871318657] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.5868 Hz Waited 0.630058s for costmap update.
+[online_node-1] [INFO] [1796101217.873102691] [cartographer logger]: I20261201 14:00:17.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 200) with 202 points on submap (0, 0) differs by translation 0.23 rotation 0.310 with score 86.0%.
+[component_container-3] [INFO] [1796101217.910083531] [controller_server]: Passing new path to controller.
+[online_node-1] [INFO] [1796101218.273213952] [cartographer logger]: I20261201 14:00:18.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 203) with 202 points on submap (0, 0) differs by translation 0.22 rotation 0.321 with score 85.1%.
+[online_node-1] [INFO] [1796101218.673490763] [cartographer logger]: I20261201 14:00:18.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 206) with 205 points on submap (0, 0) differs by translation 0.22 rotation 0.162 with score 84.9%.
+[component_container-3] [INFO] [1796101218.899927163] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101218.960082755] [controller_server]: Passing new path to controller.
+[online_node-1] [INFO] [1796101219.073480458] [cartographer logger]: I20261201 14:00:19.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 210) with 204 points on submap (0, 0) differs by translation 0.22 rotation 0.285 with score 85.4%.
+[component_container-3] [INFO] [1796101219.242283585] [bt_navigator]: Begin navigating from current location (0.20, 0.35) to (0.72, 0.23)
+[component_container-3] [ERROR] [1796101219.242318489] [NavigatorMutex]: Major error! Navigation requested while another navigation task is in progress! This likely occurred from an incorrectimplementation of a navigator plugin.
+[component_container-3] [INFO] [1796101219.249814064] [bt_navigator]: Received goal preemption request
+[component_container-3] [INFO] [1796101219.249903700] [bt_navigator]: Begin navigating from current location (0.20, 0.35) to (0.72, 0.23)
+[online_node-1] [INFO] [1796101219.373641746] [cartographer logger]: I20261201 14:00:19.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 213) with 202 points on submap (0, 0) differs by translation 0.23 rotation 0.245 with score 85.3%.
+[online_node-1] [INFO] [1796101219.673771007] [cartographer logger]: I20261201 14:00:19.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 216) with 214 points on submap (0, 0) differs by translation 0.24 rotation 0.143 with score 88.0%.
+[component_container-3] [ERROR] [1796101219.910162084] [controller_server]: Failed to make progress
+[component_container-3] [INFO] [1796101219.910504466] [controller_server]: Optimizer reset
+[component_container-3] [WARN] [1796101219.910515735] [controller_server]: [follow_path] [ActionServer] Aborting handle. error_code:105, error_msg:'Failed to make progress'.
+[component_container-3] [INFO] [1796101219.929947330] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101219.930288224] [local_costmap.local_costmap]: Received request to clear entirely for all layers in local_costmap
+[component_container-3] [INFO] [1796101219.930318199] [local_costmap.local_costmap]: Clearing all layers in costmap: local_costmap
+[component_container-3] [INFO] [1796101219.930917178] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_costmap_filter_info" topic for filter info...
+[component_container-3] [INFO] [1796101219.932105855] [controller_server]: Received a goal, begin computing control effort.
+[component_container-3] [INFO] [1796101219.962192911] [controller_server]: Passing new path to controller.
+[online_node-1] [INFO] [1796101220.073436441] [cartographer logger]: I20261201 14:00:20.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 220) with 205 points on submap (0, 0) differs by translation 0.24 rotation 0.024 with score 87.9%.
+[online_node-1] [INFO] [1796101220.373582769] [cartographer logger]: I20261201 14:00:20.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 223) with 200 points on submap (0, 0) differs by translation 0.23 rotation 0.207 with score 85.1%.
+[online_node-1] [INFO] [1796101220.673563326] [cartographer logger]: I20261201 14:00:20.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 226) with 207 points on submap (0, 0) differs by translation 0.23 rotation 0.250 with score 85.8%.
+[online_node-1] [INFO] [1796101221.073411059] [cartographer logger]: I20261201 14:00:21.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 230) with 218 points on submap (0, 0) differs by translation 0.24 rotation 0.156 with score 87.0%.
+[component_container-3] [INFO] [1796101221.242125780] [bt_navigator]: Begin navigating from current location (0.21, 0.33) to (1.02, -0.01)
+[component_container-3] [ERROR] [1796101221.242162691] [NavigatorMutex]: Major error! Navigation requested while another navigation task is in progress! This likely occurred from an incorrectimplementation of a navigator plugin.
+[component_container-3] [INFO] [1796101221.250145508] [bt_navigator]: Received goal preemption request
+[component_container-3] [INFO] [1796101221.250216780] [bt_navigator]: Begin navigating from current location (0.21, 0.33) to (1.02, -0.01)
+[online_node-1] [INFO] [1796101221.373339062] [cartographer logger]: I20261201 14:00:21.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 233) with 206 points on submap (0, 0) differs by translation 0.24 rotation 0.305 with score 87.9%.
+[online_node-1] [INFO] [1796101221.673516433] [cartographer logger]: I20261201 14:00:21.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 236) with 207 points on submap (0, 0) differs by translation 0.24 rotation 0.518 with score 86.7%.
+[component_container-3] [INFO] [1796101221.950113335] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101221.982192843] [controller_server]: Passing new path to controller.
+[online_node-1] [INFO] [1796101222.073207203] [cartographer logger]: I20261201 14:00:22.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 240) with 207 points on submap (0, 0) differs by translation 0.25 rotation 0.217 with score 88.7%.
+[online_node-1] [INFO] [1796101222.373215889] [cartographer logger]: I20261201 14:00:22.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 243) with 200 points on submap (0, 0) differs by translation 0.25 rotation 0.154 with score 88.9%.
+[online_node-1] [INFO] [1796101222.673441271] [cartographer logger]: I20261201 14:00:22.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 246) with 201 points on submap (0, 0) differs by translation 0.25 rotation 0.154 with score 88.9%.
+[online_node-1] [INFO] [1796101223.074372671] [cartographer logger]: I20261201 14:00:23.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 250) with 202 points on submap (0, 0) differs by translation 0.25 rotation 0.233 with score 88.6%.
+[online_node-1] [INFO] [1796101223.270692471] [cartographer logger]: I20261201 14:00:23.-2147483648 455678 collated_trajectory_builder.cc:81] odom rate: 50.00 Hz 2.00e-02 s +/- 6.84e-05 s (pulsed at 100.54% real time)
+[online_node-1] [INFO] [1796101223.270715343] [cartographer logger]: I20261201 14:00:23.-2147483648 455678 collated_trajectory_builder.cc:81] scan rate: 10.00 Hz 1.00e-01 s +/- 1.95e-04 s (pulsed at 100.00% real time)
+[online_node-1] [INFO] [1796101223.373801710] [cartographer logger]: I20261201 14:00:23.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 253) with 205 points on submap (0, 0) differs by translation 0.25 rotation 0.100 with score 88.4%.
+[online_node-1] [INFO] [1796101223.673259528] [cartographer logger]: I20261201 14:00:23.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 256) with 205 points on submap (0, 0) differs by translation 0.26 rotation 0.248 with score 87.4%.
+[online_node-1] [INFO] [1796101224.073500134] [cartographer logger]: I20261201 14:00:24.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 260) with 204 points on submap (0, 0) differs by translation 0.26 rotation 0.078 with score 87.4%.
+[online_node-1] [INFO] [1796101224.373444973] [cartographer logger]: I20261201 14:00:24.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 263) with 211 points on submap (0, 0) differs by translation 0.26 rotation 0.100 with score 87.3%.
+[online_node-1] [INFO] [1796101224.673241059] [cartographer logger]: I20261201 14:00:24.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 266) with 206 points on submap (0, 0) differs by translation 0.26 rotation 0.174 with score 86.8%.
+[online_node-1] [INFO] [1796101224.974847387] [cartographer logger]: I20261201 14:00:24.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 10) with 200 points on submap (0, 1) differs by translation 0.68 rotation 0.549 with score 84.2%.
+[online_node-1] [INFO] [1796101224.974914861] [cartographer logger]: I20261201 14:00:24.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 3) with 212 points on submap (0, 1) differs by translation 0.69 rotation 0.533 with score 76.2%.
+[online_node-1] [INFO] [1796101224.975027869] [cartographer logger]: I20261201 14:00:24.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 13) with 201 points on submap (0, 1) differs by translation 0.66 rotation 0.379 with score 87.6%.
+[online_node-1] [INFO] [1796101224.975073445] [cartographer logger]: I20261201 14:00:24.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 6) with 212 points on submap (0, 1) differs by translation 0.70 rotation 0.537 with score 77.6%.
+[online_node-1] [INFO] [1796101224.975780616] [cartographer logger]: I20261201 14:00:24.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 26) with 208 points on submap (0, 1) differs by translation 0.58 rotation 0.555 with score 85.3%.
+[online_node-1] [INFO] [1796101224.975928869] [cartographer logger]: I20261201 14:00:24.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 0) with 216 points on submap (0, 1) differs by translation 0.70 rotation 0.390 with score 75.2%.
+[online_node-1] [INFO] [1796101224.975972933] [cartographer logger]: I20261201 14:00:24.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 33) with 204 points on submap (0, 1) differs by translation 0.55 rotation 0.514 with score 84.4%.
+[online_node-1] [INFO] [1796101224.976073199] [cartographer logger]: I20261201 14:00:24.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 30) with 203 points on submap (0, 1) differs by translation 0.56 rotation 0.440 with score 78.6%.
+[online_node-1] [INFO] [1796101224.976656555] [cartographer logger]: I20261201 14:00:24.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 36) with 209 points on submap (0, 1) differs by translation 0.53 rotation 0.535 with score 85.1%.
+[online_node-1] [INFO] [1796101224.976836970] [cartographer logger]: I20261201 14:00:24.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 40) with 203 points on submap (0, 1) differs by translation 0.52 rotation 0.531 with score 79.2%.
+[online_node-1] [INFO] [1796101224.976928979] [cartographer logger]: I20261201 14:00:24.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 43) with 205 points on submap (0, 1) differs by translation 0.50 rotation 0.466 with score 84.3%.
+[online_node-1] [INFO] [1796101224.977048939] [cartographer logger]: I20261201 14:00:24.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 46) with 201 points on submap (0, 1) differs by translation 0.49 rotation 0.522 with score 84.7%.
+[online_node-1] [INFO] [1796101224.977710620] [cartographer logger]: I20261201 14:00:24.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 50) with 206 points on submap (0, 1) differs by translation 0.49 rotation 0.501 with score 85.8%.
+[online_node-1] [INFO] [1796101224.977931701] [cartographer logger]: I20261201 14:00:24.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 53) with 206 points on submap (0, 1) differs by translation 0.49 rotation 0.447 with score 84.4%.
+[online_node-1] [INFO] [1796101224.978069803] [cartographer logger]: I20261201 14:00:24.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 56) with 200 points on submap (0, 1) differs by translation 0.48 rotation 0.543 with score 83.5%.
+[online_node-1] [INFO] [1796101224.978300377] [cartographer logger]: I20261201 14:00:24.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 60) with 203 points on submap (0, 1) differs by translation 0.47 rotation 0.241 with score 85.1%.
+[online_node-1] [INFO] [1796101224.978836564] [cartographer logger]: I20261201 14:00:24.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 63) with 206 points on submap (0, 1) differs by translation 0.47 rotation 0.056 with score 86.3%.
+[online_node-1] [INFO] [1796101224.979081746] [cartographer logger]: I20261201 14:00:24.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 66) with 205 points on submap (0, 1) differs by translation 0.46 rotation 0.104 with score 85.9%.
+[online_node-1] [INFO] [1796101224.979311851] [cartographer logger]: I20261201 14:00:24.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 70) with 206 points on submap (0, 1) differs by translation 0.44 rotation 0.193 with score 86.1%.
+[online_node-1] [INFO] [1796101224.979491642] [cartographer logger]: I20261201 14:00:24.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 73) with 201 points on submap (0, 1) differs by translation 0.42 rotation 0.247 with score 87.7%.
+[online_node-1] [INFO] [1796101224.980042883] [cartographer logger]: I20261201 14:00:24.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 76) with 216 points on submap (0, 1) differs by translation 0.41 rotation 0.275 with score 87.2%.
+[online_node-1] [INFO] [1796101224.980258587] [cartographer logger]: I20261201 14:00:24.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 80) with 201 points on submap (0, 1) differs by translation 0.39 rotation 0.457 with score 85.1%.
+[online_node-1] [INFO] [1796101224.980473335] [cartographer logger]: I20261201 14:00:24.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 83) with 204 points on submap (0, 1) differs by translation 0.37 rotation 0.550 with score 85.5%.
+[online_node-1] [INFO] [1796101224.980694761] [cartographer logger]: I20261201 14:00:24.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 86) with 208 points on submap (0, 1) differs by translation 0.36 rotation 0.553 with score 84.1%.
+[online_node-1] [INFO] [1796101224.981094904] [cartographer logger]: I20261201 14:00:24.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 16) with 201 points on submap (0, 1) differs by translation 0.64 rotation 0.523 with score 83.1%.
+[online_node-1] [INFO] [1796101224.981455250] [cartographer logger]: I20261201 14:00:24.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 20) with 215 points on submap (0, 1) differs by translation 0.62 rotation 0.475 with score 82.4%.
+[online_node-1] [INFO] [1796101224.981751471] [cartographer logger]: I20261201 14:00:24.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 23) with 209 points on submap (0, 1) differs by translation 0.59 rotation 0.537 with score 78.2%.
+[online_node-1] [INFO] [1796101225.072176176] [cartographer logger]: I20261201 14:00:25.-2147483648 455678 pose_graph_2d.cc:148] Inserted submap (0, 3).
+[online_node-1] [INFO] [1796101225.073340176] [cartographer logger]: I20261201 14:00:25.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 270) with 205 points on submap (0, 1) differs by translation 0.09 rotation 0.228 with score 72.4%.
+[online_node-1] [INFO] [1796101225.073401593] [cartographer logger]: I20261201 14:00:25.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 270) with 205 points on submap (0, 0) differs by translation 0.31 rotation 0.388 with score 75.0%.
+[component_container-3] [INFO] [1796101225.242305979] [bt_navigator]: Begin navigating from current location (0.24, 0.31) to (1.04, 0.00)
+[component_container-3] [ERROR] [1796101225.242347118] [NavigatorMutex]: Major error! Navigation requested while another navigation task is in progress! This likely occurred from an incorrectimplementation of a navigator plugin.
+[component_container-3] [INFO] [1796101225.250092631] [bt_navigator]: Received goal preemption request
+[component_container-3] [INFO] [1796101225.250177295] [bt_navigator]: Begin navigating from current location (0.24, 0.31) to (1.04, 0.00)
+[online_node-1] [INFO] [1796101225.272231351] [cartographer logger]: I20261201 14:00:25.-2147483648 455750 pose_graph_2d.cc:538] Remaining work items in queue: 0
+[online_node-1] [INFO] [1796101225.272263770] [cartographer logger]: I20261201 14:00:25.-2147483648 455750 constraint_builder_2d.cc:290] 55 computations resulted in 55 additional constraints.
+[online_node-1] [INFO] [1796101225.272301084] [cartographer logger]: I20261201 14:00:25.-2147483648 455750 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 56  Min: 0.724176  Max: 0.888981  Mean: 0.845488
+[online_node-1] [0.724176, 0.740656)	                    	Count: 1 (1.78571%)	Total: 1 (1.78571%)
+[online_node-1] [0.740656, 0.757137)	                   #	Count: 2 (3.57143%)	Total: 3 (5.35714%)
+[online_node-1] [0.757137, 0.773617)	                    	Count: 1 (1.78571%)	Total: 4 (7.14286%)
+[online_node-1] [0.773617, 0.790098)	                   #	Count: 4 (7.14286%)	Total: 8 (14.2857%)
+[online_node-1] [0.790098, 0.806578)	                    	Count: 1 (1.78571%)	Total: 9 (16.0714%)
+[online_node-1] [0.806578, 0.823059)	                    	Count: 0 (0%)	Total: 9 (16.0714%)
+[online_node-1] [0.823059, 0.839539)	                   #	Count: 3 (5.35714%)	Total: 12 (21.4286%)
+[online_node-1] [0.839539, 0.856020)	              ######	Count: 17 (30.3571%)	Total: 29 (51.7857%)
+[online_node-1] [0.856020, 0.872500)	               #####	Count: 14 (25%)	Total: 43 (76.7857%)
+[online_node-1] [0.872500, 0.888981]	               #####	Count: 13 (23.2143%)	Total: 56 (100%)
+[online_node-1] [INFO] [1796101225.373115247] [cartographer logger]: I20261201 14:00:25.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 273) with 207 points on submap (0, 0) differs by translation 0.35 rotation 0.511 with score 85.4%.
+[online_node-1] [INFO] [1796101225.373161218] [cartographer logger]: I20261201 14:00:25.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 273) with 207 points on submap (0, 1) differs by translation 0.09 rotation 0.374 with score 87.1%.
+[online_node-1] [INFO] [1796101225.673024643] [cartographer logger]: I20261201 14:00:25.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 276) with 204 points on submap (0, 0) differs by translation 0.34 rotation 0.432 with score 87.1%.
+[online_node-1] [INFO] [1796101225.673052195] [cartographer logger]: I20261201 14:00:25.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 276) with 204 points on submap (0, 1) differs by translation 0.09 rotation 0.385 with score 85.8%.
+[component_container-3] [INFO] [1796101225.999970859] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101226.032204662] [controller_server]: Passing new path to controller.
+[online_node-1] [INFO] [1796101226.073116833] [cartographer logger]: I20261201 14:00:26.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 280) with 206 points on submap (0, 0) differs by translation 0.33 rotation 0.432 with score 89.8%.
+[online_node-1] [INFO] [1796101226.073432387] [cartographer logger]: I20261201 14:00:26.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 280) with 206 points on submap (0, 1) differs by translation 0.09 rotation 0.266 with score 82.5%.
+[online_node-1] [INFO] [1796101226.373209558] [cartographer logger]: I20261201 14:00:26.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 283) with 209 points on submap (0, 1) differs by translation 0.09 rotation 0.217 with score 83.1%.
+[online_node-1] [INFO] [1796101226.373333156] [cartographer logger]: I20261201 14:00:26.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 283) with 209 points on submap (0, 0) differs by translation 0.33 rotation 0.445 with score 89.0%.
+[online_node-1] [INFO] [1796101226.673433601] [cartographer logger]: I20261201 14:00:26.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 286) with 206 points on submap (0, 0) differs by translation 0.34 rotation 0.434 with score 88.4%.
+[online_node-1] [INFO] [1796101226.673786518] [cartographer logger]: I20261201 14:00:26.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 286) with 206 points on submap (0, 1) differs by translation 0.09 rotation 0.234 with score 84.2%.
+[component_container-3] [INFO] [1796101226.867444288] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 168 X 169 at 0.050000 m/pix
+[component_container-3] [WARN] [1796101226.867478934] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-3] Map origin: (-4, -4) | Resolution: 0
+[online_node-1] [INFO] [1796101227.073326853] [cartographer logger]: I20261201 14:00:27.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 290) with 207 points on submap (0, 0) differs by translation 0.34 rotation 0.348 with score 88.1%.
+[online_node-1] [INFO] [1796101227.073352434] [cartographer logger]: I20261201 14:00:27.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 290) with 207 points on submap (0, 1) differs by translation 0.09 rotation 0.267 with score 84.5%.
+[component_container-3] [INFO] [1796101227.241947531] [bt_navigator]: Begin navigating from current location (0.41, 0.46) to (0.03, 1.16)
+[component_container-3] [ERROR] [1796101227.241985322] [NavigatorMutex]: Major error! Navigation requested while another navigation task is in progress! This likely occurred from an incorrectimplementation of a navigator plugin.
+[component_container-3] [INFO] [1796101227.250101485] [bt_navigator]: Received goal preemption request
+[component_container-3] [INFO] [1796101227.250198299] [bt_navigator]: Begin navigating from current location (0.41, 0.46) to (0.03, 1.16)
+[online_node-1] [INFO] [1796101227.373144464] [cartographer logger]: I20261201 14:00:27.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 293) with 204 points on submap (0, 0) differs by translation 0.34 rotation 0.371 with score 88.0%.
+[online_node-1] [INFO] [1796101227.373381464] [cartographer logger]: I20261201 14:00:27.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 293) with 204 points on submap (0, 1) differs by translation 0.09 rotation 0.267 with score 85.5%.
+[online_node-1] [INFO] [1796101227.673388844] [cartographer logger]: I20261201 14:00:27.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 296) with 215 points on submap (0, 1) differs by translation 0.09 rotation 0.254 with score 85.2%.
+[online_node-1] [INFO] [1796101227.673419557] [cartographer logger]: I20261201 14:00:27.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 296) with 215 points on submap (0, 0) differs by translation 0.34 rotation 0.491 with score 87.4%.
+[component_container-3] [INFO] [1796101228.040073462] [planner_server]: Computing path to goal.
+[online_node-1] [INFO] [1796101228.073220233] [cartographer logger]: I20261201 14:00:28.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 300) with 208 points on submap (0, 0) differs by translation 0.34 rotation 0.391 with score 86.2%.
+[online_node-1] [INFO] [1796101228.073265114] [cartographer logger]: I20261201 14:00:28.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 300) with 208 points on submap (0, 1) differs by translation 0.09 rotation 0.202 with score 85.5%.
+[component_container-3] [INFO] [1796101228.082193348] [controller_server]: Passing new path to controller.
+[online_node-1] [INFO] [1796101228.373454226] [cartographer logger]: I20261201 14:00:28.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 303) with 203 points on submap (0, 1) differs by translation 0.09 rotation 0.289 with score 85.0%.
+[online_node-1] [INFO] [1796101228.373579410] [cartographer logger]: I20261201 14:00:28.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 303) with 203 points on submap (0, 0) differs by translation 0.34 rotation 0.453 with score 88.2%.
+[online_node-1] [INFO] [1796101228.673151681] [cartographer logger]: I20261201 14:00:28.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 306) with 204 points on submap (0, 0) differs by translation 0.33 rotation 0.474 with score 89.6%.
+[online_node-1] [INFO] [1796101228.673181414] [cartographer logger]: I20261201 14:00:28.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 306) with 204 points on submap (0, 1) differs by translation 0.09 rotation 0.307 with score 83.6%.
+[online_node-1] [INFO] [1796101229.172917672] [cartographer logger]: I20261201 14:00:29.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 310) with 203 points on submap (0, 0) differs by translation 0.33 rotation 0.407 with score 89.9%.
+[online_node-1] [INFO] [1796101229.173051957] [cartographer logger]: I20261201 14:00:29.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 310) with 203 points on submap (0, 1) differs by translation 0.08 rotation 0.144 with score 82.3%.
+[online_node-1] [INFO] [1796101229.473683586] [cartographer logger]: I20261201 14:00:29.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 313) with 207 points on submap (0, 0) differs by translation 0.33 rotation 0.413 with score 89.6%.
+[online_node-1] [INFO] [1796101229.474032131] [cartographer logger]: I20261201 14:00:29.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 313) with 207 points on submap (0, 1) differs by translation 0.07 rotation 0.531 with score 82.8%.
+[online_node-1] [INFO] [1796101229.873591183] [cartographer logger]: I20261201 14:00:29.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 316) with 214 points on submap (0, 0) differs by translation 0.34 rotation 0.367 with score 88.1%.
+[online_node-1] [INFO] [1796101229.873807741] [cartographer logger]: I20261201 14:00:29.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 316) with 214 points on submap (0, 1) differs by translation 0.09 rotation 0.345 with score 84.5%.
+[online_node-1] [INFO] [1796101230.573279653] [cartographer logger]: I20261201 14:00:30.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 320) with 215 points on submap (0, 1) differs by translation 0.09 rotation 0.327 with score 85.5%.
+[online_node-1] [INFO] [1796101230.573432346] [cartographer logger]: I20261201 14:00:30.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 320) with 215 points on submap (0, 0) differs by translation 0.34 rotation 0.438 with score 87.4%.
+[online_node-1] [INFO] [1796101230.873003943] [cartographer logger]: I20261201 14:00:30.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 323) with 209 points on submap (0, 0) differs by translation 0.34 rotation 0.390 with score 87.5%.
+[online_node-1] [INFO] [1796101230.873037095] [cartographer logger]: I20261201 14:00:30.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 323) with 209 points on submap (0, 1) differs by translation 0.09 rotation 0.273 with score 86.5%.
+[online_node-1] [INFO] [1796101231.173254903] [cartographer logger]: I20261201 14:00:31.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 326) with 209 points on submap (0, 0) differs by translation 0.34 rotation 0.404 with score 86.6%.
+[online_node-1] [INFO] [1796101231.173300606] [cartographer logger]: I20261201 14:00:31.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 326) with 209 points on submap (0, 1) differs by translation 0.09 rotation 0.307 with score 86.2%.
+[online_node-1] [INFO] [1796101231.573409067] [cartographer logger]: I20261201 14:00:31.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 330) with 203 points on submap (0, 0) differs by translation 0.34 rotation 0.382 with score 87.3%.
+[online_node-1] [INFO] [1796101231.573461814] [cartographer logger]: I20261201 14:00:31.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 330) with 203 points on submap (0, 1) differs by translation 0.10 rotation 0.232 with score 85.8%.
+[online_node-1] [INFO] [1796101231.873285640] [cartographer logger]: I20261201 14:00:31.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 333) with 213 points on submap (0, 0) differs by translation 0.34 rotation 0.385 with score 86.3%.
+[online_node-1] [INFO] [1796101231.873414419] [cartographer logger]: I20261201 14:00:31.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 333) with 213 points on submap (0, 1) differs by translation 0.09 rotation 0.241 with score 86.4%.
+[online_node-1] [INFO] [1796101232.173294766] [cartographer logger]: I20261201 14:00:32.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 336) with 215 points on submap (0, 0) differs by translation 0.34 rotation 0.400 with score 86.4%.
+[online_node-1] [INFO] [1796101232.173430708] [cartographer logger]: I20261201 14:00:32.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 336) with 215 points on submap (0, 1) differs by translation 0.10 rotation 0.283 with score 86.1%.
+[online_node-1] [INFO] [1796101232.573190665] [cartographer logger]: I20261201 14:00:32.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 340) with 203 points on submap (0, 0) differs by translation 0.34 rotation 0.314 with score 86.7%.
+[online_node-1] [INFO] [1796101232.573372015] [cartographer logger]: I20261201 14:00:32.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 340) with 203 points on submap (0, 1) differs by translation 0.10 rotation 0.182 with score 86.2%.
+[online_node-1] [INFO] [1796101232.873264993] [cartographer logger]: I20261201 14:00:32.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 343) with 202 points on submap (0, 0) differs by translation 0.34 rotation 0.442 with score 86.1%.
+[online_node-1] [INFO] [1796101232.873292395] [cartographer logger]: I20261201 14:00:32.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 343) with 202 points on submap (0, 1) differs by translation 0.09 rotation 0.283 with score 86.5%.
+[online_node-1] [INFO] [1796101233.173204258] [cartographer logger]: I20261201 14:00:33.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 346) with 206 points on submap (0, 0) differs by translation 0.34 rotation 0.449 with score 86.5%.
+[online_node-1] [INFO] [1796101233.173295085] [cartographer logger]: I20261201 14:00:33.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 346) with 206 points on submap (0, 1) differs by translation 0.10 rotation 0.251 with score 86.5%.
+[online_node-1] [INFO] [1796101233.573285516] [cartographer logger]: I20261201 14:00:33.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 350) with 204 points on submap (0, 0) differs by translation 0.34 rotation 0.418 with score 86.0%.
+[online_node-1] [INFO] [1796101233.573486723] [cartographer logger]: I20261201 14:00:33.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 350) with 204 points on submap (0, 1) differs by translation 0.09 rotation 0.268 with score 86.3%.
+[online_node-1] [INFO] [1796101233.873005907] [cartographer logger]: I20261201 14:00:33.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 353) with 204 points on submap (0, 0) differs by translation 0.34 rotation 0.366 with score 86.5%.
+[online_node-1] [INFO] [1796101233.873204973] [cartographer logger]: I20261201 14:00:33.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 353) with 204 points on submap (0, 1) differs by translation 0.09 rotation 0.267 with score 85.3%.
+[online_node-1] [INFO] [1796101234.173115633] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 356) with 203 points on submap (0, 1) differs by translation 0.09 rotation 0.285 with score 86.0%.
+[online_node-1] [INFO] [1796101234.173248644] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 356) with 203 points on submap (0, 0) differs by translation 0.34 rotation 0.481 with score 85.9%.
+[online_node-1] [INFO] [1796101234.474327508] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 3) with 212 points on submap (0, 2) differs by translation 0.80 rotation 0.291 with score 85.2%.
+[online_node-1] [INFO] [1796101234.474408758] [cartographer logger]: I20261201 14:00:34.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 10) with 200 points on submap (0, 2) differs by translation 0.78 rotation 0.259 with score 82.6%.
+[online_node-1] [INFO] [1796101234.474436224] [cartographer logger]: I20261201 14:00:34.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 6) with 212 points on submap (0, 2) differs by translation 0.79 rotation 0.221 with score 85.3%.
+[online_node-1] [INFO] [1796101234.474488356] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 0) with 216 points on submap (0, 2) differs by translation 0.80 rotation 0.292 with score 82.7%.
+[online_node-1] [INFO] [1796101234.475392564] [cartographer logger]: I20261201 14:00:34.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 140) with 201 points on submap (0, 2) differs by translation 0.03 rotation 0.463 with score 80.7%.
+[online_node-1] [INFO] [1796101234.475441515] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 136) with 205 points on submap (0, 2) differs by translation 0.02 rotation 0.511 with score 76.6%.
+[online_node-1] [INFO] [1796101234.475453715] [cartographer logger]: I20261201 14:00:34.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 143) with 203 points on submap (0, 2) differs by translation 0.03 rotation 0.538 with score 84.4%.
+[online_node-1] [INFO] [1796101234.475473141] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 146) with 205 points on submap (0, 2) differs by translation 0.04 rotation 0.445 with score 85.8%.
+[online_node-1] [INFO] [1796101234.476308596] [cartographer logger]: I20261201 14:00:34.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 150) with 201 points on submap (0, 2) differs by translation 0.04 rotation 0.385 with score 88.4%.
+[online_node-1] [INFO] [1796101234.476439375] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 153) with 203 points on submap (0, 2) differs by translation 0.05 rotation 0.102 with score 87.9%.
+[online_node-1] [INFO] [1796101234.476475269] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 160) with 202 points on submap (0, 2) differs by translation 0.06 rotation 0.077 with score 83.7%.
+[online_node-1] [INFO] [1796101234.476515342] [cartographer logger]: I20261201 14:00:34.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 156) with 210 points on submap (0, 2) differs by translation 0.05 rotation 0.005 with score 86.3%.
+[online_node-1] [INFO] [1796101234.482388236] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 170) with 209 points on submap (0, 2) differs by translation 0.07 rotation 0.515 with score 88.8%.
+[online_node-1] [INFO] [1796101234.482520182] [cartographer logger]: I20261201 14:00:34.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 163) with 216 points on submap (0, 2) differs by translation 0.06 rotation 0.281 with score 83.5%.
+[online_node-1] [INFO] [1796101234.482546471] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 166) with 203 points on submap (0, 2) differs by translation 0.07 rotation 0.307 with score 87.0%.
+[online_node-1] [INFO] [1796101234.483089745] [cartographer logger]: I20261201 14:00:34.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 173) with 212 points on submap (0, 2) differs by translation 0.07 rotation 0.530 with score 86.3%.
+[online_node-1] [INFO] [1796101234.483336050] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 176) with 213 points on submap (0, 2) differs by translation 0.07 rotation 0.485 with score 81.5%.
+[online_node-1] [INFO] [1796101234.483376054] [cartographer logger]: I20261201 14:00:34.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 50) with 206 points on submap (0, 2) differs by translation 0.61 rotation 0.135 with score 86.0%.
+[online_node-1] [INFO] [1796101234.483537671] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 53) with 206 points on submap (0, 2) differs by translation 0.60 rotation 0.179 with score 85.0%.
+[online_node-1] [INFO] [1796101234.484006025] [cartographer logger]: I20261201 14:00:34.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 56) with 200 points on submap (0, 2) differs by translation 0.60 rotation 0.246 with score 88.1%.
+[online_node-1] [INFO] [1796101234.484185097] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 60) with 203 points on submap (0, 2) differs by translation 0.59 rotation 0.149 with score 83.0%.
+[online_node-1] [INFO] [1796101234.484251937] [cartographer logger]: I20261201 14:00:34.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 63) with 206 points on submap (0, 2) differs by translation 0.58 rotation 0.352 with score 79.6%.
+[online_node-1] [INFO] [1796101234.484471572] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 66) with 205 points on submap (0, 2) differs by translation 0.57 rotation 0.454 with score 82.2%.
+[online_node-1] [INFO] [1796101234.484945231] [cartographer logger]: I20261201 14:00:34.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 70) with 206 points on submap (0, 2) differs by translation 0.56 rotation 0.281 with score 81.8%.
+[online_node-1] [INFO] [1796101234.484994736] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 73) with 201 points on submap (0, 2) differs by translation 0.54 rotation 0.543 with score 79.9%.
+[online_node-1] [INFO] [1796101234.485042890] [cartographer logger]: I20261201 14:00:34.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 76) with 216 points on submap (0, 2) differs by translation 0.53 rotation 0.539 with score 83.6%.
+[online_node-1] [INFO] [1796101234.485477982] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 80) with 201 points on submap (0, 2) differs by translation 0.51 rotation 0.530 with score 78.5%.
+[online_node-1] [INFO] [1796101234.486141583] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 86) with 208 points on submap (0, 2) differs by translation 0.48 rotation 0.517 with score 76.4%.
+[online_node-1] [INFO] [1796101234.486498986] [cartographer logger]: I20261201 14:00:34.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 83) with 204 points on submap (0, 2) differs by translation 0.50 rotation 0.544 with score 71.9%.
+[online_node-1] [INFO] [1796101234.486661683] [cartographer logger]: I20261201 14:00:34.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 90) with 209 points on submap (0, 2) differs by translation 0.47 rotation 0.383 with score 75.5%.
+[online_node-1] [INFO] [1796101234.487208720] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 93) with 216 points on submap (0, 2) differs by translation 0.45 rotation 0.527 with score 71.4%.
+[online_node-1] [INFO] [1796101234.488030596] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 96) with 218 points on submap (0, 2) differs by translation 0.42 rotation 0.408 with score 75.8%.
+[online_node-1] [INFO] [1796101234.488436228] [cartographer logger]: I20261201 14:00:34.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 103) with 202 points on submap (0, 2) differs by translation 0.35 rotation 0.379 with score 72.2%.
+[online_node-1] [INFO] [1796101234.488608677] [cartographer logger]: I20261201 14:00:34.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 106) with 208 points on submap (0, 2) differs by translation 0.31 rotation 0.260 with score 73.4%.
+[online_node-1] [INFO] [1796101234.488926129] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 110) with 210 points on submap (0, 2) differs by translation 0.25 rotation 0.515 with score 77.0%.
+[online_node-1] [INFO] [1796101234.489523110] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 113) with 204 points on submap (0, 2) differs by translation 0.21 rotation 0.519 with score 76.8%.
+[online_node-1] [INFO] [1796101234.490061894] [cartographer logger]: I20261201 14:00:34.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 116) with 209 points on submap (0, 2) differs by translation 0.18 rotation 0.438 with score 71.0%.
+[online_node-1] [INFO] [1796101234.490200926] [cartographer logger]: I20261201 14:00:34.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 120) with 215 points on submap (0, 2) differs by translation 0.12 rotation 0.460 with score 71.4%.
+[online_node-1] [INFO] [1796101234.490420203] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 123) with 204 points on submap (0, 2) differs by translation 0.09 rotation 0.539 with score 74.7%.
+[online_node-1] [INFO] [1796101234.490958913] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 126) with 203 points on submap (0, 2) differs by translation 0.06 rotation 0.534 with score 74.1%.
+[online_node-1] [INFO] [1796101234.491631611] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 13) with 201 points on submap (0, 2) differs by translation 0.76 rotation 0.264 with score 89.9%.
+[online_node-1] [INFO] [1796101234.491679910] [cartographer logger]: I20261201 14:00:34.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 130) with 220 points on submap (0, 2) differs by translation 0.02 rotation 0.524 with score 74.5%.
+[online_node-1] [INFO] [1796101234.491687985] [cartographer logger]: I20261201 14:00:34.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 133) with 216 points on submap (0, 2) differs by translation 0.02 rotation 0.538 with score 77.7%.
+[online_node-1] [INFO] [1796101234.492296225] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 16) with 201 points on submap (0, 2) differs by translation 0.74 rotation 0.230 with score 80.5%.
+[online_node-1] [INFO] [1796101234.493064246] [cartographer logger]: I20261201 14:00:34.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 23) with 209 points on submap (0, 2) differs by translation 0.70 rotation 0.263 with score 83.8%.
+[online_node-1] [INFO] [1796101234.493107132] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 20) with 215 points on submap (0, 2) differs by translation 0.72 rotation 0.021 with score 82.8%.
+[online_node-1] [INFO] [1796101234.493124626] [cartographer logger]: I20261201 14:00:34.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 26) with 208 points on submap (0, 2) differs by translation 0.69 rotation 0.214 with score 80.9%.
+[online_node-1] [INFO] [1796101234.493632396] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 30) with 203 points on submap (0, 2) differs by translation 0.67 rotation 0.013 with score 82.7%.
+[online_node-1] [INFO] [1796101234.494272408] [cartographer logger]: I20261201 14:00:34.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 33) with 204 points on submap (0, 2) differs by translation 0.66 rotation 0.116 with score 89.5%.
+[online_node-1] [INFO] [1796101234.494451686] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 36) with 209 points on submap (0, 2) differs by translation 0.65 rotation 0.120 with score 86.1%.
+[online_node-1] [INFO] [1796101234.494509653] [cartographer logger]: I20261201 14:00:34.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 40) with 203 points on submap (0, 2) differs by translation 0.64 rotation 0.518 with score 79.6%.
+[online_node-1] [INFO] [1796101234.494986779] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 43) with 205 points on submap (0, 2) differs by translation 0.62 rotation 0.184 with score 79.3%.
+[online_node-1] [INFO] [1796101234.495526279] [cartographer logger]: I20261201 14:00:34.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 46) with 201 points on submap (0, 2) differs by translation 0.61 rotation 0.053 with score 87.1%.
+[online_node-1] [INFO] [1796101234.495909307] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 100) with 216 points on submap (0, 2) differs by translation 0.38 rotation 0.476 with score 72.1%.
+[online_node-1] [INFO] [1796101234.572325653] [cartographer logger]: I20261201 14:00:34.-2147483648 455678 pose_graph_2d.cc:148] Inserted submap (0, 4).
+[online_node-1] [INFO] [1796101234.573523211] [cartographer logger]: I20261201 14:00:34.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 360) with 203 points on submap (0, 0) differs by translation 0.50 rotation 0.436 with score 89.5%.
+[online_node-1] [INFO] [1796101234.573697447] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 360) with 203 points on submap (0, 1) differs by translation 0.25 rotation 0.439 with score 88.6%.
+[online_node-1] [INFO] [1796101234.573897119] [cartographer logger]: I20261201 14:00:34.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 360) with 203 points on submap (0, 2) differs by translation 0.17 rotation 0.517 with score 81.5%.
+[online_node-1] [INFO] [1796101234.872299327] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 pose_graph_2d.cc:538] Remaining work items in queue: 0
+[online_node-1] [INFO] [1796101234.873129749] [cartographer logger]: I20261201 14:00:34.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 363) with 202 points on submap (0, 0) differs by translation 0.50 rotation 0.474 with score 89.3%.
+[online_node-1] [INFO] [1796101234.873329854] [cartographer logger]: I20261201 14:00:34.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 363) with 202 points on submap (0, 1) differs by translation 0.25 rotation 0.479 with score 88.2%.
+[online_node-1] [INFO] [1796101234.873520628] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 363) with 202 points on submap (0, 2) differs by translation 0.17 rotation 0.427 with score 81.7%.
+[online_node-1] [INFO] [1796101234.873549125] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:290] 112 computations resulted in 112 additional constraints.
+[online_node-1] [INFO] [1796101234.873575269] [cartographer logger]: I20261201 14:00:34.-2147483648 455748 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 168  Min: 0.709558  Max: 0.898985  Mean: 0.840185
+[online_node-1] [0.709558, 0.728501)	                   #	Count: 7 (4.16667%)	Total: 7 (4.16667%)
+[online_node-1] [0.728501, 0.747444)	                    	Count: 4 (2.38095%)	Total: 11 (6.54762%)
+[online_node-1] [0.747444, 0.766386)	                   #	Count: 7 (4.16667%)	Total: 18 (10.7143%)
+[online_node-1] [0.766386, 0.785329)	                   #	Count: 7 (4.16667%)	Total: 25 (14.881%)
+[online_node-1] [0.785329, 0.804272)	                   #	Count: 6 (3.57143%)	Total: 31 (18.4524%)
+[online_node-1] [0.804272, 0.823215)	                   #	Count: 9 (5.35714%)	Total: 40 (23.8095%)
+[online_node-1] [0.823215, 0.842157)	                  ##	Count: 19 (11.3095%)	Total: 59 (35.119%)
+[online_node-1] [0.842157, 0.861100)	               #####	Count: 44 (26.1905%)	Total: 103 (61.3095%)
+[online_node-1] [0.861100, 0.880043)	               #####	Count: 40 (23.8095%)	Total: 143 (85.119%)
+[online_node-1] [0.880043, 0.898985]	                 ###	Count: 25 (14.881%)	Total: 168 (100%)
+[online_node-1] [INFO] [1796101235.173803879] [cartographer logger]: I20261201 14:00:35.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 366) with 211 points on submap (0, 1) differs by translation 0.31 rotation 0.300 with score 87.4%.
+[online_node-1] [INFO] [1796101235.173877802] [cartographer logger]: I20261201 14:00:35.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 366) with 211 points on submap (0, 2) differs by translation 0.16 rotation 0.285 with score 85.7%.
+[online_node-1] [INFO] [1796101235.173973753] [cartographer logger]: I20261201 14:00:35.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 366) with 211 points on submap (0, 0) differs by translation 0.53 rotation 0.057 with score 82.6%.
+[online_node-1] [INFO] [1796101235.573384241] [cartographer logger]: I20261201 14:00:35.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 370) with 203 points on submap (0, 1) differs by translation 0.31 rotation 0.542 with score 81.9%.
+[online_node-1] [INFO] [1796101235.573429413] [cartographer logger]: I20261201 14:00:35.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 370) with 203 points on submap (0, 0) differs by translation 0.53 rotation 0.525 with score 83.0%.
+[online_node-1] [INFO] [1796101235.573566868] [cartographer logger]: I20261201 14:00:35.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 370) with 203 points on submap (0, 2) differs by translation 0.16 rotation 0.498 with score 80.1%.
+[component_container-3] [INFO] [1796101235.867337701] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 162 X 160 at 0.050000 m/pix
+[component_container-3] [WARN] [1796101235.867363121] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-3] Map origin: (-4, -4) | Resolution: 0
+[online_node-1] [INFO] [1796101235.873370291] [cartographer logger]: I20261201 14:00:35.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 373) with 208 points on submap (0, 0) differs by translation 0.55 rotation 0.234 with score 85.7%.
+[online_node-1] [INFO] [1796101235.873390031] [cartographer logger]: I20261201 14:00:35.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 373) with 208 points on submap (0, 1) differs by translation 0.33 rotation 0.366 with score 81.9%.
+[online_node-1] [INFO] [1796101235.873436968] [cartographer logger]: I20261201 14:00:35.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 373) with 208 points on submap (0, 2) differs by translation 0.17 rotation 0.478 with score 78.1%.
+[online_node-1] [INFO] [1796101236.173273597] [cartographer logger]: I20261201 14:00:36.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 376) with 205 points on submap (0, 0) differs by translation 0.54 rotation 0.467 with score 85.4%.
+[online_node-1] [INFO] [1796101236.173374804] [cartographer logger]: I20261201 14:00:36.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 376) with 205 points on submap (0, 1) differs by translation 0.32 rotation 0.515 with score 80.9%.
+[online_node-1] [INFO] [1796101236.173528388] [cartographer logger]: I20261201 14:00:36.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 376) with 205 points on submap (0, 2) differs by translation 0.17 rotation 0.528 with score 77.3%.
+[online_node-1] [INFO] [1796101236.573472846] [cartographer logger]: I20261201 14:00:36.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 380) with 203 points on submap (0, 0) differs by translation 0.55 rotation 0.053 with score 88.2%.
+[online_node-1] [INFO] [1796101236.573506812] [cartographer logger]: I20261201 14:00:36.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 380) with 203 points on submap (0, 1) differs by translation 0.33 rotation 0.160 with score 84.0%.
+[online_node-1] [INFO] [1796101236.573625970] [cartographer logger]: I20261201 14:00:36.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 380) with 203 points on submap (0, 2) differs by translation 0.18 rotation 0.254 with score 80.4%.
+[component_container-3] [INFO] [1796101236.867358313] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 162 X 161 at 0.050000 m/pix
+[component_container-3] [WARN] [1796101236.867392707] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-3] Map origin: (-4, -4) | Resolution: 0
+[online_node-1] [INFO] [1796101236.873077882] [cartographer logger]: I20261201 14:00:36.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 383) with 202 points on submap (0, 0) differs by translation 0.55 rotation 0.335 with score 86.8%.
+[online_node-1] [INFO] [1796101236.873324917] [cartographer logger]: I20261201 14:00:36.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 383) with 202 points on submap (0, 1) differs by translation 0.33 rotation 0.499 with score 83.9%.
+[online_node-1] [INFO] [1796101236.873349578] [cartographer logger]: I20261201 14:00:36.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 383) with 202 points on submap (0, 2) differs by translation 0.17 rotation 0.491 with score 79.4%.
+[online_node-1] [INFO] [1796101237.173634842] [cartographer logger]: I20261201 14:00:37.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 386) with 205 points on submap (0, 0) differs by translation 0.55 rotation 0.286 with score 88.7%.
+[online_node-1] [INFO] [1796101237.173859622] [cartographer logger]: I20261201 14:00:37.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 386) with 205 points on submap (0, 1) differs by translation 0.33 rotation 0.407 with score 86.0%.
+[online_node-1] [INFO] [1796101237.173924730] [cartographer logger]: I20261201 14:00:37.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 386) with 205 points on submap (0, 2) differs by translation 0.18 rotation 0.478 with score 80.2%.
+[component_container-3] [INFO] [1796101237.243302168] [bt_navigator]: Begin navigating from current location (0.51, 0.56) to (0.17, 1.06)
+[component_container-3] [ERROR] [1796101237.243338169] [NavigatorMutex]: Major error! Navigation requested while another navigation task is in progress! This likely occurred from an incorrectimplementation of a navigator plugin.
+[component_container-3] [INFO] [1796101237.250101313] [bt_navigator]: Received goal preemption request
+[component_container-3] [INFO] [1796101237.250198213] [bt_navigator]: Begin navigating from current location (0.51, 0.56) to (0.17, 1.06)
+[component_container-3] [ERROR] [1796101237.485924475] [getTransform]: Failed to get "base_scan"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796101237.285812 but the latest data is at time 1796101237.272563, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-3] [WARN] [1796101237.485986217] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[component_container-3] [INFO] [1796101237.551322721] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796101237.251 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[online_node-1] [INFO] [1796101237.613765278] [cartographer logger]: I20261201 14:00:37.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 390) with 212 points on submap (0, 0) differs by translation 0.55 rotation 0.254 with score 89.0%.
+[online_node-1] [INFO] [1796101237.614039999] [cartographer logger]: I20261201 14:00:37.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 390) with 212 points on submap (0, 1) differs by translation 0.33 rotation 0.480 with score 85.0%.
+[online_node-1] [INFO] [1796101237.614109247] [cartographer logger]: I20261201 14:00:37.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 390) with 212 points on submap (0, 2) differs by translation 0.18 rotation 0.447 with score 80.7%.
+[component_container-3] [INFO] [1796101237.617235240] [collision_monitor]: Robot to continue normal operation
+[component_container-3] [INFO] [1796101237.867343771] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 163 X 163 at 0.050000 m/pix
+[component_container-3] [WARN] [1796101237.867374880] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-3] Map origin: (-4, -4) | Resolution: 0
+[online_node-1] [INFO] [1796101237.873135138] [cartographer logger]: I20261201 14:00:37.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 393) with 209 points on submap (0, 0) differs by translation 0.55 rotation 0.452 with score 87.9%.
+[online_node-1] [INFO] [1796101237.873315336] [cartographer logger]: I20261201 14:00:37.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 393) with 209 points on submap (0, 1) differs by translation 0.33 rotation 0.530 with score 84.0%.
+[online_node-1] [INFO] [1796101237.873629238] [cartographer logger]: I20261201 14:00:37.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 393) with 209 points on submap (0, 2) differs by translation 0.18 rotation 0.536 with score 80.9%.
+[component_container-3] [INFO] [1796101238.130670646] [planner_server]: Computing path to goal.
+[online_node-1] [INFO] [1796101238.173089455] [cartographer logger]: I20261201 14:00:38.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 396) with 205 points on submap (0, 1) differs by translation 0.34 rotation 0.335 with score 87.5%.
+[online_node-1] [INFO] [1796101238.173113378] [cartographer logger]: I20261201 14:00:38.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 396) with 205 points on submap (0, 0) differs by translation 0.56 rotation 0.119 with score 89.9%.
+[online_node-1] [INFO] [1796101238.173250405] [cartographer logger]: I20261201 14:00:38.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 396) with 205 points on submap (0, 2) differs by translation 0.19 rotation 0.344 with score 82.7%.
+[component_container-3] [INFO] [1796101238.182280265] [controller_server]: Passing new path to controller.
+[component_container-3] [ERROR] [1796101238.342582750] [controller_server]: Failed to make progress
+[component_container-3] [INFO] [1796101238.342992253] [controller_server]: Optimizer reset
+[component_container-3] [WARN] [1796101238.343003199] [controller_server]: [follow_path] [ActionServer] Aborting handle. error_code:105, error_msg:'Failed to make progress'.
+[online_node-1] [INFO] [1796101238.351040647] [cartographer logger]: I20261201 14:00:38.-2147483648 455678 collated_trajectory_builder.cc:81] odom rate: 49.27 Hz 2.03e-02 s +/- 8.09e-03 s (pulsed at 100.00% real time)
+[online_node-1] [INFO] [1796101238.351058625] [cartographer logger]: I20261201 14:00:38.-2147483648 455678 collated_trajectory_builder.cc:81] scan rate: 10.00 Hz 1.00e-01 s +/- 1.09e-04 s (pulsed at 100.00% real time)
+[component_container-3] [INFO] [1796101238.359966740] [local_costmap.local_costmap]: Received request to clear entirely for all layers in local_costmap
+[component_container-3] [INFO] [1796101238.359990823] [local_costmap.local_costmap]: Clearing all layers in costmap: local_costmap
+[component_container-3] [INFO] [1796101238.360593202] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_costmap_filter_info" topic for filter info...
+[component_container-3] [INFO] [1796101238.362034319] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[component_container-3] [INFO] [1796101238.362063002] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[component_container-3] [INFO] [1796101238.362408637] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/keepout_costmap_filter_info" topic for filter info...
+[component_container-3] [INFO] [1796101238.363568423] [global_costmap.global_costmap]: SpeedFilter: Subscribing to "/speed_costmap_filter_info" topic for filter info...
+[component_container-3] [WARN] [1796101238.385494326] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[component_container-3] [INFO] [1796101238.385847145] [planner_server]: Computing path to goal.
+[online_node-1] [INFO] [1796101238.573240632] [cartographer logger]: I20261201 14:00:38.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 400) with 206 points on submap (0, 1) differs by translation 0.32 rotation 0.404 with score 85.2%.
+[online_node-1] [INFO] [1796101238.573271224] [cartographer logger]: I20261201 14:00:38.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 400) with 206 points on submap (0, 0) differs by translation 0.55 rotation 0.261 with score 88.1%.
+[online_node-1] [INFO] [1796101238.573618096] [cartographer logger]: I20261201 14:00:38.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 400) with 206 points on submap (0, 2) differs by translation 0.18 rotation 0.481 with score 80.4%.
+[component_container-3] [INFO] [1796101238.867335621] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 164 X 164 at 0.050000 m/pix
+[component_container-3] [WARN] [1796101238.867358980] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-3] Map origin: (-4, -3) | Resolution: 0
+[online_node-1] [INFO] [1796101238.873086634] [cartographer logger]: I20261201 14:00:38.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 403) with 200 points on submap (0, 0) differs by translation 0.54 rotation 0.209 with score 85.9%.
+[online_node-1] [INFO] [1796101238.873108411] [cartographer logger]: I20261201 14:00:38.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 403) with 200 points on submap (0, 2) differs by translation 0.17 rotation 0.241 with score 79.2%.
+[online_node-1] [INFO] [1796101238.873123389] [cartographer logger]: I20261201 14:00:38.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 403) with 200 points on submap (0, 1) differs by translation 0.32 rotation 0.241 with score 82.4%.
+[component_container-3] [WARN] [1796101238.876028644] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.0401 Hz Waited 0.490057s for costmap update.
+[component_container-3] [INFO] [1796101238.890165966] [controller_server]: Received a goal, begin computing control effort.
+[component_container-3] [INFO] [1796101239.242005276] [bt_navigator]: Begin navigating from current location (0.52, 0.55) to (0.15, 1.08)
+[component_container-3] [ERROR] [1796101239.242044208] [NavigatorMutex]: Major error! Navigation requested while another navigation task is in progress! This likely occurred from an incorrectimplementation of a navigator plugin.
+[component_container-3] [INFO] [1796101239.250120243] [bt_navigator]: Received goal preemption request
+[component_container-3] [INFO] [1796101239.250205251] [bt_navigator]: Begin navigating from current location (0.52, 0.55) to (0.15, 1.08)
+[online_node-1] [INFO] [1796101239.373553521] [cartographer logger]: I20261201 14:00:39.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 406) with 204 points on submap (0, 0) differs by translation 0.56 rotation 0.496 with score 89.6%.
+[online_node-1] [INFO] [1796101239.373758213] [cartographer logger]: I20261201 14:00:39.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 406) with 204 points on submap (0, 1) differs by translation 0.33 rotation 0.540 with score 84.9%.
+[online_node-1] [INFO] [1796101239.373968475] [cartographer logger]: I20261201 14:00:39.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 406) with 204 points on submap (0, 2) differs by translation 0.18 rotation 0.535 with score 80.4%.
+[online_node-1] [INFO] [1796101239.773043115] [cartographer logger]: I20261201 14:00:39.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 410) with 204 points on submap (0, 1) differs by translation 0.33 rotation 0.514 with score 87.2%.
+[online_node-1] [INFO] [1796101239.773078830] [cartographer logger]: I20261201 14:00:39.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 410) with 204 points on submap (0, 0) differs by translation 0.56 rotation 0.397 with score 89.3%.
+[online_node-1] [INFO] [1796101239.773264084] [cartographer logger]: I20261201 14:00:39.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 410) with 204 points on submap (0, 2) differs by translation 0.19 rotation 0.380 with score 81.7%.
+[component_container-3] [INFO] [1796101239.899971513] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101239.940267655] [controller_server]: Passing new path to controller.
+[online_node-1] [INFO] [1796101240.073263276] [cartographer logger]: I20261201 14:00:40.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 413) with 218 points on submap (0, 0) differs by translation 0.56 rotation 0.231 with score 89.2%.
+[online_node-1] [INFO] [1796101240.073293958] [cartographer logger]: I20261201 14:00:40.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 413) with 218 points on submap (0, 1) differs by translation 0.33 rotation 0.405 with score 87.0%.
+[online_node-1] [INFO] [1796101240.073586200] [cartographer logger]: I20261201 14:00:40.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 413) with 218 points on submap (0, 2) differs by translation 0.19 rotation 0.500 with score 83.1%.
+[online_node-1] [INFO] [1796101240.373103790] [cartographer logger]: I20261201 14:00:40.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 416) with 215 points on submap (0, 0) differs by translation 0.56 rotation 0.263 with score 89.3%.
+[online_node-1] [INFO] [1796101240.373169140] [cartographer logger]: I20261201 14:00:40.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 416) with 215 points on submap (0, 1) differs by translation 0.34 rotation 0.536 with score 87.2%.
+[online_node-1] [INFO] [1796101240.373287184] [cartographer logger]: I20261201 14:00:40.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 416) with 215 points on submap (0, 2) differs by translation 0.19 rotation 0.509 with score 82.8%.
+[online_node-1] [INFO] [1796101240.773363729] [cartographer logger]: I20261201 14:00:40.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 420) with 213 points on submap (0, 0) differs by translation 0.56 rotation 0.090 with score 89.4%.
+[online_node-1] [INFO] [1796101240.773401955] [cartographer logger]: I20261201 14:00:40.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 420) with 213 points on submap (0, 1) differs by translation 0.35 rotation 0.328 with score 88.2%.
+[online_node-1] [INFO] [1796101240.773488307] [cartographer logger]: I20261201 14:00:40.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 420) with 213 points on submap (0, 2) differs by translation 0.20 rotation 0.310 with score 84.1%.
+[online_node-1] [INFO] [1796101241.073227140] [cartographer logger]: I20261201 14:00:41.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 423) with 202 points on submap (0, 1) differs by translation 0.35 rotation 0.157 with score 88.1%.
+[online_node-1] [INFO] [1796101241.073307437] [cartographer logger]: I20261201 14:00:41.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 423) with 202 points on submap (0, 0) differs by translation 0.57 rotation 0.017 with score 89.4%.
+[online_node-1] [INFO] [1796101241.073486746] [cartographer logger]: I20261201 14:00:41.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 423) with 202 points on submap (0, 2) differs by translation 0.20 rotation 0.293 with score 84.6%.
+[component_container-3] [INFO] [1796101241.242197834] [bt_navigator]: Begin navigating from current location (0.51, 0.57) to (0.25, 0.42)
+[component_container-3] [ERROR] [1796101241.242238705] [NavigatorMutex]: Major error! Navigation requested while another navigation task is in progress! This likely occurred from an incorrectimplementation of a navigator plugin.
+[component_container-3] [INFO] [1796101241.250322584] [bt_navigator]: Received goal preemption request
+[component_container-3] [INFO] [1796101241.250436761] [bt_navigator]: Begin navigating from current location (0.51, 0.57) to (0.25, 0.42)
+[online_node-1] [INFO] [1796101241.373034107] [cartographer logger]: I20261201 14:00:41.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 426) with 207 points on submap (0, 1) differs by translation 0.35 rotation 0.497 with score 87.8%.
+[online_node-1] [INFO] [1796101241.373073180] [cartographer logger]: I20261201 14:00:41.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 426) with 207 points on submap (0, 0) differs by translation 0.57 rotation 0.273 with score 89.3%.
+[online_node-1] [INFO] [1796101241.373191582] [cartographer logger]: I20261201 14:00:41.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 426) with 207 points on submap (0, 2) differs by translation 0.20 rotation 0.509 with score 84.4%.
+[online_node-1] [INFO] [1796101241.773454814] [cartographer logger]: I20261201 14:00:41.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 430) with 208 points on submap (0, 0) differs by translation 0.57 rotation 0.197 with score 89.0%.
+[online_node-1] [INFO] [1796101241.773482104] [cartographer logger]: I20261201 14:00:41.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 430) with 208 points on submap (0, 1) differs by translation 0.35 rotation 0.282 with score 88.5%.
+[online_node-1] [INFO] [1796101241.773530905] [cartographer logger]: I20261201 14:00:41.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 430) with 208 points on submap (0, 2) differs by translation 0.20 rotation 0.372 with score 85.3%.
+[component_container-3] [INFO] [1796101241.930070890] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101241.990380390] [controller_server]: Passing new path to controller.
+[online_node-1] [INFO] [1796101242.073157145] [cartographer logger]: I20261201 14:00:42.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 433) with 201 points on submap (0, 2) differs by translation 0.20 rotation 0.516 with score 85.8%.
+[online_node-1] [INFO] [1796101242.073184606] [cartographer logger]: I20261201 14:00:42.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 433) with 201 points on submap (0, 1) differs by translation 0.35 rotation 0.407 with score 88.5%.
+[online_node-1] [INFO] [1796101242.073203679] [cartographer logger]: I20261201 14:00:42.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 433) with 201 points on submap (0, 0) differs by translation 0.57 rotation 0.211 with score 89.1%.
+[online_node-1] [INFO] [1796101242.373207619] [cartographer logger]: I20261201 14:00:42.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 436) with 205 points on submap (0, 0) differs by translation 0.56 rotation 0.243 with score 89.8%.
+[online_node-1] [INFO] [1796101242.373321546] [cartographer logger]: I20261201 14:00:42.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 436) with 205 points on submap (0, 1) differs by translation 0.34 rotation 0.374 with score 87.3%.
+[online_node-1] [INFO] [1796101242.373508710] [cartographer logger]: I20261201 14:00:42.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 436) with 205 points on submap (0, 2) differs by translation 0.19 rotation 0.493 with score 83.6%.
+[online_node-1] [INFO] [1796101242.772948510] [cartographer logger]: I20261201 14:00:42.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 440) with 205 points on submap (0, 0) differs by translation 0.55 rotation 0.178 with score 88.4%.
+[online_node-1] [INFO] [1796101242.773116057] [cartographer logger]: I20261201 14:00:42.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 440) with 205 points on submap (0, 2) differs by translation 0.18 rotation 0.499 with score 80.7%.
+[online_node-1] [INFO] [1796101242.773243791] [cartographer logger]: I20261201 14:00:42.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 440) with 205 points on submap (0, 1) differs by translation 0.33 rotation 0.365 with score 86.2%.
+[component_container-3] [INFO] [1796101242.867411254] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 165 X 165 at 0.050000 m/pix
+[component_container-3] [WARN] [1796101242.867440076] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-3] Map origin: (-4, -4) | Resolution: 0
+[online_node-1] [INFO] [1796101243.073502097] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 443) with 209 points on submap (0, 1) differs by translation 0.32 rotation 0.301 with score 82.7%.
+[online_node-1] [INFO] [1796101243.073530879] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 443) with 209 points on submap (0, 0) differs by translation 0.54 rotation 0.352 with score 84.7%.
+[online_node-1] [INFO] [1796101243.073548714] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 443) with 209 points on submap (0, 2) differs by translation 0.17 rotation 0.366 with score 81.2%.
+[component_container-3] [INFO] [1796101243.242063543] [bt_navigator]: Begin navigating from current location (0.52, 0.51) to (0.09, 1.19)
+[component_container-3] [ERROR] [1796101243.242101332] [NavigatorMutex]: Major error! Navigation requested while another navigation task is in progress! This likely occurred from an incorrectimplementation of a navigator plugin.
+[component_container-3] [INFO] [1796101243.250217009] [bt_navigator]: Received goal preemption request
+[component_container-3] [INFO] [1796101243.250312113] [bt_navigator]: Begin navigating from current location (0.52, 0.51) to (0.09, 1.19)
+[online_node-1] [INFO] [1796101243.605226188] [cartographer logger]: I20261201 14:00:43.-2147483648 455678 motion_filter.cc:42] Motion filter reduced the number of nodes to 89.2%.
+[online_node-1] [INFO] [1796101243.607659128] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 446) with 200 points on submap (0, 1) differs by translation 0.30 rotation 0.285 with score 87.8%.
+[online_node-1] [INFO] [1796101243.607703404] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 446) with 200 points on submap (0, 2) differs by translation 0.16 rotation 0.213 with score 86.7%.
+[online_node-1] [INFO] [1796101243.608284307] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 446) with 200 points on submap (0, 0) differs by translation 0.53 rotation 0.214 with score 83.6%.
+[online_node-1] [INFO] [1796101243.674233942] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 6) with 212 points on submap (0, 3) differs by translation 1.04 rotation 0.545 with score 82.7%.
+[online_node-1] [INFO] [1796101243.674323022] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 3) with 212 points on submap (0, 3) differs by translation 1.04 rotation 0.532 with score 82.3%.
+[online_node-1] [INFO] [1796101243.674349869] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 0) with 216 points on submap (0, 3) differs by translation 1.05 rotation 0.514 with score 81.6%.
+[online_node-1] [INFO] [1796101243.674374027] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 10) with 200 points on submap (0, 3) differs by translation 1.02 rotation 0.535 with score 84.1%.
+[online_node-1] [INFO] [1796101243.675100764] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 13) with 201 points on submap (0, 3) differs by translation 1.00 rotation 0.354 with score 84.8%.
+[online_node-1] [INFO] [1796101243.675323707] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 86) with 208 points on submap (0, 3) differs by translation 0.64 rotation 0.521 with score 81.6%.
+[online_node-1] [INFO] [1796101243.675332489] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 93) with 216 points on submap (0, 3) differs by translation 0.61 rotation 0.466 with score 79.6%.
+[online_node-1] [INFO] [1796101243.675382680] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 90) with 209 points on submap (0, 3) differs by translation 0.63 rotation 0.551 with score 81.2%.
+[online_node-1] [INFO] [1796101243.676005691] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 96) with 218 points on submap (0, 3) differs by translation 0.59 rotation 0.546 with score 80.1%.
+[online_node-1] [INFO] [1796101243.676256485] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 103) with 202 points on submap (0, 3) differs by translation 0.53 rotation 0.459 with score 79.2%.
+[online_node-1] [INFO] [1796101243.676299294] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 100) with 216 points on submap (0, 3) differs by translation 0.56 rotation 0.529 with score 80.9%.
+[online_node-1] [INFO] [1796101243.676328447] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 106) with 208 points on submap (0, 3) differs by translation 0.49 rotation 0.522 with score 84.2%.
+[online_node-1] [INFO] [1796101243.677179487] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 110) with 210 points on submap (0, 3) differs by translation 0.45 rotation 0.466 with score 85.8%.
+[online_node-1] [INFO] [1796101243.677790872] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 120) with 215 points on submap (0, 3) differs by translation 0.35 rotation 0.496 with score 85.4%.
+[online_node-1] [INFO] [1796101243.677852772] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 113) with 204 points on submap (0, 3) differs by translation 0.41 rotation 0.549 with score 83.1%.
+[online_node-1] [INFO] [1796101243.677910018] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 116) with 209 points on submap (0, 3) differs by translation 0.38 rotation 0.542 with score 82.3%.
+[online_node-1] [INFO] [1796101243.678710899] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 123) with 204 points on submap (0, 3) differs by translation 0.31 rotation 0.517 with score 85.5%.
+[online_node-1] [INFO] [1796101243.679178938] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 126) with 203 points on submap (0, 3) differs by translation 0.28 rotation 0.533 with score 87.6%.
+[online_node-1] [INFO] [1796101243.679426973] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 133) with 216 points on submap (0, 3) differs by translation 0.24 rotation 0.333 with score 86.3%.
+[online_node-1] [INFO] [1796101243.679468281] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 130) with 220 points on submap (0, 3) differs by translation 0.25 rotation 0.467 with score 86.0%.
+[online_node-1] [INFO] [1796101243.679864192] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 136) with 205 points on submap (0, 3) differs by translation 0.25 rotation 0.317 with score 89.0%.
+[online_node-1] [INFO] [1796101243.680388941] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 140) with 201 points on submap (0, 3) differs by translation 0.27 rotation 0.158 with score 89.6%.
+[online_node-1] [INFO] [1796101243.680637409] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 143) with 203 points on submap (0, 3) differs by translation 0.27 rotation 0.083 with score 89.5%.
+[online_node-1] [INFO] [1796101243.680719160] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 146) with 205 points on submap (0, 3) differs by translation 0.27 rotation 0.142 with score 89.5%.
+[online_node-1] [INFO] [1796101243.681017418] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 150) with 201 points on submap (0, 3) differs by translation 0.28 rotation 0.282 with score 89.2%.
+[online_node-1] [INFO] [1796101243.681604937] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 153) with 203 points on submap (0, 3) differs by translation 0.29 rotation 0.427 with score 88.0%.
+[online_node-1] [INFO] [1796101243.681840818] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 160) with 202 points on submap (0, 3) differs by translation 0.30 rotation 0.528 with score 85.9%.
+[online_node-1] [INFO] [1796101243.681932942] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 156) with 210 points on submap (0, 3) differs by translation 0.29 rotation 0.506 with score 85.4%.
+[online_node-1] [INFO] [1796101243.682185220] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 163) with 216 points on submap (0, 3) differs by translation 0.30 rotation 0.535 with score 83.7%.
+[online_node-1] [INFO] [1796101243.682862760] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 166) with 203 points on submap (0, 3) differs by translation 0.31 rotation 0.554 with score 81.2%.
+[online_node-1] [INFO] [1796101243.683255325] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 170) with 209 points on submap (0, 3) differs by translation 0.31 rotation 0.548 with score 75.9%.
+[online_node-1] [INFO] [1796101243.683402915] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 173) with 212 points on submap (0, 3) differs by translation 0.31 rotation 0.104 with score 74.3%.
+[online_node-1] [INFO] [1796101243.683647157] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 176) with 213 points on submap (0, 3) differs by translation 0.30 rotation 0.215 with score 76.1%.
+[online_node-1] [INFO] [1796101243.684160868] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 180) with 206 points on submap (0, 3) differs by translation 0.30 rotation 0.078 with score 76.7%.
+[online_node-1] [INFO] [1796101243.684561054] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 183) with 211 points on submap (0, 3) differs by translation 0.30 rotation 0.005 with score 76.6%.
+[online_node-1] [INFO] [1796101243.684762954] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 186) with 204 points on submap (0, 3) differs by translation 0.30 rotation 0.038 with score 75.7%.
+[online_node-1] [INFO] [1796101243.684965748] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 190) with 208 points on submap (0, 3) differs by translation 0.31 rotation 0.004 with score 73.0%.
+[online_node-1] [INFO] [1796101243.685574390] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 193) with 205 points on submap (0, 3) differs by translation 0.30 rotation 0.072 with score 73.5%.
+[online_node-1] [INFO] [1796101243.685875945] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 196) with 203 points on submap (0, 3) differs by translation 0.30 rotation 0.280 with score 74.2%.
+[online_node-1] [INFO] [1796101243.686093652] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 200) with 202 points on submap (0, 3) differs by translation 0.30 rotation 0.536 with score 75.2%.
+[online_node-1] [INFO] [1796101243.686273044] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 203) with 202 points on submap (0, 3) differs by translation 0.33 rotation 0.517 with score 76.2%.
+[online_node-1] [INFO] [1796101243.686859855] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 206) with 205 points on submap (0, 3) differs by translation 0.34 rotation 0.548 with score 78.2%.
+[online_node-1] [INFO] [1796101243.687100514] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 210) with 204 points on submap (0, 3) differs by translation 0.34 rotation 0.442 with score 78.0%.
+[online_node-1] [INFO] [1796101243.687379533] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 213) with 202 points on submap (0, 3) differs by translation 0.33 rotation 0.457 with score 79.4%.
+[online_node-1] [INFO] [1796101243.687410095] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 216) with 214 points on submap (0, 3) differs by translation 0.32 rotation 0.558 with score 85.4%.
+[online_node-1] [INFO] [1796101243.687946845] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 220) with 205 points on submap (0, 3) differs by translation 0.31 rotation 0.536 with score 87.2%.
+[online_node-1] [INFO] [1796101243.688137206] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 223) with 200 points on submap (0, 3) differs by translation 0.33 rotation 0.555 with score 87.2%.
+[online_node-1] [INFO] [1796101243.688455918] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 226) with 207 points on submap (0, 3) differs by translation 0.32 rotation 0.536 with score 88.7%.
+[online_node-1] [INFO] [1796101243.688501384] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 230) with 218 points on submap (0, 3) differs by translation 0.31 rotation 0.513 with score 89.0%.
+[online_node-1] [INFO] [1796101243.689143615] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 16) with 201 points on submap (0, 3) differs by translation 0.98 rotation 0.543 with score 82.9%.
+[online_node-1] [INFO] [1796101243.689299734] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 20) with 215 points on submap (0, 3) differs by translation 0.96 rotation 0.534 with score 86.5%.
+[online_node-1] [INFO] [1796101243.689561031] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 26) with 208 points on submap (0, 3) differs by translation 0.92 rotation 0.530 with score 85.1%.
+[online_node-1] [INFO] [1796101243.689670178] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 23) with 209 points on submap (0, 3) differs by translation 0.94 rotation 0.534 with score 83.1%.
+[online_node-1] [INFO] [1796101243.690355583] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 33) with 204 points on submap (0, 3) differs by translation 0.88 rotation 0.524 with score 87.0%.
+[online_node-1] [INFO] [1796101243.690382664] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 30) with 203 points on submap (0, 3) differs by translation 0.90 rotation 0.510 with score 81.1%.
+[online_node-1] [INFO] [1796101243.690641678] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 36) with 209 points on submap (0, 3) differs by translation 0.86 rotation 0.546 with score 86.0%.
+[online_node-1] [INFO] [1796101243.690842813] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 40) with 203 points on submap (0, 3) differs by translation 0.84 rotation 0.459 with score 84.2%.
+[online_node-1] [INFO] [1796101243.691430338] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 43) with 205 points on submap (0, 3) differs by translation 0.83 rotation 0.500 with score 86.8%.
+[online_node-1] [INFO] [1796101243.691449294] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 46) with 201 points on submap (0, 3) differs by translation 0.82 rotation 0.547 with score 87.7%.
+[online_node-1] [INFO] [1796101243.691740649] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 50) with 206 points on submap (0, 3) differs by translation 0.80 rotation 0.531 with score 86.3%.
+[online_node-1] [INFO] [1796101243.691932219] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 53) with 206 points on submap (0, 3) differs by translation 0.79 rotation 0.453 with score 89.3%.
+[online_node-1] [INFO] [1796101243.692500666] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 56) with 200 points on submap (0, 3) differs by translation 0.79 rotation 0.465 with score 89.4%.
+[online_node-1] [INFO] [1796101243.692606024] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 60) with 203 points on submap (0, 3) differs by translation 0.77 rotation 0.180 with score 86.7%.
+[online_node-1] [INFO] [1796101243.692872282] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 63) with 206 points on submap (0, 3) differs by translation 0.76 rotation 0.140 with score 88.2%.
+[online_node-1] [INFO] [1796101243.693086954] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 66) with 205 points on submap (0, 3) differs by translation 0.74 rotation 0.041 with score 89.6%.
+[online_node-1] [INFO] [1796101243.693795273] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 70) with 206 points on submap (0, 3) differs by translation 0.73 rotation 0.169 with score 88.0%.
+[online_node-1] [INFO] [1796101243.693977049] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 73) with 201 points on submap (0, 3) differs by translation 0.71 rotation 0.272 with score 86.5%.
+[online_node-1] [INFO] [1796101243.694108802] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 76) with 216 points on submap (0, 3) differs by translation 0.70 rotation 0.352 with score 89.4%.
+[online_node-1] [INFO] [1796101243.694316303] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 80) with 201 points on submap (0, 3) differs by translation 0.67 rotation 0.457 with score 89.4%.
+[online_node-1] [INFO] [1796101243.695112167] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 83) with 204 points on submap (0, 3) differs by translation 0.66 rotation 0.522 with score 86.9%.
+[online_node-1] [INFO] [1796101243.695383759] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 233) with 206 points on submap (0, 3) differs by translation 0.30 rotation 0.410 with score 85.8%.
+[online_node-1] [INFO] [1796101243.695443107] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 236) with 207 points on submap (0, 3) differs by translation 0.28 rotation 0.232 with score 89.0%.
+[online_node-1] [INFO] [1796101243.695638793] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 240) with 207 points on submap (0, 3) differs by translation 0.26 rotation 0.341 with score 88.5%.
+[online_node-1] [INFO] [1796101243.696436038] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 243) with 200 points on submap (0, 3) differs by translation 0.24 rotation 0.239 with score 86.8%.
+[online_node-1] [INFO] [1796101243.696621456] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 246) with 201 points on submap (0, 3) differs by translation 0.23 rotation 0.231 with score 89.1%.
+[online_node-1] [INFO] [1796101243.696650750] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 250) with 202 points on submap (0, 3) differs by translation 0.21 rotation 0.074 with score 89.5%.
+[online_node-1] [INFO] [1796101243.697009203] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 253) with 205 points on submap (0, 3) differs by translation 0.20 rotation 0.090 with score 86.8%.
+[online_node-1] [INFO] [1796101243.697760967] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 256) with 205 points on submap (0, 3) differs by translation 0.17 rotation 0.208 with score 85.2%.
+[online_node-1] [INFO] [1796101243.697931454] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 263) with 211 points on submap (0, 3) differs by translation 0.14 rotation 0.013 with score 87.4%.
+[online_node-1] [INFO] [1796101243.698046895] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 260) with 204 points on submap (0, 3) differs by translation 0.15 rotation 0.059 with score 82.8%.
+[online_node-1] [INFO] [1796101243.698209100] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 266) with 206 points on submap (0, 3) differs by translation 0.12 rotation 0.058 with score 89.4%.
+[online_node-1] [INFO] [1796101243.772005214] [cartographer logger]: I20261201 14:00:43.-2147483648 455678 pose_graph_2d.cc:148] Inserted submap (0, 5).
+[online_node-1] [INFO] [1796101243.773151913] [cartographer logger]: I20261201 14:00:43.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 450) with 202 points on submap (0, 0) differs by translation 0.60 rotation 0.543 with score 76.6%.
+[online_node-1] [INFO] [1796101243.773204448] [cartographer logger]: I20261201 14:00:43.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 450) with 202 points on submap (0, 1) differs by translation 0.40 rotation 0.478 with score 72.6%.
+[online_node-1] [INFO] [1796101243.773274220] [cartographer logger]: I20261201 14:00:43.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 450) with 202 points on submap (0, 2) differs by translation 0.24 rotation 0.536 with score 72.5%.
+[online_node-1] [INFO] [1796101243.773387999] [cartographer logger]: I20261201 14:00:43.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 450) with 202 points on submap (0, 3) differs by translation 0.07 rotation 0.532 with score 78.4%.
+[component_container-3] [INFO] [1796101243.959989911] [planner_server]: Computing path to goal.
+[component_container-3] [INFO] [1796101243.990266146] [controller_server]: Passing new path to controller.
+[online_node-1] [INFO] [1796101244.073243346] [cartographer logger]: I20261201 14:00:44.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 453) with 204 points on submap (0, 0) differs by translation 0.61 rotation 0.525 with score 78.1%.
+[online_node-1] [INFO] [1796101244.073293474] [cartographer logger]: I20261201 14:00:44.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 453) with 204 points on submap (0, 1) differs by translation 0.39 rotation 0.544 with score 71.9%.
+[online_node-1] [INFO] [1796101244.073349641] [cartographer logger]: I20261201 14:00:44.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 453) with 204 points on submap (0, 3) differs by translation 0.07 rotation 0.512 with score 81.0%.
+[online_node-1] [INFO] [1796101244.073375760] [cartographer logger]: I20261201 14:00:44.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 453) with 204 points on submap (0, 2) differs by translation 0.24 rotation 0.496 with score 70.5%.
+[online_node-1] [INFO] [1796101244.172316915] [cartographer logger]: I20261201 14:00:44.-2147483648 455751 pose_graph_2d.cc:538] Remaining work items in queue: 0
+[online_node-1] [INFO] [1796101244.172348284] [cartographer logger]: I20261201 14:00:44.-2147483648 455751 constraint_builder_2d.cc:290] 164 computations resulted in 164 additional constraints.
+[online_node-1] [INFO] [1796101244.172375307] [cartographer logger]: I20261201 14:00:44.-2147483648 455751 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 332  Min: 0.704737  Max: 0.898985  Mean: 0.840824
+[online_node-1] [0.704737, 0.724162)	                    	Count: 8 (2.40964%)	Total: 8 (2.40964%)
+[online_node-1] [0.724162, 0.743586)	                   #	Count: 9 (2.71084%)	Total: 17 (5.12048%)
+[online_node-1] [0.743586, 0.763011)	                   #	Count: 12 (3.61446%)	Total: 29 (8.73494%)
+[online_node-1] [0.763011, 0.782436)	                   #	Count: 16 (4.81928%)	Total: 45 (13.5542%)
+[online_node-1] [0.782436, 0.801861)	                   #	Count: 16 (4.81928%)	Total: 61 (18.3735%)
+[online_node-1] [0.801861, 0.821286)	                  ##	Count: 25 (7.53012%)	Total: 86 (25.9036%)
+[online_node-1] [0.821286, 0.840711)	                  ##	Count: 38 (11.4458%)	Total: 124 (37.3494%)
+[online_node-1] [0.840711, 0.860136)	                ####	Count: 70 (21.0843%)	Total: 194 (58.4337%)
+[online_node-1] [0.860136, 0.879561)	                ####	Count: 73 (21.988%)	Total: 267 (80.4217%)
+[online_node-1] [0.879561, 0.898985]	                ####	Count: 65 (19.5783%)	Total: 332 (100%)
+[online_node-1] [INFO] [1796101244.373782568] [cartographer logger]: I20261201 14:00:44.-2147483648 455749 constraint_builder_2d.cc:275] Node (0, 456) with 208 points on submap (0, 0) differs by translation 0.80 rotation 0.532 with score 78.6%.
+[online_node-1] [INFO] [1796101244.373812628] [cartographer logger]: I20261201 14:00:44.-2147483648 455751 constraint_builder_2d.cc:275] Node (0, 456) with 208 points on submap (0, 1) differs by translation 0.58 rotation 0.521 with score 73.3%.
+[online_node-1] [INFO] [1796101244.373842894] [cartographer logger]: I20261201 14:00:44.-2147483648 455748 constraint_builder_2d.cc:275] Node (0, 456) with 208 points on submap (0, 3) differs by translation 0.20 rotation 0.547 with score 84.6%.
+[online_node-1] [INFO] [1796101244.373901173] [cartographer logger]: I20261201 14:00:44.-2147483648 455750 constraint_builder_2d.cc:275] Node (0, 456) with 208 points on submap (0, 2) differs by translation 0.45 rotation 0.286 with score 72.1%.
+[cartographer_occupancy_grid_node-2] [INFO] [1796101244.486514011] [rclcpp]: signal_handler(signum=2)
+[online_node-1] [INFO] [1796101244.486752785] [rclcpp]: signal_handler(signum=2)
+[component_container-3] [INFO] [1796101244.486752883] [rclcpp]: signal_handler(signum=2)
+[component_container-3] [INFO] [1796101244.486785681] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[component_container-3] [INFO] [1796101244.486817634] [controller_server]: Deactivating
+[component_container-3] [WARN] [1796101244.486824711] [controller_server]: [follow_path] [ActionServer] Requested to deactivate server but goal is still executing. Should check if action server is running before deactivating.
+[explore-4] [INFO] [1796101244.486756294] [rclcpp]: signal_handler(signum=2)
+[explore-4] [INFO] [1796101244.487172573] [explore_node]: Exploration stopped.
+[online_node-1] [INFO] [1796101244.487711733] [cartographer logger]: I20261201 14:00:44.-2147483648 455678 node.cpp:569] Shutdown the subscriber of [scan]
+[online_node-1] [INFO] [1796101244.488076652] [cartographer logger]: I20261201 14:00:44.-2147483648 455678 node.cpp:569] Shutdown the subscriber of [odom]
+[online_node-1] [INFO] [1796101244.488087407] [cartographer logger]: I20261201 14:00:44.-2147483648 455678 map_builder_bridge.cpp:152] Finishing trajectory with ID '0'...
+[online_node-1] [WARN] [1796101244.488138896] [cartographer logger]: W20261201 14:00:44.-2147483648 455678 node.cpp:773] Can't run final optimization if there are one or more active trajectories. Trying to finish trajectory with ID 0 now.
+[online_node-1] [INFO] [1796101244.488152060] [cartographer logger]: I20261201 14:00:44.-2147483648 455749 pose_graph_2d.cc:538] Remaining work items in queue: 0
+[online_node-1] [INFO] [1796101244.488162287] [cartographer logger]: I20261201 14:00:44.-2147483648 455678 node.cpp:551] Trajectory 0 already pending to finish.
+[online_node-1] [INFO] [1796101244.488168203] [cartographer logger]: I20261201 14:00:44.-2147483648 455678 map_builder_bridge.cpp:161] Running final trajectory optimization...
+[online_node-1] [INFO] [1796101244.488175641] [cartographer logger]: I20261201 14:00:44.-2147483648 455749 constraint_builder_2d.cc:290] 4 computations resulted in 4 additional constraints.
+[online_node-1] [INFO] [1796101244.488207432] [cartographer logger]: I20261201 14:00:44.-2147483648 455749 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 336  Min: 0.704737  Max: 0.898985  Mean: 0.839999
+[online_node-1] [0.704737, 0.724162)	                   #	Count: 9 (2.67857%)	Total: 9 (2.67857%)
+[online_node-1] [0.724162, 0.743586)	                   #	Count: 10 (2.97619%)	Total: 19 (5.65476%)
+[online_node-1] [0.743586, 0.763011)	                   #	Count: 12 (3.57143%)	Total: 31 (9.22619%)
+[online_node-1] [0.763011, 0.782436)	                   #	Count: 16 (4.7619%)	Total: 47 (13.9881%)
+[online_node-1] [0.782436, 0.801861)	                   #	Count: 17 (5.05952%)	Total: 64 (19.0476%)
+[online_node-1] [0.801861, 0.821286)	                   #	Count: 25 (7.44048%)	Total: 89 (26.4881%)
+[online_node-1] [0.821286, 0.840711)	                  ##	Count: 38 (11.3095%)	Total: 127 (37.7976%)
+[online_node-1] [0.840711, 0.860136)	                ####	Count: 71 (21.131%)	Total: 198 (58.9286%)
+[online_node-1] [0.860136, 0.879561)	                ####	Count: 73 (21.7262%)	Total: 271 (80.6548%)
+[online_node-1] [0.879561, 0.898985]	                ####	Count: 65 (19.3452%)	Total: 336 (100%)
+[component_container-3] [WARN] [1796101244.490269024] [controller_server]: [follow_path] [ActionServer] Stopping the thread per request.
+[component_container-3] [INFO] [1796101244.490292743] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[component_container-3] [INFO] [1796101244.490374071] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[component_container-3] [INFO] [1796101244.490400704] [local_costmap.local_costmap]: Deactivating
+[component_container-3] [INFO] [1796101244.490424797] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[component_container-3] [INFO] [1796101244.490478208] [bt_navigator]: Goal canceled
+[online_node-1] [INFO] [1796101244.499732296] [cartographer logger]: I20261201 14:00:44.-2147483648 455749 pose_graph_2d.cc:538] Remaining work items in queue: 1
+[online_node-1] [INFO] [1796101244.499772211] [cartographer logger]: I20261201 14:00:44.-2147483648 455749 constraint_builder_2d.cc:290] 0 computations resulted in 0 additional constraints.
+[online_node-1] [INFO] [1796101244.499826721] [cartographer logger]: I20261201 14:00:44.-2147483648 455749 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 336  Min: 0.704737  Max: 0.898985  Mean: 0.839999
+[online_node-1] [0.704737, 0.724162)	                   #	Count: 9 (2.67857%)	Total: 9 (2.67857%)
+[online_node-1] [0.724162, 0.743586)	                   #	Count: 10 (2.97619%)	Total: 19 (5.65476%)
+[online_node-1] [0.743586, 0.763011)	                   #	Count: 12 (3.57143%)	Total: 31 (9.22619%)
+[online_node-1] [0.763011, 0.782436)	                   #	Count: 16 (4.7619%)	Total: 47 (13.9881%)
+[online_node-1] [0.782436, 0.801861)	                   #	Count: 17 (5.05952%)	Total: 64 (19.0476%)
+[online_node-1] [0.801861, 0.821286)	                   #	Count: 25 (7.44048%)	Total: 89 (26.4881%)
+[online_node-1] [0.821286, 0.840711)	                  ##	Count: 38 (11.3095%)	Total: 127 (37.7976%)
+[online_node-1] [0.840711, 0.860136)	                ####	Count: 71 (21.131%)	Total: 198 (58.9286%)
+[online_node-1] [0.860136, 0.879561)	                ####	Count: 73 (21.7262%)	Total: 271 (80.6548%)
+[online_node-1] [0.879561, 0.898985]	                ####	Count: 65 (19.3452%)	Total: 336 (100%)
+[online_node-1] [INFO] [1796101244.506495962] [cartographer logger]: I20261201 14:00:44.-2147483648 455750 constraint_builder_2d.cc:290] 0 computations resulted in 0 additional constraints.
+[online_node-1] [INFO] [1796101244.506604166] [cartographer logger]: I20261201 14:00:44.-2147483648 455750 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 336  Min: 0.704737  Max: 0.898985  Mean: 0.839999
+[online_node-1] [0.704737, 0.724162)	                   #	Count: 9 (2.67857%)	Total: 9 (2.67857%)
+[online_node-1] [0.724162, 0.743586)	                   #	Count: 10 (2.97619%)	Total: 19 (5.65476%)
+[online_node-1] [0.743586, 0.763011)	                   #	Count: 12 (3.57143%)	Total: 31 (9.22619%)
+[online_node-1] [0.763011, 0.782436)	                   #	Count: 16 (4.7619%)	Total: 47 (13.9881%)
+[online_node-1] [0.782436, 0.801861)	                   #	Count: 17 (5.05952%)	Total: 64 (19.0476%)
+[online_node-1] [0.801861, 0.821286)	                   #	Count: 25 (7.44048%)	Total: 89 (26.4881%)
+[online_node-1] [0.821286, 0.840711)	                  ##	Count: 38 (11.3095%)	Total: 127 (37.7976%)
+[online_node-1] [0.840711, 0.860136)	                ####	Count: 71 (21.131%)	Total: 198 (58.9286%)
+[online_node-1] [0.860136, 0.879561)	                ####	Count: 73 (21.7262%)	Total: 271 (80.6548%)
+[online_node-1] [0.879561, 0.898985]	                ####	Count: 65 (19.3452%)	Total: 336 (100%)
+[online_node-1] [KOptimizing: Done.     
+[online_node-1] [INFO] [1796101244.508316048] [cartographer logger]: I20261201 14:00:44.-2147483648 455751 constraint_builder_2d.cc:290] 0 computations resulted in 0 additional constraints.
+[online_node-1] [INFO] [1796101244.508383900] [cartographer logger]: I20261201 14:00:44.-2147483648 455751 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 336  Min: 0.704737  Max: 0.898985  Mean: 0.839999
+[online_node-1] [0.704737, 0.724162)	                   #	Count: 9 (2.67857%)	Total: 9 (2.67857%)
+[online_node-1] [0.724162, 0.743586)	                   #	Count: 10 (2.97619%)	Total: 19 (5.65476%)
+[online_node-1] [0.743586, 0.763011)	                   #	Count: 12 (3.57143%)	Total: 31 (9.22619%)
+[online_node-1] [0.763011, 0.782436)	                   #	Count: 16 (4.7619%)	Total: 47 (13.9881%)
+[online_node-1] [0.782436, 0.801861)	                   #	Count: 17 (5.05952%)	Total: 64 (19.0476%)
+[online_node-1] [0.801861, 0.821286)	                   #	Count: 25 (7.44048%)	Total: 89 (26.4881%)
+[online_node-1] [0.821286, 0.840711)	                  ##	Count: 38 (11.3095%)	Total: 127 (37.7976%)
+[online_node-1] [0.840711, 0.860136)	                ####	Count: 71 (21.131%)	Total: 198 (58.9286%)
+[online_node-1] [0.860136, 0.879561)	                ####	Count: 73 (21.7262%)	Total: 271 (80.6548%)
+[online_node-1] [0.879561, 0.898985]	                ####	Count: 65 (19.3452%)	Total: 336 (100%)
+[online_node-1] [KOptimizing: Done.     
+[component_container-3] [INFO] [1796101244.556206449] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [cartographer_occupancy_grid_node-2]: process has finished cleanly [pid 455679]
+[INFO] [explore-4]: process has finished cleanly [pid 455681]
+[INFO] [online_node-1]: process has finished cleanly [pid 455678]
+[component_container-3] [INFO] [1796101244.641519747] [lifecycle_manager_nav2]: [34m[1mHave not received a heartbeat from controller_server.[0m[0m
+[component_container-3] [ERROR] [1796101244.641554036] [lifecycle_manager_nav2]: CRITICAL FAILURE: SERVER controller_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[component_container-3] [INFO] [1796101244.641609338] [lifecycle_manager_nav2]: [34m[1mTerminating bond timer...[0m[0m
+[component_container-3] [INFO] [1796101244.641612982] [lifecycle_manager_nav2]: [34m[1mResetting managed nodes...[0m[0m
+[component_container-3] [INFO] [1796101244.641615636] [lifecycle_manager_nav2]: [34m[1mDeactivating following_server[0m[0m
+[component_container-3] [INFO] [1796101244.641843734] [following_server]: Deactivating following_server
+[component_container-3] [INFO] [1796101244.643001753] [following_server]: Destroying bond (following_server) to lifecycle manager.
+[component_container-3] [INFO] [1796101244.657056416] [controller_server]: Cleaning up
+[component_container-3] [INFO] [1796101244.660125547] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[component_container-3] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[component_container-3]          at line 127 in ./src/class_loader.cpp
+[component_container-3] [INFO] [1796101244.660637672] [local_costmap.local_costmap]: Cleaning up
+[component_container-3] [INFO] [1796101244.668102308] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[component_container-3] [INFO] [1796101244.668121540] [lifecycle_manager_nav2]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_nav2)
+[component_container-3] [ERROR] [1796101244.685933573] [getTransform]: Failed to get "base_scan"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796101244.485785 but the latest data is at time 1796101244.482694, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-3] [WARN] [1796101244.685957832] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[component_container-3] [INFO] [1796101244.751260944] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796101244.451 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container-3] [INFO] [1796101244.754526082] [lifecycle_manager_nav2]: [34m[1mDeactivating docking_server[0m[0m
+[component_container-3] [INFO] [1796101244.754894770] [docking_server]: Deactivating docking_server
+[component_container-3] [INFO] [1796101244.756965382] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[component_container-3] [INFO] [1796101244.868846658] [lifecycle_manager_nav2]: [34m[1mDeactivating waypoint_follower[0m[0m
+[component_container-3] [INFO] [1796101244.869108143] [waypoint_follower]: Deactivating
+[component_container-3] [INFO] [1796101244.869126473] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[component_container-3] [ERROR] [1796101244.886180818] [getTransform]: Failed to get "base_scan"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796101244.686089 but the latest data is at time 1796101244.482694, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-3] [INFO] [1796101244.980772034] [lifecycle_manager_nav2]: [34m[1mDeactivating bt_navigator[0m[0m
+[component_container-3] [INFO] [1796101244.980940122] [bt_navigator]: Deactivating
+[component_container-3] [INFO] [1796101244.980959781] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[component_container-3] [ERROR] [1796101245.086442830] [getTransform]: Failed to get "base_scan"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796101244.886256 but the latest data is at time 1796101244.482694, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-3] [INFO] [1796101245.092429139] [lifecycle_manager_nav2]: [34m[1mDeactivating collision_monitor[0m[0m
+[component_container-3] [ERROR] [1796101245.286838083] [getTransform]: Failed to get "base_scan"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796101245.086581 but the latest data is at time 1796101244.482694, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-3] [ERROR] [1796101245.487253719] [getTransform]: Failed to get "base_scan"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796101245.286985 but the latest data is at time 1796101244.482694, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-3] [INFO] [1796101245.487347242] [collision_monitor]: Deactivating
+[component_container-3] [INFO] [1796101245.487378379] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[component_container-3] [INFO] [1796101245.599497747] [lifecycle_manager_nav2]: [34m[1mDeactivating velocity_smoother[0m[0m
+[component_container-3] [INFO] [1796101245.599805066] [velocity_smoother]: Deactivating
+[component_container-3] [INFO] [1796101245.599856306] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[component_container-3] [INFO] [1796101245.711130915] [lifecycle_manager_nav2]: [34m[1mDeactivating behavior_server[0m[0m
+[component_container-3] [INFO] [1796101245.711396669] [behavior_server]: Deactivating
+[component_container-3] [INFO] [1796101245.711421970] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[component_container-3] [INFO] [1796101245.822667896] [lifecycle_manager_nav2]: [34m[1mDeactivating route_server[0m[0m
+[component_container-3] [INFO] [1796101245.822874869] [route_server]: Deactivating
+[component_container-3] [INFO] [1796101245.822893533] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[component_container-3] [INFO] [1796101245.934334579] [lifecycle_manager_nav2]: [34m[1mDeactivating planner_server[0m[0m
+[component_container-3] [INFO] [1796101245.934595452] [planner_server]: Deactivating
+[component_container-3] [INFO] [1796101245.934628550] [global_costmap.global_costmap]: Deactivating
+[component_container-3] [INFO] [1796101246.867613208] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[component_container-3] [INFO] [1796101246.868382764] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[component_container-3] [INFO] [1796101246.979647314] [lifecycle_manager_nav2]: [34m[1mDeactivating smoother_server[0m[0m
+[component_container-3] [INFO] [1796101246.979960225] [smoother_server]: Deactivating
+[component_container-3] [INFO] [1796101246.979988284] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[component_container-3] [INFO] [1796101247.091280866] [lifecycle_manager_nav2]: [34m[1mDeactivating controller_server[0m[0m
+[component_container-3] [WARN] [1796101247.091448282] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[component_container-3] [WARN] [1796101247.091457394] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[component_container-3] [ERROR] [1796101247.091468290] [controller_server]: Unable to start transition 4 (deactivate) from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:377
+[component_container-3] [ERROR] [1796101247.091998811] [lifecycle_manager_nav2]: Failed to change state for node: controller_server
+[component_container-3] [INFO] [1796101247.092015324] [lifecycle_manager_nav2]: [34m[1mCleaning up following_server[0m[0m
+[component_container-3] [INFO] [1796101247.092193695] [following_server]: Cleaning up following_server
+[component_container-3] [INFO] [1796101247.095447938] [lifecycle_manager_nav2]: [34m[1mCleaning up docking_server[0m[0m
+[component_container-3] [INFO] [1796101247.095651331] [docking_server]: Cleaning up docking_server
+[component_container-3] [INFO] [1796101247.100585432] [lifecycle_manager_nav2]: [34m[1mCleaning up waypoint_follower[0m[0m
+[component_container-3] [INFO] [1796101247.100829648] [waypoint_follower]: Cleaning up
+[component_container-3] [INFO] [1796101247.104475336] [lifecycle_manager_nav2]: [34m[1mCleaning up bt_navigator[0m[0m
+[component_container-3] [INFO] [1796101247.104615991] [bt_navigator]: Cleaning up
+[component_container-3] [INFO] [1796101247.112081497] [bt_navigator_navigate_to_pose_rclcpp_node]: Destroying

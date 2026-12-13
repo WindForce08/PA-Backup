@@ -1,0 +1,47 @@
+[INFO] [1796126981.482838761] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796126981.482920345] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1796126981.492016306] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796126981.719834752] [rviz]: Subscribing to: /mobile_base/sensors/bumper_pointcloud
+[INFO] [1796126981.734709524] [rviz]: Subscribing to: /global_costmap/voxel_marked_cloud
+[INFO] [1796126981.735134405] [rviz]: Subscribing to: /global_costmap/voxel_marked_cloud
+[INFO] [1796126981.744177870] [rviz]: Subscribing to: /local_costmap/voxel_marked_cloud
+[INFO] [1796126981.744545621] [rviz]: Subscribing to: /local_costmap/voxel_marked_cloud
+[INFO] [1796126981.764825790] [rviz]: Subscribing to: /mobile_base/sensors/bumper_pointcloud
+[INFO] [1796126981.769285062] [rviz]: Subscribing to: /global_costmap/voxel_marked_cloud
+[INFO] [1796126981.774819942] [rviz]: Subscribing to: /local_costmap/voxel_marked_cloud
+[INFO] [1796126981.835192672] [nav2_rviz_selector_node]: Trying to load plugins...
+[INFO] [1796126981.910420772] [rviz2]: Trying to create a map of size 110 x 125 using 1 swatches
+[ERROR] [1796126982.007900128] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1796126982.002194 but the latest data is at time 1796126981.972206, when looking up transform from frame [base_scan] to frame [map]
+[INFO] [1796126982.847574172] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796126983.158982429] [rviz2]: Trying to create a map of size 111 x 125 using 1 swatches
+[INFO] [1796126983.542844302] [rviz2]: Trying to create a map of size 111 x 125 using 1 swatches
+[INFO] [1796126983.799418840] [rviz2]: Trying to create a map of size 150 x 150 using 1 swatches
+[INFO] [1796126983.804039951] [nav2_rviz_docking_panel_node]: Loading dock plugins
+[INFO] [1796126983.945521956] [nav2_rviz_selector_node]: Failed to load plugins. Retrying...
+[INFO] [1796126986.835348014] [nav2_rviz_selector_node]: Trying to load plugins...
+[INFO] [1796127042.134603840] [rviz2]: Trying to create a map of size 111 x 126 using 1 swatches
+[INFO] [1796127042.550391807] [rviz2]: Trying to create a map of size 111 x 126 using 1 swatches
+[INFO] [1796127078.137361753] [rviz2]: Trying to create a map of size 111 x 127 using 1 swatches
+[INFO] [1796127079.159751084] [rviz2]: Trying to create a map of size 112 x 128 using 1 swatches
+[INFO] [1796127079.545301335] [rviz2]: Trying to create a map of size 112 x 128 using 1 swatches
+[INFO] [1796127080.151979785] [rviz2]: Trying to create a map of size 113 x 128 using 1 swatches
+[INFO] [1796127081.144265493] [rviz2]: Trying to create a map of size 113 x 129 using 1 swatches
+[INFO] [1796127081.561516525] [rviz2]: Trying to create a map of size 113 x 129 using 1 swatches
+[INFO] [1796127088.152096309] [rviz2]: Trying to create a map of size 117 x 133 using 1 swatches
+[INFO] [1796127088.534836408] [rviz2]: Trying to create a map of size 117 x 133 using 1 swatches
+[INFO] [1796127089.143480601] [rviz2]: Trying to create a map of size 119 x 133 using 1 swatches
+[INFO] [1796127089.527591725] [rviz2]: Trying to create a map of size 119 x 133 using 1 swatches
+[INFO] [1796127090.134763254] [rviz2]: Trying to create a map of size 121 x 133 using 1 swatches
+[INFO] [1796127090.551365218] [rviz2]: Trying to create a map of size 121 x 133 using 1 swatches
+[INFO] [1796127091.160654687] [rviz2]: Trying to create a map of size 121 x 137 using 1 swatches
+[INFO] [1796127092.151529927] [rviz2]: Trying to create a map of size 121 x 139 using 1 swatches
+[INFO] [1796127092.535251870] [rviz2]: Trying to create a map of size 121 x 139 using 1 swatches
+[INFO] [1796127093.142510786] [rviz2]: Trying to create a map of size 122 x 139 using 1 swatches
+[INFO] [1796127094.550974500] [rviz2]: Trying to create a map of size 122 x 139 using 1 swatches
+[INFO] [1796127098.137134058] [rviz2]: Trying to create a map of size 118 x 135 using 1 swatches
+[INFO] [1796127098.551342009] [rviz2]: Trying to create a map of size 118 x 135 using 1 swatches
+[INFO] [1796127107.161017769] [rviz2]: Trying to create a map of size 117 x 135 using 1 swatches
+[INFO] [1796127107.544439743] [rviz2]: Trying to create a map of size 117 x 135 using 1 swatches
+[INFO] [1796127354.135969340] [rviz2]: Trying to create a map of size 117 x 134 using 1 swatches
+[INFO] [1796127354.552497375] [rviz2]: Trying to create a map of size 117 x 134 using 1 swatches
+[ERROR] [1796127569.360672153] [rviz2]: Failed to open /opt/ros/lyrical/share/nav2_bringup/rviz/nav2_default_view.rviz for writing.

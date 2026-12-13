@@ -1,0 +1,8 @@
+[INFO] [1796097279.884256176] [explore_node]: Waiting for costmap to become available, topic: /global_costmap/static_layer
+[INFO] [1796097281.896838860] [explore_node]: Waiting to connect to move_base nav2 server
+[INFO] [1796097281.897092042] [explore_node]: Connected to move_base nav2 server
+[WARN] [1796097295.910616571] [explore_node]: All frontiers traversed/tried out, stopping.
+[INFO] [1796097295.910654186] [explore_node]: Exploration stopped.
+[ros2run]: Received signal:  Interrupt
+[INFO] [1796097324.244115855] [rclcpp]: signal_handler(signum=2)
+[INFO] [1796097324.244826594] [explore_node]: Exploration stopped.

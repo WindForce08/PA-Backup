@@ -1,0 +1,17 @@
+[INFO] [launch]: All log files can be found below /home/pa31/.ros/log/2026-12-10-11-33-02-742385-pa31-Legion-Pro-5-16IAX10-71186
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mission_node-1]: process started with pid [71213]
+[mission_node-1] [INFO] [1796869982.875210358] [hardware_state_machine]: up: 3 topic watches, battery on, localization on, camera off, 3 cancel targets
+[mission_node-1] [WARN] [1796869982.875394190] [hardware_state_machine]: --hardware-only: planning_master not started, RUN moves nothing
+[mission_node-1] [WARN] [1796870018.586393263] [hardware_state_machine]: start refused: no map -> odom yet
+[mission_node-1] [WARN] [1796870027.193386868] [hardware_state_machine]: emergency stop received
+[mission_node-1] [ERROR] [1796870027.276125060] [hardware_state_machine]: IDLE -> FAULT: H07 estop received
+[mission_node-1] [INFO] [1796870033.826064804] [hardware_state_machine]: FAULT -> IDLE (/hw/reset)
+[mission_node-1] [INFO] [1796870064.666782058] [hardware_state_machine]: IDLE -> RUN (/hw/start)
+[mission_node-1] [WARN] [1796870068.812538659] [hardware_state_machine]: emergency stop received
+[mission_node-1] [ERROR] [1796870068.875656398] [hardware_state_machine]: RUN -> FAULT: H07 estop received
+[mission_node-1] [INFO] [1796870073.838034165] [hardware_state_machine]: FAULT -> IDLE (/hw/reset)
+[mission_node-1] [INFO] [1796870079.880594809] [hardware_state_machine]: IDLE -> RUN (/hw/start)
+[mission_node-1] [INFO] [1796870082.598161865] [hardware_state_machine]: RUN -> IDLE (/hw/stop)
+[mission_node-1] [INFO] [1796870100.407143100] [hardware_state_machine]: IDLE -> RUN (/hw/start)
+[mission_node-1] [INFO] [1796870168.442252785] [hardware_state_machine]: RUN -> IDLE (/hw/stop)

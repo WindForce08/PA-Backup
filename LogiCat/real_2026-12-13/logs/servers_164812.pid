@@ -1,0 +1,3 @@
+A 52647 model_server
+B 52648 pick_server
+C 52649 detect_server (ros2 run; 자식 52725)

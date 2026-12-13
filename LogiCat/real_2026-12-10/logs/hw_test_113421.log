@@ -1,0 +1,64 @@
+== 처음
+   /hw/state IDLE  고장 []  경고 []  배터리 12.02 V
+   gripper_controller        joint_trajectory_controller/JointTrajectoryController  active
+   arm_controller            joint_trajectory_controller/JointTrajectoryController  active
+   diff_drive_controller     diff_drive_controller/DiffDriveController              active
+== /hw/start
+   std_srvs.srv.Trigger_Response(success=True, message='RUN')
+   /hw/state RUN  고장 []  경고 []  배터리 12.02 V
+Traceback (most recent call last):
+  File "/home/pa31/GIT/LogiCat/real_2026-12-10/hw_state_line.py", line 2, in <module>
+    d = yaml.safe_load(sys.stdin.read().split("---")[0]) or {}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/yaml/__init__.py", line 125, in safe_load
+    return load(stream, SafeLoader)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/yaml/__init__.py", line 81, in load
+    return loader.get_single_data()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/yaml/constructor.py", line 49, in get_single_data
+    node = self.get_single_node()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/yaml/composer.py", line 36, in get_single_node
+    document = self.compose_document()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/yaml/composer.py", line 58, in compose_document
+    self.get_event()
+  File "/usr/lib/python3/dist-packages/yaml/parser.py", line 118, in get_event
+    self.current_event = self.state()
+                         ^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/yaml/parser.py", line 193, in parse_document_end
+    token = self.peek_token()
+            ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/yaml/scanner.py", line 129, in peek_token
+    self.fetch_more_tokens()
+  File "/usr/lib/python3/dist-packages/yaml/scanner.py", line 258, in fetch_more_tokens
+    raise ScannerError("while scanning for the next token", None,
+yaml.scanner.ScannerError: while scanning for the next token
+found character '\t' that cannot start any token
+  in "<unicode string>", line 2, column 1:
+    	total count change:1
+    ^
+== /estop
+   /hw/state FAULT  고장 [('H07', 'estop received')]  경고 []  배터리 12.02 V
+   gripper_controller        joint_trajectory_controller/JointTrajectoryController  active  
+   arm_controller            joint_trajectory_controller/JointTrajectoryController  active  
+   diff_drive_controller     diff_drive_controller/DiffDriveController              inactive
+== /hw/reset
+   std_srvs.srv.Trigger_Response(success=True, message='IDLE')
+   /hw/state IDLE  고장 []  경고 []  배터리 12.02 V
+   gripper_controller        joint_trajectory_controller/JointTrajectoryController  active
+   arm_controller            joint_trajectory_controller/JointTrajectoryController  active
+   diff_drive_controller     diff_drive_controller/DiffDriveController              active
+== /hw/start
+   std_srvs.srv.Trigger_Response(success=True, message='RUN')
+   /hw/state RUN  고장 []  경고 []  배터리 12.02 V
+== /hw/stop
+   std_srvs.srv.Trigger_Response(success=True, message='IDLE')
+   /hw/state IDLE  고장 []  경고 []  배터리 12.02 V
+== /mission/events (H 행)
+   from_state: 0	to_state: 1	reason: /hw/start
+   from_state: 1	to_state: 2	reason: 'monitor: H07 estop received'
+   from_state: 2	to_state: 0	reason: /hw/reset
+   from_state: 0	to_state: 1	reason: /hw/start
+   from_state: 1	to_state: 0	reason: /hw/stop

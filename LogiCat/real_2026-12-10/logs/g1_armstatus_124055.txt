@@ -1,0 +1,154 @@
+id: 738305
+state: 0
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 738305
+state: 0
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 738305
+state: 0
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 738305
+state: 0
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 738305
+state: 1
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 503888809
+state: 0
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 503888809
+state: 0
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 503888809
+state: 0
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 503888809
+state: 0
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 503888809
+state: 0
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 503888809
+state: 0
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 503888809
+state: 0
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 503888809
+state: 0
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 503888809
+state: 0
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 503888809
+state: 0
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 503888809
+state: 0
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+id: 503888809
+state: 1
+phase: move
+holding: true
+gripper_position: 0.021514080464839935
+fault:
+  code: ''
+  detail: ''
+---
+!rclpy.ok()

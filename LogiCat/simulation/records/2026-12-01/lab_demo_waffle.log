@@ -1,0 +1,14 @@
+I: Initializing Version 2.72.3-release.7151+gl.5390bed9
+I: Client ID: R8K8UET5
+I: Not using Hub: Hub not found
+I: Successfully created S3 provider for https://omniverse-content-production.s3-us-west-2.amazonaws.com
+I: Using CloudFront http://dcb18d6mfegct.cloudfront.net/, List = No
+Serving remote assets from the local cache under '/tmp'. Each copy is checked against the server before use; delete the directory to force a full re-download.
+/home/pa31/pa-course/IsaacLab-6.1/source/isaaclab_newton/isaaclab_newton/cloner/replicate.py:141: FutureWarning: Newton shape color replacement is enabled; this workaround will be deprecated in a future release.
+  replace_newton_builder_shape_colors(builder, stage)
+/home/pa31/pa-course/IsaacLab-6.1/source/isaaclab_newton/isaaclab_newton/cloner/newton_clone_utils.py:158: FutureWarning: Newton shape color replacement is enabled; this workaround will be deprecated in a future release.
+  replace_newton_builder_shape_colors(builder, stage)
+Finalize builder took: Last: 0.032167 s, Mean: 0.032167 s, Std: 0.000000 s, N: 1
+Initialize solver took: Last: 0.929169 s, Mean: 0.929169 s, Std: 0.000000 s, N: 1
+CUDA graph took: Last: 0.628596 s, Mean: 0.628596 s, Std: 0.000000 s, N: 1
+Final joint positions {'joint1': 0.24862581491470337, 'joint2': 0.03299732878804207, 'joint3': 0.7228002548217773, 'joint4': 0.4477114975452423, 'gripper_left_joint': -0.006257291417568922, 'gripper_right_joint': -0.0054626972414553165, 'wheel_left_joint': 7.135430812835693, 'wheel_right_joint': -5.693626403808594}

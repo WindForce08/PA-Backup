@@ -1,0 +1,24 @@
+I: Initializing Version 2.72.3-release.7151+gl.5390bed9
+I: Client ID: HWV1N7FY
+I: Not using Hub: Hub not found
+I: Successfully created S3 provider for https://omniverse-content-production.s3-us-west-2.amazonaws.com
+I: Using CloudFront http://dcb18d6mfegct.cloudfront.net/, List = No
+Serving remote assets from the local cache under '/tmp'. Each copy is checked against the server before use; delete the directory to force a full re-download.
+/home/pa31/pa-course/IsaacLab-6.1/source/isaaclab_newton/isaaclab_newton/cloner/replicate.py:141: FutureWarning: Newton shape color replacement is enabled; this workaround will be deprecated in a future release.
+  replace_newton_builder_shape_colors(builder, stage)
+/home/pa31/pa-course/IsaacLab-6.1/source/isaaclab_newton/isaaclab_newton/cloner/newton_clone_utils.py:158: FutureWarning: Newton shape color replacement is enabled; this workaround will be deprecated in a future release.
+  replace_newton_builder_shape_colors(builder, stage)
+Finalize builder took: Last: 0.026173 s, Mean: 0.026173 s, Std: 0.000000 s, N: 1
+Initialize solver took: Last: 0.683578 s, Mean: 0.683578 s, Std: 0.000000 s, N: 1
+CUDA graph took: Last: 0.595892 s, Mean: 0.595892 s, Std: 0.000000 s, N: 1
+step   0 cmd 2.0 pos (+0.000,-0.000,+0.015) yaw -180.0 pitch  +0.0 wheel vel L +24.19 R +24.19 pos L  +0.10 R  +0.10
+step  24 cmd 2.0 pos (-0.002,+0.000,-0.001) yaw +180.0 pitch  -1.9 wheel vel L  +0.78 R  +0.78 pos L  -1.62 R  -1.62
+step  48 cmd 2.0 pos (-0.006,-0.000,+0.000) yaw -180.0 pitch  -8.0 wheel vel L +22.66 R  +1.22 pos L  -0.46 R  -1.44
+step  72 cmd 2.0 pos (-0.008,-0.000,+0.002) yaw +180.0 pitch  -9.7 wheel vel L +110.00 R -12.20 pos L  +3.90 R  +2.47
+step  96 cmd 2.0 pos (-0.011,-0.001,+0.000) yaw -180.0 pitch  -5.3 wheel vel L  +2.19 R -108.06 pos L  +4.84 R  +3.19
+step 120 cmd 0.0 pos (+0.004,-0.001,+0.000) yaw -180.0 pitch  +0.2 wheel vel L  +0.41 R +109.88 pos L  +5.00 R  +2.79
+step 144 cmd 0.0 pos (-0.002,-0.001,+0.000) yaw -180.0 pitch  -5.1 wheel vel L  -0.31 R  -2.88 pos L  +5.00 R  +3.76
+step 168 cmd 0.0 pos (-0.004,-0.001,+0.001) yaw -180.0 pitch  -9.7 wheel vel L -22.01 R -55.10 pos L  +6.16 R  +3.29
+step 192 cmd 0.0 pos (-0.019,-0.002,+0.000) yaw -180.0 pitch  -8.3 wheel vel L -22.36 R -60.60 pos L  +7.42 R  +3.99
+step 216 cmd 0.0 pos (-0.007,-0.002,-0.000) yaw +180.0 pitch  -0.8 wheel vel L +45.81 R  -0.12 pos L  +7.22 R  +4.11
+step 239 cmd 0.0 pos (-0.009,-0.002,+0.000) yaw -179.9 pitch  -4.4 wheel vel L -31.94 R  -7.69 pos L  +7.36 R  +4.13

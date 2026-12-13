@@ -1,0 +1,2 @@
+  phase: detect  (gripper +nan)
+result: success False, fault F20 detection: no whole carton with probability >= 0.6, gripper -0.0100 m; 지금 -0.0100

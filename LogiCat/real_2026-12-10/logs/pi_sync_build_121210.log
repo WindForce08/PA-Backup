@@ -1,0 +1,22 @@
+# 2026-12-11 12:12:10 pi_sync.sh build REF=dbd70a5 (dbd70a5) PI_IP=10.2.150.157  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_build_121210.log
+맞출 폴더 (Pi 에 있는 것만): logicat_interfaces logicat_mission tools turtlebot3_manipulation_bringup turtlebot3_manipulation_description turtlebot3_manipulation_hardware vendor yawcomp_localization_kit
+colcon build --symlink-install --packages-select turtlebot3_manipulation_description turtlebot3_manipulation_hardware
+Starting >>> turtlebot3_manipulation_description
+Finished <<< turtlebot3_manipulation_description [1.00s]
+Starting >>> turtlebot3_manipulation_hardware
+--- stderr: turtlebot3_manipulation_hardware
+CMake Deprecation Warning at CMakeLists.txt:4 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+---
+Finished <<< turtlebot3_manipulation_hardware [41.8s]
+
+Summary: 2 packages finished [43.9s]
+  1 package had stderr output: turtlebot3_manipulation_hardware
+build rc=0

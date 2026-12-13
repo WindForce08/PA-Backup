@@ -1,0 +1,466 @@
+19:38:22 미션 State: WAIT | phase: route | hw: IDLE | placed: 0/1 
+19:38:56 HW 0->1 H1: /hw/start
+19:38:56 MS 0->1 W3: start: scan in place
+19:38:56 미션 State: SEARCH | phase: route | step: 0/8 | placed: 0/1 
+19:39:25 MS 2->2 act/goal_moved: goal moved 0.06 m along its heading: a recorded object lies within the turning circle there
+19:39:25 MS 2->2 act/clear_before_plan: object 4 lies 0.25 m away, within the turning circle: drive backward 0.13 m before planning
+19:39:25 MS 1->2 S11: objects recorded, on along the route
+19:39:25 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+19:39:58 MS 2->2 P4: no path, viewpoint skipped, next viewpoint
+19:39:58 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+19:39:58 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+19:39:58 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+19:39:58 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+19:39:58 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+19:39:58 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+19:39:58 MS 2->2 P4: no path, viewpoint skipped, no viewpoint left, bins not read yet, to the front of bin 0
+19:39:58 MS 2->3 P1: path found
+19:39:59 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+19:39:59 MS 3->2 K14: path blocked ahead, replan
+19:39:59 MS 2->2 P4: no path, bin front skipped, to the front of bin 1
+19:40:00 MS 2->2 act/goal_moved: goal moved 0.31 m along its heading: a recorded object lies within the turning circle there
+19:40:00 MS 2->2 P4: no path, bin front skipped, to the front of bin 2
+19:40:00 MS 2->2 P4: no path, bin front skipped, to the front of bin 0
+19:40:00 MS 2->2 act/clear_before_plan: object 4 lies 0.32 m away, within the turning circle: drive backward 0.04 m before planning
+19:40:00 MS 2->2 P4: no path, bin front skipped, to the front of bin 0
+19:40:00 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+19:40:01 MS 2->2 P4: no path, bin front skipped, to the front of bin 0
+19:40:01 MS 2->2 S17: bin tags not read in front of the bins, look at bin 0 once more from farther
+19:40:01 MS 2->6 S14: F30 bin tags not read in front of the bins
+19:40:02 미션 State: FAULT | phase: route | code: F30 | in: PATH_PLANNING | placed: 0/1 F30
+19:40:02 MS 6->6 R2: not recoverable (F30, fault 1)
+19:40:02 HW 1->2 H5: monitor: F30 mission unrecoverable: bin tags not read in front of the bins
+19:40:02 MS 6->0 G1: hardware left RUN
+19:40:03 미션 State: WAIT | phase: route | hw: FAULT | placed: 0/1 F30
+19:42:57 미션 State: WAIT | phase: route | hw: IDLE | placed: 0/1 
+19:42:59 HW 0->2 H4: monitor: H05 diff_drive_controller inactive
+19:43:12 HW 2->0 H6: /hw/reset
+19:44:08 HW 0->1 H1: /hw/start
+19:44:08 MS 0->1 W3: start: scan in place
+19:44:09 미션 State: SEARCH | phase: route | step: 0/8 | placed: 0/1 
+19:44:37 MS 2->2 act/goal_moved: goal moved 0.17 m along its heading: a recorded object lies within the turning circle there
+19:44:37 MS 2->2 act/arm_to_travel_pose: arm 0.15 rad off the drive pose: move it there before driving
+19:44:37 MS 1->2 S11: objects recorded, on along the route
+19:44:38 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+19:44:38 MS 2->3 P1: path found
+19:44:39 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+19:44:53 MS 2->2 act/clear_before_plan: object 3 lies 0.22 m away, within the turning circle: drive backward 0.17 m before planning
+19:44:53 MS 3->2 S11: objects recorded, on along the route
+19:44:54 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+19:45:00 MS 2->3 P1: path found
+19:45:00 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+19:45:04 HW 1->2 H4: monitor: H07 estop received
+19:45:04 MS 3->0 G1: hardware left RUN
+19:45:05 미션 State: WAIT | phase: route | hw: FAULT | placed: 0/1 
+19:46:11 HW 2->0 H6: /hw/reset
+19:46:36 HW 0->1 H1: /hw/start
+19:46:36 MS 2->2 act/goal_moved: goal moved 0.16 m along its heading: a recorded object lies within the turning circle there
+19:46:36 MS 0->2 S15: start or resume: route used up, bins not read yet, to the front of bin 1
+19:46:36 MS 2->3 P1: path found
+19:46:36 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+19:46:38 MS 3->1 K4: arrived at the viewpoint
+19:46:39 미션 State: SEARCH | phase: route | step: 0/1 | placed: 0/1 
+19:46:46 MS 2->2 act/goal_moved: goal moved 0.35 m along its heading: a recorded object lies within the turning circle there
+19:46:46 MS 2->2 act/arm_to_travel_pose: arm 0.16 rad off the drive pose: move it there before driving
+19:46:46 MS 1->2 S15: route used up, bins not read yet, to the front of bin 0
+19:46:46 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+19:46:47 MS 2->3 P1: path found
+19:46:47 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+19:46:55 MS 3->1 K4: arrived at the viewpoint
+19:46:55 미션 State: SEARCH | phase: route | step: 0/1 | placed: 0/1 
+19:47:03 MS 2->2 act/arm_to_travel_pose: arm 0.19 rad off the drive pose: move it there before driving
+19:47:03 MS 1->2 S1: object to pick
+19:47:03 미션 State: PATH_PLANNING | phase: deliver | task: object | object: carton | attempt: 1 | placed: 0/1 
+19:47:04 MS 2->2 act/clear_before_plan: object 14 lies 0.20 m away, within the turning circle: drive backward 0.17 m before planning
+19:47:10 MS 2->2 P2: no path, next approach direction
+19:47:11 MS 2->2 P2: no path, next approach direction
+19:47:11 MS 2->2 P2: path collides with the footprint, next approach direction
+19:47:11 MS 2->2 P2: no path, next approach direction
+19:47:11 MS 2->2 P2: path collides with the footprint, next approach direction
+19:47:11 MS 2->2 P2: path collides with the footprint, next approach direction
+19:47:11 MS 2->2 P2: no path, next approach direction
+19:47:11 MS 2->2 P3: object to pick
+19:47:11 MS 2->3 P1: path found
+19:47:11 미션 State: PATH_TRACKING | phase: deliver | task: object | object: bottle | mode: normal | placed: 0/1 
+19:47:26 MS 3->4 K2: arrived at the object
+19:47:27 미션 State: PICK | phase: deliver | object: bottle | attempt: 1 | placed: 0/1 
+19:47:30 MS 4->1 C3: object not where expected
+19:47:31 미션 State: SEARCH | phase: deliver | step: 0/8 | placed: 0/1 
+19:47:59 MS 2->2 act/arm_to_travel_pose: arm 0.11 rad off the drive pose: move it there before driving
+19:47:59 MS 1->2 S1: object to pick
+19:47:59 미션 State: PATH_PLANNING | phase: deliver | task: object | object: carton | attempt: 1 | placed: 0/1 
+19:48:00 MS 2->2 act/reverse_out: path collides 0.17 m along its start: no room to turn here, back out 20 poses the way it came in, then plan again
+19:48:50 MS 2->2 act/straight_stuck_warn: path collides 0.12 m along its start and no straight move gives room to turn
+19:48:50 MS 2->2 act/clear_before_plan: object 4 lies 0.18 m away, within the turning circle: drive backward 0.34 m before planning
+19:48:50 MS 2->2 P2: path collides with the footprint, next approach direction
+19:49:48 HW 1->0 H3: /hw/stop
+19:49:48 MS 2->0 G1: hardware left RUN
+19:49:49 미션 State: WAIT | phase: deliver | hw: IDLE | placed: 0/1 
+19:51:17 HW 0->1 H1: /hw/start
+19:51:17 MS 2->2 act/clear_before_plan: object 4 lies 0.13 m away, within the turning circle: drive backward 0.39 m before planning
+19:51:17 MS 0->2 W3: start or resume: object to pick
+19:51:18 미션 State: PATH_PLANNING | phase: deliver | task: object | object: bottle | attempt: 1 | placed: 0/1 
+19:51:25 HW 1->0 H3: /hw/stop
+19:51:25 MS 2->0 G1: hardware left RUN
+19:51:26 미션 State: WAIT | phase: deliver | hw: IDLE | placed: 0/1 
+19:53:30 HW 0->1 H1: /hw/start
+19:53:30 MS 0->1 W3: start: scan in place
+19:53:31 미션 State: SEARCH | phase: route | step: 0/8 | placed: 0/1 
+19:53:58 MS 2->2 act/arm_to_travel_pose: arm 0.18 rad off the drive pose: move it there before driving
+19:53:58 MS 1->2 S11: objects recorded, on along the route
+19:53:59 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+19:53:59 MS 2->2 P9: no path, object 1 blocks the way: pick it
+19:53:59 MS 2->3 P1: path found
+19:54:00 미션 State: PATH_TRACKING | phase: route | task: object | object: can | mode: normal | placed: 0/1 
+19:54:08 MS 3->4 K2: arrived at the object
+19:54:08 미션 State: PICK | phase: route | object: can | attempt: 1 | placed: 0/1 
+19:54:12 MS 4->1 C3: object not where expected
+19:54:13 미션 State: SEARCH | phase: route | step: 0/8 | placed: 0/1 
+19:54:39 MS 1->2 S3: class unclear, look again from closer
+19:54:39 MS 2->3 P1: path found
+19:54:40 미션 State: PATH_TRACKING | phase: route | task: object | object: unknown | mode: normal | placed: 0/1 
+19:54:43 MS 3->1 K1: arrived to look again
+19:54:44 미션 State: SEARCH | phase: route | step: 0/3 | placed: 0/1 
+19:54:52 MS 1->2 S3: class unclear, look again from closer
+19:54:52 MS 2->3 P1: path found
+19:54:53 미션 State: PATH_TRACKING | phase: route | task: object | object: unknown | mode: normal | placed: 0/1 
+19:54:53 MS 3->1 K1: arrived to look again
+19:54:54 미션 State: SEARCH | phase: route | step: 0/3 | placed: 0/1 
+19:55:03 MS 1->2 S11: objects recorded, on along the route
+19:55:03 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+19:55:03 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+19:55:03 MS 2->3 P1: path found
+19:55:04 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+19:55:05 MS 3->2 K14: path blocked ahead, replan
+19:55:05 MS 2->2 E1: path collides with the footprint, viewpoint skipped, no viewpoint left, explore a frontier
+19:55:05 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+19:55:05 MS 2->2 E1: path collides with the footprint, viewpoint skipped, no viewpoint left, explore a frontier
+19:55:05 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+19:55:05 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+19:55:05 MS 2->2 E1: path collides with the footprint, viewpoint skipped, no viewpoint left, explore a frontier
+19:55:05 MS 2->2 P4: path collides with the footprint, viewpoint skipped, no viewpoint left, bins not read yet, to the front of bin 0
+19:55:05 MS 2->2 P4: no path, bin front skipped, to the front of bin 1
+19:55:06 MS 2->3 P1: path found
+19:55:06 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+19:55:11 MS 3->1 K4: arrived at the viewpoint
+19:55:12 미션 State: SEARCH | phase: route | step: 0/1 | placed: 0/1 
+19:55:19 MS 2->2 act/arm_to_travel_pose: arm 0.17 rad off the drive pose: move it there before driving
+19:55:19 MS 1->2 S15: route used up, bins not read yet, to the front of bin 2
+19:55:20 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+19:55:20 MS 2->2 P9: no path, object 3 blocks the way: pick it
+19:55:21 MS 2->3 P1: path found
+19:55:21 미션 State: PATH_TRACKING | phase: route | task: object | object: carton | mode: normal | placed: 0/1 
+19:55:31 MS 3->4 K2: arrived at the object
+19:55:32 미션 State: PICK | phase: route | object: carton | attempt: 1 | placed: 0/1 
+19:55:35 MS 4->1 C3: object not where expected
+19:55:36 미션 State: SEARCH | phase: route | step: 0/8 | placed: 0/1 
+19:56:04 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+19:56:04 MS 2->2 act/arm_to_travel_pose: arm 0.18 rad off the drive pose: move it there before driving
+19:56:04 MS 1->2 S15: route used up, bins not read yet, to the front of bin 0
+19:56:05 MS 2->3 P1: path found
+19:56:06 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+19:56:15 MS 3->2 K14: path blocked ahead, replan
+19:56:15 MS 2->2 P4: no path, bin front skipped, to the front of bin 0
+19:56:15 MS 2->2 P4: no path, bin front skipped, to the front of bin 0
+19:56:15 MS 2->2 S17: bin tags not read in front of the bins, look at bin 0 once more from farther
+19:56:15 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+19:56:15 MS 2->2 S18: object to pick
+19:56:15 MS 2->2 P2: path collides with the footprint, next approach direction
+19:56:15 MS 2->2 P2: path collides with the footprint, next approach direction
+19:56:15 MS 2->2 P2: path collides with the footprint, next approach direction
+19:56:15 MS 2->2 P2: no path, next approach direction
+19:56:16 MS 2->2 P2: no path, next approach direction
+19:56:16 MS 2->2 P2: no path, next approach direction
+19:56:16 MS 2->2 P2: no path, next approach direction
+19:56:16 MS 2->2 P3: object to pick
+19:56:16 MS 2->2 P2: no path, next approach direction
+19:56:16 MS 2->3 P1: path found
+19:56:17 미션 State: PATH_TRACKING | phase: deliver | task: object | object: carton | mode: normal | placed: 0/1 
+19:56:30 MS 3->4 K2: arrived at the object
+19:56:30 미션 State: PICK | phase: deliver | object: carton | attempt: 1 | placed: 0/1 
+19:56:34 MS 4->2 C6: class unclear, look again from closer
+19:56:34 MS 2->2 P2: path collides with the footprint, next approach direction
+19:56:35 MS 2->2 P2: no path, next approach direction
+19:56:35 MS 2->3 P1: path found
+19:56:35 미션 State: PATH_TRACKING | phase: deliver | task: object | object: carton | mode: normal | placed: 0/1 
+19:56:42 MS 3->1 K1: arrived to look again
+19:56:42 미션 State: SEARCH | phase: deliver | step: 0/3 | placed: 0/1 
+19:56:52 MS 1->2 S1: object to pick
+19:56:52 MS 2->3 P1: path found
+19:56:52 미션 State: PATH_TRACKING | phase: deliver | task: object | object: carton | mode: normal | placed: 0/1 
+19:56:53 미션 State: PATH_PLANNING | phase: deliver | task: object | object: carton | attempt: 4 | placed: 0/1 
+19:56:53 MS 3->2 K14: path blocked ahead, replan
+19:56:54 MS 2->2 P2: path collides with the footprint, next approach direction
+19:56:54 MS 2->2 P2: no path, next approach direction
+19:56:54 MS 2->2 P2: path collides with the footprint, next approach direction
+19:56:54 MS 2->2 P2: no path, next approach direction
+19:56:54 MS 2->2 S3: class unclear, look again from closer
+19:56:54 MS 2->2 P2: no path, next approach direction
+19:56:54 MS 2->2 P2: no path, next approach direction
+19:56:54 MS 2->2 P2: path collides with the footprint, next approach direction
+19:56:54 MS 2->2 P2: no path, next approach direction
+19:56:54 MS 2->2 P2: path collides with the footprint, next approach direction
+19:56:55 MS 2->2 P2: no path, next approach direction
+19:56:55 MS 2->2 P2: no path, next approach direction
+19:56:55 MS 2->2 S3: class unclear, look again from closer
+19:56:55 MS 2->2 P2: no path, next approach direction
+19:56:55 MS 2->2 P2: no path, next approach direction
+19:56:55 MS 2->2 P2: no path, next approach direction
+19:56:55 MS 2->2 P2: no path, next approach direction
+19:56:55 MS 2->2 P2: no path, next approach direction
+19:56:55 MS 2->2 P2: no path, next approach direction
+19:56:55 MS 2->2 P2: no path, next approach direction
+19:56:56 MS 2->2 S3: class unclear, look again from closer
+19:56:56 MS 2->2 P2: no path, next approach direction
+19:56:56 MS 2->2 P2: no path, next approach direction
+19:56:56 MS 2->2 P2: no path, next approach direction
+19:56:56 MS 2->2 P2: no path, next approach direction
+19:56:56 MS 2->2 P2: no path, next approach direction
+19:56:56 MS 2->2 P2: no path, next approach direction
+19:56:56 MS 2->2 P2: no path, next approach direction
+19:56:56 MS 2->2 S3: class unclear, look again from closer
+19:56:56 MS 2->2 P2: no path, next approach direction
+19:56:57 MS 2->2 P2: no path, next approach direction
+19:56:57 MS 2->2 P2: no path, next approach direction
+19:56:57 MS 2->2 P2: no path, next approach direction
+19:56:57 MS 2->2 P2: no path, next approach direction
+19:56:57 MS 2->2 P2: no path, next approach direction
+19:56:57 MS 2->2 P2: no path, next approach direction
+19:56:57 MS 2->2 S3: class unclear, look again from closer
+19:56:57 MS 2->2 P2: no path, next approach direction
+19:56:57 MS 2->2 P2: no path, next approach direction
+19:56:57 MS 2->2 P2: no path, next approach direction
+19:56:58 MS 2->2 P2: no path, next approach direction
+19:56:58 MS 2->2 P2: no path, next approach direction
+19:56:58 MS 2->2 P2: no path, next approach direction
+19:56:58 MS 2->2 P2: no path, next approach direction
+19:56:58 MS 2->2 S3: class unclear, look again from closer
+19:56:58 MS 2->2 P2: no path, next approach direction
+19:56:58 MS 2->2 P2: no path, next approach direction
+19:56:58 MS 2->2 P2: no path, next approach direction
+19:56:58 MS 2->2 P2: no path, next approach direction
+19:56:58 MS 2->2 P2: path collides with the footprint, next approach direction
+19:56:59 MS 2->2 P2: no path, next approach direction
+19:56:59 MS 2->2 P2: path collides with the footprint, next approach direction
+19:56:59 MS 2->2 S3: class unclear, look again from closer
+19:56:59 MS 2->2 P2: no path, next approach direction
+19:56:59 MS 2->2 P2: no path, next approach direction
+19:56:59 MS 2->2 P2: no path, next approach direction
+19:56:59 MS 2->2 P2: no path, next approach direction
+19:56:59 MS 2->2 P2: no path, next approach direction
+19:56:59 MS 2->2 P2: no path, next approach direction
+19:56:59 MS 2->2 P2: no path, next approach direction
+19:57:00 MS 2->2 S3: class unclear, look again from closer
+19:57:00 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:00 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:00 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:00 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:00 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:00 MS 2->2 P2: no path, next approach direction
+19:57:00 MS 2->2 P2: no path, next approach direction
+19:57:00 MS 2->2 S3: class unclear, look again from closer
+19:57:00 MS 2->2 P2: no path, next approach direction
+19:57:01 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:01 MS 2->2 P2: no path, next approach direction
+19:57:01 MS 2->2 P2: no path, next approach direction
+19:57:01 MS 2->2 P2: no path, next approach direction
+19:57:01 MS 2->2 P2: no path, next approach direction
+19:57:01 MS 2->2 P2: no path, next approach direction
+19:57:01 MS 2->2 S3: class unclear, look again from closer
+19:57:01 MS 2->2 P2: no path, next approach direction
+19:57:01 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:01 MS 2->2 P2: no path, next approach direction
+19:57:02 MS 2->2 P2: no path, next approach direction
+19:57:02 MS 2->2 P2: no path, next approach direction
+19:57:02 MS 2->2 P2: no path, next approach direction
+19:57:02 MS 2->2 P2: no path, next approach direction
+19:57:02 MS 2->2 S3: class unclear, look again from closer
+19:57:02 MS 2->3 P1: path found
+19:57:03 미션 State: PATH_TRACKING | phase: deliver | task: object | object: unknown | mode: normal | placed: 0/1 
+19:57:05 MS 3->2 K14: path blocked ahead, replan
+19:57:05 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:05 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:05 MS 2->2 P2: no path, next approach direction
+19:57:06 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:06 미션 State: PATH_PLANNING | phase: deliver | task: object | object: unknown | attempt: 6 | placed: 0/1 
+19:57:06 MS 2->2 P2: no path, next approach direction
+19:57:06 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:06 MS 2->2 P2: no path, next approach direction
+19:57:06 MS 2->2 S3: class unclear, look again from closer
+19:57:06 MS 2->2 P2: no path, next approach direction
+19:57:06 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:06 MS 2->2 P2: no path, next approach direction
+19:57:06 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:06 MS 2->2 P2: no path, next approach direction
+19:57:07 MS 2->2 P2: no path, next approach direction
+19:57:07 MS 2->2 P2: no path, next approach direction
+19:57:07 MS 2->2 S3: class unclear, look again from closer
+19:57:07 MS 2->2 P2: no path, next approach direction
+19:57:07 MS 2->2 P2: no path, next approach direction
+19:57:07 MS 2->2 P2: no path, next approach direction
+19:57:07 MS 2->2 P2: no path, next approach direction
+19:57:07 MS 2->2 P2: no path, next approach direction
+19:57:07 MS 2->2 P2: no path, next approach direction
+19:57:07 MS 2->2 P2: no path, next approach direction
+19:57:08 MS 2->2 S3: class unclear, look again from closer
+19:57:08 MS 2->2 P2: no path, next approach direction
+19:57:08 MS 2->2 P2: no path, next approach direction
+19:57:08 MS 2->2 P2: no path, next approach direction
+19:57:08 MS 2->2 P2: no path, next approach direction
+19:57:08 MS 2->2 P2: no path, next approach direction
+19:57:08 MS 2->2 P2: no path, next approach direction
+19:57:08 MS 2->2 P2: no path, next approach direction
+19:57:08 MS 2->2 S3: class unclear, look again from closer
+19:57:08 MS 2->2 P2: no path, next approach direction
+19:57:09 MS 2->2 P2: no path, next approach direction
+19:57:09 MS 2->2 P2: no path, next approach direction
+19:57:09 MS 2->2 P2: no path, next approach direction
+19:57:09 MS 2->2 P2: no path, next approach direction
+19:57:09 MS 2->2 P2: no path, next approach direction
+19:57:09 MS 2->2 P2: no path, next approach direction
+19:57:09 MS 2->2 S3: class unclear, look again from closer
+19:57:09 MS 2->2 P2: no path, next approach direction
+19:57:09 MS 2->2 P2: no path, next approach direction
+19:57:09 MS 2->2 P2: no path, next approach direction
+19:57:10 MS 2->2 P2: no path, next approach direction
+19:57:10 MS 2->2 P2: no path, next approach direction
+19:57:10 MS 2->2 P2: no path, next approach direction
+19:57:10 MS 2->2 P2: no path, next approach direction
+19:57:10 MS 2->2 S3: class unclear, look again from closer
+19:57:10 MS 2->2 P2: no path, next approach direction
+19:57:10 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:10 MS 2->2 P2: no path, next approach direction
+19:57:10 MS 2->2 P2: no path, next approach direction
+19:57:10 MS 2->2 P2: no path, next approach direction
+19:57:11 MS 2->2 P2: no path, next approach direction
+19:57:11 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:11 MS 2->2 S3: class unclear, look again from closer
+19:57:11 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:11 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:11 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:11 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:11 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:11 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:11 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:12 MS 2->2 S3: class unclear, look again from closer
+19:57:12 MS 2->2 P2: no path, next approach direction
+19:57:12 MS 2->2 P2: no path, next approach direction
+19:57:12 MS 2->2 P2: no path, next approach direction
+19:57:12 MS 2->2 P2: no path, next approach direction
+19:57:12 MS 2->2 P2: no path, next approach direction
+19:57:12 MS 2->2 P2: no path, next approach direction
+19:57:12 MS 2->2 P2: no path, next approach direction
+19:57:12 MS 2->2 S3: class unclear, look again from closer
+19:57:12 MS 2->2 P2: no path, next approach direction
+19:57:13 MS 2->2 P2: no path, next approach direction
+19:57:13 MS 2->2 P2: no path, next approach direction
+19:57:13 MS 2->2 P2: no path, next approach direction
+19:57:13 MS 2->2 P2: no path, next approach direction
+19:57:13 MS 2->2 P2: no path, next approach direction
+19:57:13 MS 2->2 P2: no path, next approach direction
+19:57:13 MS 2->2 S3: class unclear, look again from closer
+19:57:13 MS 2->2 P2: no path, next approach direction
+19:57:13 MS 2->2 P2: no path, next approach direction
+19:57:13 MS 2->2 P2: no path, next approach direction
+19:57:14 MS 2->2 P2: no path, next approach direction
+19:57:14 MS 2->2 P2: no path, next approach direction
+19:57:14 MS 2->2 P2: no path, next approach direction
+19:57:14 MS 2->2 P2: no path, next approach direction
+19:57:14 MS 2->2 S3: class unclear, look again from closer
+19:57:14 MS 2->2 P2: no path, next approach direction
+19:57:14 MS 2->2 P2: no path, next approach direction
+19:57:14 MS 2->2 P2: no path, next approach direction
+19:57:14 MS 2->2 P2: no path, next approach direction
+19:57:14 MS 2->2 P2: no path, next approach direction
+19:57:15 MS 2->2 P2: no path, next approach direction
+19:57:15 MS 2->2 P2: no path, next approach direction
+19:57:15 MS 2->2 S3: class unclear, look again from closer
+19:57:15 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:15 MS 2->2 P2: no path, next approach direction
+19:57:15 MS 2->2 P2: no path, next approach direction
+19:57:15 MS 2->2 P2: no path, next approach direction
+19:57:15 MS 2->2 P2: no path, next approach direction
+19:57:15 MS 2->2 P2: no path, next approach direction
+19:57:15 MS 2->2 P2: no path, next approach direction
+19:57:16 MS 2->2 S3: class unclear, look again from closer
+19:57:16 MS 2->2 P2: no path, next approach direction
+19:57:16 MS 2->2 P2: no path, next approach direction
+19:57:16 MS 2->2 P2: no path, next approach direction
+19:57:16 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:16 MS 2->2 P2: no path, next approach direction
+19:57:16 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:16 MS 2->2 P2: no path, next approach direction
+19:57:16 MS 2->2 S3: class unclear, look again from closer
+19:57:16 MS 2->2 P2: no path, next approach direction
+19:57:17 MS 2->2 P2: no path, next approach direction
+19:57:17 MS 2->2 P2: no path, next approach direction
+19:57:17 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:17 MS 2->2 P2: no path, next approach direction
+19:57:17 MS 2->2 P2: no path, next approach direction
+19:57:17 MS 2->2 P2: no path, next approach direction
+19:57:17 MS 2->2 S3: class unclear, look again from closer
+19:57:17 MS 2->2 P2: no path, next approach direction
+19:57:17 MS 2->2 P2: no path, next approach direction
+19:57:17 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:18 MS 2->2 P2: no path, next approach direction
+19:57:18 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:18 MS 2->2 P2: no path, next approach direction
+19:57:18 MS 2->2 P2: no path, next approach direction
+19:57:18 MS 2->2 S3: class unclear, look again from closer
+19:57:18 MS 2->2 P2: no path, next approach direction
+19:57:18 MS 2->2 P2: no path, next approach direction
+19:57:18 MS 2->2 P2: no path, next approach direction
+19:57:18 MS 2->2 P2: no path, next approach direction
+19:57:18 MS 2->2 P2: no path, next approach direction
+19:57:19 MS 2->2 P2: no path, next approach direction
+19:57:19 MS 2->2 P2: no path, next approach direction
+19:57:19 MS 2->2 S3: class unclear, look again from closer
+19:57:19 MS 2->2 P2: no path, next approach direction
+19:57:19 MS 2->2 P2: no path, next approach direction
+19:57:19 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:19 MS 2->2 P2: no path, next approach direction
+19:57:19 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:19 MS 2->2 P2: no path, next approach direction
+19:57:19 MS 2->2 P2: no path, next approach direction
+19:57:20 MS 2->2 S3: class unclear, look again from closer
+19:57:20 MS 2->2 P2: no path, next approach direction
+19:57:20 MS 2->2 P2: no path, next approach direction
+19:57:20 MS 2->2 P2: no path, next approach direction
+19:57:20 MS 2->2 P2: no path, next approach direction
+19:57:20 MS 2->2 P2: no path, next approach direction
+19:57:20 MS 2->2 P2: no path, next approach direction
+19:57:20 MS 2->2 P2: no path, next approach direction
+19:57:20 MS 2->2 S3: class unclear, look again from closer
+19:57:20 MS 2->2 P2: no path, next approach direction
+19:57:21 MS 2->2 P2: no path, next approach direction
+19:57:21 MS 2->2 P2: path collides with the footprint, next approach direction
+19:57:21 MS 2->2 P2: no path, next approach direction
+19:57:21 MS 2->2 P2: no path, next approach direction
+19:57:21 MS 2->2 P2: no path, next approach direction
+19:57:21 MS 2->2 P2: no path, next approach direction
+19:57:21 MS 2->2 E1: nothing usable here, no viewpoint left, explore a frontier
+19:57:21 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+19:57:21 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+19:57:21 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+19:57:22 MS 2->2 E2: no path, viewpoint skipped, no viewpoint left, back to the start
+19:57:22 MS 2->2 E5: no path, unstick and plan home again
+19:57:23 MS 2->2 E5: no path, unstick and plan home again
+19:57:25 MS 2->2 E5: no path, unstick and plan home again
+19:57:27 MS 2->2 E5: no path, unstick and plan home again
+19:57:28 MS 2->2 E5: no path, unstick and plan home again
+19:57:30 MS 2->2 E5: no path, unstick and plan home again
+19:57:32 MS 2->2 E5: no path, unstick and plan home again
+19:57:34 MS 2->7 E4: no path, start pose unreachable, done here
+19:57:34 미션 State: DONE | phase: return | placed: 0/1 
+20:00:13 미션 State: WAIT | phase: route | hw: IDLE | placed: 0/1 
+20:00:46 HW 0->1 H1: /hw/start
+20:00:46 MS 0->1 W3: start: scan in place
+20:00:47 미션 State: SEARCH | phase: route | step: 0/8 | placed: 0/1 
+20:01:14 MS 2->2 act/arm_to_travel_pose: arm 0.18 rad off the drive pose: move it there before driving
+20:01:14 MS 1->2 S11: objects recorded, on along the route
+20:01:14 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+20:01:15 MS 2->3 P1: path found
+20:01:15 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+20:01:20 HW 1->2 H4: monitor: H04 battery 10.99 V
+20:01:20 MS 3->0 G1: hardware left RUN
+20:01:20 미션 State: WAIT | phase: route | hw: FAULT | placed: 0/1 

@@ -1,0 +1,29 @@
+# 2026-12-10 10:18:29 pi_sync.sh build REF=origin/main (22c077c) PI_IP=10.2.150.170  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_build_101829.log
+맞출 폴더 (Pi 에 있는 것만): logicat_interfaces logicat_mission tools turtlebot3_manipulation_bringup turtlebot3_manipulation_description turtlebot3_manipulation_hardware vendor yawcomp_localization_kit
+colcon build --symlink-install --packages-select logicat_mission
+   63 | PlanningMaster::PlanningMaster(const rclcpp::NodeOptions & options)
+      | ^~~~~~~~~~~~~~
+In file included from /usr/include/c++/15/bits/stl_algobase.h:64,
+                 from /usr/include/c++/15/deque:64,
+                 from /home/windforce08/LogiCat/src/logicat_mission/include/logicat_mission/planning/planning_master.hpp:7:
+/usr/include/c++/15/bits/stl_pair.h: In instantiation of ‘constexpr std::pair<typename std::__strip_reference_wrapper<typename std::decay<_Tp>::type>::__type, typename std::__strip_reference_wrapper<typename std::decay<_Tp2>::type>::__type> std::make_pair(_T1&&, _T2&&) [with _T1 = const double&; _T2 = const double&; typename __strip_reference_wrapper<typename decay<_Tp>::type>::__type = double; typename decay<_Tp>::type = double; typename __strip_reference_wrapper<typename decay<_Tp2>::type>::__type = double; typename decay<_Tp2>::type = double]’:
+/home/windforce08/LogiCat/src/logicat_mission/src/planning/planning_master.cpp:239:35:   required from here
+  239 |       in_cmd_vel_ = std::make_pair(m->twist.linear.x, m->twist.angular.z);
+      |                     ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/stl_pair.h:1164:5: note: parameter passing for argument of type ‘std::pair<double, double>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+ 1164 |     make_pair(_T1&& __x, _T2&& __y)
+      |     ^~~~~~~~~
+/home/windforce08/LogiCat/src/logicat_mission/src/planning/coverage.cpp: In member function ‘std::pair<double, double> logicat_mission::CoverageGrid::unseen_around(int, int) const’:
+/home/windforce08/LogiCat/src/logicat_mission/src/planning/coverage.cpp:441:71: note: parameter passing for argument of type ‘std::pair<double, double>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+  441 | std::pair<double, double> CoverageGrid::unseen_around(int cx, int cy) const
+      |                                                                       ^~~~~
+/home/windforce08/LogiCat/src/logicat_mission/src/planning/turn_clearance.cpp: In function ‘std::pair<double, double> logicat_mission::{anonymous}::local(const logicat_mission::Pose2D&, const logicat_mission::ClearanceObject&)’:
+/home/windforce08/LogiCat/src/logicat_mission/src/planning/turn_clearance.cpp:18:76: note: parameter passing for argument of type ‘std::pair<double, double>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+   18 | std::pair<double, double> local(const Pose2D & r, const ClearanceObject & o)
+      |                                                                            ^
+---
+Finished <<< logicat_mission [4min 36s]
+
+Summary: 1 package finished [4min 37s]
+  1 package had stderr output: logicat_mission
+build rc=0

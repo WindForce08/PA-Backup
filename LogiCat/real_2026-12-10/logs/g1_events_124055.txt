@@ -1,0 +1,113 @@
+header:
+  stamp:
+    sec: 1796874040
+    nanosec: 546002257
+  frame_id: ''
+machine: 0
+from_state: 0
+to_state: 1
+reason: 'H1: /hw/start'
+fault:
+  code: ''
+  detail: ''
+state_line: 'State: RUN | battery: 12.02 V'
+---
+header:
+  stamp:
+    sec: 1796874040
+    nanosec: 566619586
+  frame_id: ''
+machine: 1
+from_state: 0
+to_state: 2
+reason: 'S11: start or resume: objects recorded, on along the route'
+fault:
+  code: ''
+  detail: ''
+state_line: 'State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1'
+---
+header:
+  stamp:
+    sec: 1796874040
+    nanosec: 666431392
+  frame_id: ''
+machine: 1
+from_state: 2
+to_state: 2
+reason: 'P4: no path, viewpoint skipped, next viewpoint'
+fault:
+  code: ''
+  detail: ''
+state_line: 'State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1'
+---
+header:
+  stamp:
+    sec: 1796874040
+    nanosec: 766483247
+  frame_id: ''
+machine: 1
+from_state: 2
+to_state: 6
+reason: 'S14: F30 bin tags not read in front of the bins'
+fault:
+  code: F30
+  detail: bin tags not read in front of the bins
+state_line: 'State: FAULT | phase: route | code: F30 | in: PATH_PLANNING | placed: 0/1'
+---
+header:
+  stamp:
+    sec: 1796874041
+    nanosec: 966335878
+  frame_id: ''
+machine: 1
+from_state: 6
+to_state: 6
+reason: 'R2: not recoverable (F30, fault 1)'
+fault:
+  code: F30
+  detail: bin tags not read in front of the bins
+state_line: 'State: FAULT | phase: route | code: F30 | in: PATH_PLANNING | not recoverable | placed: 0/1'
+---
+header:
+  stamp:
+    sec: 1796874042
+    nanosec: 55763832
+  frame_id: ''
+machine: 0
+from_state: 1
+to_state: 2
+reason: 'H5: monitor: F30 mission unrecoverable: bin tags not read in front of the bins'
+fault:
+  code: F30
+  detail: 'mission unrecoverable: bin tags not read in front of the bins'
+state_line: 'State: FAULT | code: F30 | mission unrecoverable: bin tags not read in front of the bins | battery: 12.02 V'
+---
+header:
+  stamp:
+    sec: 1796874042
+    nanosec: 66364753
+  frame_id: ''
+machine: 1
+from_state: 6
+to_state: 0
+reason: 'G1: hardware left RUN'
+fault:
+  code: F30
+  detail: bin tags not read in front of the bins
+state_line: 'State: WAIT | phase: route | hw: FAULT | placed: 0/1'
+---
+header:
+  stamp:
+    sec: 1796874051
+    nanosec: 983248018
+  frame_id: ''
+machine: 0
+from_state: 2
+to_state: 0
+reason: 'H6: /hw/reset'
+fault:
+  code: ''
+  detail: ''
+state_line: 'State: IDLE | battery: 12.02 V'
+---
+!rclpy.ok()

@@ -1,0 +1,29 @@
+== 12-02 run1 (3 cm): resolution 3 cm, wall cells 463, free 3.98 m2
+   outer: bottom 2.227  right 1.879  top 2.221  left 1.882 m  (opposite-side difference 0.6 / 0.4 cm)
+   corner angles: lb 89.61, br 89.80, rt 89.89, tl 89.71  deg from 90: max 0.39
+   bottom cells 133  thickness(2 x p90)   6.9 cm  rms  2.0 cm  bow  0.6 cm
+   right  cells  91  thickness(2 x p90)   6.5 cm  rms  2.0 cm  bow  1.8 cm
+   top    cells 107  thickness(2 x p90)   6.8 cm  rms  2.6 cm  bow  1.9 cm
+   left   cells  90  thickness(2 x p90)   6.6 cm  rms  2.0 cm  bow  0.9 cm
+   inner parts (length m @ centre from bottom-left corner): 0.27 @ (0.74, 1.61), 0.12 @ (1.49, 0.29)
+== 12-02 run2 (3 cm): resolution 3 cm, wall cells 502, free 3.96 m2
+   outer: bottom 2.230  right 1.875  top 2.229  left 1.878 m  (opposite-side difference 0.2 / 0.2 cm)
+   corner angles: lb 89.89, br 89.94, rt 90.00, tl 89.95  deg from 90: max 0.11
+   bottom cells 115  thickness(2 x p90)   6.4 cm  rms  2.4 cm  bow  1.6 cm
+   right  cells 116  thickness(2 x p90)   6.9 cm  rms  2.1 cm  bow  1.3 cm
+   top    cells 128  thickness(2 x p90)   7.0 cm  rms  2.6 cm  bow  1.9 cm
+   left   cells  99  thickness(2 x p90)   6.2 cm  rms  1.8 cm  bow  0.8 cm
+   inner parts (length m @ centre from bottom-left corner): 0.31 @ (0.73, 1.60), 0.20 @ (1.49, 0.23)
+== 12-01 탐색 1 (2 cm): resolution 2 cm, wall cells 1053, free 4.09 m2
+   outer: bottom 2.260  right 1.917  top 2.222  left 1.888 m  (opposite-side difference 3.8 / 2.9 cm)
+   corner angles: lb 89.64, br 89.22, rt 89.97, tl 88.89  deg from 90: max 1.11
+   bottom cells 251  thickness(2 x p90)   8.2 cm  rms  2.3 cm  bow  1.9 cm
+   right  cells 234  thickness(2 x p90)  15.7 cm  rms  3.9 cm  bow  3.1 cm
+   top    cells 302  thickness(2 x p90)  11.2 cm  rms  3.4 cm  bow  3.4 cm
+   left   cells 192  thickness(2 x p90)   6.4 cm  rms  1.9 cm  bow  1.2 cm
+   inner parts (length m @ centre from bottom-left corner): 0.28 @ (0.73, 1.63), 0.12 @ (1.49, 0.26)
+
+== alignment to 12-02 run1 (3 cm)
+   12-02 run2 (3 cm): wall cell -> nearest 12-02 run1 (3 cm) wall cell: median 1.3 cm, p95 3.0 cm, within 3 cm 95 %, rotation -145.3 deg
+   12-01 탐색 1 (2 cm): wall cell -> nearest 12-02 run1 (3 cm) wall cell: median 1.3 cm, p95 7.3 cm, within 3 cm 84 %, rotation 178.5 deg
+plot -> 2026-12-02/analysis/real_maps_geometry.png

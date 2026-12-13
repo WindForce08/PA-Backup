@@ -1,0 +1,59 @@
+
+===== p3_random (log /tmp/mission_flow_p3_random_7uql1k7c/mission.log)
+  seed 3, start (0.55, 0.55, 0.0)
+  bin 0 (2.22, 0.50): plastic, AprilTag 31
+  bin 1 (2.22, 1.00): paper, AprilTag 32
+  bin 2 (2.22, 1.50): can, AprilTag 30
+  object can    (0.95, 1.16) standing
+  object bottle (1.14, 1.50) lying, long axis 115 deg
+  object carton (0.54, 1.20) standing
+  WAIT -> PATH_PLANNING  S11: start or resume: objects recorded, on along the route
+  /hw/start: True RUN
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PATH_PLANNING  S11: objects recorded, on along the route
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PATH_PLANNING  S11: objects recorded, on along the route
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PATH_PLANNING  S15: route used up, bins not read yet, to the front of bin 2
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> SEARCH  K4: arrived at the viewpoint
+  SEARCH -> PATH_PLANNING  S1: object to pick
+  PATH_PLANNING -> PATH_PLANNING  act/reverse_out: path collides 0.00 m along its start: no room to turn here, back out 7 poses the way it came in, then plan again
+  PATH_PLANNING -> PATH_PLANNING  act/straight_stuck_warn: path collides 0.00 m along its start and no straight move gives room to turn
+  PATH_PLANNING -> PATH_PLANNING  act/start_turn_warn: the start turn sweeps a wall or a box either way and no move gives room to turn: plan anyway
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PICK  K2: arrived at the object
+  PICK -> PATH_PLANNING  C7: picked, to the bin
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PLACE -> PLACE  act/bin_drive_in: straight in 0.05 m from the bin-front waypoint to place
+  PATH_TRACKING -> PLACE  K3: arrived at the bin
+  PLACE -> PATH_PLANNING  L3: object to pick
+  PATH_PLANNING -> PATH_PLANNING  act/straight_stuck_warn: path collides 0.00 m along its start and no straight move gives room to turn
+  PATH_PLANNING -> PATH_PLANNING  act/start_turn_warn: the start turn sweeps a wall or a box either way and no move gives room to turn: plan anyway
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PICK  K2: arrived at the object
+  PICK -> PATH_PLANNING  C7: picked, to the bin
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PLACE -> PLACE  act/bin_drive_in: straight back 0.11 m from the bin-front waypoint to place
+  PATH_TRACKING -> PLACE  K3: arrived at the bin
+  PLACE -> PATH_PLANNING  L3: object to pick
+  PATH_PLANNING -> PATH_PLANNING  act/straight_stuck_warn: path collides 0.00 m along its start and no straight move gives room to turn
+  PATH_PLANNING -> PATH_PLANNING  act/start_turn_warn: the start turn sweeps a wall or a box either way and no move gives room to turn: plan anyway
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PICK  K2: arrived at the object
+  PICK -> PATH_PLANNING  C7: picked, to the bin
+  PATH_PLANNING -> PATH_PLANNING  act/straight_replan: path collides 0.00 m along its start: no room to turn here (wall or box), drive forward 0.07 m and plan again
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PLACE -> PLACE  act/bin_drive_in: straight in 0.15 m from the bin-front waypoint to place
+  PATH_TRACKING -> PLACE  K3: arrived at the bin
+  PLACE -> PATH_PLANNING  K12: placed, goal reached, back to the start
+  PATH_PLANNING -> PATH_PLANNING  act/straight_stuck_warn: path collides 0.00 m along its start and no straight move gives room to turn
+  PATH_PLANNING -> PATH_PLANNING  act/start_turn_warn: the start turn sweeps a wall or a box either way and no move gives room to turn: plan anyway
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> DONE  K13: back at the start
+  rows: S11 P1 S11 P1 S11 P1 S15 P1 K4 S1 P1 K2 C7 P1 K3 L3 P1 K2 C7 P1 K3 L3 P1 K2 C7 P1 K3 K12 P1 K13
+  actions: reverse_out straight_stuck_warn start_turn_warn bin_drive_in straight_stuck_warn start_turn_warn bin_drive_in straight_stuck_warn start_turn_warn straight_replan bin_drive_in straight_stuck_warn start_turn_warn
+  final DONE, placed 3/3, back home True, drove into 0 object(s) (0 recorded), line "State: DONE | phase: return | placed: 3/3"
+
+===== summary
+PASS p3_random: DONE, placed 3/3, home True, drove into 0 (0 recorded), held at a box 0 steps

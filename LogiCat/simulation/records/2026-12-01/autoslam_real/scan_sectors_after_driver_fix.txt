@@ -1,0 +1,15 @@
+gripper_controller active arm_controller active diff_drive_controller active imu_broadcaster active joint_state_broadcaster active 
+/odom: x=-0.000 m, y=-0.000 m, yaw=-0.00 deg, 시각 차이(이 컴퓨터 - 발행기, 전송 지연 포함)=+2 ms
+/scan: 앞 여유 0.35 m, 뒤 여유 1.74 m, 최근접 점 0.50 m
+scan frame base_scan: 위치 (-0.024, +0.000) m, yaw +0.0°, z축 정상; angle_min +358.2°, increment -0.900°
+  앞     : 0.51 m  (방위 -20°)
+  앞-왼쪽  : 0.52 m  (방위 +65°)
+  왼쪽    : 0.53 m  (방위 +71°)
+  뒤-왼쪽  : 0.77 m  (방위 +111°)
+  뒤     : 1.79 m  (방위 +169°)
+  뒤-오른쪽 : 0.97 m  (방위 -132°)
+  오른쪽   : 0.67 m  (방위 -70°)
+  앞-오른쪽 : 0.50 m  (방위 -30°)
+가장 가까운 점: 0.50 m, 방위 -30° (+ = 왼쪽, - = 오른쪽)
+scan header age at receipt (after fix): median 1.4 ms, min 1.0, max 2.1 (n=30); scan_time 99.5 ms
+angle_min 358.20 deg, angle_max 0.00, increment -0.900, n 399, time_increment 249.5 us

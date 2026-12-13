@@ -1,0 +1,10 @@
+# 2026-12-11 12:11:55 pi_sync.sh run REF=dbd70a5 (dbd70a5) PI_IP=10.2.150.157  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_run_121155.log
+맞출 폴더 (Pi 에 있는 것만): logicat_interfaces logicat_mission tools turtlebot3_manipulation_bringup turtlebot3_manipulation_description turtlebot3_manipulation_hardware vendor yawcomp_localization_kit
+== 백업: ~/LogiCat/../LogiCat_src_bak_20261211_1211.tar.gz
+-rw-rw-r-- 1 windforce08 windforce08 11059758 Dec 11 12:12 ../LogiCat_src_bak_20261211_1211.tar.gz
+== rsync (지우기 없음)
+  바뀐 파일 수: 75
+dbd70a5 mission: drop path_tracker.precise_bin_view (bin-front waypoints always end as an approach since 43dd546) docs: gripper range -0.010 (pi_sync 2026-12-11 12:12:04)
+== 다시 비교 (0 이어야 함)
+0
+되돌리기: Pi 에서 cd ~/LogiCat && rm -rf src && tar xzf ../LogiCat_src_bak_20261211_1211.tar.gz

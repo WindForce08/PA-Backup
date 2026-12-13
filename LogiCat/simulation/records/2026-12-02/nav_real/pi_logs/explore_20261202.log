@@ -1,0 +1,28 @@
+===== 14:58:53 maze run1 explore =====
+[INFO] [launch]: All log files can be found below /home/windforce08/.ros/log/2026-12-02-14-59-01-236646-windforce08-rbp4-5997
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [explore-1]: process started with pid [6054]
+[explore-1] [INFO] [1796191143.738122756] [explore_node]: Waiting for costmap to become available, topic: /global_costmap/static_layer
+[explore-1] [INFO] [1796191145.897983376] [explore_node]: Waiting to connect to move_base nav2 server
+[explore-1] [INFO] [1796191145.899409103] [explore_node]: Connected to move_base nav2 server
+[explore-1] [WARN] [1796191169.945828840] [explore_node]: No frontiers found, stopping.
+[explore-1] [INFO] [1796191169.948568591] [explore_node]: Exploration stopped.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [explore-1]: sending signal 'SIGINT' to process[explore-1]
+[explore-1] [INFO] [1796191240.880283219] [rclcpp]: signal_handler(signum=2)
+[explore-1] [INFO] [1796191240.882929823] [explore_node]: Exploration stopped.
+[INFO] [explore-1]: process has finished cleanly [pid 6054]
+===== 15:05:41 maze run2 explore =====
+[INFO] [launch]: All log files can be found below /home/windforce08/.ros/log/2026-12-02-15-05-52-231247-windforce08-rbp4-7265
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [explore-1]: process started with pid [7324]
+[explore-1] [INFO] [1796191555.121283124] [explore_node]: Waiting for costmap to become available, topic: /global_costmap/static_layer
+[explore-1] [INFO] [1796191558.310932937] [explore_node]: Waiting to connect to move_base nav2 server
+[explore-1] [INFO] [1796191558.313113638] [explore_node]: Connected to move_base nav2 server
+[explore-1] [WARN] [1796191578.363729986] [explore_node]: No frontiers found, stopping.
+[explore-1] [INFO] [1796191578.364032020] [explore_node]: Exploration stopped.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [explore-1]: sending signal 'SIGINT' to process[explore-1]
+[explore-1] [INFO] [1796191704.188515922] [rclcpp]: signal_handler(signum=2)
+[explore-1] [INFO] [1796191704.191931833] [explore_node]: Exploration stopped.
+[INFO] [explore-1]: process has finished cleanly [pid 7324]

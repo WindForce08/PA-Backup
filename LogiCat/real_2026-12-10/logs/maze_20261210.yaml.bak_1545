@@ -1,0 +1,33 @@
+# 12-10 사본 (원본 real_2026-12-09/maze_20261209.yaml)
+# Maze values for the real mission (real.launch.py maze:=<copy of this file>). Decided on the maze map
+# (Cartographer map, origin = robot pose when Cartographer started). Copy, fill in, uncomment.
+# An empty list [] has no type in ROS parameters (the node would not start): leave a key commented until it has values.
+planning_master:
+  ros__parameters:
+    objects_goal: 1           # 12-09 첫 시험: 물체 1개 (mission.yaml 기본 3)
+    # 12-10 15:2x 사용자: 시작하면 탐색하면서 바닥 물체를 구별하고 함 위치도 찾는다 (bin_poses 없이).
+    # true = 멈출 때마다(시작 자리·경유점) 팔로 둘러보기, 함 태그 3개를 다 읽기 전에는 태그도 같이 찾음 → 읽은 태그 자리에 함 등록.
+    # false(12-09 기본)면 둘러보기가 없어 bin_poses 없이는 함을 못 찾고 F30. 실물에서 true는 처음.
+    search:
+      scan_at_stops: false   # 15:2x 사용자: 원래 설계로 (bin_poses 채우고 미션). 15:14 true 시험은 P9가 둘째 viewpoint를 건너뛰어 F30
+    target_planner:
+      bin_match_radius: 0.5   # same as mission.yaml; keeps this file valid while everything else is commented
+      # Route toward the bins: scan stops, last one looks at the bins. [x, y, yaw_deg, ...] map frame.
+      viewpoints: [0.45, -0.25, 90.0,  0.45, -1.05, -90.0]   # 12-09 21:3x maze_20261209_v2 지도
+      # Approximate bin centres; the AprilTag (30 can, 31 plastic, 32 paper; mission.yaml) decides the material.
+      # yaw = direction the robot faces when placing.
+      # bin_poses: 12-10 다시 정함. 12-09 값은 같은 태그 30을 두 번 읽은 것으로 보임 (tag_size 0.10 잘못).
+      #   로봇을 미로에 놓고 태그 30·31·32를 읽어 채운다. 12-09 값(참고만): [-0.04, -1.70, -90.0,  0.47, -1.70, -90.0]
+      # 15:4x: 태그 30 실측 (0.874, -1.757, 3회 흩어짐 0) + 나머지 둘은 지도 아래 벽 앞 함 모양 가운데 (0.40, -0.12) 추정.
+      # 재질은 함 앞에서 읽은 태그가 정한다 (순서 무관), 위치도 태그로 고침 (bin_match_radius 0.5 안). 방향은 아래 벽에 수직 -90.
+      bin_poses: [0.87, -1.76, -90.0,  0.40, -1.76, -90.0,  -0.12, -1.76, -90.0]
+      # Start pose; default = the robot pose when the mission starts.
+      # home_pose: [0.0, 0.0, 0.0]
+
+# 12-10 14:2x: AMCL(yawcomp localization.yaml transform_tolerance 1.0)이 map->odom 을 1.0 s 앞당겨 찍어서
+# 기본 max_future 0.2 로는 /hw/start 가 'H06 map -> odom age -0.83 s (clock ahead)' 로 항상 거절됨 → 1.0 + 0.2.
+# 시계 차이는 pi_read.sh 로 따로 본다 (0.1 s 안). 저장소 고침은 팀과 정한 뒤.
+hardware_state_machine:
+  ros__parameters:
+    localization:
+      max_future: 1.2

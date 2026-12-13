@@ -1,0 +1,54 @@
+# 12-10 사본 (원본 real_2026-12-09/maze_20261209.yaml)
+# Maze values for the real mission (real.launch.py maze:=<copy of this file>). Decided on the maze map
+# (Cartographer map, origin = robot pose when Cartographer started). Copy, fill in, uncomment.
+# An empty list [] has no type in ROS parameters (the node would not start): leave a key commented until it has values.
+planning_master:
+  ros__parameters:
+    objects_goal: 1           # 12-09 첫 시험: 물체 1개 (mission.yaml 기본 3)
+    # 12-10 15:2x 사용자: 시작하면 탐색하면서 바닥 물체를 구별하고 함 위치도 찾는다 (bin_poses 없이).
+    # true = 멈출 때마다(시작 자리·경유점) 팔로 둘러보기, 함 태그 3개를 다 읽기 전에는 태그도 같이 찾음 → 읽은 태그 자리에 함 등록.
+    # false(12-09 기본)면 둘러보기가 없어 bin_poses 없이는 함을 못 찾고 F30. 실물에서 true는 처음.
+    search:
+      scan_at_stops: false   # 15:2x 사용자: 원래 설계로 (bin_poses 채우고 미션). 15:14 true 시험은 P9가 둘째 viewpoint를 건너뛰어 F30
+      # 17:3x 사용자 미션 순서 1번 '로봇 활성화 및 제자리 탐색': 첫 시작 때만 제자리에서 한 번 둘러봄 (물체·함 태그),
+      # 그다음은 위 false 그대로 (경유점에서는 안 멈춤). /hw/start 재개 때는 안 함.
+      scan_at_start: true
+    # 16:5x: 빈 그리퍼 닫힘이 -0.0030 ~ -0.00099 로 흔들려 기준 -0.001(= -0.003 + 0.002)에 걸림 → '쥠' 오판
+    # (15:06 시작 즉시 F30, 집기 전 'gripper is not empty', F21·G2 못 잡음). 손으로 쥔 캔 +0.0046.
+    # 여유 0.0048 → 기준 +0.0018 (빈 것과 캔의 중간). control_20261210.yaml 의 control_master 값과 같게.
+    grip:
+      empty_margin: 0.0048
+    target_planner:
+      bin_match_radius: 0.5   # same as mission.yaml; keeps this file valid while everything else is commented
+      # 17:3x 사용자 미션 순서 3번 '태그 3개 다': false = 둘 읽고 셋째를 남은 종류로 짐작하지 않음 → 셋째 함 앞에도 가서 읽음.
+      infer_last_bin: false
+      # Route toward the bins: scan stops, last one looks at the bins. [x, y, yaw_deg, ...] map frame.
+      viewpoints: [0.45, -0.25, 90.0,  0.45, -1.05, -90.0]   # 12-09 21:3x maze_20261209_v2 지도
+      # Approximate bin centres; the AprilTag (30 can, 31 plastic, 32 paper; mission.yaml) decides the material.
+      # yaw = direction the robot faces when placing.
+      # bin_poses: 12-10 다시 정함. 12-09 값은 같은 태그 30을 두 번 읽은 것으로 보임 (tag_size 0.10 잘못).
+      #   로봇을 미로에 놓고 태그 30·31·32를 읽어 채운다. 12-09 값(참고만): [-0.04, -1.70, -90.0,  0.47, -1.70, -90.0]
+      # 15:4x: 태그 30 실측 (0.874, -1.757, 3회 흩어짐 0) + 나머지 둘은 지도 아래 벽 앞 함 모양 가운데 (0.40, -0.12) 추정.
+      # 재질은 함 앞에서 읽은 태그가 정한다 (순서 무관), 위치도 태그로 고침 (bin_match_radius 0.5 안). 방향은 아래 벽에 수직 -90.
+      # 18:3x 사용자 실측: 함 24(가로) x 19.5(깊이) x 16(높이) cm, 아래 벽에 붙음, 함 사이 22 cm (가운데 간격 0.46),
+      # 태그 4.8 cm 가 앞면 9.5 cm 높이. 미션은 태그(앞면) 자리를 함 자리로 쓰므로 y 는 앞면 = 지도 아래 벽 -1.71 + 0.195.
+      # x 는 태그 30 실측 0.874 에서 0.46 간격. 15:4x 의 y -1.757 은 벽보다 뒤라 위치 추정이 어긋났던 것으로 봄 (실물에서 확인).
+      bin_poses: [0.87, -1.51, -90.0,  0.41, -1.51, -90.0,  -0.05, -1.51, -90.0]
+      # Start pose; default = the robot pose when the mission starts.
+      # home_pose: [0.0, 0.0, 0.0]
+
+# 12-10 14:2x: AMCL(yawcomp localization.yaml transform_tolerance 1.0)이 map->odom 을 1.0 s 앞당겨 찍어서
+# 기본 max_future 0.2 로는 /hw/start 가 'H06 map -> odom age -0.83 s (clock ahead)' 로 항상 거절됨 → 1.0 + 0.2.
+# 시계 차이는 pi_read.sh 로 따로 본다 (0.1 s 안). 저장소 고침은 팀과 정한 뒤.
+hardware_state_machine:
+  ros__parameters:
+    localization:
+      max_future: 1.2
+    # 12-10 15:4x (사용자 승인 "진행해"): 이 HW 상태기계는 PC에서 Wi-Fi 너머로 Pi를 본다. 0.5 s·3 s 기준은 Wi-Fi가
+    # 잠깐 멈추면 걸린다 (14:58:45·15:30:44 controller_manager not answering, 15:27:45 /scan·/joint_states·/battery 동시).
+    # 벽·장애물 정지는 Pi collision_monitor가 따로 하므로 충돌 안전은 그대로, 데이터가 정말 끊겼을 때 멈춤만 늦어진다.
+    watch_timeout: 1.0        # 0.5 → 1.0 s (/scan·/odom·/joint_states)
+    battery:
+      timeout: 2.0            # 1.0 → 2.0 s
+    controllers:
+      period: 2.0             # 무응답 판정 max(3, 3*period) = 3 → 6 s

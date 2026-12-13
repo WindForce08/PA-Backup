@@ -1,0 +1,38 @@
+== 처음
+  File "<string>", line 6
+    print(f"   /hw/state {names.get(d.get(\"state\"), d.get(\"state\"))}  고장 {f}  경고 {d.get(\"warnings\")}  배터리 {d.get(\"battery_voltage\", 0):.2f} V")
+                                           ^
+SyntaxError: unexpected character after line continuation character
+   gripper_controller        joint_trajectory_controller/JointTrajectoryController  active
+   arm_controller            joint_trajectory_controller/JointTrajectoryController  active
+   diff_drive_controller     diff_drive_controller/DiffDriveController              active
+== /hw/start
+   std_srvs.srv.Trigger_Response(success=False, message='start refused: no map -> odom yet')
+  File "<string>", line 6
+    print(f"   /hw/state {names.get(d.get(\"state\"), d.get(\"state\"))}  고장 {f}  경고 {d.get(\"warnings\")}  배터리 {d.get(\"battery_voltage\", 0):.2f} V")
+                                           ^
+SyntaxError: unexpected character after line continuation character
+  File "<string>", line 6
+    print(f"   /hw/state {names.get(d.get(\"state\"), d.get(\"state\"))}  고장 {f}  경고 {d.get(\"warnings\")}  배터리 {d.get(\"battery_voltage\", 0):.2f} V")
+                                           ^
+SyntaxError: unexpected character after line continuation character
+== /estop
+  File "<string>", line 6
+    print(f"   /hw/state {names.get(d.get(\"state\"), d.get(\"state\"))}  고장 {f}  경고 {d.get(\"warnings\")}  배터리 {d.get(\"battery_voltage\", 0):.2f} V")
+                                           ^
+SyntaxError: unexpected character after line continuation character
+   gripper_controller        joint_trajectory_controller/JointTrajectoryController  active  
+   arm_controller            joint_trajectory_controller/JointTrajectoryController  active  
+   diff_drive_controller     diff_drive_controller/DiffDriveController              inactive
+== /hw/reset
+   std_srvs.srv.Trigger_Response(success=True, message='IDLE')
+  File "<string>", line 6
+    print(f"   /hw/state {names.get(d.get(\"state\"), d.get(\"state\"))}  고장 {f}  경고 {d.get(\"warnings\")}  배터리 {d.get(\"battery_voltage\", 0):.2f} V")
+                                           ^
+SyntaxError: unexpected character after line continuation character
+   gripper_controller        joint_trajectory_controller/JointTrajectoryController  active
+   arm_controller            joint_trajectory_controller/JointTrajectoryController  active
+   diff_drive_controller     diff_drive_controller/DiffDriveController              active
+== /mission/events (H 행)
+   from_state: 0	to_state: 2	reason: 'monitor: H07 estop received'
+   from_state: 2	to_state: 0	reason: /hw/reset

@@ -1,0 +1,13 @@
+# 2026-12-11 13:35:33 pi_sync.sh preview REF=3d48135 (3d48135) PI_IP=10.2.150.157  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_preview_133533.log
+맞출 폴더 (Pi 에 있는 것만): logicat_interfaces logicat_mission tools turtlebot3_manipulation_bringup turtlebot3_manipulation_description turtlebot3_manipulation_hardware vendor yawcomp_localization_kit
+== Pi src 판 기록
+  .from_commit_sync: dbd70a5 mission: drop path_tracker.precise_bin_view (bin-front waypoints always end as an approach since 43dd546) docs: gripper range -0.010 (pi_sync 2026-12-11 12:12:04)
+  yawcomp_localization_kit/.from_commit: c613710
+== 바뀔 파일 (새 판 3d48135 기준, -c 내용 비교)
+  내용이 바뀌거나 새로 생기는 파일 11 개 (권한만 바뀌는 것은 뺌). 패키지별:
+        11 logicat_mission
+  전체 목록: /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_files_3d48135.txt
+== Pi 에만 있는 파일 (지우지 않음, 참고)
+  0 개. 패키지별:
+== 바뀌는 패키지의 Pi 빌드 여부 (COLCON_IGNORE·install)
+   logicat_mission: install 있음  

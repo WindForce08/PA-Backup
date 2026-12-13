@@ -1,0 +1,4 @@
+19:45:03 /estop 발행 (도메인 31, Pi 10.2.150.170)
+보냄. watch.py·대시보드에서 HW FAULT(H07)인지 본다. 풀기: ros2 service call /hw/reset std_srvs/srv/Trigger
+17:49:51 /estop 발행 (도메인 31, Pi 10.2.150.157)
+구독자를 못 찾음: 그래도 10번 보낸다. 안 멈추면 Pi: bash ~/LogiCat/src/tools/dev/real_estop.sh → bringup tmux Ctrl+C

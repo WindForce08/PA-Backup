@@ -1,0 +1,526 @@
+[INFO] [launch]: All log files can be found below /home/windforce08/.ros/log/2026-12-01-21-19-51-768180-windforce08-rbp4-10973
+[INFO] [launch]: Default logging verbosity is set to INFO
+[33mWarning: Parameter 'mode' is not supported. Supported parameters are:
+['accel_fps', 'accelerate_gpu_with_glsl', 'align_depth.enable', 'angular_velocity_cov', 'base_frame_id', 'camera_name', 'camera_namespace', 'clip_distance', 'colorizer.enable', 'config_file', 'decimation_filter.enable', 'decimation_filter.filter_magnitude', 'depth_mapping_camera.labeled_point_cloud_profile', 'depth_mapping_camera.occupancy_profile', 'depth_module.color_format', 'depth_module.color_profile', 'depth_module.depth_format', 'depth_module.depth_profile', 'depth_module.enable_auto_exposure', 'depth_module.exposure', 'depth_module.exposure.1', 'depth_module.exposure.2', 'depth_module.gain', 'depth_module.gain.1', 'depth_module.gain.2', 'depth_module.hdr_enabled', 'depth_module.infra1_format', 'depth_module.infra2_format', 'depth_module.infra_format', 'depth_module.infra_profile', 'depth_module.inter_cam_sync_mode', 'device_type', 'diagnostics_period', 'disparity_filter.enable', 'enable_accel', 'enable_color', 'enable_depth', 'enable_gyro', 'enable_infra', 'enable_infra1', 'enable_infra2', 'enable_labeled_point_cloud', 'enable_motion', 'enable_occupancy', 'enable_rgbd', 'enable_safety', 'enable_sync', 'gyro_fps', 'hdr_merge.enable', 'hole_filling_filter.enable', 'initial_reset', 'json_file_path', 'linear_accel_cov', 'log_level', 'motion_fps', 'occupancy_max_range', 'output', 'pointcloud.allow_no_texture_points', 'pointcloud.enable', 'pointcloud.ordered_pc', 'pointcloud.stream_filter', 'pointcloud.stream_index_filter', 'publish_tf', 'reconnect_timeout', 'rgb_camera.color_format', 'rgb_camera.color_profile', 'rgb_camera.enable_auto_exposure', 'rosbag_filename', 'rosbag_loop', 'rotation_filter.enable', 'rotation_filter.rotation', 'safety_camera.safety_mode', 'serial_no', 'spatial_filter.enable', 'temporal_filter.enable', 'tf_prefix', 'tf_publish_rate', 'unite_imu_method', 'usb_port_id', 'wait_for_device_timeout'][0m
+[33mWarning: Parameter 'opencr_port' is not supported. Supported parameters are:
+['accel_fps', 'accelerate_gpu_with_glsl', 'align_depth.enable', 'angular_velocity_cov', 'base_frame_id', 'camera_name', 'camera_namespace', 'clip_distance', 'colorizer.enable', 'config_file', 'decimation_filter.enable', 'decimation_filter.filter_magnitude', 'depth_mapping_camera.labeled_point_cloud_profile', 'depth_mapping_camera.occupancy_profile', 'depth_module.color_format', 'depth_module.color_profile', 'depth_module.depth_format', 'depth_module.depth_profile', 'depth_module.enable_auto_exposure', 'depth_module.exposure', 'depth_module.exposure.1', 'depth_module.exposure.2', 'depth_module.gain', 'depth_module.gain.1', 'depth_module.gain.2', 'depth_module.hdr_enabled', 'depth_module.infra1_format', 'depth_module.infra2_format', 'depth_module.infra_format', 'depth_module.infra_profile', 'depth_module.inter_cam_sync_mode', 'device_type', 'diagnostics_period', 'disparity_filter.enable', 'enable_accel', 'enable_color', 'enable_depth', 'enable_gyro', 'enable_infra', 'enable_infra1', 'enable_infra2', 'enable_labeled_point_cloud', 'enable_motion', 'enable_occupancy', 'enable_rgbd', 'enable_safety', 'enable_sync', 'gyro_fps', 'hdr_merge.enable', 'hole_filling_filter.enable', 'initial_reset', 'json_file_path', 'linear_accel_cov', 'log_level', 'motion_fps', 'occupancy_max_range', 'output', 'pointcloud.allow_no_texture_points', 'pointcloud.enable', 'pointcloud.ordered_pc', 'pointcloud.stream_filter', 'pointcloud.stream_index_filter', 'publish_tf', 'reconnect_timeout', 'rgb_camera.color_format', 'rgb_camera.color_profile', 'rgb_camera.enable_auto_exposure', 'rosbag_filename', 'rosbag_loop', 'rotation_filter.enable', 'rotation_filter.rotation', 'safety_camera.safety_mode', 'serial_no', 'spatial_filter.enable', 'temporal_filter.enable', 'tf_prefix', 'tf_publish_rate', 'unite_imu_method', 'usb_port_id', 'wait_for_device_timeout'][0m
+[33mWarning: Parameter 'lidar_port' is not supported. Supported parameters are:
+['accel_fps', 'accelerate_gpu_with_glsl', 'align_depth.enable', 'angular_velocity_cov', 'base_frame_id', 'camera_name', 'camera_namespace', 'clip_distance', 'colorizer.enable', 'config_file', 'decimation_filter.enable', 'decimation_filter.filter_magnitude', 'depth_mapping_camera.labeled_point_cloud_profile', 'depth_mapping_camera.occupancy_profile', 'depth_module.color_format', 'depth_module.color_profile', 'depth_module.depth_format', 'depth_module.depth_profile', 'depth_module.enable_auto_exposure', 'depth_module.exposure', 'depth_module.exposure.1', 'depth_module.exposure.2', 'depth_module.gain', 'depth_module.gain.1', 'depth_module.gain.2', 'depth_module.hdr_enabled', 'depth_module.infra1_format', 'depth_module.infra2_format', 'depth_module.infra_format', 'depth_module.infra_profile', 'depth_module.inter_cam_sync_mode', 'device_type', 'diagnostics_period', 'disparity_filter.enable', 'enable_accel', 'enable_color', 'enable_depth', 'enable_gyro', 'enable_infra', 'enable_infra1', 'enable_infra2', 'enable_labeled_point_cloud', 'enable_motion', 'enable_occupancy', 'enable_rgbd', 'enable_safety', 'enable_sync', 'gyro_fps', 'hdr_merge.enable', 'hole_filling_filter.enable', 'initial_reset', 'json_file_path', 'linear_accel_cov', 'log_level', 'motion_fps', 'occupancy_max_range', 'output', 'pointcloud.allow_no_texture_points', 'pointcloud.enable', 'pointcloud.ordered_pc', 'pointcloud.stream_filter', 'pointcloud.stream_index_filter', 'publish_tf', 'reconnect_timeout', 'rgb_camera.color_format', 'rgb_camera.color_profile', 'rgb_camera.enable_auto_exposure', 'rosbag_filename', 'rosbag_loop', 'rotation_filter.enable', 'rotation_filter.rotation', 'safety_camera.safety_mode', 'serial_no', 'spatial_filter.enable', 'temporal_filter.enable', 'tf_prefix', 'tf_publish_rate', 'unite_imu_method', 'usb_port_id', 'wait_for_device_timeout'][0m
+[33mWarning: Parameter 'stereo' is not supported. Supported parameters are:
+['accel_fps', 'accelerate_gpu_with_glsl', 'align_depth.enable', 'angular_velocity_cov', 'base_frame_id', 'camera_name', 'camera_namespace', 'clip_distance', 'colorizer.enable', 'config_file', 'decimation_filter.enable', 'decimation_filter.filter_magnitude', 'depth_mapping_camera.labeled_point_cloud_profile', 'depth_mapping_camera.occupancy_profile', 'depth_module.color_format', 'depth_module.color_profile', 'depth_module.depth_format', 'depth_module.depth_profile', 'depth_module.enable_auto_exposure', 'depth_module.exposure', 'depth_module.exposure.1', 'depth_module.exposure.2', 'depth_module.gain', 'depth_module.gain.1', 'depth_module.gain.2', 'depth_module.hdr_enabled', 'depth_module.infra1_format', 'depth_module.infra2_format', 'depth_module.infra_format', 'depth_module.infra_profile', 'depth_module.inter_cam_sync_mode', 'device_type', 'diagnostics_period', 'disparity_filter.enable', 'enable_accel', 'enable_color', 'enable_depth', 'enable_gyro', 'enable_infra', 'enable_infra1', 'enable_infra2', 'enable_labeled_point_cloud', 'enable_motion', 'enable_occupancy', 'enable_rgbd', 'enable_safety', 'enable_sync', 'gyro_fps', 'hdr_merge.enable', 'hole_filling_filter.enable', 'initial_reset', 'json_file_path', 'linear_accel_cov', 'log_level', 'motion_fps', 'occupancy_max_range', 'output', 'pointcloud.allow_no_texture_points', 'pointcloud.enable', 'pointcloud.ordered_pc', 'pointcloud.stream_filter', 'pointcloud.stream_index_filter', 'publish_tf', 'reconnect_timeout', 'rgb_camera.color_format', 'rgb_camera.color_profile', 'rgb_camera.enable_auto_exposure', 'rosbag_filename', 'rosbag_loop', 'rotation_filter.enable', 'rotation_filter.rotation', 'safety_camera.safety_mode', 'serial_no', 'spatial_filter.enable', 'temporal_filter.enable', 'tf_prefix', 'tf_publish_rate', 'unite_imu_method', 'usb_port_id', 'wait_for_device_timeout'][0m
+[33mWarning: Parameter 'hardware_update_rate' is not supported. Supported parameters are:
+['accel_fps', 'accelerate_gpu_with_glsl', 'align_depth.enable', 'angular_velocity_cov', 'base_frame_id', 'camera_name', 'camera_namespace', 'clip_distance', 'colorizer.enable', 'config_file', 'decimation_filter.enable', 'decimation_filter.filter_magnitude', 'depth_mapping_camera.labeled_point_cloud_profile', 'depth_mapping_camera.occupancy_profile', 'depth_module.color_format', 'depth_module.color_profile', 'depth_module.depth_format', 'depth_module.depth_profile', 'depth_module.enable_auto_exposure', 'depth_module.exposure', 'depth_module.exposure.1', 'depth_module.exposure.2', 'depth_module.gain', 'depth_module.gain.1', 'depth_module.gain.2', 'depth_module.hdr_enabled', 'depth_module.infra1_format', 'depth_module.infra2_format', 'depth_module.infra_format', 'depth_module.infra_profile', 'depth_module.inter_cam_sync_mode', 'device_type', 'diagnostics_period', 'disparity_filter.enable', 'enable_accel', 'enable_color', 'enable_depth', 'enable_gyro', 'enable_infra', 'enable_infra1', 'enable_infra2', 'enable_labeled_point_cloud', 'enable_motion', 'enable_occupancy', 'enable_rgbd', 'enable_safety', 'enable_sync', 'gyro_fps', 'hdr_merge.enable', 'hole_filling_filter.enable', 'initial_reset', 'json_file_path', 'linear_accel_cov', 'log_level', 'motion_fps', 'occupancy_max_range', 'output', 'pointcloud.allow_no_texture_points', 'pointcloud.enable', 'pointcloud.ordered_pc', 'pointcloud.stream_filter', 'pointcloud.stream_index_filter', 'publish_tf', 'reconnect_timeout', 'rgb_camera.color_format', 'rgb_camera.color_profile', 'rgb_camera.enable_auto_exposure', 'rosbag_filename', 'rosbag_loop', 'rotation_filter.enable', 'rotation_filter.rotation', 'safety_camera.safety_mode', 'serial_no', 'spatial_filter.enable', 'temporal_filter.enable', 'tf_prefix', 'tf_publish_rate', 'unite_imu_method', 'usb_port_id', 'wait_for_device_timeout'][0m
+[33mWarning: Parameter 'camera_mount_xyz' is not supported. Supported parameters are:
+['accel_fps', 'accelerate_gpu_with_glsl', 'align_depth.enable', 'angular_velocity_cov', 'base_frame_id', 'camera_name', 'camera_namespace', 'clip_distance', 'colorizer.enable', 'config_file', 'decimation_filter.enable', 'decimation_filter.filter_magnitude', 'depth_mapping_camera.labeled_point_cloud_profile', 'depth_mapping_camera.occupancy_profile', 'depth_module.color_format', 'depth_module.color_profile', 'depth_module.depth_format', 'depth_module.depth_profile', 'depth_module.enable_auto_exposure', 'depth_module.exposure', 'depth_module.exposure.1', 'depth_module.exposure.2', 'depth_module.gain', 'depth_module.gain.1', 'depth_module.gain.2', 'depth_module.hdr_enabled', 'depth_module.infra1_format', 'depth_module.infra2_format', 'depth_module.infra_format', 'depth_module.infra_profile', 'depth_module.inter_cam_sync_mode', 'device_type', 'diagnostics_period', 'disparity_filter.enable', 'enable_accel', 'enable_color', 'enable_depth', 'enable_gyro', 'enable_infra', 'enable_infra1', 'enable_infra2', 'enable_labeled_point_cloud', 'enable_motion', 'enable_occupancy', 'enable_rgbd', 'enable_safety', 'enable_sync', 'gyro_fps', 'hdr_merge.enable', 'hole_filling_filter.enable', 'initial_reset', 'json_file_path', 'linear_accel_cov', 'log_level', 'motion_fps', 'occupancy_max_range', 'output', 'pointcloud.allow_no_texture_points', 'pointcloud.enable', 'pointcloud.ordered_pc', 'pointcloud.stream_filter', 'pointcloud.stream_index_filter', 'publish_tf', 'reconnect_timeout', 'rgb_camera.color_format', 'rgb_camera.color_profile', 'rgb_camera.enable_auto_exposure', 'rosbag_filename', 'rosbag_loop', 'rotation_filter.enable', 'rotation_filter.rotation', 'safety_camera.safety_mode', 'serial_no', 'spatial_filter.enable', 'temporal_filter.enable', 'tf_prefix', 'tf_publish_rate', 'unite_imu_method', 'usb_port_id', 'wait_for_device_timeout'][0m
+[33mWarning: Parameter 'camera_mount_rpy' is not supported. Supported parameters are:
+['accel_fps', 'accelerate_gpu_with_glsl', 'align_depth.enable', 'angular_velocity_cov', 'base_frame_id', 'camera_name', 'camera_namespace', 'clip_distance', 'colorizer.enable', 'config_file', 'decimation_filter.enable', 'decimation_filter.filter_magnitude', 'depth_mapping_camera.labeled_point_cloud_profile', 'depth_mapping_camera.occupancy_profile', 'depth_module.color_format', 'depth_module.color_profile', 'depth_module.depth_format', 'depth_module.depth_profile', 'depth_module.enable_auto_exposure', 'depth_module.exposure', 'depth_module.exposure.1', 'depth_module.exposure.2', 'depth_module.gain', 'depth_module.gain.1', 'depth_module.gain.2', 'depth_module.hdr_enabled', 'depth_module.infra1_format', 'depth_module.infra2_format', 'depth_module.infra_format', 'depth_module.infra_profile', 'depth_module.inter_cam_sync_mode', 'device_type', 'diagnostics_period', 'disparity_filter.enable', 'enable_accel', 'enable_color', 'enable_depth', 'enable_gyro', 'enable_infra', 'enable_infra1', 'enable_infra2', 'enable_labeled_point_cloud', 'enable_motion', 'enable_occupancy', 'enable_rgbd', 'enable_safety', 'enable_sync', 'gyro_fps', 'hdr_merge.enable', 'hole_filling_filter.enable', 'initial_reset', 'json_file_path', 'linear_accel_cov', 'log_level', 'motion_fps', 'occupancy_max_range', 'output', 'pointcloud.allow_no_texture_points', 'pointcloud.enable', 'pointcloud.ordered_pc', 'pointcloud.stream_filter', 'pointcloud.stream_index_filter', 'publish_tf', 'reconnect_timeout', 'rgb_camera.color_format', 'rgb_camera.color_profile', 'rgb_camera.enable_auto_exposure', 'rosbag_filename', 'rosbag_loop', 'rotation_filter.enable', 'rotation_filter.rotation', 'safety_camera.safety_mode', 'serial_no', 'spatial_filter.enable', 'temporal_filter.enable', 'tf_prefix', 'tf_publish_rate', 'unite_imu_method', 'usb_port_id', 'wait_for_device_timeout'][0m
+[INFO] [launch.user]: 🚀 Launching as Normal ROS Node
+[INFO] [realsense2_camera_node-4]: process started with pid [10996]
+[INFO] [robot_state_publisher-1]: process started with pid [10993]
+[INFO] [ros2_control_node-2]: process started with pid [10994]
+[INFO] [single_coin_d4_node-3]: process started with pid [10995]
+[INFO] [spawner-5]: process started with pid [10997]
+[single_coin_d4_node-3] [INFO] [1796127592.686488217] [lidar_node]: version M1CT_TOF
+[single_coin_d4_node-3] [INFO] [1796127592.688428052] [lidar_node]: Lidar port: /dev/ttyUSB0
+[robot_state_publisher-1] [INFO] [1796127592.703471442] [robot_state_publisher]: Robot initialized
+[ros2_control_node-2] [INFO] [1796127592.764067314] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[ros2_control_node-2] [INFO] [1796127592.820287056] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[ros2_control_node-2] [INFO] [1796127592.820622257] [controller_manager]: update rate is 50 Hz
+[ros2_control_node-2] [INFO] [1796127592.820755626] [controller_manager]: Overruns handling is : enabled
+[ros2_control_node-2] [INFO] [1796127592.820796219] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[ros2_control_node-2] [WARN] [1796127592.822818553] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[ros2_control_node-2] [INFO] [1796127592.835506352] [controller_manager]: Received robot description from topic.
+[single_coin_d4_node-3] [INFO] [1796127592.836549455] [lidar_node]: Activated lidar grab thread for port /dev/ttyUSB0
+[single_coin_d4_node-3] [INFO] [1796127592.837283726] [lidar_node]: Activated lidar publish thread for port /dev/ttyUSB0
+[single_coin_d4_node-3] [INFO] [1796127592.837862962] [lidar_node]: Lidar status changed for /dev/ttyUSB0 : 0 -> 1
+[ros2_control_node-2] [INFO] [1796127592.836813286] [controller_manager]: Enforcing command limits is enabled...
+[ros2_control_node-2] [INFO] [1796127592.864279144] [controller_manager]: Using JointLimiter for joint 'gripper_right_joint' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-0.01, 0.019]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796127592.865263654] [controller_manager]: Creating JointSaturationLimiter for joint 'gripper_right_joint' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796127592.865385357] [controller_manager]: Using JointLimiter for joint 'joint3' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-0.942478, 1.5708]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796127592.865440578] [controller_manager]: Creating JointSaturationLimiter for joint 'joint3' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796127592.865495300] [controller_manager]: Using JointLimiter for joint 'joint2' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-2.13628, 1.5708]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796127592.865531318] [controller_manager]: Creating JointSaturationLimiter for joint 'joint2' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796127592.865577670] [controller_manager]: Using JointLimiter for joint 'wheel_right_joint' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [24.5]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: false [nan]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796127592.865620429] [controller_manager]: Creating JointSaturationLimiter for joint 'wheel_right_joint' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796127592.865708446] [controller_manager]: Using JointLimiter for joint 'gripper_left_joint' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-0.01, 0.019]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796127592.865765076] [controller_manager]: Creating JointSaturationLimiter for joint 'gripper_left_joint' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796127592.865817927] [controller_manager]: Using JointLimiter for joint 'joint4' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-1.79071, 2.04204]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796127592.865856871] [controller_manager]: Creating JointSaturationLimiter for joint 'joint4' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796127592.866040332] [controller_manager]: Using JointLimiter for joint 'joint1' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-2.82743, 2.82743]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796127592.866111536] [controller_manager]: Creating JointSaturationLimiter for joint 'joint1' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796127592.866168702] [controller_manager]: Using JointLimiter for joint 'wheel_left_joint' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [24.5]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: false [nan]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796127592.866208127] [controller_manager]: Creating JointSaturationLimiter for joint 'wheel_left_joint' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796127592.874569500] [controller_manager]: Loading hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [INFO] [1796127592.880542524] [controller_manager]: Loaded hardware 'TurtleBot3ManipulationSystem' from plugin 'turtlebot3_manipulation_hardware/TurtleBot3ManipulationSystemHardware'
+[ros2_control_node-2] [INFO] [1796127592.881617329] [controller_manager]: Initialize hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [WARN] [1796127592.953586400] [turtlebot3_manipulation]: wheels_reversed: negating wheel commands and encoder feedback
+[ros2_control_node-2] [INFO] [1796127592.957246313] [turtlebot3_manipulation]: Succeeded to open port
+[ros2_control_node-2] [INFO] [1796127592.964252105] [turtlebot3_manipulation]: Succeeded to set baudrate
+[ros2_control_node-2] [INFO] [1796127592.970651791] [turtlebot3_manipulation]: OpenCR Model Number 20480
+[ros2_control_node-2] [INFO] [1796127592.981619105] [turtlebot3_manipulation]: Connected manipulator
+[ros2_control_node-2] [INFO] [1796127592.990623343] [turtlebot3_manipulation]: Connected wheels
+[ros2_control_node-2] [INFO] [1796127592.990815693] [controller_manager]: Successful initialization of hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796127592.991843148] [controller_manager]: Activating component 'TurtleBot3ManipulationSystem'.
+[ros2_control_node-2] [INFO] [1796127592.992008868] [resource_manager]: 'configure' hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [INFO] [1796127592.992038220] [resource_manager]: Successful 'configure' of hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796127592.992072609] [resource_manager]: 'activate' hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [INFO] [1796127592.992097460] [turtlebot3_manipulation]: Ready for start
+[ros2_control_node-2] [INFO] [1796127593.001590250] [turtlebot3_manipulation]: Wait for IMU re-calibration
+[ros2_control_node-2] [1;31m[ERROR] [DynamixelSDKWrapper] [TxRxResult] There is no status packet![0m
+[realsense2_camera_node-4] [0m[INFO] [1796127593.099715671] [camera]: RealSense ROS v4.58.4[0m
+[realsense2_camera_node-4] [0m[INFO] [1796127593.100108779] [camera]: Built with LibRealSense v2.58.4[0m
+[realsense2_camera_node-4] [0m[INFO] [1796127593.100274555] [camera]: Running with LibRealSense v2.58.4[0m
+[realsense2_camera_node-4]  01/12 21:19:53,103 WARNING [281472560785696] (context.cpp:41) No valid configuration file found at : /home/windforce08/.realsense-config.json loading defaults
+[realsense2_camera_node-4] [33m[WARN] [1796127593.156629778] [camera]: No RealSense devices were found![0m
+[single_coin_d4_node-3] [INFO] [1796127593.940077906] [lidar_node]: TOF version lidar start for /dev/ttyUSB0
+[spawner-5] [INFO] [1796127595.039320968] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[ros2_control_node-2] [INFO] [1796127596.049195792] [turtlebot3_manipulation]: Joints and wheels torque ON
+[ros2_control_node-2] [INFO] [1796127596.131961623] [turtlebot3_manipulation]: Set profile acceleration and velocity to joints
+[ros2_control_node-2] [INFO] [1796127596.213964497] [turtlebot3_manipulation]: Set profile acceleration and velocity to gripper
+[ros2_control_node-2] [INFO] [1796127596.295970686] [turtlebot3_manipulation]: Set goal current value to gripper
+[ros2_control_node-2] [INFO] [1796127596.336958984] [turtlebot3_manipulation]: Moving arm to the ready pose
+[ros2_control_node-2] [INFO] [1796127598.519628743] [turtlebot3_manipulation]: System starting
+[ros2_control_node-2] [INFO] [1796127598.539295853] [resource_manager]: Successful 'activate' of hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796127598.539816978] [controller_manager]: Registering statistics for : TurtleBot3ManipulationSystem
+[ros2_control_node-2] [INFO] [1796127598.540322566] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[ros2_control_node-2] [INFO] [1796127598.543491317] [turtlebot3_manipulation]: Start to read wheels and manipulator states
+[ros2_control_node-2] [INFO] [1796127598.562295620] [turtlebot3_manipulation]: Start to write wheels and manipulator commands
+[ros2_control_node-2] [WARN] [1796127598.682315540] [controller_manager]: Overrun might occur, Total time : 138844.593 us (Expected < 20000.000 us) --> Read time : 18700.378 us, Update time : 124.092 us, Write time : 120020.123 us
+[ros2_control_node-2] [WARN] [1796127598.682579574] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 139.248182 ms (missed cycles : 7).
+[spawner-5] [INFO] [1796127598.805937281] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1796127598.822616694] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[ros2_control_node-2] [INFO] [1796127598.822805544] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1796127598.827756076] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: '--ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-5] [INFO] [1796127598.915794565] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1796127598.921359055] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1796127598.921854291] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. Will try to publish all available state interfaces of the URDF joints.
+[spawner-5] [INFO] [1796127598.957903410] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for diff_drive_controller
+[spawner-5] [INFO] [1796127598.973465221] [spawner_joint_state_broadcaster]: Setting controller param "params_file" to "['/home/windforce08/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml']" for diff_drive_controller
+[ros2_control_node-2] [INFO] [1796127598.997569978] [controller_manager]: Loading controller : 'diff_drive_controller' of type 'diff_drive_controller/DiffDriveController'
+[ros2_control_node-2] [INFO] [1796127598.997739551] [controller_manager]: Loading controller 'diff_drive_controller'
+[ros2_control_node-2] [INFO] [1796127599.005965518] [controller_manager]: Controller 'diff_drive_controller' node arguments: '--ros-args --params-file /home/windforce08/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml --ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-5] [INFO] [1796127599.053648963] [spawner_joint_state_broadcaster]: Loaded diff_drive_controller
+[ros2_control_node-2] [INFO] [1796127599.054729102] [controller_manager]: Configuring controller: 'diff_drive_controller'
+[ros2_control_node-2] [WARN] [1796127599.071172906] [diff_drive_controller]: Please use tilde ('~') character in 'tf_frame_prefix' as it replaced with node namespace
+[spawner-5] [INFO] [1796127599.140653035] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for arm_controller
+[spawner-5] [INFO] [1796127599.155850405] [spawner_joint_state_broadcaster]: Setting controller param "params_file" to "['/home/windforce08/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml']" for arm_controller
+[realsense2_camera_node-4] [33m[WARN] [1796127599.176861041] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [INFO] [1796127599.180574361] [controller_manager]: Loading controller : 'arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-2] [INFO] [1796127599.180745693] [controller_manager]: Loading controller 'arm_controller'
+[ros2_control_node-2] [INFO] [1796127599.190381851] [controller_manager]: Controller 'arm_controller' node arguments: '--ros-args --params-file /home/windforce08/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml --ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-5] [INFO] [1796127599.280219121] [spawner_joint_state_broadcaster]: Loaded arm_controller
+[ros2_control_node-2] [INFO] [1796127599.281778256] [controller_manager]: Configuring controller: 'arm_controller'
+[ros2_control_node-2] [INFO] [1796127599.282358066] [arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ros2_control_node-2] [INFO] [1796127599.282478473] [arm_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[ros2_control_node-2] [INFO] [1796127599.282557620] [arm_controller]: Using 'splines' interpolation method.
+[ros2_control_node-2] [INFO] [1796127599.294530110] [arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[ros2_control_node-2] [INFO] [1796127599.367352970] [arm_controller]: Setting initial scaling factor to 1.000000
+[ros2_control_node-2] [INFO] [1796127599.367490191] [arm_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[spawner-5] [INFO] [1796127599.406296138] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for gripper_controller
+[spawner-5] [INFO] [1796127599.421880653] [spawner_joint_state_broadcaster]: Setting controller param "params_file" to "['/home/windforce08/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml']" for gripper_controller
+[ros2_control_node-2] [INFO] [1796127599.445561303] [controller_manager]: Loading controller : 'gripper_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-2] [INFO] [1796127599.445847393] [controller_manager]: Loading controller 'gripper_controller'
+[ros2_control_node-2] [INFO] [1796127599.446392907] [controller_manager]: Controller 'gripper_controller' node arguments: '--ros-args --params-file /home/windforce08/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml --ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-5] [INFO] [1796127599.503087349] [spawner_joint_state_broadcaster]: Loaded gripper_controller
+[ros2_control_node-2] [INFO] [1796127599.504314505] [controller_manager]: Configuring controller: 'gripper_controller'
+[ros2_control_node-2] [INFO] [1796127599.505110054] [gripper_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ros2_control_node-2] [INFO] [1796127599.505306756] [gripper_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[ros2_control_node-2] [INFO] [1796127599.505379385] [gripper_controller]: Using 'splines' interpolation method.
+[ros2_control_node-2] [INFO] [1796127599.512067680] [gripper_controller]: Action status changes will be monitored at 20.00 Hz.
+[ros2_control_node-2] [INFO] [1796127599.538583194] [gripper_controller]: Setting initial scaling factor to 1.000000
+[ros2_control_node-2] [INFO] [1796127599.538732859] [gripper_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[spawner-5] [INFO] [1796127599.549616304] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for imu_broadcaster
+[spawner-5] [INFO] [1796127599.565539408] [spawner_joint_state_broadcaster]: Setting controller param "params_file" to "['/home/windforce08/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml']" for imu_broadcaster
+[ros2_control_node-2] [INFO] [1796127599.588529194] [controller_manager]: Loading controller : 'imu_broadcaster' of type 'imu_sensor_broadcaster/IMUSensorBroadcaster'
+[ros2_control_node-2] [INFO] [1796127599.588720636] [controller_manager]: Loading controller 'imu_broadcaster'
+[ros2_control_node-2] [INFO] [1796127599.591782073] [controller_manager]: Controller 'imu_broadcaster' node arguments: '--ros-args --params-file /home/windforce08/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml --ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-5] [INFO] [1796127599.668351309] [spawner_joint_state_broadcaster]: Loaded imu_broadcaster
+[ros2_control_node-2] [INFO] [1796127599.670161145] [controller_manager]: Configuring controller: 'imu_broadcaster'
+[ros2_control_node-2] [WARN] [1796127599.702439092] [controller_manager]: Overrun might occur, Total time : 59022.069 us (Expected < 20000.000 us) --> Read time : 19153.966 us, Update time : 637.605 us, Write time : 39230.498 us
+[ros2_control_node-2] [WARN] [1796127599.702686571] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 59.355104 ms (missed cycles : 3).
+[ros2_control_node-2] [INFO] [1796127599.733407309] [controller_manager]: Activating controllers: [ joint_state_broadcaster diff_drive_controller arm_controller gripper_controller imu_broadcaster ]
+[ros2_control_node-2] [INFO] [1796127599.784856425] [controller_manager]: Requested controller switch from non-realtime loop
+[ros2_control_node-2] [INFO] [1796127599.786239728] [controller_manager]: Successfully switched controllers!
+[ros2_control_node-2] [WARN] [1796127599.804484313] [controller_manager]: Overrun might occur, Total time : 41076.872 us (Expected < 20000.000 us) --> Read time : 21382.336 us, Update time : 89.611 us (Switch time : 1229.767 us (Switch chained mode time : 2.092 us, perform mode change time : 24.870 us, Activation time : 1193.767 us, Deactivation time : 2.500 us)), Write time : 19604.925 us
+[ros2_control_node-2] [WARN] [1796127599.826290664] [diff_drive_controller]: Velocity command timed out. Braking.
+[spawner-5] [INFO] [1796127599.833368122] [spawner_joint_state_broadcaster]: Configured and activated all the parsed controllers list : ['joint_state_broadcaster', 'diff_drive_controller', 'arm_controller', 'gripper_controller', 'imu_broadcaster']!
+[INFO] [spawner-5]: process has finished cleanly [pid 10997]
+[ros2_control_node-2] [WARN] [1796127600.742588417] [controller_manager]: Overrun might occur, Total time : 79141.528 us (Expected < 20000.000 us) --> Read time : 18491.324 us, Update time : 510.921 us, Write time : 60139.283 us
+[ros2_control_node-2] [WARN] [1796127600.742852322] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 79.520911 ms (missed cycles : 4).
+[ros2_control_node-2] [WARN] [1796127600.866155714] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127601.742703881] [controller_manager]: Overrun might occur, Total time : 39227.924 us (Expected < 20000.000 us) --> Read time : 19556.944 us, Update time : 504.477 us, Write time : 19166.503 us
+[ros2_control_node-2] [WARN] [1796127601.742938897] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 39.607671 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127601.866194882] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127602.742851418] [controller_manager]: Overrun might occur, Total time : 79420.785 us (Expected < 20000.000 us) --> Read time : 18710.692 us, Update time : 424.219 us, Write time : 60285.874 us
+[ros2_control_node-2] [WARN] [1796127602.743105194] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 79.773505 ms (missed cycles : 4).
+[ros2_control_node-2] [WARN] [1796127602.866354049] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127603.742960326] [controller_manager]: Overrun might occur, Total time : 39530.051 us (Expected < 20000.000 us) --> Read time : 18829.191 us, Update time : 531.495 us, Write time : 20169.365 us
+[ros2_control_node-2] [WARN] [1796127603.743197509] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 39.865765 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127603.886328639] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127604.763095008] [controller_manager]: Overrun might occur, Total time : 79667.319 us (Expected < 20000.000 us) --> Read time : 18974.801 us, Update time : 506.254 us, Write time : 60186.264 us
+[ros2_control_node-2] [WARN] [1796127604.763349894] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 80.018909 ms (missed cycles : 5).
+[ros2_control_node-2] [WARN] [1796127604.906595968] [diff_drive_controller]: Velocity command timed out. Braking.
+[realsense2_camera_node-4] [33m[WARN] [1796127605.198411940] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [WARN] [1796127605.782233531] [controller_manager]: Overrun might occur, Total time : 38781.112 us (Expected < 20000.000 us) --> Read time : 20068.143 us, Update time : 441.607 us, Write time : 18271.362 us
+[ros2_control_node-2] [WARN] [1796127605.782461622] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 39.130377 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127605.925790584] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127606.802325338] [controller_manager]: Overrun might occur, Total time : 78899.063 us (Expected < 20000.000 us) --> Read time : 17271.417 us, Update time : 480.551 us, Write time : 61147.095 us
+[ros2_control_node-2] [WARN] [1796127606.802537966] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 79.206647 ms (missed cycles : 4).
+[ros2_control_node-2] [WARN] [1796127606.944922603] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127607.821481727] [controller_manager]: Overrun might occur, Total time : 38054.248 us (Expected < 20000.000 us) --> Read time : 18391.778 us, Update time : 559.754 us, Write time : 19102.716 us
+[ros2_control_node-2] [WARN] [1796127607.821760206] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 38.428350 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127608.005066918] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127608.821610251] [controller_manager]: Overrun might occur, Total time : 78183.979 us (Expected < 20000.000 us) --> Read time : 16521.517 us, Update time : 468.941 us, Write time : 61193.521 us
+[ros2_control_node-2] [WARN] [1796127608.821881878] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 78.550430 ms (missed cycles : 4).
+[ros2_control_node-2] [WARN] [1796127609.005163757] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127609.840744381] [controller_manager]: Overrun might occur, Total time : 37313.143 us (Expected < 20000.000 us) --> Read time : 16633.386 us, Update time : 408.570 us, Write time : 20271.187 us
+[ros2_control_node-2] [WARN] [1796127609.840965583] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 37.634468 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127610.065381330] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127610.900855677] [controller_manager]: Overrun might occur, Total time : 57430.537 us (Expected < 20000.000 us) --> Read time : 16757.108 us, Update time : 451.404 us, Write time : 40222.025 us
+[ros2_control_node-2] [WARN] [1796127610.901082046] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 57.750931 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127611.105540788] [diff_drive_controller]: Velocity command timed out. Braking.
+[realsense2_camera_node-4] [33m[WARN] [1796127611.220104529] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [WARN] [1796127611.940997302] [controller_manager]: Overrun might occur, Total time : 37564.660 us (Expected < 20000.000 us) --> Read time : 16905.995 us, Update time : 526.255 us, Write time : 20132.410 us
+[ros2_control_node-2] [WARN] [1796127611.941240670] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 37.909259 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127612.145593469] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127612.941133882] [controller_manager]: Overrun might occur, Total time : 57685.903 us (Expected < 20000.000 us) --> Read time : 17703.617 us, Update time : 453.199 us, Write time : 39529.087 us
+[ros2_control_node-2] [WARN] [1796127612.941372991] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 58.041116 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127613.187531578] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127613.961278428] [controller_manager]: Overrun might occur, Total time : 37845.064 us (Expected < 20000.000 us) --> Read time : 18153.169 us, Update time : 497.921 us, Write time : 19193.974 us
+[ros2_control_node-2] [WARN] [1796127613.961524611] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 38.193070 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127614.205831549] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127614.961365286] [controller_manager]: Overrun might occur, Total time : 57933.680 us (Expected < 20000.000 us) --> Read time : 17316.751 us, Update time : 473.218 us, Write time : 40143.711 us
+[ros2_control_node-2] [WARN] [1796127614.961585710] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 58.254447 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127615.226960438] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127615.961508921] [controller_manager]: Overrun might occur, Total time : 38084.601 us (Expected < 20000.000 us) --> Read time : 18430.352 us, Update time : 494.107 us, Write time : 19160.142 us
+[ros2_control_node-2] [WARN] [1796127615.961757419] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 38.425600 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127616.227054037] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127616.982725755] [controller_manager]: Overrun might occur, Total time : 59298.000 us (Expected < 20000.000 us) --> Read time : 18528.980 us, Update time : 404.052 us, Write time : 40364.968 us
+[ros2_control_node-2] [WARN] [1796127616.982961956] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 59.630619 ms (missed cycles : 3).
+[realsense2_camera_node-4] [33m[WARN] [1796127617.242263202] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [WARN] [1796127617.248133279] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127617.982792613] [controller_manager]: Overrun might occur, Total time : 39364.032 us (Expected < 20000.000 us) --> Read time : 19683.859 us, Update time : 456.570 us, Write time : 19223.603 us
+[ros2_control_node-2] [WARN] [1796127617.983018444] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 39.687236 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127618.248380117] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127619.002920548] [controller_manager]: Overrun might occur, Total time : 59488.276 us (Expected < 20000.000 us) --> Read time : 19823.135 us, Update time : 560.680 us, Write time : 39104.461 us
+[ros2_control_node-2] [WARN] [1796127619.003150491] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 59.819524 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127619.249121080] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127620.023013892] [controller_manager]: Overrun might occur, Total time : 39582.678 us (Expected < 20000.000 us) --> Read time : 20706.516 us, Update time : 626.957 us, Write time : 18249.205 us
+[ros2_control_node-2] [WARN] [1796127620.023214094] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 39.883108 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127620.269548364] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127621.023153027] [controller_manager]: Overrun might occur, Total time : 59707.442 us (Expected < 20000.000 us) --> Read time : 19050.143 us, Update time : 527.458 us, Write time : 40129.841 us
+[ros2_control_node-2] [WARN] [1796127621.023372043] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 60.040965 ms (missed cycles : 4).
+[ros2_control_node-2] [WARN] [1796127621.288763345] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127622.023293014] [controller_manager]: Overrun might occur, Total time : 39867.213 us (Expected < 20000.000 us) --> Read time : 20173.947 us, Update time : 665.753 us, Write time : 19027.513 us
+[ros2_control_node-2] [WARN] [1796127622.023484808] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 40.154545 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127622.288809241] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127623.043531800] [controller_manager]: Overrun might occur, Total time : 60089.142 us (Expected < 20000.000 us) --> Read time : 20291.020 us, Update time : 346.608 us, Write time : 39451.514 us
+[ros2_control_node-2] [WARN] [1796127623.043926445] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 60.592404 ms (missed cycles : 4).
+[realsense2_camera_node-4] [33m[WARN] [1796127623.269193592] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [WARN] [1796127623.289011116] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127624.084598121] [controller_manager]: Overrun might occur, Total time : 41077.517 us (Expected < 20000.000 us) --> Read time : 21372.936 us, Update time : 481.551 us, Write time : 19223.030 us
+[ros2_control_node-2] [WARN] [1796127624.084833915] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 41.501596 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127624.290161149] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127625.085701654] [controller_manager]: Overrun might occur, Total time : 42279.765 us (Expected < 20000.000 us) --> Read time : 2265.331 us, Update time : 311.497 us, Write time : 39702.937 us
+[ros2_control_node-2] [WARN] [1796127625.085928189] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 42.597685 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127625.332046833] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127626.107858831] [controller_manager]: Overrun might occur, Total time : 24432.760 us (Expected < 20000.000 us) --> Read time : 5666.264 us, Update time : 317.941 us, Write time : 18448.555 us
+[ros2_control_node-2] [WARN] [1796127626.108087551] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 24.754288 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127626.354396230] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127627.110989217] [controller_manager]: Overrun might occur, Total time : 47558.402 us (Expected < 20000.000 us) --> Read time : 6862.697 us, Update time : 321.145 us, Write time : 40374.560 us
+[ros2_control_node-2] [WARN] [1796127627.111275418] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 47.937784 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127627.356412181] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127628.133090949] [controller_manager]: Overrun might occur, Total time : 29654.120 us (Expected < 20000.000 us) --> Read time : 10001.316 us, Update time : 641.902 us, Write time : 19010.902 us
+[ros2_control_node-2] [WARN] [1796127628.133314336] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 29.983240 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127628.379678607] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127629.136221613] [controller_manager]: Overrun might occur, Total time : 52791.004 us (Expected < 20000.000 us) --> Read time : 12096.687 us, Update time : 334.293 us, Write time : 40360.024 us
+[ros2_control_node-2] [WARN] [1796127629.136404482] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 53.074033 ms (missed cycles : 3).
+[realsense2_camera_node-4] [33m[WARN] [1796127629.291283728] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [WARN] [1796127629.381693706] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127630.159347966] [controller_manager]: Overrun might occur, Total time : 35924.915 us (Expected < 20000.000 us) --> Read time : 15217.714 us, Update time : 381.034 us, Write time : 20326.167 us
+[ros2_control_node-2] [WARN] [1796127630.159547797] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 36.217312 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127630.384833351] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127631.181520457] [controller_manager]: Overrun might occur, Total time : 38099.582 us (Expected < 20000.000 us) --> Read time : 18398.408 us, Update time : 457.496 us, Write time : 19243.678 us
+[ros2_control_node-2] [WARN] [1796127631.181722752] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 38.392192 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127631.407966353] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127632.183676907] [controller_manager]: Overrun might occur, Total time : 40216.600 us (Expected < 20000.000 us) --> Read time : 20537.370 us, Update time : 346.516 us, Write time : 19332.714 us
+[ros2_control_node-2] [WARN] [1796127632.183883517] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 40.552994 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127632.410029211] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127633.205760696] [controller_manager]: Overrun might occur, Total time : 22312.520 us (Expected < 20000.000 us) --> Read time : 1641.244 us, Update time : 688.549 us, Write time : 19982.727 us
+[ros2_control_node-2] [WARN] [1796127633.206017249] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 22.685967 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127633.410329511] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127634.226860141] [controller_manager]: Overrun might occur, Total time : 23441.195 us (Expected < 20000.000 us) --> Read time : 2759.568 us, Update time : 399.181 us, Write time : 20282.446 us
+[ros2_control_node-2] [WARN] [1796127634.227041454] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 23.711080 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127634.431406883] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127635.228046693] [controller_manager]: Overrun might occur, Total time : 24620.629 us (Expected < 20000.000 us) --> Read time : 4886.770 us, Update time : 589.976 us, Write time : 19143.883 us
+[ros2_control_node-2] [WARN] [1796127635.228222599] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 24.891372 ms (missed cycles : 2).
+[realsense2_camera_node-4] [33m[WARN] [1796127635.323546477] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [WARN] [1796127635.432769822] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127636.249159360] [controller_manager]: Overrun might occur, Total time : 25729.786 us (Expected < 20000.000 us) --> Read time : 6054.926 us, Update time : 423.663 us, Write time : 19251.197 us
+[ros2_control_node-2] [WARN] [1796127636.249342470] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 26.012151 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127636.453833008] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127637.250256301] [controller_manager]: Overrun might occur, Total time : 26828.183 us (Expected < 20000.000 us) --> Read time : 6139.426 us, Update time : 373.867 us, Write time : 20314.890 us
+[ros2_control_node-2] [WARN] [1796127637.250440355] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 27.109833 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127637.454773210] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127638.251428853] [controller_manager]: Overrun might occur, Total time : 27992.951 us (Expected < 20000.000 us) --> Read time : 8286.129 us, Update time : 400.145 us, Write time : 19306.677 us
+[ros2_control_node-2] [WARN] [1796127638.251634833] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 28.304588 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127638.455914521] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127639.273543512] [controller_manager]: Overrun might occur, Total time : 29668.064 us (Expected < 20000.000 us) --> Read time : 9033.122 us, Update time : 401.181 us, Write time : 20233.761 us
+[ros2_control_node-2] [WARN] [1796127639.273760639] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 30.429969 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127639.478092124] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127640.295693855] [controller_manager]: Overrun might occur, Total time : 32267.800 us (Expected < 20000.000 us) --> Read time : 13450.693 us, Update time : 423.848 us, Write time : 18393.259 us
+[ros2_control_node-2] [WARN] [1796127640.295903872] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 32.572756 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127640.501204495] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127641.297808565] [controller_manager]: Overrun might occur, Total time : 34383.410 us (Expected < 20000.000 us) --> Read time : 14715.644 us, Update time : 425.033 us, Write time : 19242.733 us
+[ros2_control_node-2] [WARN] [1796127641.298025304] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 34.694096 ms (missed cycles : 2).
+[realsense2_camera_node-4] [33m[WARN] [1796127641.345001230] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [WARN] [1796127641.503386390] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127642.319970426] [controller_manager]: Overrun might occur, Total time : 36535.595 us (Expected < 20000.000 us) --> Read time : 16891.754 us, Update time : 594.051 us, Write time : 19049.790 us
+[ros2_control_node-2] [WARN] [1796127642.320211609] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 36.880235 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127642.525535363] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127643.321074016] [controller_manager]: Overrun might occur, Total time : 37649.179 us (Expected < 20000.000 us) --> Read time : 17972.486 us, Update time : 466.978 us, Write time : 19209.715 us
+[ros2_control_node-2] [WARN] [1796127643.321289829] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 37.958825 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127643.526611841] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127644.344201572] [controller_manager]: Overrun might occur, Total time : 40780.186 us (Expected < 20000.000 us) --> Read time : 21122.568 us, Update time : 480.662 us, Write time : 19176.956 us
+[ros2_control_node-2] [WARN] [1796127644.344420033] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 41.088548 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127644.549778453] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127645.346328912] [controller_manager]: Overrun might occur, Total time : 22904.348 us (Expected < 20000.000 us) --> Read time : 2317.405 us, Update time : 490.607 us, Write time : 20096.336 us
+[ros2_control_node-2] [WARN] [1796127645.346541540] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 23.210554 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127645.551779423] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127646.346469306] [controller_manager]: Overrun might occur, Total time : 23043.236 us (Expected < 20000.000 us) --> Read time : 4321.609 us, Update time : 492.662 us, Write time : 18228.965 us
+[ros2_control_node-2] [WARN] [1796127646.346704286] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 23.373022 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127646.551811152] [diff_drive_controller]: Velocity command timed out. Braking.
+[realsense2_camera_node-4] [33m[WARN] [1796127647.366849628] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [WARN] [1796127647.367597270] [controller_manager]: Overrun might occur, Total time : 24172.207 us (Expected < 20000.000 us) --> Read time : 4516.014 us, Update time : 437.774 us, Write time : 19218.419 us
+[ros2_control_node-2] [WARN] [1796127647.367776620] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 24.446598 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127647.572154252] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127648.367760812] [controller_manager]: Overrun might occur, Total time : 24332.075 us (Expected < 20000.000 us) --> Read time : 4598.495 us, Update time : 384.441 us, Write time : 19349.139 us
+[ros2_control_node-2] [WARN] [1796127648.367997088] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 24.665528 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127648.572254351] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127649.408870447] [controller_manager]: Overrun might occur, Total time : 45418.200 us (Expected < 20000.000 us) --> Read time : 4705.717 us, Update time : 405.163 us, Write time : 40307.320 us
+[ros2_control_node-2] [WARN] [1796127649.409102074] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 45.770422 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127649.593424499] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127650.428995420] [controller_manager]: Overrun might occur, Total time : 25568.065 us (Expected < 20000.000 us) --> Read time : 5873.318 us, Update time : 440.310 us, Write time : 19254.437 us
+[ros2_control_node-2] [WARN] [1796127650.429229492] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 25.897988 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127650.633526032] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127651.450124087] [controller_manager]: Overrun might occur, Total time : 46697.501 us (Expected < 20000.000 us) --> Read time : 6083.407 us, Update time : 470.180 us, Write time : 40143.914 us
+[ros2_control_node-2] [WARN] [1796127651.450357992] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 47.026248 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127651.633776944] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127652.469246180] [controller_manager]: Overrun might occur, Total time : 25816.914 us (Expected < 20000.000 us) --> Read time : 6143.259 us, Update time : 696.105 us, Write time : 18977.550 us
+[ros2_control_node-2] [WARN] [1796127652.469487307] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 26.155637 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127652.673787292] [diff_drive_controller]: Velocity command timed out. Braking.
+[realsense2_camera_node-4] [33m[WARN] [1796127653.391287262] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [WARN] [1796127653.489377245] [controller_manager]: Overrun might occur, Total time : 45946.622 us (Expected < 20000.000 us) --> Read time : 6997.974 us, Update time : 448.311 us, Write time : 38500.337 us
+[ros2_control_node-2] [WARN] [1796127653.489609021] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 46.277461 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127653.673893020] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127654.529499185] [controller_manager]: Overrun might occur, Total time : 26063.042 us (Expected < 20000.000 us) --> Read time : 7457.710 us, Update time : 563.847 us, Write time : 18041.485 us
+[ros2_control_node-2] [WARN] [1796127654.529735776] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 26.404827 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127654.693049372] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127655.529622932] [controller_manager]: Overrun might occur, Total time : 26196.521 us (Expected < 20000.000 us) --> Read time : 5533.079 us, Update time : 452.774 us, Write time : 20210.668 us
+[ros2_control_node-2] [WARN] [1796127655.529853115] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 26.521925 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127655.734245321] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127656.589772764] [controller_manager]: Overrun might occur, Total time : 46334.470 us (Expected < 20000.000 us) --> Read time : 5654.338 us, Update time : 434.181 us, Write time : 40245.951 us
+[ros2_control_node-2] [WARN] [1796127656.589993096] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 46.661907 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127656.774322668] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127657.609912793] [controller_manager]: Overrun might occur, Total time : 26480.149 us (Expected < 20000.000 us) --> Read time : 6807.716 us, Update time : 518.347 us, Write time : 19154.086 us
+[ros2_control_node-2] [WARN] [1796127657.610151809] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 26.820064 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127657.814436497] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127658.650033140] [controller_manager]: Overrun might occur, Total time : 46610.281 us (Expected < 20000.000 us) --> Read time : 6949.622 us, Update time : 580.958 us, Write time : 39079.701 us
+[ros2_control_node-2] [WARN] [1796127658.650252045] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 46.921190 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127658.834557878] [diff_drive_controller]: Velocity command timed out. Braking.
+[realsense2_camera_node-4] [33m[WARN] [1796127659.412730201] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [WARN] [1796127659.650169219] [controller_manager]: Overrun might occur, Total time : 26743.443 us (Expected < 20000.000 us) --> Read time : 7046.584 us, Update time : 423.607 us, Write time : 19273.252 us
+[ros2_control_node-2] [WARN] [1796127659.650411495] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 27.079880 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127659.854702591] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127660.650283947] [controller_manager]: Overrun might occur, Total time : 46848.151 us (Expected < 20000.000 us) --> Read time : 7175.843 us, Update time : 579.939 us, Write time : 39092.369 us
+[ros2_control_node-2] [WARN] [1796127660.650528464] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 47.196312 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127660.895832448] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127661.650419194] [controller_manager]: Overrun might occur, Total time : 26994.737 us (Expected < 20000.000 us) --> Read time : 8074.241 us, Update time : 438.089 us, Write time : 18482.407 us
+[ros2_control_node-2] [WARN] [1796127661.650651877] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 27.320373 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127661.896958296] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127662.670551611] [controller_manager]: Overrun might occur, Total time : 47127.148 us (Expected < 20000.000 us) --> Read time : 8127.797 us, Update time : 450.792 us, Write time : 38548.559 us
+[ros2_control_node-2] [WARN] [1796127662.670807145] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 47.475419 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127662.916933511] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127663.670704153] [controller_manager]: Overrun might occur, Total time : 27274.069 us (Expected < 20000.000 us) --> Read time : 7583.043 us, Update time : 473.440 us, Write time : 19217.586 us
+[ros2_control_node-2] [WARN] [1796127663.670951281] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 27.619425 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127663.956262551] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127664.689792246] [controller_manager]: Overrun might occur, Total time : 46372.821 us (Expected < 20000.000 us) --> Read time : 6707.588 us, Update time : 502.476 us, Write time : 39162.757 us
+[ros2_control_node-2] [WARN] [1796127664.690006393] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 46.675259 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127664.976317839] [diff_drive_controller]: Velocity command timed out. Braking.
+[realsense2_camera_node-4] [33m[WARN] [1796127665.434977263] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [WARN] [1796127665.709941386] [controller_manager]: Overrun might occur, Total time : 26486.537 us (Expected < 20000.000 us) --> Read time : 6814.790 us, Update time : 422.403 us, Write time : 19249.344 us
+[ros2_control_node-2] [WARN] [1796127665.710172106] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 26.840509 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127665.996543440] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127666.750069418] [controller_manager]: Overrun might occur, Total time : 26637.073 us (Expected < 20000.000 us) --> Read time : 6990.196 us, Update time : 412.903 us, Write time : 19233.974 us
+[ros2_control_node-2] [WARN] [1796127666.750279157] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 26.948783 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127667.035649704] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127667.770226872] [controller_manager]: Overrun might occur, Total time : 26807.350 us (Expected < 20000.000 us) --> Read time : 7167.713 us, Update time : 495.125 us, Write time : 19144.512 us
+[ros2_control_node-2] [WARN] [1796127667.770452851] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 27.121199 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127668.076819061] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127668.789329798] [controller_manager]: Overrun might occur, Total time : 25895.451 us (Expected < 20000.000 us) --> Read time : 6218.203 us, Update time : 469.459 us, Write time : 19207.789 us
+[ros2_control_node-2] [WARN] [1796127668.789528500] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 26.197774 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127669.116910760] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127669.810464077] [controller_manager]: Overrun might occur, Total time : 26989.534 us (Expected < 20000.000 us) --> Read time : 7167.713 us, Update time : 449.792 us, Write time : 19372.029 us
+[ros2_control_node-2] [WARN] [1796127669.810714001] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 27.382386 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127670.117041932] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127670.829597411] [controller_manager]: Overrun might occur, Total time : 26168.930 us (Expected < 20000.000 us) --> Read time : 7188.120 us, Update time : 505.440 us, Write time : 18475.370 us
+[ros2_control_node-2] [WARN] [1796127670.829824001] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 26.492479 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127671.156153233] [diff_drive_controller]: Velocity command timed out. Braking.
+[realsense2_camera_node-4] [33m[WARN] [1796127671.456484034] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [WARN] [1796127671.849723161] [controller_manager]: Overrun might occur, Total time : 26296.171 us (Expected < 20000.000 us) --> Read time : 6606.663 us, Update time : 501.329 us, Write time : 19188.179 us
+[ros2_control_node-2] [WARN] [1796127671.849938474] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 26.607155 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127672.157124416] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127672.889845249] [controller_manager]: Overrun might occur, Total time : 26422.225 us (Expected < 20000.000 us) --> Read time : 6744.106 us, Update time : 434.441 us, Write time : 19243.678 us
+[ros2_control_node-2] [WARN] [1796127672.890054118] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 26.722614 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127673.176496100] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127673.930975013] [controller_manager]: Overrun might occur, Total time : 47549.422 us (Expected < 20000.000 us) --> Read time : 6856.179 us, Update time : 536.329 us, Write time : 40156.914 us
+[ros2_control_node-2] [WARN] [1796127673.931192622] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 47.861767 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127674.176516977] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127674.952118255] [controller_manager]: Overrun might occur, Total time : 28690.927 us (Expected < 20000.000 us) --> Read time : 8035.391 us, Update time : 475.903 us, Write time : 20179.633 us
+[ros2_control_node-2] [WARN] [1796127674.952346753] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 29.015063 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127675.196622079] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127675.952236149] [controller_manager]: Overrun might occur, Total time : 48812.022 us (Expected < 20000.000 us) --> Read time : 8143.167 us, Update time : 476.959 us, Write time : 40191.896 us
+[ros2_control_node-2] [WARN] [1796127675.952471443] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 49.139310 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127676.197779835] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127676.952360951] [controller_manager]: Overrun might occur, Total time : 28928.849 us (Expected < 20000.000 us) --> Read time : 8288.888 us, Update time : 449.144 us, Write time : 20190.817 us
+[ros2_control_node-2] [WARN] [1796127676.952571227] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 29.240075 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127677.197949284] [diff_drive_controller]: Velocity command timed out. Braking.
+[realsense2_camera_node-4] [33m[WARN] [1796127677.479033463] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [WARN] [1796127677.972552997] [controller_manager]: Overrun might occur, Total time : 29125.089 us (Expected < 20000.000 us) --> Read time : 10220.463 us, Update time : 499.848 us, Write time : 18404.778 us
+[ros2_control_node-2] [WARN] [1796127677.972812106] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 29.480287 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127678.219044693] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127678.972614411] [controller_manager]: Overrun might occur, Total time : 29188.328 us (Expected < 20000.000 us) --> Read time : 10346.517 us, Update time : 466.033 us, Write time : 18375.778 us
+[ros2_control_node-2] [WARN] [1796127678.972852557] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 29.521071 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127679.279196877] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127679.973743519] [controller_manager]: Overrun might occur, Total time : 50312.932 us (Expected < 20000.000 us) --> Read time : 9642.949 us, Update time : 407.570 us, Write time : 40262.413 us
+[ros2_control_node-2] [WARN] [1796127679.973956924] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 50.626364 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127680.301197167] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127680.993879769] [controller_manager]: Overrun might occur, Total time : 30455.798 us (Expected < 20000.000 us) --> Read time : 10755.421 us, Update time : 399.848 us, Write time : 19300.529 us
+[ros2_control_node-2] [WARN] [1796127680.994096637] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 30.765652 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127681.341424031] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127681.994024423] [controller_manager]: Overrun might occur, Total time : 50592.377 us (Expected < 20000.000 us) --> Read time : 10901.624 us, Update time : 556.718 us, Write time : 39134.035 us
+[ros2_control_node-2] [WARN] [1796127681.994271476] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 50.939064 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127682.363301414] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127683.015147683] [controller_manager]: Overrun might occur, Total time : 31712.456 us (Expected < 20000.000 us) --> Read time : 11035.012 us, Update time : 463.793 us, Write time : 20213.651 us
+[ros2_control_node-2] [WARN] [1796127683.015363069] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 32.032806 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127683.403728148] [diff_drive_controller]: Velocity command timed out. Braking.
+[realsense2_camera_node-4] [33m[WARN] [1796127683.500743844] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [WARN] [1796127684.015267503] [controller_manager]: Overrun might occur, Total time : 51844.235 us (Expected < 20000.000 us) --> Read time : 13165.844 us, Update time : 515.403 us, Write time : 38162.988 us
+[ros2_control_node-2] [WARN] [1796127684.015479797] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 52.148645 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127684.444901115] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127685.015396731] [controller_manager]: Overrun might occur, Total time : 31970.897 us (Expected < 20000.000 us) --> Read time : 13220.251 us, Update time : 508.551 us, Write time : 18242.095 us
+[ros2_control_node-2] [WARN] [1796127685.015603136] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 32.272132 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127685.464987662] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127686.036551898] [controller_manager]: Overrun might occur, Total time : 53123.371 us (Expected < 20000.000 us) --> Read time : 12430.443 us, Update time : 455.533 us, Write time : 40237.395 us
+[ros2_control_node-2] [WARN] [1796127686.036826414] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 53.494669 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127686.486124015] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127687.036685552] [controller_manager]: Overrun might occur, Total time : 33254.181 us (Expected < 20000.000 us) --> Read time : 13551.637 us, Update time : 435.626 us, Write time : 19266.918 us
+[ros2_control_node-2] [WARN] [1796127687.036915716] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 33.585046 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127687.486257724] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127688.057784904] [controller_manager]: Overrun might occur, Total time : 54354.009 us (Expected < 20000.000 us) --> Read time : 13684.728 us, Update time : 462.015 us, Write time : 40207.266 us
+[ros2_control_node-2] [WARN] [1796127688.058008569] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 54.677361 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127688.508344142] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127689.057925447] [controller_manager]: Overrun might occur, Total time : 34500.188 us (Expected < 20000.000 us) --> Read time : 13840.412 us, Update time : 533.180 us, Write time : 20126.596 us
+[ros2_control_node-2] [WARN] [1796127689.058140389] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 34.808997 ms (missed cycles : 2).
+[realsense2_camera_node-4] [33m[WARN] [1796127689.523287440] [camera]: No RealSense devices were found![0m
+[ros2_control_node-2] [WARN] [1796127689.568483864] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127690.058043638] [controller_manager]: Overrun might occur, Total time : 54620.061 us (Expected < 20000.000 us) --> Read time : 13936.411 us, Update time : 518.699 us, Write time : 40164.951 us
+[ros2_control_node-2] [WARN] [1796127690.058264154] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 54.932780 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127690.569402159] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127691.079177805] [controller_manager]: Overrun might occur, Total time : 35750.306 us (Expected < 20000.000 us) --> Read time : 15830.523 us, Update time : 527.569 us, Write time : 19392.214 us
+[ros2_control_node-2] [WARN] [1796127691.079385340] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 36.054410 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127691.590461882] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127692.079324385] [controller_manager]: Overrun might occur, Total time : 55905.808 us (Expected < 20000.000 us) --> Read time : 15187.214 us, Update time : 423.311 us, Write time : 40295.283 us
+[ros2_control_node-2] [WARN] [1796127692.079532086] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 56.201119 ms (missed cycles : 3).
+[ros2_control_node-2] [WARN] [1796127692.610821705] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796127693.079459020] [controller_manager]: Overrun might occur, Total time : 35980.063 us (Expected < 20000.000 us) --> Read time : 16354.870 us, Update time : 609.050 us, Write time : 19016.143 us
+[ros2_control_node-2] [WARN] [1796127693.079687166] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 50 Hz. The loop took 36.355421 ms (missed cycles : 2).
+[ros2_control_node-2] [WARN] [1796127693.611109209] [diff_drive_controller]: Velocity command timed out. Braking.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [realsense2_camera_node-4]: sending signal 'SIGINT' to process[realsense2_camera_node-4]
+[INFO] [single_coin_d4_node-3]: sending signal 'SIGINT' to process[single_coin_d4_node-3]
+[INFO] [ros2_control_node-2]: sending signal 'SIGINT' to process[ros2_control_node-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[realsense2_camera_node-4] [0m[INFO] [1796127693.701753592] [rclcpp]: signal_handler(signum=2)[0m
+[single_coin_d4_node-3] [INFO] [1796127693.704334939] [rclcpp]: signal_handler(signum=2)
+[ros2_control_node-2] [INFO] [1796127693.709447523] [rclcpp]: signal_handler(signum=2)
+[ros2_control_node-2] [INFO] [1796127693.710728493] [controller_manager]: Shutdown request received....
+[ros2_control_node-2] [INFO] [1796127693.710911380] [controller_manager]: Shutting down all controllers in the controller manager.
+[ros2_control_node-2] [INFO] [1796127693.711021471] [controller_manager]: Deactivating controller 'gripper_controller'
+[ros2_control_node-2] [INFO] [1796127693.711212155] [controller_manager]: Shutting down controller 'gripper_controller'
+[ros2_control_node-2] [INFO] [1796127693.712903399] [controller_manager]: Deactivating controller 'arm_controller'
+[ros2_control_node-2] [INFO] [1796127693.713165082] [controller_manager]: Shutting down controller 'arm_controller'
+[ros2_control_node-2] [INFO] [1796127693.713448005] [controller_manager]: Deactivating controller 'diff_drive_controller'
+[ros2_control_node-2] [INFO] [1796127693.713863038] [controller_manager]: Shutting down controller 'diff_drive_controller'
+[ros2_control_node-2] [INFO] [1796127693.714150499] [controller_manager]: Deactivating controller 'imu_broadcaster'
+[ros2_control_node-2] [INFO] [1796127693.714266868] [controller_manager]: Shutting down controller 'imu_broadcaster'
+[ros2_control_node-2] [INFO] [1796127693.714403070] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1796127693.714490570] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[robot_state_publisher-1] [INFO] [1796127693.713850946] [rclcpp]: signal_handler(signum=2)
+[ros2_control_node-2] [INFO] [1796127693.732651702] [resource_manager]: 'deactivate' hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [INFO] [1796127693.732911144] [turtlebot3_manipulation]: Ready for stop
+[ros2_control_node-2] [INFO] [1796127693.753580142] [turtlebot3_manipulation]: Folding arm to the rest pose
+[single_coin_d4_node-3] [INFO] [1796127693.772959596] [lidar_node]: Deactivated lidar publish thread for port /dev/ttyUSB0
+[single_coin_d4_node-3] [INFO] [1796127693.809854540] [lidar_node]: Deactivated lidar grab thread for port /dev/ttyUSB0
+[single_coin_d4_node-3] [INFO] [1796127693.837701695] [lidar_node]: Closed lidar for port /dev/ttyUSB0
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 10993]
+[INFO] [single_coin_d4_node-3]: process has finished cleanly [pid 10995]
+[ros2_control_node-2] [INFO] [1796127695.999780446] [turtlebot3_manipulation]: System stopped
+[ros2_control_node-2] [INFO] [1796127695.999876223] [resource_manager]: Successful 'deactivate' of hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796127695.999908556] [resource_manager]: 'shutdown' hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [INFO] [1796127695.999939148] [resource_manager]: Successful 'shutdown' of hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796127696.000171128] [controller_manager]: Shutting down the controller manager.
+[ros2_control_node-2] [INFO] [1796127696.015002049] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-2] [INFO] [1796127696.015049549] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[ros2_control_node-2] [INFO] [1796127696.019182919] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-2] [INFO] [1796127696.019226122] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[INFO] [ros2_control_node-2]: process has finished cleanly [pid 10994]
+[INFO] [realsense2_camera_node-4]: process has finished cleanly [pid 10996]

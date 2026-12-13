@@ -1,0 +1,4 @@
+[INFO] [1796295961.259558393] [hardware_state_machine]: up: 3 topic watches, battery on, localization on, camera off, 9 cancel targets
+[INFO] [1796295970.876498094] [rclcpp]: signal_handler(signum=15)
+[ros2run]: Received signal:  Terminated
+[INFO] [1796295970.877106956] [rclcpp]: signal_handler(signum=15)

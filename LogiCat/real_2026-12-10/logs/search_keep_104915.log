@@ -1,0 +1,15 @@
+SEARCH 시험: 각도 [-60.0, -30.0, 0.0, 30.0, 60.0], detect_bins False, 그리퍼 keep, 시작 j1 -0.2° grip +0.0215
+  팔 POSE observe: SUCCEEDED 1.1 s  j1 -0.2° grip +0.0215
+== joint1 -60°
+  팔 observe joint1 -60°: SUCCEEDED 1.9 s  j1 -45.5° grip +0.0215
+  /detect 18.2 s  바닥 없음  fault 'F12' floor plane inliers 23%, camera 0.508 m above it  검출 0개
+== joint1 -30°
+  팔 observe joint1 -30°: SUCCEEDED 1.3 s  j1 -41.6° grip +0.0215
+Traceback (most recent call last):
+  File "/home/pa31/GIT/LogiCat/real_2026-12-10/search_test.py", line 98, in <module>
+    spin(a.settle); detect(f"{ang:+.0f}")
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pa31/GIT/LogiCat/real_2026-12-10/search_test.py", line 71, in detect
+    res = r.result().result
+          ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'result'

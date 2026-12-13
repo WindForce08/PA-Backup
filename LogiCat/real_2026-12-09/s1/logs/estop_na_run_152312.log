@@ -1,0 +1,12 @@
+# 2026-12-09 15:23:12 estop_na.sh run
+md5 04dc034 판: 9dd76822589b76063a58a117dc50596b
+md5 Pi 지금: 7dab12b69dc56321af0a6575a270be0b   (07e77e4 판은 7dab12b6…)
+diff: /home/pa31/GIT/LogiCat/real_2026-12-09/s1/logs/estop_na_152312.diff (40 줄)
+-- rsync 미리 보기
+<fcsT...... real_estop.sh
+-rw-rw-r-- 1 windforce08 windforce08 717 Dec  7 21:34 /home/windforce08/LogiCat/src/tools/dev/real_estop.sh.bak_20261209_1523
+Pi 백업: ~/LogiCat/src/tools/dev/real_estop.sh.bak_20261209_1523
+<fcsT...... real_estop.sh
+-rw-rw-r-- 1 windforce08 windforce08 1908 Dec  9 15:23 /home/windforce08/LogiCat/src/tools/dev/real_estop.sh
+교체 확인: Pi md5 9dd76822589b76063a58a117dc50596b = 04dc034 판
+문법 확인(bash -n) 통과

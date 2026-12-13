@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/detect 깊이 영상 QoS 문제</title>
+<meta name="claude:search" content="로봇 카메라의 깊이 영상이 Wi-Fi 너머 인식 서버에 도착하지 않는 문제를 측정값과 함께 설명하는 팀 기술 메모. 구독 QoS와 카메라 프레임률을 바꾸는 선택지를 표로 비교하고, 누가 무엇을 정해야 하는지 적는다. 흰 바탕의 간결한 보고서 형식으로 흐름도 하나와 측정 막대를 담았다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분한 팀 기술 메모, 결론 먼저, 결정할 것 분명히
+   IDEA: 중앙은행 회보처럼 — 제목 아래 흐름도 하나, 옆에 숫자 칸
+   PICTURE: 카메라 → 압축 → Wi-Fi → detect_server 흐름, 깊이 조각이 사라지는 지점 표시
+   COLOUR and TYPE: 흰 바탕, 먹색, 짙은 청록 하나, 손실은 주홍 한 점 / Noto Serif KR 제목 + Noto Sans KR
+   LAYOUT: 제목 → 그림 2/3 + 숫자 1/3 → 문단 → 선택지 표 → 함께 알릴 것 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecee);--mute:light-dark(#5b636b,#97a4a9);--rule:light-dark(#d9dee2,#24323a);--acc:light-dark(#0b5d63,#5cc3c9);--bad:light-dark(#c2410c,#fb8b5a);--soft:light-dark(#eef5f5,#13232a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+h1{font:600 clamp(28px,4vw,42px)/1.2 "Noto Serif KR",serif;margin:0 0 12px;text-wrap:balance}
+h2{font:700 21px/1.35 "Noto Sans KR",sans-serif;margin:40px 0 10px;text-wrap:balance}
+p,li{max-width:70ch}
+.lead{font-size:17px;color:var(--ink)}
+.meta{color:var(--mute);font-size:14px;margin:0 0 20px}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;border-top:2px solid var(--ink);padding-top:22px;margin-top:22px}
+.fig{position:relative;min-height:300px;background:var(--soft);border-radius:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.nums{border-left:1px solid var(--rule);padding-left:22px}
+.row{padding:10px 0;border-bottom:1px solid var(--rule)}
+.row .k{font-size:14px;color:var(--mute)}
+.row .v{font-size:24px;font-weight:700;white-space:nowrap}
+.row .v.bad{color:var(--bad)}
+.bar{height:8px;background:var(--rule);border-radius:4px;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rec{background:var(--soft)}
+code{font-size:14px;background:var(--soft);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--soft);padding:12px 14px;border-radius:6px;font-size:14px;line-height:1.5}
+.ask{border:2px solid var(--acc);border-radius:6px;padding:14px 18px;margin:18px 0}
+.ask b{color:var(--acc)}
+.scroll{overflow-x:auto;display:flex;gap:18px;font-size:14px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.scroll a{flex:none;color:var(--acc);text-decoration:none}
+.scroll a:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+small,.note{color:var(--mute);font-size:14px}
+html{scroll-padding-top:72px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.nums{border-left:0;padding-left:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>/detect가 Wi-Fi 너머 깊이 영상을 못 받는다: 구독 QoS를 바꾸고 카메라 프레임률을 함께 정하자</h1>
+<p class="meta">2026-12-10 실물 SEARCH 시험에서 확인 · 로봇은 박스 위, Pi bringup <code>robot:=team</code>, /detect는 PC에서 실행</p>
+<p class="lead">detect_server는 color와 깊이를 <b>BEST_EFFORT</b>로 구독합니다. 오늘 Wi-Fi에서는 압축 깊이 메시지(평균 56 KB)가 15초 동안 <b>한 통도</b> 오지 않았습니다. 짝(color+깊이)이 안 만들어지니 /detect는 18.2초, 67.7초를 기다렸고, SEARCH 한 바퀴(각도 5개)가 몇 분씩 걸립니다. 같은 토픽을 <b>RELIABLE</b>로 받으면 6.7 Hz, 지연 약 0.3초로 들어옵니다.</p>
+
+<div class="top">
+  <div class="fig" id="flow" role="img" aria-label="Pi의 카메라에서 압축, Wi-Fi, PC의 detect_server까지 흐름. BEST_EFFORT 구독에서는 깊이 메시지의 조각 하나만 빠져도 메시지 전체가 버려진다."></div>
+  <div class="nums">
+    <div class="row"><div class="k">깊이, BEST_EFFORT 구독 (지금 detect_server)</div><div class="v bad">0통 / 15 s</div><div class="bar"><i style="width:0"></i></div></div>
+    <div class="row"><div class="k">깊이, RELIABLE 구독</div><div class="v">6.7 Hz · 0.30 s</div><div class="bar"><i style="width:56%"></i></div></div>
+    <div class="row"><div class="k">color 압축 (참고)</div><div class="v">12 Hz · 0.31 s</div><div class="bar"><i style="width:100%"></i></div></div>
+    <div class="row"><div class="k">Pi 안에서 잰 깊이 압축 출력 (카메라 설정 30 fps)</div><div class="v">6–7 Hz</div></div>
+    <div class="row"><div class="k">Pi의 realsense 프로세스 CPU</div><div class="v">73 %</div></div>
+  </div>
+</div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<nav class="scroll" aria-label="절 바로가기"><a href="#what">무슨 일이</a><a href="#why">왜</a><a href="#impact">영향</a><a href="#options">선택지</a><a href="#decide">정할 것</a><a href="#also">함께 알릴 것</a></nav>
+
+<h2 id="what">오늘 시험에서 무슨 일이 있었나</h2>
+<p>SEARCH 상태만 떼어 시험했습니다. 팔을 관측 자세로 두고 joint1을 −60°, −30°, 0°, 30°, 60°로 돌리면서 각도마다 /detect를 한 번 부르는 순서입니다. 팔 훑기는 정상이었고, /detect만 막혔습니다.</p>
+<ul>
+<li>첫 /detect 18.2 s, 둘째 67.7 s. 셋째부터는 시험 도구의 60 s 제한을 넘겨 멈췄습니다.</li>
+<li>detect_server 설정: color <code>/camera/color/image_raw/compressed</code>, 깊이 <code>/camera/aligned_depth_to_color/image_raw/compressedDepth</code>, 프레임 5장, <code>frame_timeout 0</code>(무한 대기), <code>sync_slop 0.02</code> s.</li>
+<li>구독 코드 (<code>logicat_perception/detect_server.py</code>):</li>
+</ul>
+<pre>c = message_filters.Subscriber(self, mtype, self.color_topic, qos_profile=qos_profile_sensor_data)
+d = message_filters.Subscriber(self, mtype, self.depth_topic, qos_profile=qos_profile_sensor_data)
+self.sync = message_filters.ApproximateTimeSynchronizer([c, d], queue_size=10, slop=self.sync_slop)</pre>
+<p><code>qos_profile_sensor_data</code>는 BEST_EFFORT, KEEP_LAST 5입니다. 퍼블리셔가 RELIABLE이어도 구독이 BEST_EFFORT면 연결은 BEST_EFFORT로 맺어집니다.</p>
+
+<h2 id="why">왜 깊이만 안 오나</h2>
+<p>DDS는 큰 메시지를 UDP 조각 수십 개로 나눠 보냅니다. BEST_EFFORT에서는 조각 하나만 잃어도 그 메시지 전체를 버리고 다시 달라고 하지 않습니다. 메시지가 클수록, Wi-Fi가 붐빌수록 온전히 도착할 확률이 빠르게 떨어집니다. 오늘 Wi-Fi에서는 56 KB 깊이 메시지가 사실상 한 통도 살아남지 못했습니다. RELIABLE은 빠진 조각만 다시 보내므로 지연은 늘어도 메시지는 도착합니다.</p>
+<p>12-09에는 같은 설정으로 태그를 읽었습니다. 그날 Wi-Fi 상태가 더 좋았던 것으로 추정하지만 측정하지는 않았습니다. 즉 <b>지금 설정은 Wi-Fi 상태에 따라 될 때도 있고 안 될 때도 있습니다</b>.</p>
+<p>Pi 쪽도 여유가 없습니다. 카메라는 깊이·color·적외선을 모두 640×480@30으로 켜고 <code>align_depth</code>와 <code>enable_sync</code>를 씁니다. 그 결과 realsense 프로세스가 CPU 73 %를 쓰고, 깊이 압축 출력은 30 fps가 아니라 6–7 Hz에 그칩니다.</p>
+
+<h2 id="impact">영향받는 곳</h2>
+<ul>
+<li><b>SEARCH</b>: 각도 5개 × /detect. 한 번에 수십 초면 미션 시간이 거의 다 여기서 사라집니다.</li>
+<li><b>PICK 직전 재관측</b>과 <b>함 태그 읽기</b>(bin_poses): 둘 다 /detect를 씁니다.</li>
+<li><b>시뮬레이션·가짜 세계</b>: 같은 PC 안이라 손실이 없습니다. 기본값을 그대로 두면 영향이 없습니다.</li>
+</ul>
+
+<h2 id="options">선택지</h2>
+<table class="stack">
+<thead><tr><th>안</th><th>바꾸는 곳</th><th>장점</th><th>단점·위험</th><th>Pi 작업</th></tr></thead>
+<tbody>
+<tr class="rec"><td>(a) 구독 QoS를 파라미터로</td><td><code>logicat_perception</code> detect_server. 예: <code>image_reliability: best_effort | reliable</code>, 기본은 지금 그대로 best_effort, 실물 yaml만 reliable</td><td>코드 몇 줄. PC만 다시 빌드. 시뮬·기존 사용자 영향 없음</td><td>Wi-Fi가 나쁘면 재전송으로 지연이 늘 수 있음 (오늘 최대 0.43 s). <b>RELIABLE로 바꾼 detect_server 자체는 아직 안 돌려 봄</b></td><td>없음</td></tr>
+<tr><td>(b) 카메라 프레임률 낮추기</td><td><code>turtlebot3_manipulation_bringup/launch/robot.launch.py</code> 카메라 프로필 30 → 15 fps (또는 쓰지 않는 적외선 끄기)</td><td>Pi CPU와 Wi-Fi 부하가 줄어 BEST_EFFORT로도 살아날 가능성. 다른 노드(제어 루프)에도 여유</td><td>카메라를 쓰는 모든 사람에게 영향 (텔레옵 화면, 데이터 수집, 태그 도구). 효과는 재봐야 함</td><td>동기화·빌드, bringup 재시작</td></tr>
+<tr><td>(c) (a)+(b)</td><td>위 둘 다</td><td>가장 안정적</td><td>(b)의 합의가 필요</td><td>(b)와 같음</td></tr>
+<tr><td>(d) 기타</td><td>Pi에서 /detect 실행 · 깊이 해상도 낮추기 · png 압축 수준 조정</td><td>Wi-Fi를 아예 안 거치거나 메시지를 줄임</td><td>Pi CPU가 이미 빡빡함. 해상도를 바꾸면 집게 마스크(640×480)와 보정 값을 다시 맞춰야 함. 압축 수준을 낮추면 메시지가 커져 오히려 나쁨</td><td>큼</td></tr>
+</tbody>
+</table>
+<p class="note">RELIABLE 측정은 <code>ros2 topic hz</code>·<code>delay</code> 기준입니다. 대역폭은 color만 쟀고(8.7 Mbit/s), 깊이까지 합친 RELIABLE 전송량은 아직 재지 않았습니다.</p>
+
+<h2 id="decide">정해야 할 것</h2>
+<div class="ask">
+<p><b>제안</b>: (a)는 지금 넣고 실물에서 바로 확인합니다. 기본값은 바꾸지 않습니다. (b)는 카메라를 쓰는 사람들이 합의한 뒤에 넣습니다.</p>
+<ol>
+<li><b>perception 담당</b>: (a)의 파라미터 이름과 기본값에 동의하는지.</li>
+<li><b>bringup·카메라를 쓰는 사람</b>(텔레옵, 데이터 수집): 15 fps 또는 적외선 끄기를 받아들일 수 있는지. 30 fps가 꼭 필요한 용도가 있는지.</li>
+<li><b>미션 담당</b>: 실물에서 /detect 한 번에 허용할 시간 (지금은 무한 대기).</li>
+</ol>
+</div>
+
+<h2 id="also">함께 알릴 것 (오늘 같이 확인됨)</h2>
+<ul>
+<li><b>SEARCH 대기 시간이 빠듯함</b>: 팔 동작의 SUCCEEDED는 <em>궤적 시간이 끝났다</em>는 뜻입니다(goal tolerance 0). 실제 joint1 도착은 그 뒤 0.32–0.41 s입니다. <code>search.settle 0.5</code> s면 여유가 0.1–0.2 s뿐이라, 흔들린 영상으로 /detect를 부를 수 있습니다. 0.8–1.0 s를 권합니다 (<code>logicat_mission/config/mission.yaml</code>).</li>
+<li><b>태그 크기</b>: 붙어 있는 태그 30·31·32는 깊이와 PnP를 비교하면 약 <b>0.048 m</b>입니다(자로 재기 전). 설정값 0.10이면 깊이가 없을 때 PnP 거리가 2배로 나옵니다. 12-09에 “태그 30이 두 번 보임”이 이것 때문이었을 가능성이 큽니다.</li>
+<li><b>Pi 제어 루프 overrun</b>: bringup의 <code>controller_manager</code>가 50 Hz를 못 맞춘다는 경고가 오늘 4,271번 나왔습니다. 한 예: 전체 30.1 ms(읽기 9.5 ms, 쓰기 20.3 ms). 카메라 부하를 줄이는 (b)가 여기에도 도움이 될 수 있습니다.</li>
+</ul>
+<p class="note">측정 로그: <code>~/GIT/LogiCat/real_2026-12-10/logs/</code> (search_keep_104915.log, detect_server_104910.log), Pi <code>~/bringup_20261210.log</code>.</p>
+</div></div>
+
+<script>
+{
+const s=document.getElementById('flow');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,nar=W<520;
+  const box=(x,y,w,h,t1,t2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--bg)" stroke="var(--acc)" stroke-width="1.5"/><text x="${x+w/2}" y="${y+h/2-(t2?4:-5)}" text-anchor="middle" font-size="${nar?12:14}" font-weight="600" fill="var(--ink)">${t1}</text>${t2?`<text x="${x+w/2}" y="${y+h/2+15}" text-anchor="middle" font-size="12" fill="var(--mute)">${t2}</text>`:''}`;
+  const m=16,bw=(W-m*2-30*3)/4,bh=62,y1=H*0.22,y2=H*0.62;
+  const xs=[0,1,2,3].map(i=>m+i*(bw+30));
+  const lab=nar?[['D435','30 fps'],['압축','6–7 Hz'],['Wi-Fi','UDP 조각'],['detect','PC']]:[['D435 카메라','640×480@30'],['압축 (Pi)','깊이 6–7 Hz'],['Wi-Fi','UDP 조각 수십 개'],['detect_server','PC']];
+  let o=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>`;
+  xs.forEach((x,i)=>{o+=box(x,y1,bw,bh,lab[i][0],lab[i][1]);if(i<3)o+=`<line x1="${x+bw+3}" y1="${y1+bh/2}" x2="${x+bw+27}" y2="${y1+bh/2}" stroke="var(--acc)" stroke-width="2" marker-end="url(#ar)"/>`});
+  const px=xs[2],pw=xs[3]+bw-px,n=nar?8:12,gap=4,sw=(pw-gap*(n-1))/n;
+  o+=`<text x="${px}" y="${y2-12}" font-size="13" fill="var(--ink)">깊이 메시지 56 KB의 조각들</text>`;
+  for(let i=0;i<n;i++){const lost=i===Math.floor(n*0.6);o+=`<rect x="${px+i*(sw+gap)}" y="${y2}" width="${sw}" height="18" rx="3" fill="${lost?'none':'var(--acc)'}" stroke="${lost?'var(--bad)':'none'}" stroke-dasharray="${lost?'3 2':''}" stroke-width="1.5"/>`}
+  o+=`<text x="${px}" y="${y2+40}" font-size="13" fill="var(--bad)" font-weight="600">BEST_EFFORT: 하나 빠지면 통째로 버림</text>`;
+  o+=`<text x="${px}" y="${y2+60}" font-size="13" fill="var(--acc)" font-weight="600">RELIABLE: 빠진 조각만 다시 받음</text>`;
+  const lx=m,lw=Math.max(80,px-m-20);
+  if(!nar)o+=`<text x="${lx}" y="${y2+8}" font-size="13" fill="var(--mute)"><tspan x="${lx}">color와 깊이가 짝(±0.02 s)으로</tspan><tspan x="${lx}" dy="19">와야 /detect가 한 프레임을 셈.</tspan><tspan x="${lx}" dy="19">깊이가 없으면 짝도 없어 무한 대기.</tspan></text>`;
+  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR,system-ui,sans-serif">${o}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>

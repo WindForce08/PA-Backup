@@ -1,0 +1,21 @@
+21:21:19   arm #779271 state 0 phase 'vla' holding True gripper +0.0209
+21:21:19   arm #779271 state 2 phase 'vla' holding True gripper +0.0215 fault F90 approach stopped: no_image
+21:21:20   arm #780790 state 0 phase 'move' holding False gripper -0.0100
+21:21:21   arm #780790 state 1 phase 'move' holding False gripper -0.0100
+21:21:21 observe pose: SUCCEEDED
+21:21:23   det carton  0.91 posture 1 partial False base (+0.267, +0.040) h 0.120
+21:21:23   det can     0.98 posture 1 partial True base (+0.211, -0.143) h 0.134
+21:21:23 round 1: carton at base (+0.267, +0.040), 0.270 m
+21:21:23 stand: carton at base (+0.267, +0.040) partial False
+21:21:23   arm #780791 state 0 phase 'vla' holding False gripper -0.0100
+21:21:43   arm #780791 state 1 phase 'verify' holding True gripper +0.0051
+21:21:43 PICK: SUCCEEDED in 19.7 s, gripper +0.0051
+21:21:44   arm #780792 state 0 phase 'reach' holding True gripper +0.0051
+21:21:46   arm #780792 state 0 phase 'descend' holding True gripper +0.0051
+21:21:48   arm #780792 state 0 phase 'release' holding True gripper +0.0039
+21:21:49   arm #780792 state 0 phase 'retract' holding True gripper +0.0133
+21:21:50   arm #780792 state 1 phase 'retract' holding True gripper +0.0215
+21:21:50 PLACE: SUCCEEDED in 6.2 s, gripper +0.0215
+21:21:50   arm #780793 state 0 phase 'move' holding True gripper +0.0215
+21:21:54   arm #780793 state 1 phase 'move' holding True gripper +0.0215
+21:21:54 observe pose: SUCCEEDED

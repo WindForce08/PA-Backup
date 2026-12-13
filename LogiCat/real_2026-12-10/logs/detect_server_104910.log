@@ -1,0 +1,12 @@
+[INFO] [1796867351.128209814] [detect_server]: /detect ready: color /camera/color/image_raw/compressed, depth /camera/aligned_depth_to_color/image_raw/compressedDepth, info /camera/color/camera_info, compressed True, jaw mask on, tag size 0.048 m
+/home/pa31/GIT/LogiCat/build/logicat_perception/logicat_perception/detect_server.py:69: RuntimeWarning: All-NaN slice encountered
+  med = np.nan_to_num(np.nanmedian(D, axis=0), nan=0.0)
+[INFO] [1796867378.108642755] [detect_server]:   obj 0: unknown shape, xyz (-0.158, -0.218, 0.615) m, height 0.118 m, 25280 px, edge True
+[INFO] [1796867378.108849776] [detect_server]:   obj 1: cylinder standing d46 L175 mm fit 0.48, xyz (0.070, -0.014, 0.495) m, height 0.175 m, 7279 px, edge True
+[INFO] [1796867378.109002475] [detect_server]:   obj 2: cylinder lying d49 L148 mm fit 0.55, xyz (-0.015, -0.055, 0.582) m, height 0.056 m, 5406 px, edge False
+[WARN] [1796867378.109171534] [detect_server]: detect: floor plane inliers 23%, camera 0.508 m above it
+[INFO] [1796867447.685355760] [detect_server]:   obj 0: unknown shape, xyz (0.131, -0.176, 0.793) m, height 0.741 m, 55015 px, edge True -> dropped (> max_object_height)
+[INFO] [1796867447.685573137] [detect_server]:   obj 1: unknown shape, xyz (0.205, -0.105, 0.487) m, height 0.930 m, 28859 px, edge True -> dropped (> max_object_height)
+[INFO] [1796867447.685726419] [detect_server]:   obj 2: unknown shape, xyz (-0.509, -0.415, 1.187) m, height 0.585 m, 8071 px, edge True -> dropped (> max_object_height)
+[INFO] [1796867447.686026408] [detect_server]: detect: 0 (-), camera 1.224 m, inliers 35%, 67740 ms
+[ros2run]: Received signal:  Terminated

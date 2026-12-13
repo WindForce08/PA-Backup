@@ -1,0 +1,912 @@
+diff --git a/logicat_mission/config/mission.yaml b/logicat_mission/config/mission.yaml
+index cbc0f8b..ba1b058 100644
+--- a/logicat_mission/config/mission.yaml
++++ b/logicat_mission/config/mission.yaml
+@@ -86,6 +86,11 @@ planning_master:
+       rotate_padding: 0.28   # m, MEASURE (plan S0): farthest corner from the wheel axle 0.263 + margin
+       clear_passes: 3        # D2: a LiDAR cell is cleared after 3 beams passed through it (LiDAR 10 Hz)
+       scan_max_range: 3.0
++      # Boxes move (2026-12-11 rules; the map is never changed): a map blob whose longer side is at most this
++      # (a box when the map was made; walls, inner walls and bins touch the fence and are one big blob) stops
++      # counting where map_clear_passes scans saw through it, and counts again on a hit. 0 = never.
++      map_movable_max: 0.35  # m
++      map_clear_passes: 5    # scans (one scan counts once per cell)
+       topic: /planning_grid  # debug view (100 obstacle, 70 drive padding, 30 rotate padding)
+     frames:
+       map: map
+@@ -187,6 +192,7 @@ planning_master:
+     coverage:                # floor seen by the wrist camera, frontier goals (docs/mission-flow.md)
+       map_topic: /map
+       topic: /coverage       # walls 100, seen floor 0, not seen -1
++      live_obstacles: true   # boxes the LiDAR sees now hide the floor and keep goals off; map boxes it saw through do not (2026-12-11)
+       # Floor seen for detection in the observation pose, camera ground frame (forward, left) [m]: measured 2026-12-11
+       # on pa01 (robot mine) with tools/measure_view_polygon.py, gripper closed to -0.010: depth present, outside the
+       # jaw mask (dilated 9 px, as detection), at least floor.py min_range 0.27 m deep. Camera 0.452 m, 59.4 deg down.
+diff --git a/logicat_mission/include/logicat_mission/planning/coverage.hpp b/logicat_mission/include/logicat_mission/planning/coverage.hpp
+index 44d950c..478060a 100644
+--- a/logicat_mission/include/logicat_mission/planning/coverage.hpp
++++ b/logicat_mission/include/logicat_mission/planning/coverage.hpp
+@@ -11,15 +11,20 @@
+ //   cost = distance to the robot [m] - gain * unseen floor within reach [m^2] / reach [m]
+ // (reach = the farthest point of the view polygon).
+ // and the goal stands `standoff` back from it, facing the unseen floor.
++// Boxes move during the mission (2026-12-11 rules; the map is never changed): the planning grid's live view goes on
++// top of the map (set_live): a box the LiDAR sees blocks the view and the goals like a wall, a box of the map the
++// LiDAR sees through no longer does (its floor becomes floor to look at).
+ // CoverageMap wraps it for planning_master: /map in, /coverage out (OccupancyGrid: walls 100, seen floor 0,
+ // not seen -1, so explore_lite or RViz can read it), FrontierSource for target_planner.
+ #pragma once
+ 
++#include <functional>
+ #include <optional>
+ #include <utility>
+ #include <vector>
+ 
+ #include "geometry_msgs/msg/transform_stamped.hpp"
++#include "logicat_mission/planning/obstacle_grid.hpp"
+ #include "logicat_mission/planning/robot_state.hpp"
+ #include "logicat_mission/planning/target_planner.hpp"
+ #include "logicat_mission/state/mission_types.hpp"
+@@ -98,6 +103,10 @@ public:
+   void set_map(const nav_msgs::msg::OccupancyGrid & map);
+   bool has_map() const {return !map_.data.empty();}
+ 
++  // Live obstacles on top of the map: `live(x, y, half)` for the square of half side `half` around every cell centre
++  // returns the value the cell takes now (100 box seen, 0 map box gone) or -128 for the map value
++  // (ObstacleGrid::live_value). Called again after every grid update; an empty function removes the layer.
++  void set_live(const std::function<int(double, double, double)> & live);
+   // One camera view: camera position and heading on the map floor.
+   void mark_view(double x, double y, double heading, bool drive = false);
+   // The robot stands here (scan pose): its footprint counts as seen.
+@@ -141,7 +150,9 @@ private:
+   bool in_view(double f, double l, bool drive = false) const;   // camera ground frame, with the margin
+   bool line_of_sight(double x0, double y0, double x1, double y1) const;
+   double reach() const;
+-  int value(int cx, int cy) const {return map_.data[cy * width() + cx];}
++  int value(int cx, int cy) const {return value(static_cast<size_t>(cy) * width() + cx);}
++  int value(size_t i) const {return live_.empty() || live_[i] == kMapValue ? map_.data[i] : live_[i];}
++  static constexpr int8_t kMapValue = -128;
+   bool free(int cx, int cy) const;
+   bool seen(int cx, int cy) const {return seen_[cy * width() + cx] != 0;}
+   int width() const {return static_cast<int>(map_.info.width);}
+@@ -152,6 +163,7 @@ private:
+   CoverageParams p_;
+   nav_msgs::msg::OccupancyGrid map_;
+   std::vector<uint8_t> seen_;
++  std::vector<int8_t> live_;          // set_live: kMapValue or the value now
+   const ForgottenArea * forgotten_area_at(int cx, int cy) const;   // within one cell of a forgotten circle
+ 
+   std::vector<Pose2D> unreachable_;   // P4
+@@ -166,6 +178,8 @@ public:
+ 
+   // planning_master hands over /map (it owns the subscription) and publishes coverage_msg() (it owns the publisher).
+   void on_map(const nav_msgs::msg::OccupancyGrid & m) {grid_.set_map(m);}
++  // The planning grid after its update: LiDAR boxes block, map boxes the LiDAR saw through do not (coverage.live).
++  void set_live(const ObstacleGrid & g);
+   bool has_map() const {return grid_.has_map();}
+   nav_msgs::msg::OccupancyGrid coverage_msg() const {return grid_.to_msg();}
+   const std::string & map_topic() const {return map_topic_;}
+@@ -196,6 +210,7 @@ private:
+   double footprint_margin_{0.01};   // coverage.clear_margin: straight moves before a turn
+   std::vector<double> drive_view_pose_{0.0, -1.0, 0.7, 0.3};  // the pose CoverageParams::drive_view was made for
+   double pose_tolerance_{0.05};     // rad per joint (joint2..joint4) to count as in a pose
++  bool live_{true};                 // coverage.live_obstacles
+   std::string map_topic_{"/map"};
+   std::string topic_{"/coverage"};
+ };
+diff --git a/logicat_mission/include/logicat_mission/planning/obstacle_grid.hpp b/logicat_mission/include/logicat_mission/planning/obstacle_grid.hpp
+index ba6e57d..d6d0e05 100644
+--- a/logicat_mission/include/logicat_mission/planning/obstacle_grid.hpp
++++ b/logicat_mission/include/logicat_mission/planning/obstacle_grid.hpp
+@@ -1,6 +1,10 @@
+ // obstacle_grid (pure logic, unit tested): the planning grid of the 2026-12-09 plan (5-2). Three layers on one
+ // grid, combined, then padded twice:
+-//   map layer     saved map (/map from map_server), walls and fixed structure
++//   map layer     saved map (/map from map_server), walls and fixed structure. The map is never changed, but a
++//                 map blob no larger than `map_movable_max` (a box that stood there when the map was made, 2026-12-11
++//                 mission rules: boxes may be gone during the mission) stops counting cell by cell once
++//                 `map_clear_passes` LiDAR beams went through it; a hit on it counts it again. Walls, bins and
++//                 anything touching them are one big blob and always count.
+ //   LiDAR layer   obstacles seen by /scan_filtered that the saved map does not have (boxes); a cell is cleared again
+ //                 after `clear_passes` beams passed through it without a hit
+ //   camera layer  recorded floor objects lower than the LiDAR (cans, bottles, cartons); the target is left out
+@@ -30,6 +34,13 @@ struct GridParams
+   double object_radius{0.05};    // m, camera layer disc per floor object
+   int clear_passes{3};           // D2: LiDAR 10 Hz, about 0.3 s
+   double scan_max_range{3.0};    // m, longer or invalid beams clear up to here and mark nothing
++  // Map blobs (8-connected wall cells) whose bounding box is at most this on its longer side may be cleared by the
++  // LiDAR (a 21 x 7 cm box, its SLAM blur, any heading: <= 0.30 m; the inner maze walls are 0.42 m and longer and
++  // touch the fence). 0 = never clear map cells.
++  double map_movable_max{0.35};
++  // scans with a beam through such a map cell before it stops counting (10 Hz: 0.5 s); one scan counts once, so a
++  // scan smeared by a turn cannot clear a box on its own
++  int map_clear_passes{5};
+ };
+ 
+ class ObstacleGrid
+@@ -95,6 +106,14 @@ public:
+   bool rotate_free_cell(int cx, int cy) const;
+   bool lethal_cell(int cx, int cy) const;
+   bool lidar_cell(int cx, int cy) const {return in(cx, cy) && lidar_[idx(cx, cy)] != 0;}
++  bool map_cell(int cx, int cy) const {return in(cx, cy) && wall(idx(cx, cy));}   // map layer as it counts now
++  // A map cell of a movable blob the LiDAR has seen through (it does not count now).
++  bool map_cleared_cell(int cx, int cy) const {return in(cx, cy) && !mclear_.empty() && mclear_[idx(cx, cy)] != 0;}
++  size_t map_cleared_cells() const;
++  // For other grids on the same floor (coverage, other resolution): the square of half side `half` around (x, y).
++  // 100 if a LiDAR cell lies in it, 0 if the map cell under (x, y) was cleared by the LiDAR, -128 otherwise (the
++  // saved map as it is).
++  int live_value(double x, double y, double half) const;
+   // Distance [m] from the cell centre to the nearest obstacle cell centre, capped at rotate_padding + 1 cell.
+   double clearance_cell(int cx, int cy) const;
+ 
+@@ -107,13 +126,20 @@ private:
+   static double turn_angle(double yaw, double to_yaw, int side);
+   size_t idx(int cx, int cy) const {return static_cast<size_t>(cy) * static_cast<size_t>(w_) + cx;}
+   void trace(int x0, int y0, int x1, int y1, bool hit_at_end);
++  bool wall(size_t i) const {return map_[i] && (mclear_.empty() || !mclear_[i]);}
++  void find_movable();
+ 
+   GridParams p_;
+   int w_{0};
+   int h_{0};
+   double ox_{0.0};
+   double oy_{0.0};
+-  std::vector<uint8_t> map_;      // 1 wall
++  std::vector<uint8_t> map_;      // 1 wall (saved map)
++  std::vector<uint8_t> movable_;  // 1 map cell of a blob small enough to be a box
++  std::vector<uint8_t> mclear_;   // 1 movable map cell the LiDAR saw through (does not count)
++  std::vector<uint8_t> mpass_;    // scans through a movable map cell since its last hit
++  std::vector<uint32_t> mscan_;   // the last scan counted in mpass_
++  uint32_t scan_id_{0};
+   std::vector<uint8_t> lidar_;    // 1 seen by the LiDAR
+   std::vector<uint8_t> passes_;   // beams through a LiDAR cell since its last hit
+   std::vector<uint8_t> camera_;   // 1 floor object
+diff --git a/logicat_mission/include/logicat_mission/planning/planning_master.hpp b/logicat_mission/include/logicat_mission/planning/planning_master.hpp
+index cc75386..e7b6c8e 100644
+--- a/logicat_mission/include/logicat_mission/planning/planning_master.hpp
++++ b/logicat_mission/include/logicat_mission/planning/planning_master.hpp
+@@ -132,6 +132,7 @@ private:
+   std::function<void()> replan_;           // the current PATH_PLANNING request's plan, for room_to_turn_on_map
+   uint64_t map_room_request_{0};           // request the moves below were made for
+   int map_room_moves_{0};
++  size_t map_cleared_logged_{0};   // grid.map_cleared_cells() last logged
+   double rotate_back_out() const;                  // at most two per request
+   std::vector<Pose2D> came_in_;            // last path driven (forward headings), to back out along (reverse_out)
+   uint64_t straight_request_{0};           // request a straight approach was tried for (once each)
+diff --git a/logicat_mission/src/planning/coverage.cpp b/logicat_mission/src/planning/coverage.cpp
+index bcca83c..a88a739 100644
+--- a/logicat_mission/src/planning/coverage.cpp
++++ b/logicat_mission/src/planning/coverage.cpp
+@@ -23,6 +23,7 @@ void CoverageGrid::set_map(const nav_msgs::msg::OccupancyGrid & map)
+     map_ = map;
+     return;
+   }
++  live_.clear();
+   // Map grew or moved (Cartographer): carry the seen cells over by world position.
+   std::vector<std::pair<double, double>> old_seen;
+   if (has_map()) {
+@@ -44,6 +45,26 @@ void CoverageGrid::set_map(const nav_msgs::msg::OccupancyGrid & map)
+   }
+ }
+ 
++void CoverageGrid::set_live(const std::function<int(double, double, double)> & live)
++{
++  if (!has_map() || !live) {
++    live_.clear();
++    return;
++  }
++  live_.assign(map_.data.size(), kMapValue);
++  const double half = 0.5 * map_.info.resolution;
++  for (int cy = 0; cy < height(); ++cy) {
++    for (int cx = 0; cx < width(); ++cx) {
++      const int v = live(wx(cx), wy(cy), half);
++      const size_t i = static_cast<size_t>(cy) * width() + cx;
++      // A box seen: occupied. Gone: free, only where the map had an obstacle (unknown cells stay unknown).
++      if (v >= p_.occupied_from || (v >= 0 && v < p_.free_below && map_.data[i] >= p_.occupied_from)) {
++        live_[i] = static_cast<int8_t>(v);
++      }
++    }
++  }
++}
++
+ bool CoverageGrid::cell(double x, double y, int & cx, int & cy) const
+ {
+   if (!has_map()) {
+@@ -564,7 +585,7 @@ nav_msgs::msg::OccupancyGrid CoverageGrid::to_msg() const
+   m.info = map_.info;
+   m.data.resize(map_.data.size());
+   for (size_t i = 0; i < map_.data.size(); ++i) {
+-    const int v = map_.data[i];
++    const int v = value(i);
+     m.data[i] = v >= p_.occupied_from ? 100 : (seen_[i] && v >= 0 && v < p_.free_below) ? 0 : -1;
+   }
+   return m;
+@@ -611,11 +632,21 @@ CoverageMap::CoverageMap(rclcpp::Node & node, RobotState & robot)
+   footprint_margin_ = node_.declare_parameter("coverage.clear_margin", footprint_margin_);
+   drive_view_pose_ = node_.declare_parameter("coverage.drive_view_pose", drive_view_pose_);
+   pose_tolerance_ = node_.declare_parameter("coverage.pose_tolerance", pose_tolerance_);
++  live_ = node_.declare_parameter("coverage.live_obstacles", live_);
+   grid_ = CoverageGrid(p);
+   map_topic_ = node_.declare_parameter("coverage.map_topic", map_topic_);
+   topic_ = node_.declare_parameter("coverage.topic", topic_);
+ }
+ 
++void CoverageMap::set_live(const ObstacleGrid & g)
++{
++  if (!live_ || !g.has_map()) {
++    grid_.set_live({});
++    return;
++  }
++  grid_.set_live([&g](double x, double y, double half) {return g.live_value(x, y, half);});
++}
++
+ void CoverageMap::add_view(const geometry_msgs::msg::TransformStamped & map_from_camera, bool drive)
+ {
+   const auto & t = map_from_camera.transform.translation;
+diff --git a/logicat_mission/src/planning/obstacle_grid.cpp b/logicat_mission/src/planning/obstacle_grid.cpp
+index 6a26c14..cd54997 100644
+--- a/logicat_mission/src/planning/obstacle_grid.cpp
++++ b/logicat_mission/src/planning/obstacle_grid.cpp
+@@ -2,6 +2,7 @@
+ 
+ #include <algorithm>
+ #include <cmath>
++#include <deque>
+ #include <limits>
+ #include <string>
+ 
+@@ -14,9 +15,12 @@ ObstacleGrid::ObstacleGrid(GridParams p)
+ void ObstacleGrid::set_params(const GridParams & p)
+ {
+   const bool resize = p.resolution != p_.resolution;
++  const bool movable = p.map_movable_max != p_.map_movable_max;
+   p_ = p;
+   if (resize) {
+     w_ = h_ = 0;
++  } else if (movable && has_map()) {
++    find_movable();
+   }
+ }
+ 
+@@ -38,6 +42,7 @@ void ObstacleGrid::set_map(const nav_msgs::msg::OccupancyGrid & map)
+     lidar_.assign(static_cast<size_t>(w_) * h_, 0);
+     passes_.assign(static_cast<size_t>(w_) * h_, 0);
+   }
++  const auto old = map_;
+   map_.assign(static_cast<size_t>(w_) * h_, 0);
+   for (uint32_t my = 0; my < map.info.height; ++my) {
+     for (uint32_t mx = 0; mx < map.info.width; ++mx) {
+@@ -53,6 +58,91 @@ void ObstacleGrid::set_map(const nav_msgs::msg::OccupancyGrid & map)
+       }
+     }
+   }
++  if (map_ != old || mclear_.size() != map_.size()) {   // a new map: what the LiDAR saw through no longer applies
++    mclear_.assign(map_.size(), 0);
++    mpass_.assign(map_.size(), 0);
++    mscan_.assign(map_.size(), 0);
++  }
++  find_movable();
++}
++
++// Blobs of 8-connected map cells; a blob whose bounding box is at most map_movable_max on its longer side is movable.
++void ObstacleGrid::find_movable()
++{
++  movable_.assign(map_.size(), 0);
++  if (p_.map_movable_max <= 0.0) {
++    std::fill(mclear_.begin(), mclear_.end(), 0);
++    return;
++  }
++  std::vector<uint8_t> done(map_.size(), 0);
++  std::vector<size_t> blob;
++  std::deque<size_t> open;
++  for (size_t start = 0; start < map_.size(); ++start) {
++    if (!map_[start] || done[start]) {
++      continue;
++    }
++    blob.clear();
++    open.push_back(start);
++    done[start] = 1;
++    int x0 = w_, y0 = h_, x1 = -1, y1 = -1;
++    while (!open.empty()) {
++      const size_t i = open.front();
++      open.pop_front();
++      blob.push_back(i);
++      const int cx = static_cast<int>(i % w_);
++      const int cy = static_cast<int>(i / w_);
++      x0 = std::min(x0, cx);
++      x1 = std::max(x1, cx);
++      y0 = std::min(y0, cy);
++      y1 = std::max(y1, cy);
++      for (int dy = -1; dy <= 1; ++dy) {
++        for (int dx = -1; dx <= 1; ++dx) {
++          if (in(cx + dx, cy + dy) && map_[idx(cx + dx, cy + dy)] && !done[idx(cx + dx, cy + dy)]) {
++            done[idx(cx + dx, cy + dy)] = 1;
++            open.push_back(idx(cx + dx, cy + dy));
++          }
++        }
++      }
++    }
++    const double side = std::max(x1 - x0 + 1, y1 - y0 + 1) * p_.resolution;
++    const bool small = side <= p_.map_movable_max + 1e-9 && x0 > 0 && y0 > 0 && x1 < w_ - 1 && y1 < h_ - 1;
++    for (const size_t i : blob) {
++      movable_[i] = small ? 1 : 0;
++      if (!small) {
++        mclear_[i] = 0;
++        mpass_[i] = 0;
++      }
++    }
++  }
++}
++
++size_t ObstacleGrid::map_cleared_cells() const
++{
++  return static_cast<size_t>(std::count(mclear_.begin(), mclear_.end(), 1));
++}
++
++int ObstacleGrid::live_value(double x, double y, double half) const
++{
++  if (!has_map()) {
++    return -128;
++  }
++  int ax, ay, bx, by;
++  to_cell(x - half, y - half, ax, ay);
++  to_cell(x + half, y + half, bx, by);
++  for (int cy = std::max(ay, 0); cy <= std::min(by, h_ - 1); ++cy) {
++    for (int cx = std::max(ax, 0); cx <= std::min(bx, w_ - 1); ++cx) {
++      double wx, wy;
++      to_world(cx, cy, wx, wy);
++      if (lidar_[idx(cx, cy)] && std::fabs(wx - x) <= half + 1e-9 && std::fabs(wy - y) <= half + 1e-9) {
++        return 100;
++      }
++    }
++  }
++  int cx, cy;
++  if (to_cell(x, y, cx, cy) && map_cleared_cell(cx, cy)) {
++    return 0;
++  }
++  return -128;
+ }
+ 
+ bool ObstacleGrid::to_cell(double x, double y, int & cx, int & cy) const
+@@ -84,9 +174,22 @@ void ObstacleGrid::trace(int x0, int y0, int x1, int y1, bool hit_at_end)
+       if (in(x, y)) {
+         lidar_[idx(x, y)] = 1;
+         passes_[idx(x, y)] = 0;
++        if (map_[idx(x, y)]) {   // the box is (back) there
++          mclear_[idx(x, y)] = 0;
++          mpass_[idx(x, y)] = 0;
++        }
+       }
+       return;
+     }
++    if (in(x, y) && p_.map_clear_passes > 0 && movable_[idx(x, y)] && !mclear_[idx(x, y)] &&
++      mscan_[idx(x, y)] != scan_id_)
++    {
++      mscan_[idx(x, y)] = scan_id_;
++      if (++mpass_[idx(x, y)] >= p_.map_clear_passes) {
++        mclear_[idx(x, y)] = 1;   // beams went through: the box that was there when the map was made is gone
++        mpass_[idx(x, y)] = 0;
++      }
++    }
+     if (in(x, y) && lidar_[idx(x, y)]) {
+       if (++passes_[idx(x, y)] >= p_.clear_passes) {
+         lidar_[idx(x, y)] = 0;
+@@ -118,6 +221,7 @@ void ObstacleGrid::add_scan(const Pose2D & sensor, double angle_min, double angl
+   if (!to_cell(sensor.x, sensor.y, sx, sy)) {
+     return;
+   }
++  ++scan_id_;
+   const double max_r = std::min(p_.scan_max_range, range_max > 0.0 ? range_max : p_.scan_max_range);
+   for (size_t i = 0; i < ranges.size(); ++i) {
+     const double r = ranges[i];
+@@ -167,7 +271,7 @@ void ObstacleGrid::update()
+   const int rc = static_cast<int>(std::ceil(cap / p_.resolution));
+   const auto obstacle = [this](int cx, int cy) {
+       const size_t i = idx(cx, cy);
+-      return map_[i] || lidar_[i] || camera_[i];
++      return wall(i) || lidar_[i] || camera_[i];
+     };
+   for (int cy = 0; cy < h_; ++cy) {
+     for (int cx = 0; cx < w_; ++cx) {
+@@ -246,7 +350,7 @@ bool ObstacleGrid::footprint_clear(const Pose2D & pose, double back, double fron
+   for (double fx = -back - margin; fx <= front + margin + 1e-9; fx += step) {
+     for (double fy = -half_width - margin; fy <= half_width + margin + 1e-9; fy += step) {
+       int cx, cy;
+-      if (!to_cell(pose.x + c * fx - s * fy, pose.y + s * fx + c * fy, cx, cy) || map_[idx(cx, cy)] ||
++      if (!to_cell(pose.x + c * fx - s * fy, pose.y + s * fx + c * fy, cx, cy) || wall(idx(cx, cy)) ||
+         lidar_[idx(cx, cy)] || (with_objects && !camera_.empty() && camera_[idx(cx, cy)]))
+       {
+         return false;
+diff --git a/logicat_mission/src/planning/planning_master.cpp b/logicat_mission/src/planning/planning_master.cpp
+index 4ece9a4..298cc26 100644
+--- a/logicat_mission/src/planning/planning_master.cpp
++++ b/logicat_mission/src/planning/planning_master.cpp
+@@ -115,9 +115,13 @@ PlanningMaster::PlanningMaster(const rclcpp::NodeOptions & options)
+   gp.rotate_padding = declare_parameter("grid.rotate_padding", gp.rotate_padding);
+   gp.clear_passes = static_cast<int>(declare_parameter("grid.clear_passes", static_cast<int64_t>(gp.clear_passes)));
+   gp.scan_max_range = declare_parameter("grid.scan_max_range", gp.scan_max_range);
++  gp.map_movable_max = declare_parameter("grid.map_movable_max", gp.map_movable_max);
++  gp.map_clear_passes =
++    static_cast<int>(declare_parameter("grid.map_clear_passes", static_cast<int64_t>(gp.map_clear_passes)));
+   grid_.set_params(gp);   // object_radius below, once target_planner has declared it
+   RCLCPP_INFO(get_logger(), "grid %.3f m, drive padding %.3f m, rotate padding %.3f m (measure them), LiDAR cells "
+-    "cleared after %d passes", gp.resolution, gp.drive_padding, gp.rotate_padding, gp.clear_passes);
++    "cleared after %d passes, map blobs up to %.2f m (boxes) after %d", gp.resolution, gp.drive_padding,
++    gp.rotate_padding, gp.clear_passes, gp.map_movable_max, gp.map_clear_passes);
+ 
+   // /detect (D3: request type) has one client, here. 0 = wait for the server as long as it takes (no timeouts).
+   const auto detect_action = declare_parameter("perception.detect_action", std::string("/detect"));
+@@ -499,6 +503,13 @@ void PlanningMaster::update_grid()
+ {
+   grid_.set_objects(targets_->obstacle_objects());
+   grid_.update();
++  coverage_->set_live(grid_);   // boxes move: coverage sees what the LiDAR sees now
++  const size_t gone = grid_.map_cleared_cells();
++  if (gone != map_cleared_logged_) {
++    RCLCPP_INFO(get_logger(), "grid: %zu map box cells seen through by the LiDAR (not counted now; the map is not "
++      "changed)", gone);
++    map_cleared_logged_ = gone;
++  }
+ }
+ 
+ bool PlanningMaster::free_at(const Pose2D & p) const
+diff --git a/logicat_mission/test/mission_flow_world.py b/logicat_mission/test/mission_flow_world.py
+index d08a4f6..458d589 100755
+--- a/logicat_mission/test/mission_flow_world.py
++++ b/logicat_mission/test/mission_flow_world.py
+@@ -4,7 +4,10 @@
+ Starts mission_node (config/mission.yaml + scenario overrides) and robot_state_publisher (real URDF, robot:=mine as on pa01),
+ and plays everything around them, so no ros2_control is needed (2026-12-09: no Nav2 either):
+   - map -> odom -> base_footprint TF and /odom (the robot pose), /map (saved map: walls, boxes, bins)
+-  - /scan_filtered (ray cast on the map and the box that appears while driving; the rear +-19 deg is blind)
++  - /scan_filtered (ray cast on what is there now: walls, bins, the boxes standing now (not the boxes of the map that
++    are gone), the box that appears while driving; the rear +-19 deg is blind)
++  Boxes move (2026-12-11 rules): the map is made once; boxes of the map may be gone (--boxes-gone, --box-vanish),
++  boxes may stand where the map has none (--boxes-new, --box-appear), 0-5 of them (--boxes).
+   - /cmd_vel (what reaches the wheels after the collision monitor)
+   - arm / gripper FollowJointTrajectory servers and /joint_states, controller_manager list/switch services
+   - control in place of logicat_control's control_master: /track/goal -> /track/status (NORMAL with the APPROACH
+@@ -179,7 +182,7 @@ def place_boxes(walls, size, keep_clear, reach, start, n, seed, box=(0.205, 0.07
+ 
+ 
+ def _p3(seed, objects=None, box=(0.205, 0.07), box_h=0.205, tags=(0, 1, 2), materials=('can', 'plastic', 'paper'),
+-        clear=INSCRIBED + 0.02, near=0.24, check=0.40):
++        clear=INSCRIBED + 0.02, near=0.24, check=0.40, nbox=5):
+     seg = [((0.075, 0.05), (2.325, 0.05)), ((2.325, 0.05), (2.325, 1.95)), ((2.325, 1.95), (0.075, 1.95)),
+            ((0.075, 1.95), (0.075, 0.05)), ((1.575, 0.05), (1.575, 0.45)), ((0.825, 1.95), (0.825, 1.55))]
+     walls = [(min(a[0], b[0]) - 0.015, min(a[1], b[1]) - 0.015, max(a[0], b[0]) + 0.015, max(a[1], b[1]) + 0.015)
+@@ -191,7 +194,7 @@ def _p3(seed, objects=None, box=(0.205, 0.07), box_h=0.205, tags=(0, 1, 2), mate
+     fronts = [(b[2] - check, b[3]) for b in bins] + [(b[2] - 0.25, b[3]) for b in bins]   # tag reading, placing
+     keep = ([(o[1], o[2], 0.30) for o in objects] + [(x, y, 0.30) for x, y in fronts] +
+             [(b[2], b[3], 0.35) for b in bins] + [(start[0], start[1], 0.40)] + [(r[0], r[1], 0.30) for r in route])
+-    boxes = place_boxes(walls, (2.45, 2.05), keep, [(o[1], o[2]) for o in objects] + fronts, start, 5, seed, box,
++    boxes = place_boxes(walls, (2.45, 2.05), keep, [(o[1], o[2]) for o in objects] + fronts, start, nbox, seed, box,
+                         clear, near)
+     return dict(walls=walls + boxes, boxes=boxes, box_h=box_h, size=(2.45, 2.05), arena_usd=str(P3_DIR / 'arena_p3.usda'),
+                 draw_bins=False, bin_size=(0.196, 0.246), bins=bins, objects=objects, route=route, start=start)
+@@ -219,16 +222,21 @@ BIN_CHECK = float(yaml.safe_load((REPO / 'logicat_mission/config/mission.yaml').
+     'ros__parameters']['target_planner']['bin_check_distance'])   # tag reading spot in front of a bin (kept clear)
+ 
+ 
+-def _p3_random(seed):
+-    """Objects first (off walls, bins and their fronts, the start and the viewpoints, apart), then the 5 boxes kept
++def _p3_random(seed, nbox=5, gone=0, new=0):
++    """Objects first (off walls, bins and their fronts, the start and the viewpoints, apart), then the boxes kept
+     0.30 m off them and placed only where the robot can still reach every object and bin front from the start.
+-    The same seed gives the same layout; a layout that cannot take 5 boxes is drawn again."""
++    The same seed gives the same layout; a layout that cannot take the boxes is drawn again.
++    Boxes move (2026-12-11 rules): `nbox` boxes in the map, `gone` of them not there when the mission starts, `new`
++    more standing where the map has none (nbox - gone + new <= 5, all of them together still leave every place
++    reachable)."""
++    if not (0 <= gone <= nbox and nbox - gone + new <= 5 and nbox + new <= 8):
++        raise ValueError(f'boxes: {nbox} in the map, {gone} gone, {new} new: 0-5 standing, gone <= in the map')
+     import random
+     rng = random.Random(seed)
+     materials = ['can', 'plastic', 'paper']
+     rng.shuffle(materials)            # bin slots south -> north; only their AprilTags tell them apart
+     kw = dict(box=(0.21, 0.07), box_h=0.21, tags=tuple(TAG_OF[m] for m in materials), materials=tuple(materials),
+-              clear=TURN_R + 0.02, near=0.35, check=BIN_CHECK)
++              clear=TURN_R + 0.02, near=0.35, check=BIN_CHECK, nbox=nbox + new)
+     base = _p3(f'p3_random_{seed}_probe', **kw)   # walls, bins, route
+     walls = base['walls'][:6]
+     bins, route, start = base['bins'], base['route'], base['start']
+@@ -253,9 +261,12 @@ def _p3_random(seed):
+                                 round(rng.uniform(0.0, 180.0), 1) if lying else 0.0))
+                 break
+         spec = _p3(f'p3_random_{seed}_{attempt}', objects, **kw)
+-        if len(objects) == 3 and len(spec['boxes']) == 5:
++        if len(objects) == 3 and len(spec['boxes']) == nbox + new:
++            placed = spec['boxes']
++            in_map, extra = placed[:nbox], placed[nbox:]
++            spec = dict(spec, walls=walls + in_map, boxes=in_map, real_boxes=in_map[gone:] + extra)
+             return dict(spec, real_arm=True, assume_grasp=True, seed=seed)
+-    raise RuntimeError(f'seed {seed}: no layout with 3 objects and 5 boxes')
++    raise RuntimeError(f'seed {seed}: no layout with 3 objects and {nbox + new} boxes')
+ 
+ 
+ def yaw_msg(yaw):
+@@ -287,7 +298,13 @@ class World(Node):
+         self.objects = {f'o{i}': dict(cls=o[0], x=o[1], y=o[2], h=o[3], posture=o[4] if len(o) > 4 else 0,
+                                       yaw=math.radians(o[5]) if len(o) > 5 else 0.0, state='floor')
+                         for i, o in enumerate(spec['objects'])}
+-        self.walls = list(spec['walls'])
++        map_boxes = [tuple(b) for b in spec.get('boxes', [])]
++        self.fixed = [w for w in spec['walls'] if tuple(w) not in map_boxes]   # fence, inner walls
++        self.map_boxes = map_boxes                                           # boxes in /map
++        self.real_boxes = [tuple(b) for b in spec.get('real_boxes', map_boxes)]   # boxes standing now
++        self.walls = self.fixed + self.real_boxes
++        self.box_holds = 0               # drive steps held at a box (the collision monitor; a box nobody avoided)
++        self.vanished = None             # the map box taken away during the mission (--box-vanish)
+         self.dynamic = None              # (x0, y0, x1, y1) once the box has appeared (LiDAR sees it, map does not)
+         self.held, self.bumped, self.missed = None, set(), set()
+         self.arm_out = 0                 # drive steps with the arm off its travel pose (issue #29)
+@@ -306,7 +323,9 @@ class World(Node):
+         w, h = spec.get('size', (2.0, 2.3))
+         self.nx, self.ny = int(math.ceil(w / RES)), int(math.ceil(h / RES))
+         self.bins = spec.get('bins', BINS)
+-        self.static_occ = self.rasterize(self.walls, bins=True)
++        self.static_occ = self.rasterize(self.walls, bins=True)       # what is there (LiDAR, bumps)
++        self.map_occ = (self.static_occ if self.real_boxes == self.map_boxes else
++                        self.rasterize(self.fixed + self.map_boxes, bins=True))   # what the map says (never changes)
+ 
+         latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+         self.tf_pub = self.create_publisher(TFMessage, '/tf', 50)
+@@ -445,7 +464,7 @@ class World(Node):
+         m.info.resolution = RES
+         m.info.width, m.info.height = self.nx, self.ny
+         m.info.origin.orientation.w = 1.0
+-        m.data = [100 if v else 0 for v in self.static_occ]
++        m.data = [100 if v else 0 for v in self.map_occ]
+         self.map_pub.publish(m)
+ 
+     def grid_value(self, x, y):
+@@ -660,8 +679,8 @@ class World(Node):
+                              for b in self.bins],
+                        bin_size=list(self.spec.get('bin_size', (0.2, 0.2))), draw_bins=self.spec.get('draw_bins', True),
+                        arena_usd=self.spec.get('arena_usd', ''), size=list(self.spec.get('size', (2.0, 2.3))),
+-                       walls=[list(w) for w in self.walls if w not in self.spec.get('boxes', [])],
+-                       boxes=[list(b) for b in self.spec.get('boxes', [])],
++                       walls=[list(w) for w in self.fixed],
++                       boxes=[list(b) for b in self.real_boxes],
+                        dynamic=list(self.dynamic) if self.dynamic else None,
+                        mission=(self.mission.state_line if self.mission else ''))
+         self.world_pub.publish(String(data=json.dumps(msg)))
+@@ -775,14 +794,52 @@ class World(Node):
+                 step = speed * 0.05
+                 nx_, ny_ = (px + dx / dist * step, py + dy / dist * step) if dist > step else (x, y)
+                 nyaw = pyaw + max(-TURN * 0.05, min(TURN * 0.05, dyaw))
+-                if check_lidar and self.dynamic and self.footprint_hits(nx_, ny_, nyaw, objects=False):
++                if check_lidar and ((self.dynamic and self.footprint_hits(nx_, ny_, nyaw, objects=False))
++                                    or self.box_hit(nx_, ny_, nyaw)):
+                     self.twist = (0.0, 0.0)
++                    self.box_holds += 1
+                     return None                  # collision monitor: hold
+                 self.pose = [nx_, ny_, nyaw]
+                 self.twist = (SPEED if dist > 1e-3 else 0.0, TURN if abs(dyaw) > 1e-3 else 0.0)
+                 self.check_bumps()
+             time.sleep(0.05)
+ 
++    def box_hit(self, x, y, yaw):
++        """The footprint at (x, y, yaw) on a box standing now (map or not; the planner keeps off the map ones, the
++        collision monitor holds the robot at any)."""
++        if not self.real_boxes:
++            return False
++        c, s = math.cos(yaw), math.sin(yaw)
++        fx = FOOT[0]
++        while fx <= FOOT[1] + 1e-9:
++            fy = -FOOT[2]
++            while fy <= FOOT[2] + 1e-9:
++                px, py = x + c * fx - s * fy, y + s * fx + c * fy
++                if any(b[0] <= px <= b[2] and b[1] <= py <= b[3] for b in self.real_boxes):
++                    return True
++                fy += RES / 2
++            fx += RES / 2
++        return False
++
++    def maybe_vanish(self, poses):
++        """--box-vanish: on the 3rd drive the box of the map nearest its path is taken away (the map keeps it)."""
++        if not self.spec.get('vanish') or self.vanished or self.drives < 3 or not poses:
++            return
++        cands = [b for b in self.real_boxes if b in self.map_boxes]
++        if not cands:
++            return
++        def dist(b):
++            cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
++            return min(math.hypot(px - cx, py - cy) for px, py, _ in poses)
++        b = min(cands, key=dist)
++        with self.lock:
++            self.real_boxes = [r for r in self.real_boxes if r != b]
++            self.walls = self.fixed + self.real_boxes
++            self.static_occ = self.rasterize(self.walls, bins=True)
++            self.vanished = b
++        print(f'  !! the map box at ({(b[0] + b[2]) / 2:.2f}, {(b[1] + b[3]) / 2:.2f}) was taken away '
++              f'({dist(b):.2f} m from the path; the map still has it)', flush=True)
++
+     def maybe_spawn_dynamic(self, poses=None, approach=False):
+         d = self.spec.get('dynamic')
+         if d == 'ahead':   # on the first long drive from the 2nd on: a box across the path 0.45 m ahead
+@@ -830,6 +887,7 @@ class World(Node):
+             return self.follow_reverse(gh, me, poses)
+         approach = gh.request.controller_id == 'Approach'
+         self.maybe_spawn_dynamic(poses, approach)
++        self.maybe_vanish(poses)
+         self.motion = f'follow_path {len(poses)} poses from ({poses[0][0]:.2f}, {poses[0][1]:.2f}) to ' \
+             f'({poses[-1][0]:.2f}, {poses[-1][1]:.2f}, {math.degrees(poses[-1][2]):.0f} deg)'
+         vmax, look, dt = (V_APPROACH if approach else SPEED), LOOKAHEAD, 0.05
+@@ -880,7 +938,8 @@ class World(Node):
+             nx_, ny_ = x + v * math.cos(nyaw) * dt, y + v * math.sin(nyaw) * dt
+             if math.hypot(gx - nx_, gy - ny_) < v * dt and near >= len(poses) - 3:
+                 nx_, ny_ = gx, gy
+-            if self.dynamic and self.footprint_hits(nx_, ny_, nyaw, objects=False):
++            if (self.dynamic and self.footprint_hits(nx_, ny_, nyaw, objects=False)) or self.box_hit(nx_, ny_, nyaw):
++                self.box_holds += 1
+                 self.twist = (0.0, 0.0)          # collision monitor holds the robot until the goal is cancelled
+                 self.cmd_nav.publish(self.twist_msg(max(v, 0.08)))
+                 self.cmd_out.publish(self.twist_msg(0.0))
+@@ -1276,9 +1335,17 @@ def describe(spec):
+     for o in spec['objects']:
+         print(f"  object {o[0]:6s} ({o[1]:.2f}, {o[2]:.2f}) {names.get(o[4] if len(o) > 4 else 0, '?')}"
+               + (f', long axis {o[5]:.0f} deg' if len(o) > 5 and o[4] == POSTURE_LYING else ''), flush=True)
+-    for i, b in enumerate(spec.get('boxes', [])):
++    real = [tuple(b) for b in spec.get('real_boxes', spec.get('boxes', []))]
++    in_map = [tuple(b) for b in spec.get('boxes', [])]
++    for i, b in enumerate(in_map + [b for b in real if b not in in_map]):
++        where = ('in the map, standing' if b in in_map and b in real else 'in the map, GONE' if b in in_map
++                 else 'NOT in the map, standing')
+         print(f'  box {i} centre ({(b[0] + b[2]) / 2:.2f}, {(b[1] + b[3]) / 2:.2f}), '
+-              f'{b[2] - b[0]:.2f} x {b[3] - b[1]:.2f} m, {spec.get("box_h", 0.205):.2f} m tall', flush=True)
++              f'{b[2] - b[0]:.2f} x {b[3] - b[1]:.2f} m, {spec.get("box_h", 0.205):.2f} m tall: {where}', flush=True)
++    if spec.get('vanish'):
++        print('  a box of the map is taken away on the 3rd drive', flush=True)
++    if spec.get('dynamic'):
++        print('  a box appears across the path on a long drive from the 2nd on', flush=True)
+ 
+ 
+ def run(name, timeout, ws_env, spec=None, hold=False):
+@@ -1338,6 +1405,7 @@ def run(name, timeout, ws_env, spec=None, hold=False):
+         at_home = math.hypot(x - home[0], y - home[1]) < 0.1
+         bumps = len(w.bumped)
+         result['arm_out'] = w.arm_out
++        result['box_holds'] = w.box_holds
+         swept = sum(rec for _, rec in w.bumped)   # recorded ones (finding 4: room to turn)
+         result.update(ok=bool(m and m.state == MissionState.DONE and placed == spec.get('expect_placed', 3) and at_home
+                               and not w.arm_out), placed=placed,
+@@ -1376,7 +1444,8 @@ def run(name, timeout, ws_env, spec=None, hold=False):
+ 
+ # An object wedged in the only corridor to the bins: the mission ends in F42 (route blocked, no countermeasure yet).
+ # Such layouts will not be given; kept to reproduce F42.
+-NOT_PROVIDED = ('corridor', 'swap', 'dynamic', 'p3_dynamic')   # + no box appears while driving (2026-12-04)
++# 2026-12-11 rules: boxes may appear while driving (p3_dynamic) and may be gone (p3_boxes_moved) -> both are given now.
++NOT_PROVIDED = ('corridor', 'swap', 'dynamic')
+ # 'all' runs the team maze only (arena_p3); the rectangle mazes and the scanned arena stay for debugging.
+ DEFAULT = ('p3', 'p3_hidden', 'p3_miss')
+ EXPECT = {'p3_miss_all': ('C8',), 'p3_dynamic': ('K14',), 'p3_miss': ('C8',), 'p3_hidden': ('E1',),'corridor': ('P9', 'S12', 'X1'), 'hidden': ('E1',), 'dynamic': ('K14',), 'miss': ('C8',), 'swap': ('X1', 'P9', 'S12')}
+@@ -1400,6 +1469,11 @@ def main():
+                     help='turn_clearance.enabled false: plan without making room to turn first (to compare)')
+     ap.add_argument('--no-approach-turn', action='store_true',
+                     help='target_planner.approach_turn_deg 0: approach headings not turned to fit the map (to compare)')
++    ap.add_argument('--boxes', type=int, default=5, help='p3_random: boxes in the map (0-5, default 5)')
++    ap.add_argument('--boxes-gone', type=int, default=0, help='p3_random: of them, not there at the start')
++    ap.add_argument('--boxes-new', type=int, default=0, help='p3_random: more boxes standing, not in the map')
++    ap.add_argument('--box-vanish', action='store_true', help='p3_random: a map box near the path goes on the 3rd drive')
++    ap.add_argument('--box-appear', action='store_true', help='p3_random: a box appears across the path while driving')
+     ap.add_argument('--param', action='append', metavar='KEY=VALUE',
+                     help='set a planning_master parameter, e.g. search.scan_at_start=true (repeatable)')
+     a = ap.parse_args()
+@@ -1410,7 +1484,12 @@ def main():
+     if a.scenario == 'p3_random':
+         import random
+         seed = a.seed if a.seed is not None else random.randrange(10000)
+-        results = [run('p3_random', a.timeout, env, dict(_p3_random(seed), **opts), a.hold)]
++        spec = _p3_random(seed, a.boxes, a.boxes_gone, a.boxes_new)
++        if a.box_vanish:
++            spec['vanish'] = True
++        if a.box_appear:
++            spec['dynamic'] = 'ahead'
++        results = [run('p3_random', a.timeout, env, dict(spec, **opts), a.hold)]
+     else:
+         names = list(DEFAULT) if a.scenario == 'all' else [a.scenario]
+         results = [run(n, a.timeout, env, dict(WORLDS[n], **opts), a.hold) for n in names]
+@@ -1422,7 +1501,7 @@ def main():
+         ok = r['ok'] and rows_ok
+         fails += not ok
+         print(f'{"PASS" if ok else "FAIL"} {r["name"]}: {r.get("state")}, placed {r.get("placed")}/3, home {r.get("home")}, '
+-              f'drove into {r.get("bumps")} ({r.get("swept")} recorded)' +
++              f'drove into {r.get("bumps")} ({r.get("swept")} recorded), held at a box {r.get("box_holds")} steps' +
+               ('' if rows_ok else f', expected one of rows {want}'))
+     return 1 if fails else 0
+ 
+diff --git a/logicat_mission/test/test_coverage.cpp b/logicat_mission/test/test_coverage.cpp
+index 0a5461b..2b692df 100644
+--- a/logicat_mission/test/test_coverage.cpp
++++ b/logicat_mission/test/test_coverage.cpp
+@@ -472,3 +472,47 @@ TEST(Coverage, lost_area_by_cause)
+   EXPECT_FALSE(lost_area(LostCause::DroppedCarrying, std::nullopt, record, p));   // no robot pose
+   EXPECT_FALSE(lost_area(LostCause::PickNotFound, robot, std::nullopt, p));       // no record
+ }
++
++// Boxes move (2026-12-11): the LiDAR's view on top of the map. A box seen now hides the floor behind it and is no
++// floor; a box of the map that is gone hides nothing and its floor is floor to look at.
++TEST(Coverage, live_box_hides_the_floor_and_a_gone_map_box_does_not)
++{
++  CoverageParams p;
++  p.view = {{0.1, 0.5}, {0.1, -0.5}, {1.8, -0.9}, {1.8, 0.9}};
++  auto m = make_map();
++  for (int y = 9; y <= 10; ++y) {   // map box x 0.75-0.85, y 0.45-0.55
++    for (int x = 15; x <= 16; ++x) {
++      m.data[y * 40 + x] = 100;
++    }
++  }
++  CoverageGrid g(p);
++  g.set_map(m);
++  // live: the map box is gone, a new box at x 0.75-0.85, y 0.75-0.85
++  g.set_live([](double x, double y, double) {
++      if (x > 0.74 && x < 0.86 && y > 0.74 && y < 0.86) {return 100;}
++      if (x > 0.74 && x < 0.86 && y > 0.44 && y < 0.56) {return 0;}
++      return -128;
++    });
++  g.mark_view(0.2, 0.5, 0.0);
++  EXPECT_EQ(coverage_at(g, 0.8, 0.5), 0);     // the gone box's floor: seen
++  EXPECT_EQ(coverage_at(g, 1.2, 0.5), 0);     // and the floor behind it
++  EXPECT_EQ(coverage_at(g, 0.8, 0.8), 100);   // the new box
++  EXPECT_EQ(coverage_at(g, 1.0, 0.9), -1);    // behind the new box
++  EXPECT_FALSE(g.footprint_clear(Pose2D{0.8, 0.8, 0.0}));   // the robot cannot stand on the new box
++  EXPECT_TRUE(g.footprint_clear(Pose2D{0.8, 0.5, 0.0}));    // nor is it kept off the gone one
++  g.set_live({});                             // layer off: the map again
++  EXPECT_EQ(coverage_at(g, 0.8, 0.5), 100);
++  EXPECT_FALSE(g.footprint_clear(Pose2D{0.8, 0.5, 0.0}));
++  EXPECT_EQ(coverage_at(g, 0.8, 0.8), -1);    // it was a box while the camera looked: not seen
++}
++
++TEST(Coverage, live_layer_does_not_free_unknown_cells)
++{
++  auto m = make_map();
++  m.data[10 * 40 + 20] = -1;
++  CoverageGrid g;
++  g.set_map(m);
++  g.set_live([](double, double, double) {return 0;});
++  g.mark_view(0.2, 0.5, 0.0);
++  EXPECT_EQ(coverage_at(g, 1.025, 0.525), -1);   // still unknown, not floor
++}
+diff --git a/logicat_mission/test/test_obstacle_grid.cpp b/logicat_mission/test/test_obstacle_grid.cpp
+index 58c9dc0..ebf67d3 100644
+--- a/logicat_mission/test/test_obstacle_grid.cpp
++++ b/logicat_mission/test/test_obstacle_grid.cpp
+@@ -2,6 +2,7 @@
+ #include <gtest/gtest.h>
+ 
+ #include <cmath>
++#include <limits>
+ #include <vector>
+ 
+ #include "logicat_mission/planning/astar.hpp"
+@@ -349,3 +350,129 @@ TEST(ObstacleGrid, TurnClearSeesLidarCellsNotObjectsUnlessAsked)
+   EXPECT_FALSE(g.turn_clear(r, to, 1, 0.21, 0.10, 0.158, 0.0));
+   EXPECT_TRUE(ObstacleGrid().turn_clear(r, to, 1, 0.21, 0.10, 0.158, 0.0));   // no map: nothing to check
+ }
++
++// ---- Boxes move (2026-12-11 mission rules): the map is never changed, a box of the map that is gone stops counting
++// once the LiDAR sees through it, a box that is (back) there counts again; walls never stop counting.
++
++namespace
++{
++
++// The box map plus a standing 21 x 7 cm box at x 0.95-1.02, y 0.90-1.11 and a 0.45 m inner wall touching the fence.
++nav_msgs::msg::OccupancyGrid maze_with_box()
++{
++  auto m = box_map();
++  add_wall(m, 0.95, 0.90, 1.02, 1.11);   // the box, as SLAM saw it when the map was made
++  add_wall(m, 1.50, 0.00, 1.53, 0.45);   // inner wall from the south fence
++  return m;
++}
++
++// `times` scans from (0.3, 1.0) facing +x, beams every 0.3 deg from a0 to a1 [rad], nothing hit (the box is gone).
++void sweep(ObstacleGrid & g, int times, double a0 = -0.25, double a1 = 0.25)
++{
++  const double step = 0.3 * M_PI / 180.0;
++  std::vector<float> r(static_cast<size_t>((a1 - a0) / step) + 1, std::numeric_limits<float>::infinity());
++  for (int t = 0; t < times; ++t) {
++    g.add_scan(Pose2D{0.3, 1.0, 0.0}, a0, step, r, 0.05, 3.5);
++  }
++}
++
++}  // namespace
++
++TEST(ObstacleGrid, MapBoxSeenThroughStopsCountingAfterPasses)
++{
++  ObstacleGrid g;
++  g.set_map(maze_with_box());
++  g.update();
++  EXPECT_TRUE(g.lethal(0.985, 1.0));
++  sweep(g, 4);   // 4 scans: not yet (map_clear_passes 5), however many beams of a scan went through a cell
++  g.update();
++  EXPECT_TRUE(g.lethal(0.985, 1.0));
++  EXPECT_EQ(g.map_cleared_cells(), 0u);
++  sweep(g, 1);
++  g.update();
++  EXPECT_FALSE(g.lethal(0.985, 1.0));
++  EXPECT_FALSE(g.lethal(0.985, 0.92));
++  EXPECT_TRUE(g.drive_free(0.985, 1.0));     // no padding left either
++  EXPECT_GT(g.map_cleared_cells(), 0u);
++  EXPECT_TRUE(g.lethal(0.01, 1.0));          // the fence still counts
++}
++
++TEST(ObstacleGrid, MapBoxOnlyWhereTheBeamsWent)
++{
++  ObstacleGrid g;
++  g.set_map(maze_with_box());
++  sweep(g, 5, 0.08, 0.25);   // only the north end of the box was seen through
++  g.update();
++  EXPECT_FALSE(g.lethal(0.985, 1.08));
++  EXPECT_TRUE(g.lethal(0.985, 0.93));        // the rest was not looked at: still an obstacle
++}
++
++TEST(ObstacleGrid, MapBoxBackCountsAgain)
++{
++  ObstacleGrid g;
++  g.set_map(maze_with_box());
++  sweep(g, 5);
++  g.update();
++  ASSERT_FALSE(g.lethal(0.985, 1.0));
++  beam(g, 0.5, 1.0, 0.46f);   // a hit on the box cell (x 0.96): it is back
++  g.update();
++  EXPECT_TRUE(g.lethal(0.96, 1.0));
++  EXPECT_FALSE(g.map_cleared_cell(static_cast<int>(0.96 / 0.03), static_cast<int>(1.0 / 0.03)));
++}
++
++TEST(ObstacleGrid, WallsAndBoxesTouchingThemAlwaysCount)
++{
++  auto m = maze_with_box();
++  add_wall(m, 0.03, 1.40, 0.10, 1.61);   // a box standing against the west fence: one blob with the fence
++  ObstacleGrid g;
++  g.set_map(m);
++  for (int i = 0; i < 10; ++i) {   // beams "through" the inner wall and the box at the fence (pose error)
++    g.add_scan(Pose2D{1.0, 0.2, 0.0}, 0.0, 0.0, {0.9f}, 0.05, 3.5);
++    g.add_scan(Pose2D{0.5, 1.5, M_PI}, 0.0, 0.0, {0.47f}, 0.05, 3.5);
++  }
++  g.update();
++  EXPECT_TRUE(g.lethal(1.515, 0.2));
++  EXPECT_TRUE(g.lethal(0.06, 1.5));
++  EXPECT_EQ(g.map_cleared_cells(), 0u);
++}
++
++TEST(ObstacleGrid, MapClearingCanBeTurnedOff)
++{
++  GridParams p;
++  p.map_movable_max = 0.0;
++  ObstacleGrid g(p);
++  g.set_map(maze_with_box());
++  sweep(g, 10);
++  g.update();
++  EXPECT_TRUE(g.lethal(0.985, 1.0));
++  p.map_clear_passes = 0;
++  p.map_movable_max = 0.35;
++  ObstacleGrid h(p);
++  h.set_map(maze_with_box());
++  sweep(h, 10);
++  h.update();
++  EXPECT_TRUE(h.lethal(0.985, 1.0));
++}
++
++TEST(ObstacleGrid, SameMapAgainKeepsWhatTheLidarSaw)
++{
++  ObstacleGrid g;
++  g.set_map(maze_with_box());
++  sweep(g, 5);
++  g.set_map(maze_with_box());   // map_server latched copy again
++  g.update();
++  EXPECT_FALSE(g.lethal(0.985, 1.0));
++}
++
++TEST(ObstacleGrid, LiveValueForOtherGrids)
++{
++  ObstacleGrid g;
++  g.set_map(maze_with_box());
++  beam(g, 0.5, 0.5, 0.5f);      // a new box at (1.0, 0.5)
++  sweep(g, 5);      // the map box is gone
++  g.update();
++  EXPECT_EQ(g.live_value(1.0, 0.5, 0.025), 100);
++  EXPECT_EQ(g.live_value(0.985, 1.0, 0.025), 0);
++  EXPECT_EQ(g.live_value(0.01, 1.0, 0.025), -128);   // fence: the map value
++  EXPECT_EQ(g.live_value(0.6, 1.5, 0.025), -128);    // free floor: the map value
++}

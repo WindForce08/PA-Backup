@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogiCat 상태기계 흐름과 실물 시험</title>
+<meta name="claude:search" content="로봇 미션 상태기계의 전체 작동 흐름과 실물 시험 결과를 정리한 기술 보고 페이지. 한 물체를 찾아 집고 함에 넣고 돌아오는 기본 경로를 역 노선처럼 그려, 실물에서 지나간 전이와 아직 안 지나간 전이를 구분해 보여 준다. 상위·하위 두 층 상태기계 그림, 실패 처리 표, 미로 실물 미션 7판의 시간 막대와 원인·조치, 박스 위 행동 시험 결과를 담았다. 상태 전이도, 시험 보고서, 상태 머신 다이어그램.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 팀 기술 보고, 차분하고 촘촘하게
+   IDEA 철도 노선도: 한 물체의 미션 경로를 역(상태)과 구간(전이 행)으로, 실물로 달려 본 구간만 진하게
+   PICTURE 9개 역 노선, 역마다 갈라지는 실패·우회 행을 칩으로
+   COLOUR 흰 바탕, 먹 #14161a, 짙은 청록 #0b5d63(실물 확인), 회색 점선(아직), 고장 빨강
+   TYPE Noto Serif KR 제목 + Inter/Noto Sans KR 본문
+   LAYOUT 위: 제목·결론 2/3 + 수치 줄 1/3, 그 아래 노선 전체 폭. 1000px 아래는 노선이 세로로 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecee);--mute:light-dark(#5b6469,#9fb0b5);--rule:light-dark(#d9dee1,#2a3639);--teal:light-dark(#0b5d63,#5fc3c9);--tint:light-dark(#e6f1f2,#12302f);--zone:light-dark(#f4f7f8,#111c1e);--red:light-dark(#b3261e,#ff8f86);--redt:light-dark(#fbeceb,#3a1a18);--grey:light-dark(#9aa3a8,#5d6b70)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Noto Serif KR","Libre Caslon Text",serif;letter-spacing:-.02em;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:14px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.top{border-top:6px solid var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.lead{font-size:18px;margin-top:16px}
+.note{color:var(--mute);font-size:14px}
+.figs{border-top:2px solid var(--ink)}
+.fg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.fg b{font:700 clamp(28px,3.2vw,38px)/1 Inter,"Noto Sans KR",sans-serif;white-space:nowrap;letter-spacing:-.02em}
+.fg span{font-size:14px;color:var(--mute)}
+.fg.z b{color:var(--red)}
+.fg.t b{color:var(--teal)}
+.zone{background:var(--zone);border-block:1px solid var(--rule)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;margin:4px 0 22px}
+.legend i{display:inline-block;width:34px;height:4px;vertical-align:middle;margin-right:8px}
+.legend .ls{background:var(--teal)}
+.legend .ln{background:repeating-linear-gradient(90deg,var(--grey) 0 6px,transparent 6px 11px)}
+.legend .lf{height:12px;width:12px;border:2px solid var(--red);border-radius:3px}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+.st{position:relative;padding:0 6px}
+.trk{display:flex;align-items:center;height:40px;position:relative}
+.ln2{flex:1;height:5px}
+.y{background:var(--teal)}
+.n{background:repeating-linear-gradient(90deg,var(--grey) 0 7px,transparent 7px 12px)}
+.st:first-child .l1,.st:last-child .l2{visibility:hidden}
+.dot{width:20px;height:20px;border-radius:50%;border:4px solid var(--grey);background:var(--bg);flex:none}
+.dot.y{border-color:var(--teal);background:var(--teal)}
+.el{position:absolute;left:-6px;top:-4px;transform:translateX(-50%);font:700 13px/1 Inter,sans-serif;background:var(--zone);padding:2px 4px;white-space:nowrap;color:var(--teal)}
+.el.n{background:var(--zone);color:var(--mute)}
+.sn{font-weight:700;font-size:15px;line-height:1.25;margin-top:4px;overflow-wrap:anywhere}
+.sd{font-size:13.5px;color:var(--mute);line-height:1.4;margin:3px 0 8px}
+.chips{display:flex;flex-direction:column;gap:4px}
+.c{font-size:13px;line-height:1.3;padding:3px 6px;border-radius:4px;border:1px solid transparent}
+.c.y{background:var(--tint);color:var(--ink)}
+.c.n{background:none;border:1px dashed var(--grey);color:var(--mute)}
+.c.f{border:1.5px solid var(--red)}
+.c.f.y{background:var(--redt)}
+.c b{font-weight:700;margin-right:4px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.svgw{overflow-x:auto}
+.svgw svg{display:block;width:100%;min-width:520px;height:auto;color:var(--ink)}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 6px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
+td.ok{color:var(--teal);font-weight:700;white-space:nowrap}
+td.no{color:var(--mute);white-space:nowrap}
+.runs{display:grid;gap:0;border-top:2px solid var(--ink)}
+.run{padding:14px 0;border-bottom:1px solid var(--rule)}
+.rh{display:grid;grid-template-columns:56px minmax(0,1fr) 76px 120px;gap:12px;align-items:center}
+.rh .tm{font-weight:700;white-space:nowrap}
+.bar{height:14px;background:var(--rule);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;min-width:4px}
+.F i{background:var(--red)}.D i{background:var(--teal)}.S i{background:var(--ink)}
+.rh .du{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rh .en{font-size:14px;font-weight:600;white-space:nowrap}
+.F .en{color:var(--red)}.D .en{color:var(--teal)}
+.rd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:10px;font-size:14.5px}
+.rd div::before{content:attr(data-h);display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
+.fx{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.fx li{border-bottom:1px solid var(--rule);padding:10px 0;margin:0}
+.fx b{display:block}
+.fx small{font-size:13px;color:var(--mute)}
+.tag{font-size:12.5px;padding:1px 6px;border-radius:3px;white-space:nowrap;margin-left:6px;font-weight:600}
+.tg-y{background:var(--tint);color:var(--teal)}.tg-n{border:1px solid var(--grey);color:var(--mute)}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:999px){.route{grid-template-columns:minmax(0,1fr)}.st{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 14px;padding:14px 0 0}.trk{flex-direction:column;height:auto;width:30px}.ln2{width:5px;height:auto;flex:1;min-height:14px}.n{background:repeating-linear-gradient(180deg,var(--grey) 0 7px,transparent 7px 12px)}.y{background:var(--teal)}.dot.y{background:var(--teal)}.el{left:44px;top:-2px;transform:none}.st .body{padding:24px 0 6px}.chips{flex-direction:row;flex-wrap:wrap}.head,.two{grid-template-columns:minmax(0,1fr)}.fx{grid-template-columns:minmax(0,1fr)}.rd{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:600px){.rh{grid-template-columns:48px minmax(0,1fr) 60px;}.rh .en{grid-column:1/-1}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0;display:flex;gap:12px}.stack td::before{content:attr(data-l);flex:0 0 6.5em;color:var(--mute)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap head">
+  <div>
+    <h1>LogiCat 상태기계 흐름과 실물 시험</h1>
+    <p class="lead">12월 10일 실물 미로에서 상태기계는 탐색, 경로 계획, 다시 보기, 함 태그 확인, 고장 처리, 귀가 판단까지 돌았습니다. 하지만 <b>물체를 집어 함에 넣고 돌아오는 구간(C7 → K3 → L4 → K12 → K13)은 아직 실물에서 한 번도 지나가지 않았습니다.</b></p>
+    <p>가장 오래 간 판(19:53, 300 s)은 0/1로 끝났습니다. 벽 아래를 물체로 잘못 본 unknown 기록 약 25개가 모두 장애물로 들어가 길이 막혔기 때문입니다.</p>
+    <p class="note">기준: 2026-12-10 20:1x까지의 작업 기록(<code>src/docs/WORKING-STATUS.local.md</code>)과 미션 로그(<code>real_2026-12-10/logs/</code>). 이날 고친 것은 대부분 <code>planning/sm-followups</code>에 아직 커밋되지 않았습니다.</p>
+  </div>
+  <div class="figs" aria-label="핵심 수치">
+    <div class="fg"><b>7판</b><span>미로에서 <code>/hw/start</code>로 시작한 미션 (15:06–20:01)</span></div>
+    <div class="fg t"><b>31개</b><span>실물에서 지나간 전이 행. 상위 6개 + 하위 25개</span></div>
+    <div class="fg t"><b>3 / 3</b><span>함 앞에서 읽은 AprilTag (19:43 판, 30·31·32)</span></div>
+    <div class="fg z"><b>0개</b><span>함에 넣은 물체. 집기 성공(C7) 이후는 아직 실물에서 못 봄</span></div>
+  </div>
+</div>
+</header>
+
+<section class="band zone" id="route">
+<div class="wrap">
+  <h2>물체 하나의 기본 경로, 실물로 가 본 곳은 PICK까지</h2>
+  <div class="legend">
+    <span><i class="ls"></i>실물에서 지나간 전이 행</span>
+    <span><i class="ln"></i>아직 실물에서 안 지나감</span>
+    <span><i class="lf"></i>FAULT로 가는 행</span>
+  </div>
+  <ol class="route" id="routeList"></ol>
+  <p class="note" style="margin-top:18px">채운 점은 실물에서 그 상태에 들어가 봤다는 뜻입니다. "시작 자리로"와 DONE은 기본 경로(L4·K12·K13)가 아니라 탐색 끝 귀가(E2 → E5 → E4)로 들어갔습니다. 역 아래 칸은 그 상태에서 갈라지는 실패·우회 행입니다.</p>
+</div>
+</section>
+
+<section class="band" id="layers">
+<div class="wrap two">
+  <div>
+    <h2>두 층으로 나뉩니다. 안전은 위, 미션 진행은 아래</h2>
+    <p><b>상위 SM(<code>hardware_state_machine</code>)</b>은 IDLE·RUN·FAULT 세 상태입니다. <code>/scan</code>·<code>/joint_states</code> 끊김(H05), 위치 추정 지연(H06), 비상 정지(H07), 배터리(H04)를 감시합니다. 고장이 나면 바퀴 컨트롤러를 끄고 FAULT에 머뭅니다. 사람이 <code>/hw/reset</code>을 보내야 풀립니다.</p>
+    <p><b>하위 SM(<code>planning_master</code>)</b>은 WAIT · SEARCH · PATH_PLANNING · PATH_TRACKING · PICK · PLACE · FAULT · DONE 여덟 상태입니다. 10 Hz로 돌며 매 주기 결과 이벤트를 하나씩 전이표의 행(W3, S1, P1 …)에 맞춰 넘깁니다. 모든 전이는 <code>/mission/events</code>에 행 ID와 함께 남습니다.</p>
+    <ul>
+      <li>상위가 RUN을 벗어나면 하위는 하던 요청을 모두 취소하고 WAIT로 갑니다(G1). 찾은 물체와 함 기록은 지우지 않습니다.</li>
+      <li>하위가 스스로 복구하지 못하면 <code>recoverable = false</code>를 냅니다(R2). 그러면 상위가 FAULT로 갑니다(H5).</li>
+      <li>두 SM은 <b>PC</b>의 <code>mission_node</code> 한 프로세스에서 돕니다. 설계 1절은 Pi였지만 지금 <code>real.launch.py</code>는 PC에서 띄웁니다.</li>
+      <li>실제 동작은 요청으로 맡깁니다. 주행은 PC <code>control_master</code>의 TrackGoal, 팔은 ArmGoal, 인식은 <code>/detect</code>가 맡습니다. Pi에서는 bringup, AMCL, collision_monitor가 돕니다.</li>
+    </ul>
+  </div>
+  <figure>
+    <div class="svgw">
+    <svg viewBox="0 0 680 250" role="img" aria-label="상위 SM IDLE·RUN·FAULT와 하위 SM의 관계. RUN일 때만 하위 SM이 움직이고, 하위 SM이 복구 못 하면 상위가 FAULT로 간다.">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="20" y="40" width="120" height="44" rx="6"/>
+        <rect x="280" y="40" width="120" height="44" rx="6"/>
+        <rect x="540" y="40" width="120" height="44" rx="6"/>
+        <rect x="190" y="172" width="300" height="50" rx="6" stroke-dasharray="5 4"/>
+      </g>
+      <g fill="none" stroke-width="2.5" marker-end="url(#ah)" style="color:var(--teal)" stroke="currentColor">
+        <line x1="140" y1="54" x2="276" y2="54"/>
+        <line x1="280" y1="72" x2="144" y2="72"/>
+        <line x1="400" y1="62" x2="536" y2="62"/>
+        <path d="M570,84 C570,132 80,132 80,88"/>
+        <line x1="340" y1="84" x2="340" y2="168" stroke-dasharray="6 4"/>
+        <line x1="470" y1="172" x2="622" y2="88"/>
+      </g>
+      <g font-size="14" fill="currentColor" text-anchor="middle" font-family="Inter,Noto Sans KR,sans-serif">
+        <text x="80" y="67" font-weight="700">IDLE</text>
+        <text x="340" y="67" font-weight="700">RUN</text>
+        <text x="600" y="67" font-weight="700">FAULT</text>
+        <text x="340" y="194" font-weight="700">하위 SM</text>
+        <text x="340" y="212" font-size="12.5">WAIT · SEARCH · … · DONE</text>
+      </g>
+      <g font-size="12.5" fill="currentColor" font-family="Inter,Noto Sans KR,sans-serif" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">
+        <text x="210" y="46" text-anchor="middle">H1 /hw/start</text>
+        <text x="210" y="90" text-anchor="middle">H3 /hw/stop</text>
+        <text x="468" y="54" text-anchor="middle">H4 감시·estop</text>
+        <text x="150" y="134" text-anchor="middle">H6 /hw/reset</text>
+        <text x="350" y="152">hw.run → W3</text>
+        <text x="555" y="150">R2 복구 불가 → H5</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>상위 SM의 전이 H1–H6은 모두 실물에서 지나갔습니다(H2 시작 거절 포함). 하위 SM은 RUN일 때만 움직입니다.</figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="band zone" id="phases">
+<div class="wrap">
+  <h2>미션은 네 단계로 진행합니다</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>단계</th><th>하는 일</th><th>끝나는 조건</th><th>실물</th></tr></thead>
+    <tbody id="phaseBody"></tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">12-10 저녁 실물 순서: 제자리 탐색(<code>search.scan_at_start</code>) → 함 쪽 주행 → 태그 3개 모두 읽기(<code>infer_last_bin: false</code>, 셋째 함 앞에 못 가면 S18로 짐작) → 수거 → 복귀. 목표 개수는 1개(<code>placed 0/1</code>)로 두고 돌렸습니다.</p>
+</div>
+</section>
+
+<section class="band" id="fail">
+<div class="wrap">
+  <h2>실패하면 대부분 그 대상만 건너뛰고 계속합니다</h2>
+  <p>FAULT로 가는 것은 함까지 길이 없을 때(F40), 함 태그를 끝내 못 읽을 때(F30), 추종이 계속 실패할 때(F41), 하드웨어 이상일 때입니다. F 코드 고장은 미션당 3번까지 스스로 복구하고(R1), H 코드와 F30은 바로 상위로 올립니다(R2).</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>상태</th><th>실패</th><th>다시 시도</th><th>한도를 넘으면</th><th>실물</th></tr></thead>
+    <tbody id="failBody"></tbody>
+  </table></div>
+</div>
+</section>
+
+<section class="band zone" id="runs">
+<div class="wrap">
+  <h2>미로 실물 미션 7판: 판마다 다른 원인에서 멈췄습니다</h2>
+  <p>막대 길이는 실제 진행 시간입니다(가장 긴 판 509 s 기준). 그 전 기록: 12-08은 시험이 취소됐고, 12-09에는 미션을 0회 돌렸습니다(팔 자세, 바퀴, 지도, 태그만 확인). 12-10 12:40에는 박스 위에서 시험용 <code>map → odom</code>으로 고장 경로(S11 → P4 → S14 F30 → R2 → H5 → G1)만 확인했습니다.</p>
+  <div class="runs" id="runList"></div>
+</div>
+</section>
+
+<section class="band" id="bench">
+<div class="wrap two">
+  <div>
+    <h2>박스 위 행동 시험: 상태기계 없이 동작만</h2>
+    <p>12-10 오전에 바퀴를 띄운 채, 상태가 보내는 명령을 <code>control_master</code>와 <code>/detect</code>에 직접 보냈습니다. 체크리스트는 <code>real_2026-12-10/state_checklist.md</code>에 있습니다.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>행동</th><th>결과</th></tr></thead>
+      <tbody id="benchBody"></tbody>
+    </table></div>
+  </div>
+  <div>
+    <h2>발견하고 고친 것</h2>
+    <ul class="fx" id="fixList" style="grid-template-columns:minmax(0,1fr)"></ul>
+  </div>
+</div>
+</section>
+
+<section class="band zone" id="next">
+<div class="wrap">
+  <h2>다음 실물에서 볼 것</h2>
+  <ul>
+    <li><b>집기부터 귀가까지 한 번 통과(C7 → K3 → L4 → K12 → K13).</b> 캔을 벽과 박스에서 0.3 m 넘게 떨어진 열린 곳에 두고, 로봇도 열린 곳에서 시작합니다. 새 배터리를 쓰고, unknown을 장애물에서 뺀 설정(<code>unknown_objects_block: false</code>)을 씁니다.</li>
+    <li>집기는 <code>pick_method: dwell</code>로 합니다. 팔은 뻗지 않고 그리퍼만 쥔 값으로 둡니다. 집기 품질은 팀 VLA 몫이고, 이번 목표는 전이 확인입니다. 이 방식은 아직 실물에서 안 돌려 봤습니다.</li>
+    <li>실물에서 아직 안 지나간 복구 행: R1(F 코드 복구), G2·L6(떨어뜨림), W2(들고 시작), C8·C9(다시 집기), L1·L10·L11·L12(놓기 실패), X1–X5(바꿔 들기).</li>
+    <li>원인을 못 찾은 것: H05 "controller_manager not answering"이 14:58과 15:30에 두 번 났습니다. AMCL "earlier than all the data in the transform cache" 경고도 약 2.6 s마다 납니다.</li>
+    <li>커밋: 카메라 6 fps, 감시 콜백 그룹, S18, #29, unknown 매개변수, <code>pick_method: dwell</code>, 관제용 토픽이 <code>planning/sm-followups</code> 작업 트리에 커밋 없이 남아 있습니다.</li>
+  </ul>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+  <p>근거: <code>src/docs/state-machine-design.md</code> 9–10절(전이표), <code>src/docs/mission-flow.md</code>(단계·새 전이), <code>src/docs/system-architecture.md</code>, <code>src/docs/WORKING-STATUS.local.md</code> 12-09 21:21 ~ 12-10 20:1x, <code>real_2026-12-10/logs/mission_*.log</code>·<code>watch_*.log</code>. 실물에서 지나간 행은 이 로그들에 찍힌 행 ID를 모은 것입니다.</p>
+</div>
+</footer>
+
+<script>
+{
+const R=[
+ {n:'WAIT',d:'하드웨어가 RUN이 되기를 기다림',e:null,s:1,b:[['W3','시작 → 탐색',1],['W2','들고 있으면 함으로',0]]},
+ {n:'SEARCH',d:'팔 joint1을 돌리며 /detect, 물체·함 태그 기록',e:['W3',1],s:1,b:[['S11','경로 단계 다음 경유점',1],['S15','함 지점 다시',1],['S3','가까이 가서 다시 보기',1],['S17','함 앞 한 번 더',1],['S18','셋째 함 짐작',1],['S14','태그 못 읽음 → F30',1,1]]},
+ {n:'PATH_PLANNING',d:'주행 격자 위 8방향 A*',e:['S1',1],s:1,b:[['P2','접근 방향 바꿈',1],['P3','물체 건너뜀',1],['P4','경유점 건너뜀',1],['P9','막은 물체부터 집기',1],['E1','frontier 탐색',1],['P5','함 길 없음 → F40',0,1]]},
+ {n:'PATH_TRACKING',d:'control_master TrackGoal로 주행',e:['P1',1],s:1,b:[['K4','경유점 도착 → 탐색',1],['K1','다시 보러 도착',1],['K14','앞길 막힘 → 재계획',1],['K9','추종 실패 → F41',0,1]]},
+ {n:'PICK',d:'다시 보기 → 집기 검사 → ArmGoal PICK',e:['K2',1],s:1,b:[['C3','물체가 그 자리에 없음',1],['C6','종류 불명 → 다시 보기',1],['C8','다시 집기',0],['C9','집기 포기',0]]},
+ {n:'함으로 이동',d:'운반 자세로 PATH_PLANNING → TRACKING',e:['C7',0],s:0,b:[['G2','떨어뜨림 → F22',0,1],['X1','바꿔 들기',0]]},
+ {n:'PLACE',d:'함 앞에서 ArmGoal PLACE',e:['K3',0],s:0,b:[['L3','다음 물체로',0],['L11','다른 방향에서 다시',0],['L12','못 넣음 → F30',0,1]]},
+ {n:'시작 자리로',d:'PATH_PLANNING → TRACKING',e:['L4·K12',0],s:1,b:[['E2','탐색 끝 → 귀가',1],['E5','돌고 다시 계획',1],['E4','길 없음 → DONE',1]]},
+ {n:'DONE',d:'팔을 주행 자세로, 결과 보고',e:['K13',0],s:1,b:[]}
+];
+const yn=v=>v?'y':'n';
+document.getElementById('routeList').innerHTML=R.map((r,i)=>{
+ const inn=r.e?r.e[1]:1, out=i<R.length-1?R[i+1].e[1]:1;
+ return `<li class="st"><div class="trk"><span class="ln2 l1 ${yn(inn)}"></span><span class="dot ${r.s?'y':''}"></span><span class="ln2 l2 ${yn(out)}"></span>${r.e?`<span class="el ${r.e[1]?'':'n'}">${r.e[0]}</span>`:''}</div><div class="body"><div class="sn">${r.n}</div><div class="sd">${r.d}</div><div class="chips">${r.b.map(c=>`<span class="c ${yn(c[2])}${c[3]?' f':''}"><b>${c[0]}</b>${c[1]}</span>`).join('')}</div></div></li>`}).join('');
+
+const PH=[
+ ['1. 경로 (ROUTE)','탐색 지점을 차례로 가며 스캔. 보이는 물체는 위치만 기록하고 지나감(S11). 길을 막은 물체는 먼저 집음(P9).','함 세 개의 재질이 정해짐, 또는 탐색 지점을 다 돎','S11 · S15 · S17 · S18 · P9'],
+ ['2. 배달 (DELIVER)','기록한 물체를 가까운 것부터 집어 맞는 함에 넣음(S1 · C7 · K3 · L3).','넣을 물체가 없음','S1 · K2까지'],
+ ['3. 탐색 (EXPLORE)','다 넣지 못했으면 아직 안 본 바닥 경계(frontier)로 가서 스캔(E1). 찾으면 배달로.','frontier 없음, 또는 20개 다 씀','E1'],
+ ['4. 복귀 (RETURN)','시작 자세로 돌아감(K12 · E2 → K13). 길이 없으면 돌고 다시 계획(E5), 끝내 없으면 그 자리에서 끝(E4).','도착하면 DONE','E2 · E5 · E4']
+];
+document.getElementById('phaseBody').innerHTML=PH.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td class="ok">${p[3]}</td></tr>`).join('');
+
+const FL=[
+ ['SEARCH','종류 불확실 (F11)','가까이 가서 다시 보기 S3 → K1, 2회','그 물체 건너뜀 (S4)','S3 · K1'],
+ ['SEARCH','카메라 자세 실패 (F12), 시간 초과','–','FAULT (S7–S9)',''],
+ ['PATH_PLANNING','경로 없음, 몸체 충돌','접근 방향 바꿈 P2, 3방향','물체 건너뜀 P3, 경유점 건너뜀 P4, 함이면 F40 (P5)','P2 · P3 · P4'],
+ ['PATH_PLANNING','기록된 물체가 길을 막음','그 물체를 먼저 집으러 감 (P9)','–','P9'],
+ ['함 앞','태그를 못 읽음','더 멀리서 한 번 더 (S17)','셋째만 남으면 짐작 S18, 아니면 F30 (S14)','S17 · S18 · S14'],
+ ['PATH_TRACKING','남은 경로가 막힘','즉시 재계획 K14, 5회','Nav2 실패와 같게 (K9)','K14'],
+ ['PATH_TRACKING','막힘, 추종 실패, 시간 초과','재계획 K6–K8, 2회','FAULT F41 (K9)',''],
+ ['PICK','물체가 그 자리에 없음 / 종류 불명','제자리 SEARCH (C3) / 다시 보기 (C6)','다시 보기 소진이면 건너뜀','C3 · C6'],
+ ['PICK','빈손 (F21)','다시 집기 C8, 3회','건너뜀, SEARCH (C9)',''],
+ ['PLACE','함이 안 보임, 못 넣음','검출 함은 다시 찾기 L1, 다른 방향 L11','FAULT F30 (L2 · L12)',''],
+ ['운반 중','떨어뜨림 (F22)','–','FAULT (G2 · L6) → 복구 R1',''],
+ ['귀가','시작 자리까지 경로 없음','제자리 돌고 다시 계획 E5','그 자리에서 DONE (E4)','E5 · E4'],
+ ['어디서나','하드웨어 이상, 비상 정지','–','상위 FAULT → G1 WAIT, 사람이 reset · start','H4 · H5 · G1 · R2']
+];
+document.getElementById('failBody').innerHTML=FL.map(f=>`<tr><td><b>${f[0]}</b></td><td>${f[1]}</td><td>${f[2]}</td><td>${f[3]}</td><td class="${f[4]?'ok':'no'}">${f[4]||'아직'}</td></tr>`).join('');
+
+const RN=[
+ ['15:06',4,'F','F30 즉시','S14 (F30) → R2 → H5 → G1','시작하자마자 F30. 빈 그리퍼 닫힘 값 −0.00099가 "잡음" 경계 −0.001보다 커서 들고 있다고 판단(W2 경로) → 함 앞으로 가려 했지만 함 좌표가 없었음.','그리퍼 잡음 기준 empty_margin 0.002 → 0.0048, 시작 전 그리퍼 닫힘 확인'],
+ ['15:14',104,'F','F30','W3 S11 P1 K4 S11 P9 P1 K2 C3 S14','경유점 도착, 길 막은 물체 집으러 감(P9). 물체 앞에서 다시 보니 없음(C3, 열린 집게가 화면 마스크 밖이 유력). 함 태그를 못 읽어 F30.','함 좌표 bin_poses 채움(태그 30 실측 + 지도)'],
+ ['15:30',2,'F','H05','S11 P1 → H05','출발 직후 controller_manager가 3 s 넘게 응답 없음. 원인 못 찾음.','감시 watch_timeout 1.0 s, controllers.period 2.0 s'],
+ ['19:38',101,'F','F30','W3 S11 P4 E1×3 P4 P1 K14 P4×5 S17 S14','시작 직후 돌 자리 만들기 0.13 m 후진이 뒤 벽을 33 s 밀었음(AMCL 약 8 cm 어긋남). 시작 둘러보기의 가짜 unknown 물체 8개로 경로 없음.','coverage.clear_margin 0.01 → 0.08'],
+ ['19:43',509,'S','사람이 멈춤','S11 P1 S11 P1 · H07 · S15 P1 K4 S15 P1 K4 S1 P2×7 P3 P1 K2 C3 S1 P2 · H3','재개 뒤 함 앞에서 태그 31·30·32 모두 읽음. 주행 전 팔 자세 맞추기(#29) 동작 확인. 정상 후진을 잘못 보고 estop 1번. 벽에 박힌 채 바퀴에 힘이 걸려 위치 추정을 놓침.','실물 turn_clearance 끔, 위치 감시 loc_guard.py 추가 (지도와 scan이 40 % 아래로 맞으면 /hw/stop)'],
+ ['19:53',300,'D','DONE 0/1','W3 S11 P9 K2 C3 S3 K1 … K14 P4 K4 S15 S17 S18 P3 C6 S1 … E1×4 E2 E5×7 E4','S18(셋째 함 짐작 → paper) 실물 첫 동작. unknown 가짜 물체 약 25개를 하나씩 다시 보다 건너뜀(P2 224번). 시작 자리가 벽 모서리 근처라 귀가 경로 없음 → E4. 충돌 없음, 위치 감시 53–85 %.','기록된 unknown을 장애물에서 뺌 (unknown_objects_block: false)'],
+ ['20:01',67,'F','H04 배터리','W3 S11 P1 → H04','주행 중 배터리 10.99 V(쉴 때 11.03 V)로 H04. 그날 시험 종료.','배터리 교체 뒤 재개']
+];
+const mx=509;
+document.getElementById('runList').innerHTML=RN.map(r=>`<article class="run ${r[2]}"><div class="rh"><span class="tm">${r[0]}</span><span class="bar"><i style="width:${Math.max(r[1]/mx*100,1)}%"></i></span><span class="du">${r[1]} s</span><span class="en">${r[3]}</span></div><div class="rd"><div data-h="지나간 행"><code>${r[4]}</code></div><div data-h="무슨 일이 있었나">${r[5]}</div><div data-h="그 뒤 바꾼 것">${r[6]}</div></div></article>`).join('');
+
+const BN=[
+ ['팔 자세 observe · carry · bin_look · drive','모두 성공, 1.1–3.5 s'],
+ ['ArmGoal PICK / PLACE (함 · 바닥)','성공 7.8 s / 6.1 s · 6.3 s (빈 그리퍼를 "잡음"으로 둔 시험)'],
+ ['실패 결과 F20 · F22 · F30','즉시 실패, 팔 안 움직임'],
+ ['빈 집기 F21','7.9 s에 실패. 닫은 직후 검사는 통과하고 들어 올린 뒤에야 잡힘'],
+ ['주행 STRAIGHT · SPIN · REVERSE','+0.20 → +0.202 m, +90 → +90.4°, 0.20 → −0.187 m'],
+ ['STOP · 목표 교체 · /estop','0.69 s · 8 mm에 정지, 교체 정상, estop 0.59 s에 취소'],
+ ['SEARCH 훑기 + /detect','joint1 오차 0.2° 안(도착은 성공 보고보다 0.3–0.4 s 늦음). /detect 0.5–1.1 s, 고치기 전엔 18–68 s'],
+ ['그리퍼 잡음 감지 (손으로 캔)','잡음 +0.0046 m, 빼면 0.5 s 뒤 G2 판정'],
+ ['상위 SM IDLE · RUN · FAULT','map → odom 없으면 시작 거절, RUN 60 s 오고장 없음, estop → H07 → reset → IDLE'],
+ ['미션 WAIT','15 s 동안 팔·바퀴 명령 0']
+];
+document.getElementById('benchBody').innerHTML=BN.map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td></tr>`).join('');
+
+const FX=[
+ ['/detect 영상이 Wi-Fi를 넘침','D435 30 fps 영상(약 19 Mbit/s)이 Wi-Fi(약 11 Mbit/s)를 넘음 → 깊이 0장, H05. reliable 구독 + JPEG 60(커밋), 카메라 6 fps, 필요할 때만 구독(on_demand).','6 fps 확인',1],
+ ['/hw/reset 직후 바로 H05','감시 구독이 기본 콜백 그룹이라 reset을 기다리는 동안 멈춤. 감시 구독을 따로 묶음(watches_group_). 가짜 하드웨어로 재현하고 고침.','실물 재확인 남음',0],
+ ['AMCL이면 시작 거절 H06','AMCL transform_tolerance 1.0 s로 map → odom 스탬프가 1 s 앞섬. 미로 설정 max_future 1.2 (임시).','저장소 값은 팀과',0],
+ ['빈 그리퍼를 "잡음"으로 판정','경계가 빈 닫힘 값과 0.00001 차이. empty_margin 0.0048.','yaml 적용',1],
+ ['unknown 물체가 길을 막음','기록된 물체는 종류와 상관없이 전부 장애물. unknown_objects_block 매개변수 추가.','실물 미확인',0],
+ ['셋째 함 앞에 못 가면 F30','S18: 함 앞 보기를 다 쓰면 남은 종류로 짐작하고 계속.','19:53 실물 동작',1],
+ ['집기 실패 뒤 팔 든 채 주행 (#29)','PATH_PLANNING에 들어갈 때 팔이 0.10 rad 넘게 벗어나 있으면 주행 자세부터.','19:43 실물 동작',1],
+ ['태그 크기','설정 0.10 m → 실측 0.048 m (자로 확인).','적용',1]
+];
+document.getElementById('fixList').innerHTML=FX.map(f=>`<li><b>${f[0]}<span class="tag ${f[3]?'tg-y':'tg-n'}">${f[2]}</span></b><small>${f[1]}</small></li>`).join('');
+}
+</script>
+</body>
+</html>

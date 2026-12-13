@@ -1,0 +1,37 @@
+카메라 측정 relay15_jpeg90 (2026-12-11 14:50), 끊김 기준 0.5 s, 카메라 프로파일 rgb_camera ?, depth_module 640,480,30
+
+[idle] 20.0 s
+  ping       평균 12.3 ms, 95% 23.2 ms, 최대 40.3 ms, 손실 0/100
+  PC 수신    평균 0.81 Mbit/s, 최대 5.25 Mbit/s
+  /scan          10.08 Hz, 최대 간격 0.207 s, 끊김 0
+  /joint_states  20.96 Hz, 최대 간격 0.207 s, 끊김 0
+  Pi CPU     load 1.54, 0.64, 0.65 | realsense2_came 111%, python3 24%, ros2_control_no 21%, kworker/u17:1-uvcvideo 3%
+
+[color] 30.0 s
+  ping       평균 30.9 ms, 95% 61.5 ms, 최대 70.1 ms, 손실 0/149
+  PC 수신    평균 8.56 Mbit/s, 최대 9.43 Mbit/s
+  /scan          9.99 Hz, 최대 간격 0.246 s, 끊김 0
+  /joint_states  20.85 Hz, 최대 간격 0.231 s, 끊김 0
+  color          10.06 Hz, 최대 간격 0.333 s, 끊김 0, 95.6 KB/장, 지연 중앙 0.312 s 최대 0.533 s
+  Pi CPU     load 2.05, 0.86, 0.72 | realsense2_came 109%, python3 26%, ros2_control_no 22%, kworker/u17:3-uvcvideo 4%
+
+[search] 91.2 s
+  ping       평균 438.0 ms, 95% 601.0 ms, 최대 625.0 ms, 손실 359/807
+  PC 수신    평균 17.07 Mbit/s, 최대 20.25 Mbit/s
+  /scan          9.2 Hz, 최대 간격 0.606 s, 끊김 4
+  /joint_states  19.93 Hz, 최대 간격 0.248 s, 끊김 0
+  color          8.55 Hz, 최대 간격 0.462 s, 끊김 0, 98.1 KB/장, 지연 중앙 0.817 s 최대 0.935 s
+  /detect    34번, 한 번 평균 1.27 s (최대 4.45), 프레임 모으기 평균 1.17 s (최대 4.37), 실패 없음
+  Pi CPU     load 2.85, 1.32, 0.89 | realsense2_came 111%, ros2_control_no 22%, python3 21%, kworker/u17:3-brcmf_wq/mmc1:0001:1 4%
+
+[both] 61.2 s
+  ping       평균 557.8 ms, 95% 610.0 ms, 최대 665.0 ms, 손실 299/586
+  PC 수신    평균 17.14 Mbit/s, 최대 20.0 Mbit/s
+  /scan          8.62 Hz, 최대 간격 0.459 s, 끊김 0
+  /joint_states  19.24 Hz, 최대 간격 0.256 s, 끊김 0
+  color          7.96 Hz, 최대 간격 0.468 s, 끊김 0, 101.1 KB/장, 지연 중앙 0.832 s 최대 0.913 s
+  /detect    28번, 한 번 평균 2.18 s (최대 8.15), 프레임 모으기 평균 2.0 s (최대 8.03), 실패 없음
+  Pi CPU     load 2.38, 1.54, 1.01 | realsense2_came 112%, python3 29%, ros2_control_no 22%, kworker/u17:3-uvcvideo 3%, single_coin_d4_ 3%
+
+판정: H05 위험 — search scan 끊김 4
+      ping 최대 665.0 ms (12-10 기준: 6 fps 약 30 ms 정상, 30 fps 570 ms 에서 H05)

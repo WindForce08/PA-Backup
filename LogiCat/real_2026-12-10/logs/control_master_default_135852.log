@@ -1,0 +1,9 @@
+[INFO] [1796878733.505615774] [control_master]: control_master: PP fixed L_d 0.12, NORMAL 0.20 / APPROACH 0.04 / REVERSE 0.05 m/s, pose map -> base_footprint, pick_method ik
+[INFO] [1796878791.878795515] [control_master]: track goal 787862: SUCCEEDED  
+[INFO] [1796878796.398832138] [control_master]: track goal 787863: CANCELED  stopped by goal 787864
+[INFO] [1796878796.399037549] [control_master]: track goal 787864: SUCCEEDED  stopped
+[INFO] [1796878797.899494465] [control_master]: track goal 787865: SUCCEEDED  
+[INFO] [1796878799.418822387] [control_master]: track goal 787866: SUCCEEDED  stopped
+[INFO] [1796878823.578821415] [control_master]: track goal 788192: SUCCEEDED  
+[INFO] [1796878825.098824795] [control_master]: track goal 788193: SUCCEEDED  stopped
+[ros2run]: Received signal:  Terminated

@@ -1,0 +1,12 @@
+# 2026-12-11 10:55:00 pi_sync.sh preview REF=planning/sm-followups (6cb93c2) PI_IP=local  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_preview_105500.log
+OVERLAY: yawcomp_localization_kit 은 작업 트리 판 (diff 해시 4a8d603, 커밋 6cb93c2 와 다른 파일: 3개)
+맞출 폴더 (Pi 에 있는 것만): yawcomp_localization_kit
+== Pi src 판 기록
+== 바뀔 파일 (새 판 6cb93c2+wt4a8d603 기준, -c 내용 비교)
+  내용이 바뀌거나 새로 생기는 파일 4 개 (권한만 바뀌는 것은 뺌). 패키지별:
+         4 yawcomp_localization_kit
+  전체 목록: /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_files_6cb93c2+wt4a8d603.txt
+== Pi 에만 있는 파일 (지우지 않음, 참고)
+  0 개. 패키지별:
+== 바뀌는 패키지의 Pi 빌드 여부 (COLCON_IGNORE·install)
+   yawcomp_localization_kit: 패키지 아님

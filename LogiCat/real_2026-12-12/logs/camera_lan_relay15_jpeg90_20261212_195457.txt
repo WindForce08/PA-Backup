@@ -1,0 +1,37 @@
+카메라 측정 lan_relay15_jpeg90 (2026-12-12 19:54), 끊김 기준 0.5 s, 카메라 프로파일 rgb_camera 640,480,30, depth_module 640,480,30
+
+[idle] 20.0 s
+  ping       평균 2.7 ms, 95% 5.6 ms, 최대 8.2 ms, 손실 0/100
+  PC 수신    평균 0.73 Mbit/s, 최대 4.37 Mbit/s
+  /scan          10.04 Hz, 최대 간격 0.226 s, 끊김 0
+  /joint_states  20.98 Hz, 최대 간격 0.221 s, 끊김 0
+  Pi CPU     load 1.82, 1.91, 1.26 | realsense2_came 110%, ros2_control_no 20%, python3 20%, kworker/u17:3-uvcvideo 3%
+
+[color] 30.0 s
+  ping       평균 5.2 ms, 95% 18.0 ms, 최대 20.5 ms, 손실 0/150
+  PC 수신    평균 5.92 Mbit/s, 최대 6.94 Mbit/s
+  /scan          10.05 Hz, 최대 간격 0.237 s, 끊김 0
+  /joint_states  20.9 Hz, 최대 간격 0.237 s, 끊김 0
+  color          10.55 Hz, 최대 간격 0.278 s, 끊김 0, 61.0 KB/장, 지연 중앙 0.266 s 최대 0.426 s
+  Pi CPU     load 1.60, 1.84, 1.26 | realsense2_came 108%, ros2_control_no 17%, python3 17%, kworker/u17:5-brcmf_wq/mmc1:0001:1 4%
+
+[search] 90.2 s
+  ping       평균 12.1 ms, 95% 43.6 ms, 최대 123.0 ms, 손실 0/450
+  PC 수신    평균 13.58 Mbit/s, 최대 20.04 Mbit/s
+  /scan          10.04 Hz, 최대 간격 0.3 s, 끊김 0
+  /joint_states  20.95 Hz, 최대 간격 0.3 s, 끊김 0
+  color          10.11 Hz, 최대 간격 0.276 s, 끊김 0, 61.6 KB/장, 지연 중앙 0.253 s 최대 0.436 s
+  /detect    39번, 한 번 평균 0.87 s (최대 1.7), 프레임 모으기 평균 0.66 s (최대 1.48), 실패 없음
+  Pi CPU     load 2.26, 1.98, 1.35 | realsense2_came 108%, ros2_control_no 19%, python3 17%, kworker/u17:2-uvcvideo 3%, kworker/u17:5-brcmf_wq/mmc1:0001:1 3%
+
+[both] 60.0 s
+  ping       평균 18.6 ms, 95% 52.9 ms, 최대 99.3 ms, 손실 0/299
+  PC 수신    평균 16.98 Mbit/s, 최대 19.34 Mbit/s
+  /scan          10.03 Hz, 최대 간격 0.192 s, 끊김 0
+  /joint_states  20.95 Hz, 최대 간격 0.273 s, 끊김 0
+  color          10.28 Hz, 최대 간격 0.192 s, 끊김 0, 63.4 KB/장, 지연 중앙 0.267 s 최대 0.366 s
+  /detect    74번, 한 번 평균 0.81 s (최대 2.15), 프레임 모으기 평균 0.58 s (최대 1.82), 실패 {'F12': 3}
+  Pi CPU     load 2.30, 2.07, 1.44 | realsense2_came 110%, ros2_control_no 22%, python3 19%, kworker/u17:3-uvcvideo 4%, kworker/u17:5-brcmf_wq/mmc1:0001:1 4%
+
+판정: /scan·/joint_states 끊김 없음 (0.5 s 기준)
+      ping 최대 123.0 ms (12-10 기준: 6 fps 약 30 ms 정상, 30 fps 570 ms 에서 H05)

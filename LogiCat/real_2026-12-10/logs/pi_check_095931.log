@@ -1,0 +1,8 @@
+# 2026-12-10 09:59:31 pi_check.sh PI_IP=10.2.150.204  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_check_095931.log
+
+######## 1) 기본 점검
+이름 windforce08-rbp4.local 못 찾음 → IP 10.2.150.204 로 시도
+접속 실패: windforce08@10.2.150.204 (ssh: connect to host 10.2.150.204 port 22: No route to host )
+2 packets transmitted, 0 received, 100% packet loss, time 1021ms
+
+**접속 실패: 멈춤**

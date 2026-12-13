@@ -1,0 +1,24 @@
+recording to /home/pa31/GIT/LogiCat/simulation/records/2026-12-02/obstacle_loop/bags/loop6  (Ctrl+C to stop)
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796210531.475849173] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796210531.476046566] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1796210531.478405389] [rosbag2_recorder]: Starting recording to '/home/pa31/GIT/LogiCat/simulation/records/2026-12-02/obstacle_loop/bags/loop6'
+[WARN] [1796210531.478422691] [rosbag2_recorder]: No input serialization format specified, using default rmw serialization format: 'cdr'.
+[INFO] [1796210531.479200204] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796210531.479212939] [rosbag2_recorder]: Recording...
+[INFO] [1796210531.479242297] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1796210531.707602373] [rosbag2_recorder]: Subscribed to topic '/scan'
+[WARN] [1796210531.721816350] [rosbag2_storage]: Some, but not all, publishers on topic "/tf" are offering RMW_QOS_POLICY_DURABILITY_TRANSIENT_LOCAL. Falling back to RMW_QOS_POLICY_DURABILITY_VOLATILE as it will connect to all publishers. Previously-published latched messages will not be retrieved.
+[INFO] [1796210531.722940793] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1796210531.723259084] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1796210531.738868561] [rosbag2_recorder]: Subscribed to topic '/battery_state'
+[INFO] [1796210531.745214085] [rosbag2_recorder]: Subscribed to topic '/odom'
+[INFO] [1796210538.823171831] [rosbag2_recorder]: Subscribed to topic '/goal_pose'
+[INFO] [1796210552.818961514] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_nav'
+[INFO] [1796210554.437512567] [rosbag2_recorder]: Subscribed to topic '/plan'
+[INFO] [1796210555.480436196] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1796210555.480874735] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_smoothed'
+[INFO] [1796212103.336921826] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1796212103.338730850] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796212103.341404097] [rosbag2_recorder]: Recording stopped
+[WARN] [1796212103.341418746] [rosbag2_recorder]: Number of messages lost on the transport layer: 727
+[INFO] [1796212103.342688844] [rosbag2_recorder]: Event publisher thread: Exited

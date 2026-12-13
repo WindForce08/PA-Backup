@@ -1,0 +1,174 @@
+[INFO] [launch]: All log files can be found below /home/pa31/.ros/log/2026-12-01-13-59-42-167548-pa31-Legion-Pro-5-16IAX10-455293
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [455305]
+[INFO] [ros2_control_node-2]: process started with pid [455306]
+[INFO] [spawner-3]: process started with pid [455307]
+[robot_state_publisher-1] [INFO] [1796101182.292957565] [robot_state_publisher]: Robot initialized
+[ros2_control_node-2] [INFO] [1796101182.304762017] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[ros2_control_node-2] [INFO] [1796101182.309867369] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[ros2_control_node-2] [INFO] [1796101182.309927003] [controller_manager]: update rate is 50 Hz
+[ros2_control_node-2] [INFO] [1796101182.309932156] [controller_manager]: Overruns handling is : enabled
+[ros2_control_node-2] [INFO] [1796101182.309935936] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[ros2_control_node-2] [WARN] [1796101182.309998570] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[ros2_control_node-2] [INFO] [1796101182.481659406] [controller_manager]: Received robot description from topic.
+[ros2_control_node-2] [INFO] [1796101182.481719527] [controller_manager]: Enforcing command limits is enabled...
+[ros2_control_node-2] [INFO] [1796101182.484460153] [controller_manager]: Using JointLimiter for joint 'gripper_right_joint' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-0.01, 0.019]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796101182.484518355] [controller_manager]: Creating JointSaturationLimiter for joint 'gripper_right_joint' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796101182.484532382] [controller_manager]: Using JointLimiter for joint 'joint3' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-0.942478, 1.5708]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796101182.484536814] [controller_manager]: Creating JointSaturationLimiter for joint 'joint3' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796101182.484543343] [controller_manager]: Using JointLimiter for joint 'joint2' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-2.13628, 1.5708]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796101182.484547173] [controller_manager]: Creating JointSaturationLimiter for joint 'joint2' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796101182.484553768] [controller_manager]: Using JointLimiter for joint 'wheel_right_joint' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [24.5]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: false [nan]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796101182.484557670] [controller_manager]: Creating JointSaturationLimiter for joint 'wheel_right_joint' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796101182.484564506] [controller_manager]: Using JointLimiter for joint 'gripper_left_joint' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-0.01, 0.019]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796101182.484568316] [controller_manager]: Creating JointSaturationLimiter for joint 'gripper_left_joint' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796101182.484574663] [controller_manager]: Using JointLimiter for joint 'joint4' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-1.79071, 2.04204]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796101182.484578256] [controller_manager]: Creating JointSaturationLimiter for joint 'joint4' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796101182.484613037] [controller_manager]: Using JointLimiter for joint 'joint1' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-2.82743, 2.82743]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796101182.484618163] [controller_manager]: Creating JointSaturationLimiter for joint 'joint1' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796101182.484624542] [controller_manager]: Using JointLimiter for joint 'wheel_left_joint' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [24.5]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: false [nan]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796101182.484629761] [controller_manager]: Creating JointSaturationLimiter for joint 'wheel_left_joint' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796101182.485786614] [controller_manager]: Loading hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [INFO] [1796101182.486280414] [controller_manager]: Loaded hardware 'TurtleBot3ManipulationSystem' from plugin 'mock_components/GenericSystem'
+[ros2_control_node-2] [INFO] [1796101182.486343188] [controller_manager]: Initialize hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [INFO] [1796101182.489458746] [controller_manager]: Successful initialization of hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796101182.489707078] [controller_manager]: Activating component 'TurtleBot3ManipulationSystem'.
+[ros2_control_node-2] [INFO] [1796101182.489718945] [resource_manager]: 'configure' hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [INFO] [1796101182.489729894] [resource_manager]: Successful 'configure' of hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796101182.489736947] [resource_manager]: 'activate' hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [INFO] [1796101182.489743930] [resource_manager]: Successful 'activate' of hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796101182.489822543] [controller_manager]: Registering statistics for : TurtleBot3ManipulationSystem
+[ros2_control_node-2] [INFO] [1796101182.489872074] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[spawner-3] [INFO] [1796101182.607180888] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-3] [INFO] [1796101182.859430495] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1796101182.861992558] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[ros2_control_node-2] [INFO] [1796101182.862023667] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1796101182.863130206] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: '--ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-3] [INFO] [1796101182.871343937] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1796101182.871928759] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1796101182.872036512] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. Will try to publish all available state interfaces of the URDF joints.
+[spawner-3] [INFO] [1796101182.892778319] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for diff_drive_controller
+[spawner-3] [INFO] [1796101182.895548748] [spawner_joint_state_broadcaster]: Setting controller param "params_file" to "['/tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml']" for diff_drive_controller
+[ros2_control_node-2] [INFO] [1796101182.899428528] [controller_manager]: Loading controller : 'diff_drive_controller' of type 'diff_drive_controller/DiffDriveController'
+[ros2_control_node-2] [INFO] [1796101182.899459735] [controller_manager]: Loading controller 'diff_drive_controller'
+[ros2_control_node-2] [INFO] [1796101182.901160413] [controller_manager]: Controller 'diff_drive_controller' node arguments: '--ros-args --params-file /tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml --ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-3] [INFO] [1796101182.911123856] [spawner_joint_state_broadcaster]: Loaded diff_drive_controller
+[ros2_control_node-2] [INFO] [1796101182.911392397] [controller_manager]: Configuring controller: 'diff_drive_controller'
+[ros2_control_node-2] [WARN] [1796101182.913526516] [diff_drive_controller]: Please use tilde ('~') character in 'tf_frame_prefix' as it replaced with node namespace
+[spawner-3] [INFO] [1796101182.931664061] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for arm_controller
+[spawner-3] [INFO] [1796101182.933983462] [spawner_joint_state_broadcaster]: Setting controller param "params_file" to "['/tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml']" for arm_controller
+[ros2_control_node-2] [INFO] [1796101182.937984113] [controller_manager]: Loading controller : 'arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-2] [INFO] [1796101182.938017675] [controller_manager]: Loading controller 'arm_controller'
+[ros2_control_node-2] [INFO] [1796101182.939939009] [controller_manager]: Controller 'arm_controller' node arguments: '--ros-args --params-file /tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml --ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-3] [INFO] [1796101182.950983822] [spawner_joint_state_broadcaster]: Loaded arm_controller
+[ros2_control_node-2] [INFO] [1796101182.951151063] [controller_manager]: Configuring controller: 'arm_controller'
+[ros2_control_node-2] [INFO] [1796101182.951278322] [arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ros2_control_node-2] [INFO] [1796101182.951299244] [arm_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[ros2_control_node-2] [INFO] [1796101182.951318984] [arm_controller]: Using 'splines' interpolation method.
+[ros2_control_node-2] [INFO] [1796101182.952771635] [arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[ros2_control_node-2] [INFO] [1796101182.956479346] [arm_controller]: Setting initial scaling factor to 1.000000
+[ros2_control_node-2] [INFO] [1796101182.956496800] [arm_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[spawner-3] [INFO] [1796101182.971930609] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for gripper_controller
+[spawner-3] [INFO] [1796101182.974242232] [spawner_joint_state_broadcaster]: Setting controller param "params_file" to "['/tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml']" for gripper_controller
+[ros2_control_node-2] [INFO] [1796101182.978023288] [controller_manager]: Loading controller : 'gripper_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-2] [INFO] [1796101182.978055356] [controller_manager]: Loading controller 'gripper_controller'
+[ros2_control_node-2] [INFO] [1796101182.978155154] [controller_manager]: Controller 'gripper_controller' node arguments: '--ros-args --params-file /tmp/claude-1000/-home-pa31-GIT-LogiCat/5af0b5d6-766d-464b-a92d-7cad492dab97/scratchpad/carto_build/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml --ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-3] [INFO] [1796101182.991426493] [spawner_joint_state_broadcaster]: Loaded gripper_controller
+[ros2_control_node-2] [INFO] [1796101182.991660388] [controller_manager]: Configuring controller: 'gripper_controller'
+[ros2_control_node-2] [INFO] [1796101182.991798420] [gripper_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ros2_control_node-2] [INFO] [1796101182.991816638] [gripper_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[ros2_control_node-2] [INFO] [1796101182.991825057] [gripper_controller]: Using 'splines' interpolation method.
+[ros2_control_node-2] [INFO] [1796101182.992980706] [gripper_controller]: Action status changes will be monitored at 20.00 Hz.
+[ros2_control_node-2] [INFO] [1796101182.995640749] [gripper_controller]: Setting initial scaling factor to 1.000000
+[ros2_control_node-2] [INFO] [1796101182.995661039] [gripper_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[ros2_control_node-2] [INFO] [1796101183.011628959] [controller_manager]: Activating controllers: [ joint_state_broadcaster diff_drive_controller arm_controller gripper_controller ]
+[ros2_control_node-2] [INFO] [1796101183.030369674] [controller_manager]: Requested controller switch from non-realtime loop
+[ros2_control_node-2] [INFO] [1796101183.030694853] [controller_manager]: Successfully switched controllers!
+[spawner-3] [INFO] [1796101183.051400864] [spawner_joint_state_broadcaster]: Configured and activated all the parsed controllers list : ['joint_state_broadcaster', 'diff_drive_controller', 'arm_controller', 'gripper_controller']!
+[INFO] [spawner-3]: process has finished cleanly [pid 455307]
+[ros2_control_node-2] [WARN] [1796101183.430320234] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796101184.430331067] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796101185.450287501] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796101186.450325859] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796101187.470322848] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796101188.490316822] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796101189.510310716] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796101190.530294563] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796101191.530322114] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796101192.530501773] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796101193.550327045] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796101194.550331237] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796101195.570324346] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796101196.590327054] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796101197.590327515] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796101244.486605836] [rclcpp]: signal_handler(signum=2)
+[ros2_control_node-2] [INFO] [1796101244.486659634] [controller_manager]: Shutdown request received....
+[ros2_control_node-2] [INFO] [1796101244.486684643] [controller_manager]: Shutting down all controllers in the controller manager.
+[ros2_control_node-2] [INFO] [1796101244.486697098] [controller_manager]: Deactivating controller 'gripper_controller'
+[robot_state_publisher-1] [INFO] [1796101244.486639452] [rclcpp]: signal_handler(signum=2)
+[ros2_control_node-2] [INFO] [1796101244.486733978] [controller_manager]: Shutting down controller 'gripper_controller'
+[ros2_control_node-2] [INFO] [1796101244.486827392] [controller_manager]: Deactivating controller 'arm_controller'
+[ros2_control_node-2] [INFO] [1796101244.486846778] [controller_manager]: Shutting down controller 'arm_controller'
+[ros2_control_node-2] [INFO] [1796101244.486869113] [controller_manager]: Deactivating controller 'diff_drive_controller'
+[ros2_control_node-2] [INFO] [1796101244.486891514] [controller_manager]: Shutting down controller 'diff_drive_controller'
+[ros2_control_node-2] [INFO] [1796101244.486906887] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1796101244.486918065] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1796101244.486934075] [resource_manager]: 'deactivate' hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [INFO] [1796101244.486942084] [resource_manager]: Successful 'deactivate' of hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796101244.486943981] [resource_manager]: 'shutdown' hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [INFO] [1796101244.486945567] [resource_manager]: Successful 'shutdown' of hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796101244.486968271] [controller_manager]: Shutting down the controller manager.
+[ros2_control_node-2] [INFO] [1796101244.490961728] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-2] [INFO] [1796101244.490970947] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[ros2_control_node-2] [INFO] [1796101244.492011980] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-2] [INFO] [1796101244.492030910] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 455305]
+[INFO] [ros2_control_node-2]: process has finished cleanly [pid 455306]

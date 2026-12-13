@@ -1,0 +1,16 @@
+{"wall": "2026-12-09T16:20:07.632+09:00", "kind": "start", "domain": "31", "host": "pa31-Legion-Pro-5-16IAX10", "pid": 999588}
+{"wall": "2026-12-09T16:20:44.066+09:00", "kind": "event", "machine": "hardware", "from": "IDLE", "to": "FAULT", "row": "H4", "reason": "monitor: H07 estop received", "fault": {"code": "H07", "detail": "estop received"}, "state_line": "State: FAULT | code: H07 | estop received", "stamp": 1796800844.0658307}
+{"wall": "2026-12-09T16:22:48.579+09:00", "kind": "call", "service": "/hw/stop", "success": false, "message": "not RUN (FAULT)"}
+{"wall": "2026-12-09T16:22:52.332+09:00", "kind": "call", "service": "/hw/stop", "success": false, "message": "not RUN (FAULT)"}
+{"wall": "2026-12-09T16:23:02.214+09:00", "kind": "call", "service": "/mission/reset", "success": false, "message": "서비스 없음 (노드가 안 떠 있거나 도메인이 다름)"}
+{"wall": "2026-12-09T16:23:12.773+09:00", "kind": "call", "service": "/hw/start", "success": false, "message": "not IDLE (FAULT)"}
+{"wall": "2026-12-09T16:23:41.798+09:00", "kind": "call", "service": "/hw/start", "success": false, "message": "not IDLE (FAULT)"}
+{"wall": "2026-12-09T16:23:55.414+09:00", "kind": "refused", "machine": "hardware", "row": "H7", "reason": "reset refused: no /scan yet; no /joint_states yet; no /battery_state yet; no controller list yet", "from": "FAULT", "to": "FAULT", "stamp": 1796801035.412819}
+{"wall": "2026-12-09T16:23:55.414+09:00", "kind": "call", "service": "/hw/reset", "success": false, "message": "reset refused: no /scan yet; no /joint_states yet; no /battery_state yet; no controller list yet"}
+{"wall": "2026-12-09T16:23:59.506+09:00", "kind": "refused", "machine": "hardware", "row": "H7", "reason": "reset refused: no /scan yet; no /joint_states yet; no /battery_state yet; no controller list yet", "from": "FAULT", "to": "FAULT", "stamp": 1796801039.5061147}
+{"wall": "2026-12-09T16:23:59.507+09:00", "kind": "call", "service": "/hw/reset", "success": false, "message": "reset refused: no /scan yet; no /joint_states yet; no /battery_state yet; no controller list yet"}
+{"wall": "2026-12-09T16:24:01.709+09:00", "kind": "call", "service": "/hw/start", "success": false, "message": "not IDLE (FAULT)"}
+{"wall": "2026-12-09T16:24:03.758+09:00", "kind": "call", "service": "/hw/stop", "success": false, "message": "not RUN (FAULT)"}
+{"wall": "2026-12-09T16:24:05.718+09:00", "kind": "call", "service": "/hw/stop", "success": false, "message": "not RUN (FAULT)"}
+{"wall": "2026-12-09T16:24:17.317+09:00", "kind": "call", "service": "/hw/start", "success": false, "message": "not IDLE (FAULT)"}
+{"wall": "2026-12-09T16:31:04.640+09:00", "kind": "stop"}

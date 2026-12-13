@@ -1,0 +1,21 @@
+# 2026-12-09 15:35:11 ./update.sh /dev/ttyACM0 turtlebot3_manipulation.opencr (md5 3cdd69c7c50a7dc945192b28391d5a88)
+x86_64
+amd64
+OpenCR Update Start..
+opencr_ld_shell ver 1.0.0
+opencr_ld_main 
+[  ] file name   	: turtlebot3_manipulation.opencr 
+[  ] file size   	: 136 KB
+[  ] fw_name     	: turtlebot3_manipulation 
+[  ] fw_ver      	: V230127R1 
+[OK] Open port   	: /dev/ttyACM0
+[  ]
+[  ] Board Name  	: OpenCR R1.0
+[  ] Board Ver   	: 0x17020800
+[  ] Board Rev   	: 0x00000000
+[OK] flash_erase 	: 0.95s
+[OK] flash_write 	: 1.40s 
+[OK] CRC Check   	: DA11C4 DA11C4 , 0.004000 sec
+[OK] Download 
+[OK] jump_to_fw 
+# 2026-12-09 15:35:17 rc=0

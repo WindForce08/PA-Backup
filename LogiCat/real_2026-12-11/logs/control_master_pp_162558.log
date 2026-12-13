@@ -1,0 +1,8 @@
+[INFO] [1796973959.614828449] [control_master]: control_master: PP fixed L_d 0.12, NORMAL 0.20 / APPROACH 0.04 / REVERSE 0.05 m/s, pose map -> base_footprint, pick_method vla
+[INFO] [1796974333.965298114] [control_master]: arm goal 743310: SUCCEEDED  
+[INFO] [1796974360.585176480] [control_master]: arm goal 743311: SUCCEEDED  
+[INFO] [1796974367.765095115] [control_master]: arm goal 743312: SUCCEEDED  
+[INFO] [1796974371.665134520] [control_master]: arm goal 743313: SUCCEEDED  
+[INFO] [1796974409.505199064] [control_master]: arm goal 744060: SUCCEEDED  
+[WARN] [1796974434.985028570] [control_master]: arm goal 744061: FAILED F21 vla: gripper reads empty (-0.0056 m)
+[ros2run]: Received signal:  Interrupt

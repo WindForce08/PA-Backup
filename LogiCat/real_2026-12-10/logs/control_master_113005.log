@@ -1,0 +1,36 @@
+[INFO] [1796869805.798387152] [control_master]: control_master: PP fixed L_d 0.12, NORMAL 0.08 / APPROACH 0.04 / REVERSE 0.05 m/s, pose odom -> base_footprint, pick_method ik
+[INFO] [1796869842.411048947] [control_master]: arm goal 698418: SUCCEEDED  
+[WARN] [1796869842.930903060] [control_master]: arm goal 698419: FAILED F20 out of reach: x 0.600 y 0.000 grasp z 0.084
+[WARN] [1796869851.371020162] [control_master]: arm goal 698420: FAILED F21 lost while lifting (-0.0030 m)
+[INFO] [1796869853.270733562] [control_master]: arm goal 698421: SUCCEEDED  
+[INFO] [1796869855.770745162] [control_master]: arm goal 698422: SUCCEEDED  
+[WARN] [1796869856.290781066] [control_master]: arm goal 698423: FAILED F22 gripper empty before the place
+[INFO] [1796869858.190861079] [control_master]: arm goal 698424: SUCCEEDED  
+[WARN] [1796869858.710890496] [control_master]: arm goal 698425: FAILED F30 out of reach: x 0.600 y 0.000 z 0.250
+[INFO] [1796869865.330779164] [control_master]: arm goal 698426: SUCCEEDED  
+[INFO] [1796869867.230818224] [control_master]: arm goal 698427: SUCCEEDED  
+[INFO] [1796869871.210704613] [control_master]: arm goal 698428: SUCCEEDED  
+[INFO] [1796870638.430858848] [control_master]: arm goal 711361: SUCCEEDED  
+[INFO] [1796870639.590840071] [control_master]: arm goal 711362: SUCCEEDED  
+[INFO] [1796870641.530769705] [control_master]: arm goal 711363: SUCCEEDED  
+[INFO] [1796870703.710677738] [control_master]: arm goal 711364: SUCCEEDED  
+[INFO] [1796870719.410851375] [control_master]: arm goal 711365: SUCCEEDED  
+[INFO] [1796870781.570844515] [control_master]: arm goal 711366: SUCCEEDED  
+[INFO] [1796870796.630866301] [control_master]: arm goal 711367: SUCCEEDED  
+[INFO] [1796870859.490832691] [control_master]: arm goal 711368: SUCCEEDED  
+[INFO] [1796871007.730799762] [control_master]: arm goal 715061: SUCCEEDED  
+[INFO] [1796871008.910781649] [control_master]: arm goal 715062: SUCCEEDED  
+[INFO] [1796871010.850780596] [control_master]: arm goal 715063: SUCCEEDED  
+[INFO] [1796871013.791022081] [control_master]: arm goal 715064: SUCCEEDED  
+[INFO] [1796871016.830894777] [control_master]: arm goal 715065: SUCCEEDED  
+[INFO] [1796871019.950826610] [control_master]: arm goal 715066: SUCCEEDED  
+[INFO] [1796871022.530698117] [control_master]: arm goal 715067: SUCCEEDED  
+[INFO] [1796871026.630872528] [control_master]: arm goal 715068: SUCCEEDED  
+[INFO] [1796873749.730842772] [control_master]: arm goal 737464: SUCCEEDED  
+[INFO] [1796873751.210750173] [control_master]: arm goal 737465: SUCCEEDED  
+[INFO] [1796873773.510827171] [control_master]: arm goal 737714: SUCCEEDED  
+[INFO] [1796873815.970885054] [control_master]: arm goal 737715: SUCCEEDED  
+[INFO] [1796873832.510691615] [control_master]: arm goal 738304: SUCCEEDED  
+[INFO] [1796873835.630809927] [control_master]: arm goal 738305: SUCCEEDED  
+[INFO] [1796874041.890741646] [control_master]: arm goal 503888809: SUCCEEDED  
+[ros2run]: Received signal:  Terminated

@@ -1,0 +1,53 @@
+14:58:16 미션 State: WAIT | phase: route | hw: IDLE | placed: 0/1 
+14:58:45 HW 0->2 H4: monitor: H05 controller_manager not answering
+15:00:59 HW 2->0 H6: /hw/reset
+15:00:59 HW 0->2 H4: monitor: H05 /scan silent 0.55 s
+15:02:33 HW 2->0 H6: /hw/reset
+15:02:33 HW 0->2 H4: monitor: H05 /scan silent 0.52 s; H05 /joint_states silent 0.51 s
+15:05:48 HW 0->2 H4: monitor: H05 diff_drive_controller inactive
+15:06:12 HW 2->0 H6: /hw/reset
+15:06:33 HW 0->1 H1: /hw/start
+15:06:33 MS 0->6 S14: F30 bin tags not read in front of the bins
+15:06:34 미션 State: FAULT | phase: route | code: F30 | in: WAIT | placed: 0/1 F30
+15:06:37 MS 6->6 R2: not recoverable (F30, fault 1)
+15:06:37 HW 1->2 H5: monitor: F30 mission unrecoverable: bin tags not read in front of the bins
+15:06:37 MS 6->0 G1: hardware left RUN
+15:06:37 미션 State: WAIT | phase: route | hw: FAULT | placed: 0/1 F30
+15:08:22 HW 2->0 H6: /hw/reset
+15:13:05 미션 State: WAIT | phase: route | hw: IDLE | placed: 0/1 
+15:14:14 HW 0->1 H1: /hw/start
+15:14:14 MS 0->1 W3: start or resume
+15:14:14 미션 State: SEARCH | phase: route | step: 0/8 | placed: 0/1 
+15:14:43 MS 2->2 act/goal_moved: goal moved 0.39 m along its heading: a recorded object lies within the turning circle there
+15:14:43 MS 2->2 act/clear_before_plan: object 11 lies 0.33 m away, within the turning circle: drive backward 0.03 m before planning
+15:14:43 MS 1->2 S11: objects recorded, on along the route
+15:14:43 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+15:14:43 MS 2->3 P1: path found
+15:14:44 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+15:14:51 MS 3->1 K4: arrived at the viewpoint
+15:14:51 미션 State: SEARCH | phase: route | step: 0/8 | placed: 0/1 
+15:15:18 MS 1->2 S11: objects recorded, on along the route
+15:15:19 MS 2->2 P9: no path, object 11 blocks the way: pick it
+15:15:19 MS 2->3 P1: path found
+15:15:19 미션 State: PATH_TRACKING | phase: route | task: object | object: can | mode: normal | placed: 0/1 
+15:15:24 MS 3->4 K2: arrived at the object
+15:15:24 미션 State: PICK | phase: route | object: can | attempt: 1 | placed: 0/1 
+15:15:29 MS 4->1 C3: object not where expected
+15:15:30 미션 State: SEARCH | phase: route | step: 0/8 | placed: 0/1 
+15:15:57 MS 1->6 S14: F30 bin tags not read in front of the bins
+15:15:57 미션 State: FAULT | phase: route | code: F30 | in: SEARCH | placed: 0/1 F30
+15:15:58 MS 6->6 R2: not recoverable (F30, fault 1)
+15:15:58 HW 1->2 H5: monitor: F30 mission unrecoverable: bin tags not read in front of the bins
+15:15:58 MS 6->0 G1: hardware left RUN
+15:15:59 미션 State: WAIT | phase: route | hw: FAULT | placed: 0/1 F30
+15:18:55 HW 2->0 H6: /hw/reset
+15:27:21 미션 State: WAIT | phase: route | hw: IDLE | placed: 0/1 
+15:27:45 HW 0->2 H4: monitor: H05 /scan silent 0.50 s
+15:30:29 HW 2->0 H6: /hw/reset
+15:30:42 HW 0->1 H1: /hw/start
+15:30:42 MS 0->2 S11: start or resume: objects recorded, on along the route
+15:30:43 MS 2->3 P1: path found
+15:30:43 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+15:30:44 HW 1->2 H4: monitor: H05 controller_manager not answering
+15:30:44 MS 3->0 G1: hardware left RUN
+15:30:45 미션 State: WAIT | phase: route | hw: FAULT | placed: 0/1 

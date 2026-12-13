@@ -1,0 +1,24 @@
+16:32:12   arm #743310 state 0 phase 'move' holding True gripper +0.0215
+16:32:13   arm #743310 state 1 phase 'move' holding True gripper +0.0215
+16:32:13 observe pose: SUCCEEDED
+16:32:15   det can     0.97 posture 1 partial True base (+0.498, +0.068) h 0.127
+16:32:15   det unknown 0.66 posture 2 partial True base (+0.529, -0.295) h 0.033
+16:32:15   det can     0.60 posture 2 partial True base (+0.555, -0.182) h 0.038
+16:32:15 round 1: can at base (+0.498, +0.068), 0.502 m
+16:32:16   turn +3.8 deg -> +3.7
+16:32:22   forward +0.241 m -> 0.239
+16:32:24   det can     0.99 posture 1 partial False base (+0.275, +0.049) h 0.132
+16:32:24 round 2: can at base (+0.275, +0.049), 0.280 m
+16:32:24 stand: can at base (+0.275, +0.049) partial False
+16:32:24   arm #743311 state 0 phase 'vla' holding True gripper +0.0215
+16:32:40   arm #743311 state 1 phase 'verify' holding True gripper +0.0019
+16:32:40 PICK: SUCCEEDED in 16.6 s, gripper +0.0019
+16:32:41   arm #743312 state 0 phase 'reach' holding True gripper +0.0019
+16:32:43   arm #743312 state 0 phase 'descend' holding True gripper +0.0019
+16:32:45   arm #743312 state 0 phase 'release' holding True gripper +0.0019
+16:32:46   arm #743312 state 0 phase 'retract' holding True gripper +0.0119
+16:32:47   arm #743312 state 1 phase 'retract' holding True gripper +0.0215
+16:32:47 PLACE: SUCCEEDED in 6.1 s, gripper +0.0215
+16:32:47   arm #743313 state 0 phase 'move' holding True gripper +0.0215
+16:32:51   arm #743313 state 1 phase 'move' holding True gripper +0.0215
+16:32:51 observe pose: SUCCEEDED

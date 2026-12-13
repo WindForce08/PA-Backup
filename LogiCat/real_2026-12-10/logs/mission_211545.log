@@ -1,0 +1,37 @@
+[INFO] [launch]: All log files can be found below /home/pa31/.ros/log/2026-12-10-21-15-45-550956-pa31-Legion-Pro-5-16IAX10-351224
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mission_node-1]: process started with pid [351228]
+[INFO] [detect_server-2]: process started with pid [351229]
+[INFO] [control_master-3]: process started with pid [351230]
+[mission_node-1] [INFO] [1796904945.657258786] [hardware_state_machine]: up: 3 topic watches, battery on, localization on, camera off, 3 cancel targets
+[mission_node-1] [INFO] [1796904945.667417704] [planning_master]: grid 0.030 m, drive padding 0.190 m, rotate padding 0.280 m (measure them), LiDAR cells cleared after 3 passes
+[mission_node-1] [INFO] [1796904945.674954018] [planning_master]: target_planner: 2 viewpoints, 3 bins from the config, 3 tag ids
+[mission_node-1] [INFO] [1796904945.675645920] [planning_master]: room to turn: on, objects closer than 0.333 m are moved out first
+[detect_server-2] [INFO] [1796904946.136516674] [detect_server]: /detect ready: color /camera/color/image_raw/compressed, depth /camera/aligned_depth_to_color/image_raw/compressedDepth, info /camera/color/camera_info, compressed True, image qos reliable, images on_demand (linger 5.0 s), jaw mask on, tag size 0.048 m
+[control_master-3] [INFO] [1796904946.269137979] [control_master]: control_master: PP fixed L_d 0.12, NORMAL 0.20 / APPROACH 0.04 / REVERSE 0.05 m/s, pose map -> base_footprint, pick_method dwell
+[mission_node-1] [ERROR] [1796904947.758253516] [hardware_state_machine]: IDLE -> FAULT: H05 diff_drive_controller inactive
+[mission_node-1] [INFO] [1796904961.277081985] [hardware_state_machine]: FAULT -> IDLE [H6] (/hw/reset)
+[mission_node-1] [INFO] [1796905039.548023406] [rclcpp]: signal_handler(signum=2)
+[control_master-3] Traceback (most recent call last):
+[control_master-3]   File "/home/pa31/GIT/LogiCat/install/logicat_control/lib/logicat_control/control_master", line 33, in <module>
+[control_master-3]     sys.exit(load_entry_point('logicat-control==0.1.0', 'console_scripts', 'control_master')())
+[control_master-3]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[control_master-3]   File "/home/pa31/GIT/LogiCat/install/logicat_control/lib/python3.12/site-packages/logicat_control/control_master.py", line 303, in main
+[control_master-3]     rclpy.spin(node)
+[control_master-3]   File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/__init__.py", line 324, in spin
+[control_master-3]     executor.spin_once()
+[control_master-3]   File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 1033, in spin_once
+[control_master-3]     self._spin_once_impl(timeout_sec)
+[control_master-3]   File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 1013, in _spin_once_impl
+[control_master-3]     handler, entity, node = self.wait_for_ready_callbacks(
+[control_master-3]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[control_master-3]   File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 983, in wait_for_ready_callbacks
+[control_master-3]     return next(self._cb_iter)
+[control_master-3]            ^^^^^^^^^^^^^^^^^^^
+[control_master-3]   File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 861, in _wait_for_ready_callbacks
+[control_master-3]     wait_set = _rclpy.WaitSet(
+[control_master-3]                ^^^^^^^^^^^^^^^
+[control_master-3] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:110
+[INFO] [detect_server-2]: process has finished cleanly [pid 351229]
+[ERROR] [control_master-3]: process has died [pid 351230, exit code 1, cmd '/home/pa31/GIT/LogiCat/install/logicat_control/lib/logicat_control/control_master --ros-args --params-file /home/pa31/GIT/LogiCat/install/logicat_control/share/logicat_control/config/control.yaml --params-file /home/pa31/GIT/LogiCat/real_2026-12-10/control_20261210.yaml --params-file /tmp/launch_params_2bmfxuw_'].
+[INFO] [mission_node-1]: process has finished cleanly [pid 351228]

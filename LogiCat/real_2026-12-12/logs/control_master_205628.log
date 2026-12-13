@@ -1,0 +1,23 @@
+[INFO] [1797076589.927323836] [control_master]: control_master: PP fixed L_d 0.12, NORMAL 0.20 / APPROACH 0.04 / REVERSE 0.05 m/s, pose map -> base_footprint, pick_method vla
+[INFO] [1797076714.076700918] [control_master]: arm goal 767110: SUCCEEDED  
+[WARN] [1797076805.116303993] [control_master]: arm goal 767111: FAILED F21 vla: gripper reads empty (-0.0099 m)
+[INFO] [1797077005.556287253] [control_master]: arm goal 770020: SUCCEEDED  
+[INFO] [1797077054.216398884] [control_master]: arm goal 770021: SUCCEEDED  
+[INFO] [1797077061.676441089] [control_master]: arm goal 770022: SUCCEEDED  
+[INFO] [1797077065.676356020] [control_master]: arm goal 770023: SUCCEEDED  
+[INFO] [1797077111.196372840] [control_master]: arm goal 771080: SUCCEEDED  
+[INFO] [1797077297.216321042] [control_master]: arm goal 772940: SUCCEEDED  
+[INFO] [1797077413.776358839] [control_master]: arm goal 772941: SUCCEEDED  
+[INFO] [1797077421.336263879] [control_master]: arm goal 772942: SUCCEEDED  
+[INFO] [1797077425.656500625] [control_master]: arm goal 772943: SUCCEEDED  
+[INFO] [1797077929.736346970] [control_master]: arm goal 779270: SUCCEEDED  
+[WARN] [1797077973.356386397] [control_master]: arm goal 779271: FAILED F90 approach stopped: no_image
+[INFO] [1797078081.936524427] [control_master]: arm goal 780790: SUCCEEDED  
+[INFO] [1797078103.476318828] [control_master]: arm goal 780791: SUCCEEDED  
+[INFO] [1797078110.736394744] [control_master]: arm goal 780792: SUCCEEDED  
+[INFO] [1797078114.836392218] [control_master]: arm goal 780793: SUCCEEDED  
+[INFO] [1797078653.816313769] [control_master]: arm goal 786510: SUCCEEDED  
+[INFO] [1797078679.816351863] [control_master]: arm goal 786511: SUCCEEDED  
+[WARN] [1797078680.936344256] [control_master]: arm goal 786512: FAILED F90 trajectory goal rejected
+[WARN] [1797078680.996406243] [control_master]: arm goal 786513: FAILED F90 trajectory goal rejected
+[ros2run]: Received signal:  Interrupt

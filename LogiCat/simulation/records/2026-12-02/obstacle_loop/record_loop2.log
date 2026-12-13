@@ -1,0 +1,26 @@
+recording to /home/pa31/GIT/LogiCat/simulation/records/2026-12-02/obstacle_loop/bags/loop2  (Ctrl+C to stop)
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796207392.132017526] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796207392.132127568] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1796207392.134615992] [rosbag2_recorder]: Starting recording to '/home/pa31/GIT/LogiCat/simulation/records/2026-12-02/obstacle_loop/bags/loop2'
+[WARN] [1796207392.134635298] [rosbag2_recorder]: No input serialization format specified, using default rmw serialization format: 'cdr'.
+[INFO] [1796207392.135511335] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796207392.135522925] [rosbag2_recorder]: Recording...
+[INFO] [1796207392.135604841] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1796207392.406019028] [rosbag2_recorder]: Subscribed to topic '/scan'
+[INFO] [1796207392.435529506] [rosbag2_recorder]: Subscribed to topic '/odom'
+[WARN] [1796207392.457050390] [rosbag2_storage]: Some, but not all, publishers on topic "/tf" are offering RMW_QOS_POLICY_DURABILITY_TRANSIENT_LOCAL. Falling back to RMW_QOS_POLICY_DURABILITY_VOLATILE as it will connect to all publishers. Previously-published latched messages will not be retrieved.
+[INFO] [1796207392.458809871] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1796207392.459280408] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1796207392.460052706] [rosbag2_recorder]: Subscribed to topic '/battery_state'
+[INFO] [1796207400.162031222] [rosbag2_recorder]: Subscribed to topic '/goal_pose'
+[INFO] [1796207435.380115613] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_nav'
+[INFO] [1796207438.684533277] [rosbag2_recorder]: Subscribed to topic '/plan'
+[INFO] [1796207444.281118511] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_smoothed'
+[INFO] [1796207444.579968784] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1796207445.045169897] [rosbag2_recorder]: Subscribed to topic '/collision_monitor_state'
+[INFO] [1796207445.045216386] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1796207445.045221360] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1796208121.355265642] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796208121.359539168] [rosbag2_recorder]: Recording stopped
+[WARN] [1796208121.359564319] [rosbag2_recorder]: Number of messages lost on the transport layer: 182
+[INFO] [1796208121.361147352] [rosbag2_recorder]: Event publisher thread: Exited

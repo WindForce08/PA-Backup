@@ -1,0 +1,24 @@
+# 2026-12-11 12:11:35 pi_sync.sh preview REF=dbd70a5 (dbd70a5) PI_IP=10.2.150.157  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_preview_121135.log
+맞출 폴더 (Pi 에 있는 것만): logicat_interfaces logicat_mission tools turtlebot3_manipulation_bringup turtlebot3_manipulation_description turtlebot3_manipulation_hardware vendor yawcomp_localization_kit
+== Pi src 판 기록
+  .from_commit_sync: 22c077c Merge pull request #22 from JunmyeongPark/learning/robot-run-mine-rest (pi_sync 2026-12-10 10:05:41)
+1210: robot.launch.py·d435*.yaml 은 PC 작업 트리(미커밋) 복사본, 백업 ~/bak_1
+  yawcomp_localization_kit/.from_commit: c613710
+== 바뀔 파일 (새 판 dbd70a5 기준, -c 내용 비교)
+  내용이 바뀌거나 새로 생기는 파일 75 개 (권한만 바뀌는 것은 뺌). 패키지별:
+        41 logicat_mission
+        15 tools
+         6 logicat_interfaces
+         5 turtlebot3_manipulation_hardware
+         4 yawcomp_localization_kit
+         4 turtlebot3_manipulation_description
+  전체 목록: /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_files_dbd70a5.txt
+== Pi 에만 있는 파일 (지우지 않음, 참고)
+  0 개. 패키지별:
+== 바뀌는 패키지의 Pi 빌드 여부 (COLCON_IGNORE·install)
+   logicat_interfaces: install 있음  
+   logicat_mission: install 있음  
+   tools: 패키지 아님
+   turtlebot3_manipulation_description: install 있음  
+   turtlebot3_manipulation_hardware: install 있음  
+   yawcomp_localization_kit: 패키지 아님

@@ -1,0 +1,26 @@
+[INFO] [1797148093.037271167] [pick_server]: /execute_pick ready: image /camera/relay/color/image_raw/compressed, 10 Hz x 5 pieces, joint1 held + relative
+[INFO] [1797148187.774380613] [pick_server]: execute_pick: gripper closed for detection: -0.0094 m
+[INFO] [1797148190.074983939] [pick_server]:   [0] bottle 0.68 lying  base (+0.458, +0.026) bbox [np.int32(299), np.int32(42), np.int32(364), np.int32(173)]
+[INFO] [1797148190.075659740] [pick_server]: execute_pick: >>> target [0] bottle 0.68 (detected lying), joint1 +0.048 rad, range 0.538 m
+[INFO] [1797148190.075894326] [pick_server]: execute_pick: 'pick up the lying bottle', joint1 +0.048 rad, range 0.538 m, grip current 90
+[INFO] [1797148206.719175701] [pick_server]: execute_pick: stopped: converged after 130 steps in 12.9 s (10.1 Hz), chunk latency median 186 ms (server), 190 ms (request -> answer)
+[INFO] [1797148206.825223014] [pick_server]: execute_pick: push skipped: TCP 0.347 m, object 0.538 m, out of reach
+[INFO] [1797148208.532006810] [pick_server]: execute_pick: grip (90 raw): gripper -0.0025 m -> HOLDING
+[INFO] [1797148211.478663722] [pick_server]: execute_pick: holding (-0.0025 m) after converged
+[INFO] [1797148510.195069563] [pick_server]: execute_pick: gripper closed for detection: -0.0100 m
+[INFO] [1797148511.723971656] [pick_server]:   [0] bottle 0.85 lying partial  base (+0.274, -0.003) bbox [np.int32(336), np.int32(167), np.int32(407), np.int32(338)]
+[INFO] [1797148511.724661791] [pick_server]:   [0] skipped: partial (cut by the image edge or the gripper mask)
+[INFO] [1797148511.725094547] [pick_server]: execute_pick: [0] partial (0.85, cut down): looking again (1/2): joint1 -0.009, joints 2-4 [-0.42, -0.8, 2.02]
+[INFO] [1797148515.790035544] [pick_server]:   [0] unknown 0.40 lying partial  base (+0.252, -0.003) bbox [np.int32(324), np.int32(0), np.int32(416), np.int32(173)]
+[INFO] [1797148515.790245895] [pick_server]:   [1] carton 0.67 standing partial  base (+0.044, +0.069) bbox [np.int32(214), np.int32(316), np.int32(310), np.int32(433)]
+[INFO] [1797148515.790494666] [pick_server]:   [0] skipped: partial (cut by the image edge or the gripper mask)
+[INFO] [1797148515.790617199] [pick_server]:   [1] skipped: the robot's own body (base x 0.04 m)
+[INFO] [1797148515.790849619] [pick_server]: execute_pick: not found whole after the look: object to the left of the jaw (2/2): joint1 -0.259, joints 2-4 [-0.42, -0.79, 2.02]
+[INFO] [1797148520.007733557] [pick_server]:   [0] unknown 0.59 lying partial  base (+0.254, -0.008) bbox [np.int32(221), np.int32(0), np.int32(306), np.int32(185)]
+[INFO] [1797148520.007941906] [pick_server]:   [1] carton 0.46 standing partial  base (+0.036, +0.022) bbox [np.int32(210), np.int32(325), np.int32(352), np.int32(462)]
+[INFO] [1797148520.008114817] [pick_server]:   [2] carton 0.60 standing partial  base (+0.052, -0.099) bbox [np.int32(445), np.int32(270), np.int32(543), np.int32(360)]
+[INFO] [1797148520.008345571] [pick_server]:   [0] skipped: partial (cut by the image edge or the gripper mask)
+[INFO] [1797148520.008461224] [pick_server]:   [1] skipped: the robot's own body (base x 0.04 m)
+[INFO] [1797148520.008572603] [pick_server]:   [2] skipped: the robot's own body (base x 0.05 m)
+[INFO] [1797148520.008767923] [pick_server]: execute_pick: no whole bottle with probability >= 0.6: back to the detection pose
+[WARN] [1797148522.612836485] [pick_server]: execute_pick: F20 detection: no whole bottle with probability >= 0.6

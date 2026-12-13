@@ -1,0 +1,61 @@
+
+===== p3 (log /tmp/mission_flow_p3_898soadi/mission.log)
+  /hw/start: True RUN
+  WAIT -> PATH_PLANNING  S11: start or resume: objects recorded, on along the route
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PATH_PLANNING  S11: objects recorded, on along the route
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_PLANNING -> PATH_PLANNING  act/rotate_back_out: inside the rotate padding: back along the way it came (1 poses), then turn
+  PATH_PLANNING -> PATH_PLANNING  act/clear_before_plan: object 2 lies 0.31 m away, within the turning circle: drive forward 0.06 m before planning
+  PATH_TRACKING -> PATH_PLANNING  S11: objects recorded, on along the route
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PATH_PLANNING  S15: route used up, bins not read yet, to the front of bin 2
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> SEARCH  K4: arrived at the viewpoint
+  PATH_PLANNING -> PATH_PLANNING  act/rotate_back_out: inside the rotate padding: back along the way it came (4 poses), then turn
+  SEARCH -> PATH_PLANNING  S1: object to pick
+  PATH_PLANNING -> PATH_PLANNING  act/straight_replan: path collides 0.00 m along its start: no room to turn here (wall or box), drive backward 0.05 m and plan again
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PATH_PLANNING  K14: path blocked ahead, replan
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PICK  K2: arrived at the object
+  PICK -> PATH_PLANNING  C7: picked, to the bin
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PATH_PLANNING  K14: path blocked ahead, replan
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PATH_PLANNING  K6: stuck, unstick and replan
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PATH_PLANNING  K14: path blocked ahead, replan
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PATH_PLANNING  K6: stuck, unstick and replan
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PATH_PLANNING  K14: path blocked ahead, replan
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> FAULT  K9: F41 stuck
+  FAULT -> PATH_PLANNING  R1: recovered while holding, to the bin
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> FAULT  K9: F41 stuck
+  FAULT -> PATH_PLANNING  R1: recovered while holding, to the bin
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> FAULT  K9: F41 stuck
+  FAULT -> PATH_PLANNING  R1: recovered while holding, to the bin
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> FAULT  K9: F41 stuck
+  FAULT -> FAULT  R2: not recoverable (F41, fault 4)
+  rows: S11 P1 S11 P1 S11 P1 S15 P1 K4 S1 P1 K14 P1 K2 C7 P1 K14 P1 K6 P1 K14 P1 K6 P1 K14 P1 K9 R1 P1 K9 R1 P1 K9 R1 P1 K9 R2
+  actions: rotate_back_out clear_before_plan rotate_back_out straight_replan
+  final FAULT, placed 0/3, back home False, drove into 0 object(s) (0 recorded), line "State: FAULT | phase: deliver | code: F41 | in: PATH_TRACKING | not recoverable | placed: 0/3"
+
+===== p3_hidden (log /tmp/mission_flow_p3_hidden_skl2xc66/mission.log)
+  /hw/start: True RUN
+  WAIT -> PATH_PLANNING  S11: start or resume: objects recorded, on along the route
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PATH_PLANNING  S11: objects recorded, on along the route
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PATH_PLANNING  S11: objects recorded, on along the route
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> PATH_PLANNING  S15: route used up, bins not read yet, to the front of bin 2
+  PATH_PLANNING -> PATH_TRACKING  P1: path found
+  PATH_TRACKING -> SEARCH  K4: arrived at the viewpoint
+  PATH_PLANNING -> PATH_PLANNING  act/rotate_back_out: inside the rotate padding: back along the way it came (4 poses), then turn
+  SEARCH -> PATH_PLANNING  S1: object to pick

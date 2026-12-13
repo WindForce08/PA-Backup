@@ -1,0 +1,66 @@
+# 2026-12-10 09:58:16 pi_sync.sh preview REF=origin/main (22c077c) PI_IP=local  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_preview_095816.log
+== Pi src 판 기록
+bash: 행 1번: cd: /tmp/claude-1000/s/439314370204/scratchpad/fakepi/src: 그런 파일이나 디렉터리가 없습니다
+== 바뀔 파일 (새 판 22c077c 기준, -c 내용 비교)
+  내용이 바뀌거나 새로 생기는 파일 975 개 (권한만 바뀌는 것은 뺌). 패키지별:
+       258 vendor
+       122 sim
+       104 turtlebot3_manipulation_description
+        78 docs
+        74 tools
+        60 logicat_mission
+        52 learning
+        27 turtlebot3_manipulation_bringup
+        25 logicat_control
+        22 lessons
+        19 logicat_interfaces
+        18 assets
+        15 maps
+        15 logicat_perception
+        14 turtlebot3_manipulation_moveit_config
+        13 turtlebot3_manipulation_hardware
+        12 yawcomp_localization_kit
+        10 tests
+        10 isaac_ros
+         9 logicat_executor
+         8 design
+         7 turtlebot3_manipulation_cartographer
+         3 (맨 위)
+  전체 목록: /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_files_22c077c.txt
+== Pi 에만 있는 파일 (지우지 않음, 참고)
+  0 개. 패키지별:
+== 바뀌는 패키지의 Pi 빌드 여부 (COLCON_IGNORE·install)
+   (맨: 패키지 아님
+   위): 패키지 아님
+   assets: 패키지 아님
+   design: 패키지 아님
+   docs: 패키지 아님
+   isaac_ros: 패키지 아님
+   learning: 패키지 아님
+   lessons: 패키지 아님
+bash: 행 1번: cd: /tmp/claude-1000/s/439314370204/scratchpad/fakepi: 그런 파일이나 디렉터리가 없습니다
+   logicat_control: install 없음  
+bash: 행 1번: cd: /tmp/claude-1000/s/439314370204/scratchpad/fakepi: 그런 파일이나 디렉터리가 없습니다
+   logicat_executor: install 없음  
+bash: 행 1번: cd: /tmp/claude-1000/s/439314370204/scratchpad/fakepi: 그런 파일이나 디렉터리가 없습니다
+   logicat_interfaces: install 없음  
+bash: 행 1번: cd: /tmp/claude-1000/s/439314370204/scratchpad/fakepi: 그런 파일이나 디렉터리가 없습니다
+   logicat_mission: install 없음  
+bash: 행 1번: cd: /tmp/claude-1000/s/439314370204/scratchpad/fakepi: 그런 파일이나 디렉터리가 없습니다
+   logicat_perception: install 없음  
+   maps: 패키지 아님
+   sim: 패키지 아님
+   tests: 패키지 아님
+   tools: 패키지 아님
+bash: 행 1번: cd: /tmp/claude-1000/s/439314370204/scratchpad/fakepi: 그런 파일이나 디렉터리가 없습니다
+   turtlebot3_manipulation_bringup: install 없음  
+bash: 행 1번: cd: /tmp/claude-1000/s/439314370204/scratchpad/fakepi: 그런 파일이나 디렉터리가 없습니다
+   turtlebot3_manipulation_cartographer: install 없음  
+bash: 행 1번: cd: /tmp/claude-1000/s/439314370204/scratchpad/fakepi: 그런 파일이나 디렉터리가 없습니다
+   turtlebot3_manipulation_description: install 없음  
+bash: 행 1번: cd: /tmp/claude-1000/s/439314370204/scratchpad/fakepi: 그런 파일이나 디렉터리가 없습니다
+   turtlebot3_manipulation_hardware: install 없음  
+bash: 행 1번: cd: /tmp/claude-1000/s/439314370204/scratchpad/fakepi: 그런 파일이나 디렉터리가 없습니다
+   turtlebot3_manipulation_moveit_config: install 없음  
+   vendor: 패키지 아님
+   yawcomp_localization_kit: 패키지 아님

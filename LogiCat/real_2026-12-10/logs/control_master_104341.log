@@ -1,0 +1,43 @@
+[INFO] [1796867021.905659694] [control_master]: control_master: PP fixed L_d 0.12, NORMAL 0.08 / APPROACH 0.04 / REVERSE 0.05 m/s, pose odom -> base_footprint, pick_method ik
+[INFO] [1796867029.118565871] [control_master]: arm goal 670271: SUCCEEDED  
+[INFO] [1796867037.458225818] [control_master]: arm goal 670272: SUCCEEDED  
+[INFO] [1796867039.898174605] [control_master]: arm goal 670273: SUCCEEDED  
+[INFO] [1796867041.498155496] [control_master]: arm goal 670274: SUCCEEDED  
+[INFO] [1796867048.138325183] [control_master]: arm goal 670275: SUCCEEDED  
+[INFO] [1796867052.138350490] [control_master]: arm goal 670276: SUCCEEDED  
+[INFO] [1796867052.658425717] [control_master]: track goal 670278: SUCCEEDED  stopped
+[INFO] [1796867052.658597686] [control_master]: arm goal 670277: SUCCEEDED  
+[INFO] [1796867060.758352682] [control_master]: arm goal 670591: SUCCEEDED  
+[INFO] [1796867069.198317519] [control_master]: arm goal 670592: SUCCEEDED  
+[INFO] [1796867071.718345662] [control_master]: arm goal 670593: SUCCEEDED  
+[INFO] [1796867078.538217043] [control_master]: arm goal 670594: SUCCEEDED  
+[INFO] [1796867082.438360538] [control_master]: arm goal 670595: SUCCEEDED  
+[INFO] [1796867082.958284224] [control_master]: track goal 670597: SUCCEEDED  stopped
+[INFO] [1796867082.959026451] [control_master]: arm goal 670596: SUCCEEDED  
+[INFO] [1796867091.398389309] [control_master]: track goal 670871: SUCCEEDED  
+[INFO] [1796867095.298375820] [control_master]: track goal 670872: SUCCEEDED  
+[INFO] [1796867099.258368253] [control_master]: track goal 670873: SUCCEEDED  
+[INFO] [1796867101.838375093] [control_master]: track goal 670874: SUCCEEDED  
+[INFO] [1796867108.478407120] [control_master]: track goal 670875: SUCCEEDED  
+[INFO] [1796867108.998312987] [control_master]: track goal 670877: SUCCEEDED  stopped
+[INFO] [1796867108.998539691] [control_master]: arm goal 670876: SUCCEEDED  
+[INFO] [1796867357.478278183] [control_master]: arm goal 678551: SUCCEEDED  
+[INFO] [1796867359.398249969] [control_master]: arm goal 678552: SUCCEEDED  
+[INFO] [1796867379.438281712] [control_master]: arm goal 678553: SUCCEEDED  
+[INFO] [1796867516.318194770] [control_master]: arm goal 682141: SUCCEEDED  
+[INFO] [1796867524.838251183] [control_master]: arm goal 682142: SUCCEEDED  
+[INFO] [1796867532.978248827] [control_master]: arm goal 682143: SUCCEEDED  
+[INFO] [1796867540.998208698] [control_master]: arm goal 682144: SUCCEEDED  
+[INFO] [1796869699.198492361] [control_master]: track goal 696976: CANCELED  stopped by goal 696977
+[INFO] [1796869699.198694690] [control_master]: track goal 696977: SUCCEEDED  stopped
+[INFO] [1796869701.878450829] [control_master]: track goal 696978: CANCELED  replaced by goal 696979
+[INFO] [1796869703.978378924] [control_master]: track goal 696979: SUCCEEDED  
+[INFO] [1796869706.598410713] [control_master]: track goal 696980: SUCCEEDED  
+[INFO] [1796869708.618351834] [control_master]: track goal 696981: CANCELED  estop
+[INFO] [1796869711.298265103] [control_master]: arm goal 696982: SUCCEEDED  
+[INFO] [1796869712.518355730] [control_master]: arm goal 696983: CANCELED  estop
+[INFO] [1796869715.138421407] [control_master]: arm goal 696984: SUCCEEDED  
+[INFO] [1796869718.938301070] [control_master]: track goal 696985: SUCCEEDED  
+[INFO] [1796869719.458354431] [control_master]: track goal 696986: SUCCEEDED  stopped
+[INFO] [1796869719.458528395] [control_master]: arm goal 696987: SUCCEEDED  
+[ros2run]: Received signal:  Terminated

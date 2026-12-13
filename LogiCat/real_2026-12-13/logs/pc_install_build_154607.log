@@ -1,0 +1,8 @@
+Starting >>> logicat_camera_relay
+Starting >>> logicat_mission
+Finished <<< logicat_mission [0.15s]
+Finished <<< logicat_camera_relay [6.60s]
+Starting >>> turtlebot3_manipulation_bringup
+Finished <<< turtlebot3_manipulation_bringup [0.25s]
+
+Summary: 3 packages finished [6.96s]

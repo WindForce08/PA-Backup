@@ -1,0 +1,12 @@
+# 2026-12-09 15:22:17 opencr_recover.sh preview
+접속: windforce08@windforce08-rbp4.local
+-- tmux
+no server running on /tmp/tmux-1000/default
+-- /dev/ttyACM0
+crw-rw---- 1 root dialout 166, 0 Sep 16 23:55 /dev/ttyACM0
+조건(ttyACM0 비어 있음·bringup 없음): 맞음
+ls: cannot access '/home/windforce08/opencr_firmwares/opencr_update/': No such file or directory
+md5sum: /home/windforce08/opencr_firmwares/opencr_update/turtlebot3_manipulation.opencr: No such file or directory
+---- update.sh 1-80
+sed: can't read /home/windforce08/opencr_firmwares/opencr_update/update.sh: No such file or directory
+dynamixel_sdk(python): /home/windforce08/LogiCat/install/dynamixel_sdk/lib/python3.14/site-packages/dynamixel_sdk

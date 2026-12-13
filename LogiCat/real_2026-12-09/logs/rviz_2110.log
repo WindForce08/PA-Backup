@@ -1,0 +1,11 @@
+[INFO] [1796818208.337141371] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796818208.337232255] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1796818208.349997544] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796818270.173737834] [rviz2]: Trying to create a map of size 75 x 86 using 1 swatches
+[INFO] [1796818271.189741320] [rviz2]: Trying to create a map of size 76 x 86 using 1 swatches
+[INFO] [1796818296.230975403] [rviz2]: Trying to create a map of size 76 x 87 using 1 swatches
+[INFO] [1796818309.206750297] [rviz2]: Trying to create a map of size 77 x 88 using 1 swatches
+[INFO] [1796818311.189970792] [rviz2]: Trying to create a map of size 77 x 89 using 1 swatches
+[INFO] [1796818599.203871714] [rviz2]: Trying to create a map of size 78 x 89 using 1 swatches
+[INFO] [1796818701.206366287] [rviz2]: Trying to create a map of size 78 x 90 using 1 swatches
+[INFO] [1796818892.683701434] [rclcpp]: signal_handler(signum=2)

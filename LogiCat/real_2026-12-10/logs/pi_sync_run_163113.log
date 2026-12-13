@@ -1,0 +1,11 @@
+# 2026-12-13 16:31:13 pi_sync.sh run REF=7e6b740 (7e6b740) PI_IP=192.168.50.100  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_run_163113.log
+OVERLAY: yawcomp_localization_kit 은 작업 트리 판 (diff 해시 a9c7048, 커밋 7e6b740 와 다른 파일: 1개)
+맞출 폴더 (Pi 에 있는 것만): logicat_camera_relay logicat_interfaces logicat_localization logicat_mission tools turtlebot3_manipulation_bringup turtlebot3_manipulation_description turtlebot3_manipulation_hardware vendor yawcomp_localization_kit
+== 백업: ~/LogiCat/../LogiCat_src_bak_20261213_1631.tar.gz
+-rw-rw-r-- 1 windforce08 windforce08 11119523 Dec 13 16:31 ../LogiCat_src_bak_20261213_1631.tar.gz
+== rsync (지우기 없음)
+  바뀐 파일 수: 39
+7e6b740+wta9c7048 Merge origin/main (d99df91 PR #47 #48) into planning/sm-followups (pi_sync 2026-12-13 16:31:21)
+== 다시 비교 (0 이어야 함)
+0
+되돌리기: Pi 에서 cd ~/LogiCat && rm -rf src && tar xzf ../LogiCat_src_bak_20261213_1631.tar.gz

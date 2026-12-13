@@ -1,0 +1,12 @@
+no server running on /tmp/tmux-1000/default
+model 20480 | millis 1393849
+connect_ROS2 0 | connect_manipulator 1 | connect_wheels 1
+torque_wheels 1 | torque_joints 1
+battery_voltage raw 1206 / float 0.00 | percentage raw 8666 / float 0.0
+관절   tick   tick각도(deg)  team관절각(rad)  쉼자세(rad)  차이(deg)   전류raw  목표전류raw  프로파일속도
+joint1   3056       88.6         -0.025         0.00       -1.4         0           0          0
+joint2    696     -118.8         -2.074        -2.05       -1.4         0           0          0
+joint3   3010       84.6          1.476         1.50       -1.4         0           0          0
+joint4   2023       -2.2          0.695         0.62        4.3         0           0          0
+gripper tick 1947 (-8.9 deg) | 전류raw 0 | 목표전류raw 0 | 프로파일속도 0
+wheels tick L 1286 R 1859 | 속도 L 0 R 0 | 전류 L 0 R 0

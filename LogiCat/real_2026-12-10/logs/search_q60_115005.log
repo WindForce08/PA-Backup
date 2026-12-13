@@ -1,0 +1,22 @@
+SEARCH 시험: 각도 [-60.0, -30.0, 0.0, 30.0, 60.0], detect_bins False, 그리퍼 close, 시작 j1 +0.0° grip -0.0030
+  팔 GRIP close: SUCCEEDED 1.4 s  j1 +0.0° grip -0.0030
+  팔 POSE observe: SUCCEEDED 1.2 s  j1 +0.0° grip -0.0030
+== joint1 -60°
+  팔 observe joint1 -60°: SUCCEEDED 1.9 s  j1 -45.9° grip -0.0030
+  /detect 0.8 s  바닥 없음  fault 'F12' floor plane inliers 20%, camera 0.385 m above it  검출 0개
+== joint1 -30°
+  팔 observe joint1 -30°: SUCCEEDED 1.2 s  j1 -40.3° grip -0.0030
+  /detect 0.8 s  바닥 없음  fault 'F12' floor plane inliers 23%, camera 1.222 m above it  검출 0개
+== joint1 +0°
+  팔 observe joint1 +0°: SUCCEEDED 1.2 s  j1 -12.0° grip -0.0030
+  /detect 1.0 s  바닥 있음  fault ''   검출 0개
+== joint1 +30°
+  팔 observe joint1 +30°: SUCCEEDED 1.1 s  j1 +17.7° grip -0.0030
+  /detect 0.5 s  바닥 있음  fault ''   검출 1개
+    - carton h 0.036 conf 0.64  base_link x +0.48 y +0.52 z -0.74
+== joint1 +60°
+  팔 observe joint1 +60°: SUCCEEDED 1.1 s  j1 +48.3° grip -0.0030
+  /detect 1.1 s  바닥 있음  fault ''   검출 2개
+    - unknown h 0.043 conf 0.22  base_link x +0.15 y +0.73 z -0.75
+    - unknown h 0.030 conf 0.17  base_link x +0.23 y +0.72 z -0.74
+  팔 POSE drive: SUCCEEDED 2.0 s  j1 +14.9° grip -0.0030

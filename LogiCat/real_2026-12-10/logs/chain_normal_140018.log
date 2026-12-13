@@ -1,0 +1,9 @@
+map 위치 x -0.111 y -0.859 yaw -106.9°
+경로 만들 때 map 위치 x -0.111 y -0.859 yaw -106.9°
+== NORMAL 0.30 m (map 경로, 0.20 m/s) (id 788192, 4 s 뒤 STOP)
+   결과: SUCCEEDED, 남은 0.000
+   /cmd_vel_smoothed 33개, 움직임 평균 v +0.139 w +0.002
+   /cmd_vel          24개, 움직임 평균 v +0.137 w +0.001  (smoothed 보다 +0.06 s)
+   /odom 바퀴        움직임 평균 v +0.062 w -0.000
+   collision_monitor: 상태 메시지 없음
+끝 map 위치 x -0.148 y -0.980 yaw -107.1°

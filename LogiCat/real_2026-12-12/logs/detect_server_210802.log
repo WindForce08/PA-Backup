@@ -1,0 +1,103 @@
+[INFO] [1797077283.314779013] [detect_server]: /detect ready: color /camera/relay/color/image_raw/compressed, depth /camera/relay/aligned_depth_to_color/image_raw/compressedDepth, info /camera/relay/color/camera_info, compressed True, image qos reliable, images on_demand (linger 5.0 s), jaw mask on, tag size 0.048 m
+[INFO] [1797077297.233924786] [detect_server]: camera subscribed
+/home/pa31/GIT/LogiCat/build/logicat_perception/logicat_perception/detect_server.py:76: RuntimeWarning: All-NaN slice encountered
+  med = np.nan_to_num(np.nanmedian(D, axis=0), nan=0.0)
+[INFO] [1797077301.130142672] [detect_server]:   obj 0: cylinder lying d44 L134 mm fit 0.91, xyz (0.062, -0.216, 0.671) m, height 0.042 m, 4838 px, edge False
+[INFO] [1797077301.320812486] [detect_server]:   vlm x shape: can 0.97 bottle 0.03 carton 0.00 (128 ms)
+[INFO] [1797077301.321718427] [detect_server]: detect: 1 (can), camera 0.459 m, inliers 97%, 4087 ms
+[INFO] [1797077306.806267107] [detect_server]: camera unsubscribed (idle)
+[INFO] [1797077309.792124141] [detect_server]: camera subscribed
+[INFO] [1797077382.293356597] [detect_server]:   obj 0: cylinder lying d49 L125 mm fit 0.95, xyz (-0.016, 0.015, 0.516) m, height 0.051 m, 6755 px, edge False
+[INFO] [1797077382.425678396] [detect_server]:   vlm x shape: can 0.96 bottle 0.03 carton 0.01 (123 ms)
+[INFO] [1797077382.426295769] [detect_server]: detect: 1 (can), camera 0.457 m, inliers 96%, 72634 ms
+[INFO] [1797077391.900267863] [detect_server]:   obj 0: cylinder lying d49 L125 mm fit 0.97, xyz (0.002, 0.007, 0.520) m, height 0.051 m, 5607 px, edge False
+[INFO] [1797077392.022939072] [detect_server]:   vlm x shape: can 0.95 bottle 0.04 carton 0.01 (119 ms)
+[INFO] [1797077392.023515510] [detect_server]: detect: 1 (can), camera 0.458 m, inliers 96%, 7622 ms
+[INFO] [1797077398.114731147] [detect_server]:   obj 0: cylinder lying d49 L123 mm fit 0.98, xyz (0.005, 0.007, 0.520) m, height 0.051 m, 5417 px, edge False
+[INFO] [1797077398.247510774] [detect_server]:   vlm x shape: can 0.96 bottle 0.03 carton 0.01 (126 ms)
+[INFO] [1797077398.247960668] [detect_server]: detect: 1 (can), camera 0.458 m, inliers 96%, 4417 ms
+[INFO] [1797077403.307098706] [detect_server]: camera unsubscribed (idle)
+[INFO] [1797077889.110509280] [detect_server]: camera subscribed
+[INFO] [1797077898.110771145] [detect_server]:   obj 0: box 54x22x117 mm fit 0.99, xyz (-0.089, -0.203, 0.620) m, height 0.117 m, 5011 px, edge True
+[INFO] [1797077898.111030430] [detect_server]:   obj 1: cylinder standing d60 L85 mm fit 1.00, xyz (0.107, -0.261, 0.671) m, height 0.082 m, 2717 px, edge True
+[INFO] [1797077898.321689982] [detect_server]:   vlm x shape: can 0.15 bottle 0.07 carton 0.78; can 0.26 bottle 0.25 carton 0.49 (201 ms)
+[INFO] [1797077898.322126101] [detect_server]: detect: 2 (carton, carton), camera 0.457 m, inliers 95%, 9211 ms
+[INFO] [1797077903.806809598] [detect_server]: camera unsubscribed (idle)
+[INFO] [1797077929.785208440] [detect_server]: camera subscribed
+[INFO] [1797077939.853496727] [detect_server]:   obj 0: unknown shape, xyz (-0.088, -0.208, 0.594) m, height 0.117 m, 4971 px, edge True
+[INFO] [1797077939.853755258] [detect_server]:   obj 1: cylinder standing d59 L83 mm fit 1.00, xyz (0.107, -0.260, 0.670) m, height 0.081 m, 2722 px, edge True
+[INFO] [1797077940.058060343] [detect_server]:   vlm x shape: can 0.06 bottle 0.05 carton 0.89; can 0.27 bottle 0.28 carton 0.46 (200 ms)
+[INFO] [1797077940.058554065] [detect_server]: detect: 2 (unknown, carton), camera 0.457 m, inliers 95%, 10273 ms
+[INFO] [1797077945.306306236] [detect_server]: camera unsubscribed (idle)
+[INFO] [1797077949.347187927] [detect_server]: camera subscribed
+[INFO] [1797077951.523155496] [detect_server]:   obj 0: cylinder standing d45 L135 mm fit 0.91, xyz (-0.017, -0.023, 0.487) m, height 0.133 m, 8379 px, edge False
+[INFO] [1797077951.523400382] [detect_server]:   obj 1: box 46x32x120 mm fit 1.00, xyz (-0.189, 0.063, 0.444) m, height 0.120 m, 4629 px, edge True
+[INFO] [1797077951.729456914] [detect_server]:   vlm x shape: can 0.99 bottle 0.01 carton 0.00; can 0.03 bottle 0.04 carton 0.93 (199 ms)
+[INFO] [1797077951.729860124] [detect_server]: detect: 2 (can, carton), camera 0.458 m, inliers 93%, 2382 ms
+[INFO] [1797077956.805699019] [detect_server]: camera unsubscribed (idle)
+[INFO] [1797077957.729626365] [detect_server]: camera subscribed
+[INFO] [1797077961.598391911] [detect_server]:   obj 0: box 52x34x119 mm fit 1.00, xyz (-0.001, -0.025, 0.496) m, height 0.119 m, 6979 px, edge False
+[INFO] [1797077961.598657511] [detect_server]:   obj 1: cylinder standing d45 L136 mm fit 0.98, xyz (0.189, 0.009, 0.457) m, height 0.134 m, 4068 px, edge True
+[INFO] [1797077961.802175663] [detect_server]:   vlm x shape: can 0.06 bottle 0.02 carton 0.91; can 0.95 bottle 0.03 carton 0.01 (195 ms)
+[INFO] [1797077961.802580352] [detect_server]: detect: 2 (carton, can), camera 0.458 m, inliers 94%, 4073 ms
+[INFO] [1797077969.408199251] [detect_server]:   obj 0: box 53x33x119 mm fit 1.00, xyz (-0.001, -0.025, 0.496) m, height 0.119 m, 6946 px, edge False
+[INFO] [1797077969.408433389] [detect_server]:   obj 1: cylinder standing d45 L136 mm fit 0.98, xyz (0.190, 0.010, 0.456) m, height 0.134 m, 3878 px, edge True
+[INFO] [1797077969.612289780] [detect_server]:   vlm x shape: can 0.05 bottle 0.03 carton 0.92; can 0.96 bottle 0.03 carton 0.01 (198 ms)
+[INFO] [1797077969.612733843] [detect_server]: detect: 2 (carton, can), camera 0.458 m, inliers 94%, 6000 ms
+[INFO] [1797077974.805875135] [detect_server]: camera unsubscribed (idle)
+[INFO] [1797078081.963168953] [detect_server]: camera subscribed
+[INFO] [1797078083.556798364] [detect_server]:   obj 0: box 50x36x120 mm fit 1.00, xyz (0.003, -0.027, 0.495) m, height 0.120 m, 7177 px, edge False
+[INFO] [1797078083.557080162] [detect_server]:   obj 1: cylinder standing d44 L135 mm fit 0.97, xyz (0.187, 0.010, 0.455) m, height 0.134 m, 3397 px, edge True
+[INFO] [1797078083.761381975] [detect_server]:   vlm x shape: can 0.07 bottle 0.03 carton 0.91; can 0.98 bottle 0.02 carton 0.01 (197 ms)
+[INFO] [1797078083.761892501] [detect_server]: detect: 2 (carton, can), camera 0.458 m, inliers 94%, 1798 ms
+[INFO] [1797078087.466723551] [detect_server]:   obj 0: box 51x34x120 mm fit 1.00, xyz (0.001, -0.027, 0.495) m, height 0.120 m, 6959 px, edge False
+[INFO] [1797078087.466972654] [detect_server]:   obj 1: cylinder standing d44 L136 mm fit 0.95, xyz (0.188, 0.006, 0.457) m, height 0.134 m, 3937 px, edge True
+[INFO] [1797078087.671207617] [detect_server]:   vlm x shape: can 0.05 bottle 0.03 carton 0.93; can 0.98 bottle 0.01 carton 0.00 (195 ms)
+[INFO] [1797078087.671611204] [detect_server]: detect: 2 (carton, can), camera 0.458 m, inliers 94%, 2083 ms
+[INFO] [1797078092.806710392] [detect_server]: camera unsubscribed (idle)
+[INFO] [1797078631.527626952] [detect_server]: camera subscribed
+[INFO] [1797078632.524006125] [detect_server]:   obj 0: cylinder standing d52 L169 mm fit 0.81, xyz (0.059, -0.136, 0.541) m, height 0.166 m, 8037 px, edge True
+[INFO] [1797078632.524266320] [detect_server]:   obj 1: cylinder standing d58 L99 mm fit 1.00, xyz (0.167, -0.247, 0.654) m, height 0.097 m, 3549 px, edge True
+[INFO] [1797078632.524451606] [detect_server]:   obj 2: cylinder standing d59 L83 mm fit 0.99, xyz (-0.042, -0.269, 0.686) m, height 0.080 m, 2451 px, edge True
+[INFO] [1797078632.808935066] [detect_server]:   vlm x shape: can 0.08 bottle 0.89 carton 0.03; can 0.28 bottle 0.31 carton 0.41; can 0.10 bottle 0.05 carton 0.85 (276 ms)
+[INFO] [1797078632.809356290] [detect_server]: detect: 3 (bottle, carton, carton), camera 0.458 m, inliers 92%, 1281 ms
+[INFO] [1797078638.306880003] [detect_server]: camera unsubscribed (idle)
+[INFO] [1797078653.894656517] [detect_server]: camera subscribed
+[INFO] [1797078654.702469495] [detect_server]:   obj 0: cylinder standing d53 L170 mm fit 0.78, xyz (0.059, -0.137, 0.539) m, height 0.167 m, 7988 px, edge True
+[INFO] [1797078654.702689200] [detect_server]:   obj 1: cylinder standing d59 L97 mm fit 1.00, xyz (0.165, -0.249, 0.654) m, height 0.095 m, 3492 px, edge True
+[INFO] [1797078654.702855138] [detect_server]:   obj 2: cylinder standing d60 L81 mm fit 0.99, xyz (-0.042, -0.272, 0.687) m, height 0.078 m, 2405 px, edge True
+[INFO] [1797078654.996793703] [detect_server]:   vlm x shape: can 0.10 bottle 0.87 carton 0.03; can 0.25 bottle 0.24 carton 0.51; can 0.10 bottle 0.09 carton 0.81 (286 ms)
+[INFO] [1797078654.997309086] [detect_server]: detect: 3 (bottle, carton, carton), camera 0.458 m, inliers 92%, 1102 ms
+[INFO] [1797078660.307783295] [detect_server]: camera unsubscribed (idle)
+[INFO] [1797078660.646273535] [detect_server]: camera subscribed
+[INFO] [1797078661.555349464] [detect_server]:   obj 0: cylinder standing d58 L169 mm fit 0.81, xyz (-0.003, -0.035, 0.475) m, height 0.168 m, 8275 px, edge False
+[INFO] [1797078661.555575578] [detect_server]:   obj 1: cylinder standing d46 L136 mm fit 0.98, xyz (0.075, -0.159, 0.577) m, height 0.135 m, 7538 px, edge False
+[INFO] [1797078661.555743690] [detect_server]:   obj 2: box 38x47x118 mm fit 1.00, xyz (-0.128, -0.153, 0.591) m, height 0.118 m, 5751 px, edge False
+[INFO] [1797078661.851974179] [detect_server]:   vlm x shape: can 0.06 bottle 0.90 carton 0.04; can 0.99 bottle 0.01 carton 0.00; can 0.03 bottle 0.02 carton 0.96 (288 ms)
+[INFO] [1797078661.852491424] [detect_server]: detect: 3 (bottle, can, carton), camera 0.457 m, inliers 88%, 1206 ms
+[INFO] [1797078664.556984211] [detect_server]:   obj 0: cylinder standing d46 L170 mm fit 0.77, xyz (-0.003, -0.030, 0.471) m, height 0.168 m, 8236 px, edge False
+[INFO] [1797078664.557209288] [detect_server]:   obj 1: cylinder standing d46 L136 mm fit 0.98, xyz (0.074, -0.158, 0.576) m, height 0.135 m, 7507 px, edge False
+[INFO] [1797078664.557376981] [detect_server]:   obj 2: box 37x50x118 mm fit 0.99, xyz (-0.130, -0.155, 0.592) m, height 0.118 m, 5785 px, edge False
+[INFO] [1797078664.841846870] [detect_server]:   vlm x shape: can 0.07 bottle 0.89 carton 0.04; can 0.98 bottle 0.01 carton 0.00; can 0.04 bottle 0.02 carton 0.94 (275 ms)
+[INFO] [1797078664.842262504] [detect_server]: detect: 3 (bottle, can, carton), camera 0.457 m, inliers 88%, 1239 ms
+[INFO] [1797078670.337478202] [detect_server]: camera unsubscribed (idle)
+[ros2run]: Received signal:  Interrupt
+Traceback (most recent call last):
+  File "/home/pa31/GIT/LogiCat/install/logicat_perception/lib/logicat_perception/detect_server", line 33, in <module>
+    sys.exit(load_entry_point('logicat-perception', 'console_scripts', 'detect_server')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pa31/GIT/LogiCat/build/logicat_perception/logicat_perception/detect_server.py", line 414, in main
+    ex.spin()
+  File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 403, in spin
+    self._spin_once_impl()
+  File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 1099, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 983, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 861, in _wait_for_ready_callbacks
+    wait_set = _rclpy.WaitSet(
+               ^^^^^^^^^^^^^^^
+rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:110
+[ros2run]: Process exited with failure 1

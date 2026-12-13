@@ -14,3 +14,15 @@ LogiCat/real_*/pi_src_*/
 
 # FreeCAD 하판 설계 옛 판 보관본 (새로 생기는 파일만 무시, 이미 추적 중인 것은 유지)
 FreeCAD/TeamRobot/6WD_Chassis/archive_*/
+
+# ROS 2 녹화(bag) 파일: 하나가 수십~백 MB (2026-12-13)
+# LogiCat/simulation/records 의 loop6 .mcap 이 111 MB 라 GitHub 100 MB 제한에 걸려 push 거절됨.
+# 녹화 13개 합 510 MB. 옆의 metadata.yaml 은 작아서 그대로 백업한다.
+*.mcap
+*.db3
+
+# LogiCat 팀 저장소 (자체 git, GitHub JunmyeongPark/LogiCat 에 올라감). 여기 넣으면 하위 저장소 포인터만 들어간다.
+LogiCat/src/
+
+# 파이썬 캐시
+__pycache__/

@@ -1,0 +1,454 @@
+[INFO] [launch]: All log files can be found below /home/windforce08/.ros/log/2026-12-01-20-41-35-217008-windforce08-rbp4-4708
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [4763]
+[component_container-1] [INFO] [1796125299.682636718] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libcontroller_server_core.so
+[component_container-1] [INFO] [1796125299.723526374] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container-1] [INFO] [1796125299.723645039] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container-1] [INFO] [1796125299.801809846] [controller_server]: 
+[component_container-1] 	controller_server lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125299.826499696] [controller_server]: Creating controller server
+[component_container-1] [INFO] [1796125299.878373609] [local_costmap.local_costmap]: 
+[component_container-1] 	local_costmap lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125299.880232092] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+[component_container-1] [INFO] [1796125299.882094891] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libnav2_lifecycle_manager_core.so
+[component_container-1] [INFO] [1796125299.887711711] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container-1] [INFO] [1796125299.887844023] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container-1] [INFO] [1796125299.931292761] [lifecycle_manager_nav2]: Creating
+[component_container-1] [INFO] [1796125299.934618569] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libsmoother_server_core.so
+[component_container-1] [INFO] [1796125299.935201336] [lifecycle_manager_nav2]: [34m[1mCreating and initializing lifecycle publishers[0m[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_nav2' in container '/nav2_container'
+[component_container-1] [INFO] [1796125299.941970171] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container-1] [INFO] [1796125299.942123205] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container-1] [INFO] [1796125299.946275127] [lifecycle_manager_nav2]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[component_container-1] [INFO] [1796125300.029675336] [smoother_server]: 
+[component_container-1] 	smoother_server lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125300.036166103] [smoother_server]: Creating smoother server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+[component_container-1] [INFO] [1796125300.042985382] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libplanner_server_core.so
+[component_container-1] [INFO] [1796125300.046242135] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container-1] [INFO] [1796125300.046357726] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container-1] [INFO] [1796125300.119361815] [planner_server]: 
+[component_container-1] 	planner_server lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125300.127046078] [planner_server]: Creating
+[component_container-1] [INFO] [1796125300.209170329] [global_costmap.global_costmap]: 
+[component_container-1] 	global_costmap lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125300.212682114] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+[component_container-1] [INFO] [1796125300.221897811] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libroute_server_core.so
+[component_container-1] [INFO] [1796125300.230087472] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[component_container-1] [INFO] [1796125300.230208173] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[component_container-1] [INFO] [1796125300.283550929] [route_server]: 
+[component_container-1] 	route_server lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/route_server' in container '/nav2_container'
+[component_container-1] [INFO] [1796125300.290915809] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libbehavior_server_core.so
+[component_container-1] [INFO] [1796125300.297272837] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container-1] [INFO] [1796125300.297502685] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container-1] [INFO] [1796125300.360445741] [behavior_server]: 
+[component_container-1] 	behavior_server lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+[component_container-1] [INFO] [1796125300.383774247] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libbt_navigator_core.so
+[component_container-1] [INFO] [1796125300.397160476] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container-1] [INFO] [1796125300.397281622] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container-1] [INFO] [1796125300.454311975] [bt_navigator]: 
+[component_container-1] 	bt_navigator lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125300.460780483] [bt_navigator]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+[component_container-1] [INFO] [1796125300.467009625] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libwaypoint_follower_core.so
+[component_container-1] [INFO] [1796125300.472836497] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container-1] [INFO] [1796125300.472967272] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container-1] [INFO] [1796125300.534026308] [waypoint_follower]: 
+[component_container-1] 	waypoint_follower lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125300.540695220] [waypoint_follower]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+[component_container-1] [INFO] [1796125300.551332001] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libvelocity_smoother_core.so
+[component_container-1] [INFO] [1796125300.555674660] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container-1] [INFO] [1796125300.555795362] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container-1] [INFO] [1796125300.615912712] [velocity_smoother]: 
+[component_container-1] 	velocity_smoother lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+[component_container-1] [INFO] [1796125300.623859488] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libcollision_monitor_core.so
+[component_container-1] [INFO] [1796125300.637157516] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container-1] [INFO] [1796125300.637272440] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container-1] [INFO] [1796125300.718783202] [collision_monitor]: 
+[component_container-1] 	collision_monitor lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'
+[component_container-1] [INFO] [1796125300.727248598] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libopennav_docking_core.so
+[component_container-1] [INFO] [1796125300.737430925] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[component_container-1] [INFO] [1796125300.737549738] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[component_container-1] [INFO] [1796125300.800229558] [docking_server]: 
+[component_container-1] 	docking_server lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/docking_server' in container '/nav2_container'
+[component_container-1] [INFO] [1796125300.800390666] [docking_server]: Creating docking_server
+[component_container-1] [INFO] [1796125300.813789377] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libopennav_following_core.so
+[component_container-1] [INFO] [1796125300.820568990] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<opennav_following::FollowingServer>
+[component_container-1] [INFO] [1796125300.820718043] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<opennav_following::FollowingServer>
+[component_container-1] [INFO] [1796125300.928552273] [following_server]: 
+[component_container-1] 	following_server lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125300.929757751] [following_server]: Creating following_server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/following_server' in container '/nav2_container'
+[component_container-1] [INFO] [1796125300.982614682] [lifecycle_manager_nav2]: [34m[1mCreating and initializing lifecycle service servers[0m[0m
+[component_container-1] [INFO] [1796125301.031196990] [lifecycle_manager_nav2]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container-1] [INFO] [1796125301.031335321] [lifecycle_manager_nav2]: [34m[1mConfiguring controller_server[0m[0m
+[component_container-1] [INFO] [1796125301.032098214] [controller_server]: Configuring controller interface
+[component_container-1] [INFO] [1796125301.032258377] [local_costmap.local_costmap]: Configuring
+[component_container-1] [INFO] [1796125301.058472884] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[component_container-1] [INFO] [1796125301.069889873] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[component_container-1] [INFO] [1796125301.083865166] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[component_container-1] [INFO] [1796125301.083986885] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[component_container-1] [INFO] [1796125301.084900368] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[component_container-1] [INFO] [1796125301.085003570] [local_costmap.local_costmap]: Using costmap filter "keepout_filter"
+[component_container-1] [INFO] [1796125301.099704108] [local_costmap.local_costmap]: Initialized costmap filter "keepout_filter"
+[component_container-1] [INFO] [1796125301.210304120] [controller_server]: Controller frequency set to 20.0000Hz
+[component_container-1] [INFO] [1796125301.210430099] [controller_server]: getting progress checker plugins..
+[component_container-1] [INFO] [1796125301.210589837] [controller_server]: getting goal checker plugins..
+[component_container-1] [INFO] [1796125301.212070605] [controller_server]: getting controller plugins..
+[component_container-1] [INFO] [1796125301.212634261] [controller_server]: getting path handler plugins..
+[component_container-1] [INFO] [1796125301.215344766] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[component_container-1] [INFO] [1796125301.215481300] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[component_container-1] [INFO] [1796125301.217912384] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[component_container-1] [INFO] [1796125301.218039437] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[component_container-1] [INFO] [1796125301.221020714] [controller_server]: Created path handler : PathHandler of type nav2_controller::FeasiblePathHandler
+[component_container-1] [INFO] [1796125301.221136601] [controller_server]: Controller Server has PathHandler  path handlers available.
+[component_container-1] [INFO] [1796125301.224638980] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[component_container-1] [INFO] [1796125301.230187116] [controller_server]: Loaded motion model plugin: mppi::DiffDriveMotionModel
+[component_container-1] [INFO] [1796125301.230329372] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[component_container-1] [INFO] [1796125301.234989674] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[component_container-1] [INFO] [1796125301.235113357] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[component_container-1] [WARN] [1796125301.235873176] [controller_server]: Inconsistent configuration in collision checking. Please verify the robot's shape settings in both the costmap and the cost critic.
+[component_container-1] [INFO] [1796125301.235944341] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on circular cost.
+[component_container-1] [INFO] [1796125301.235989747] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[component_container-1] [INFO] [1796125301.236353611] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[component_container-1] [INFO] [1796125301.236414795] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[component_container-1] [INFO] [1796125301.236857953] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[component_container-1] [INFO] [1796125301.236984155] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[component_container-1] [INFO] [1796125301.237535181] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[component_container-1] [INFO] [1796125301.237605124] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[component_container-1] [INFO] [1796125301.238080467] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[component_container-1] [INFO] [1796125301.238686030] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[component_container-1] [INFO] [1796125301.238767677] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[component_container-1] [INFO] [1796125301.239291333] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[component_container-1] [INFO] [1796125301.239371832] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[component_container-1] [INFO] [1796125301.244125983] [controller_server]: Loaded trajectory validator plugin: mppi::DefaultOptimalTrajectoryValidator
+[component_container-1] [INFO] [1796125301.251206813] [controller_server]: Optimizer reset
+[component_container-1] [INFO] [1796125301.271644817] [MPPIController]: Configured MPPI Controller: FollowPath
+[component_container-1] [INFO] [1796125301.271760908] [controller_server]: Controller Server has FollowPath  controllers available.
+[component_container-1] [INFO] [1796125301.335926682] [lifecycle_manager_nav2]: [34m[1mConfiguring smoother_server[0m[0m
+[component_container-1] [INFO] [1796125301.336702241] [smoother_server]: Configuring smoother server
+[component_container-1] [INFO] [1796125301.369868950] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[component_container-1] [INFO] [1796125301.371473476] [smoother_server]: Created smoother : route_smoother of type nav2_smoother::SimpleSmoother
+[component_container-1] [INFO] [1796125301.372629028] [smoother_server]: Smoother Server has simple_smoother route_smoother  smoothers available.
+[component_container-1] [INFO] [1796125301.411890178] [lifecycle_manager_nav2]: [34m[1mConfiguring planner_server[0m[0m
+[component_container-1] [INFO] [1796125301.412501944] [planner_server]: Configuring
+[component_container-1] [INFO] [1796125301.412650201] [global_costmap.global_costmap]: Configuring
+[component_container-1] [INFO] [1796125301.437906615] [global_costmap.global_costmap]: Using plugin "static_layer"
+[component_container-1] [INFO] [1796125301.439512177] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[component_container-1] [INFO] [1796125301.443160127] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[component_container-1] [INFO] [1796125301.443305309] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[component_container-1] [INFO] [1796125301.445619581] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[component_container-1] [INFO] [1796125301.457989663] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[component_container-1] [INFO] [1796125301.458101383] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[component_container-1] [INFO] [1796125301.460325248] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[component_container-1] [INFO] [1796125301.460420172] [global_costmap.global_costmap]: Using costmap filter "keepout_filter"
+[component_container-1] [INFO] [1796125301.467309043] [global_costmap.global_costmap]: Initialized costmap filter "keepout_filter"
+[component_container-1] [INFO] [1796125301.467455207] [global_costmap.global_costmap]: Using costmap filter "speed_filter"
+[component_container-1] [INFO] [1796125301.472627998] [global_costmap.global_costmap]: Initialized costmap filter "speed_filter"
+[component_container-1] [INFO] [1796125301.572487101] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[component_container-1] [INFO] [1796125301.572625043] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[component_container-1] [INFO] [1796125301.573354047] [planner_server]: Planner Server has GridBased  planners available.
+[component_container-1] [INFO] [1796125301.648319489] [lifecycle_manager_nav2]: [34m[1mConfiguring route_server[0m[0m
+[component_container-1] [INFO] [1796125301.648974587] [route_server]: Configuring
+[component_container-1] [INFO] [1796125301.772710148] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[component_container-1] [INFO] [1796125301.772836886] [route_server]: Configuring geojson graph file loader
+[component_container-1] [INFO] [1796125301.772890941] [route_server]: No graph file provided to load yet.
+[component_container-1] [INFO] [1796125301.780266302] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[component_container-1] [INFO] [1796125301.780505260] [route_server]: Configuring distance scorer.
+[component_container-1] [INFO] [1796125301.781021103] [route_server]: Created edge cost function plugin CostmapScorer of type nav2_route::CostmapScorer
+[component_container-1] [INFO] [1796125301.781104768] [route_server]: Configuring costmap scorer.
+[component_container-1] [INFO] [1796125301.788596553] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[component_container-1] [INFO] [1796125301.788746050] [route_server]: Configuring Adjust speed limit operation.
+[component_container-1] [INFO] [1796125301.792984081] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[component_container-1] [INFO] [1796125301.793233114] [route_server]: Configuring Rerouting service operation.
+[component_container-1] [INFO] [1796125301.798728010] [route_server]: Created route operation CollisionMonitor of type nav2_route::CollisionMonitor
+[component_container-1] [INFO] [1796125301.799116077] [route_server]: Using costmap topic: local_costmap/costmap_raw instead of server costmap topic: global_costmap/costmap_raw for CollisionMonitor.
+[component_container-1] [INFO] [1796125301.816115887] [lifecycle_manager_nav2]: [34m[1mConfiguring behavior_server[0m[0m
+[component_container-1] [INFO] [1796125301.817158645] [behavior_server]: Configuring
+[component_container-1] [INFO] [1796125301.827323731] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[component_container-1] [INFO] [1796125301.830944608] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[component_container-1] [INFO] [1796125301.834613020] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[component_container-1] [INFO] [1796125301.838577501] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[component_container-1] [INFO] [1796125301.843912382] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[component_container-1] [INFO] [1796125301.861093503] [behavior_server]: Configuring spin
+[component_container-1] [INFO] [1796125301.899999827] [behavior_server]: Configuring backup
+[component_container-1] [INFO] [1796125301.935981002] [behavior_server]: Configuring drive_on_heading
+[component_container-1] [INFO] [1796125301.973585720] [behavior_server]: Configuring assisted_teleop
+[component_container-1] [INFO] [1796125302.018513560] [behavior_server]: Configuring wait
+[component_container-1] [INFO] [1796125302.059299144] [lifecycle_manager_nav2]: [34m[1mConfiguring velocity_smoother[0m[0m
+[component_container-1] [INFO] [1796125302.059985001] [velocity_smoother]: Configuring velocity smoother
+[component_container-1] [INFO] [1796125302.075511413] [lifecycle_manager_nav2]: [34m[1mConfiguring collision_monitor[0m[0m
+[component_container-1] [INFO] [1796125302.076350990] [collision_monitor]: Configuring
+[component_container-1] [INFO] [1796125302.089368986] [collision_monitor]: [scan]: Creating Scan
+[component_container-1] [INFO] [1796125302.089650851] [collision_monitor]: [robot_body]: Creating ExclusionZone
+[component_container-1] [INFO] [1796125302.118996132] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[component_container-1] [INFO] [1796125302.119570565] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[component_container-1] [INFO] [1796125302.120828227] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[component_container-1] [INFO] [1796125302.165864861] [collision_monitor]: Collision monitor is enabled at startup.
+[component_container-1] [INFO] [1796125302.167981321] [lifecycle_manager_nav2]: [34m[1mConfiguring bt_navigator[0m[0m
+[component_container-1] [INFO] [1796125302.168649327] [bt_navigator]: Configuring
+[component_container-1] [INFO] [1796125302.183311440] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[component_container-1] [INFO] [1796125302.190892668] [bt_navigator]: Error_code parameters were set to: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose route spin smoother undock_robot wait
+[component_container-1] [INFO] [1796125302.279297319] [bt_navigator_navigate_to_pose_rclcpp_node]: 
+[component_container-1] 	bt_navigator_navigate_to_pose_rclcpp_node lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125302.580763739] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[component_container-1] [INFO] [1796125302.589998898] [bt_navigator]: Error_code parameters were set to: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose route spin smoother undock_robot wait
+[component_container-1] [INFO] [1796125302.675061520] [bt_navigator_navigate_through_poses_rclcpp_node]: 
+[component_container-1] 	bt_navigator_navigate_through_poses_rclcpp_node lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125302.721432351] [lifecycle_manager_nav2]: [34m[1mConfiguring waypoint_follower[0m[0m
+[component_container-1] [INFO] [1796125302.722075117] [waypoint_follower]: Configuring
+[component_container-1] [INFO] [1796125302.847993581] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[component_container-1] [INFO] [1796125302.849419887] [lifecycle_manager_nav2]: [34m[1mConfiguring docking_server[0m[0m
+[component_container-1] [INFO] [1796125302.850185206] [docking_server]: Configuring docking_server
+[component_container-1] [INFO] [1796125302.851961302] [docking_server]: Controller frequency set to 50.0000Hz
+[component_container-1] [INFO] [1796125302.957187952] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[component_container-1] [WARN] [1796125302.974650290] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[component_container-1] [INFO] [1796125302.974994543] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[component_container-1] [INFO] [1796125302.984214629] [lifecycle_manager_nav2]: [34m[1mConfiguring following_server[0m[0m
+[component_container-1] [INFO] [1796125302.985873764] [following_server]: Configuring following_server
+[component_container-1] [INFO] [1796125302.988142629] [following_server]: Controller frequency set to 50.0000Hz
+[component_container-1] [INFO] [1796125303.047339237] [lifecycle_manager_nav2]: [34m[1mActivating controller_server[0m[0m
+[component_container-1] [INFO] [1796125303.047951929] [controller_server]: Activating
+[component_container-1] [INFO] [1796125303.048088390] [local_costmap.local_costmap]: Activating
+[component_container-1] [INFO] [1796125303.048123944] [local_costmap.local_costmap]: Checking transform
+[component_container-1] [INFO] [1796125303.048561307] [local_costmap.local_costmap]: start
+[component_container-1] [INFO] [1796125303.055253625] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_costmap_filter_info" topic for filter info...
+[component_container-1] [INFO] [1796125303.264894791] [MPPIController]: Activated MPPI Controller: FollowPath
+[component_container-1] [INFO] [1796125303.267730034] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125303.541212203] [lifecycle_manager_nav2]: Server controller_server connected with bond.
+[component_container-1] [INFO] [1796125303.541360256] [lifecycle_manager_nav2]: [34m[1mActivating smoother_server[0m[0m
+[component_container-1] [INFO] [1796125303.542285312] [smoother_server]: Activating
+[component_container-1] [INFO] [1796125303.542433439] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125303.812302083] [lifecycle_manager_nav2]: Server smoother_server connected with bond.
+[component_container-1] [INFO] [1796125303.812464617] [lifecycle_manager_nav2]: [34m[1mActivating planner_server[0m[0m
+[component_container-1] [INFO] [1796125303.813608337] [planner_server]: Activating
+[component_container-1] [INFO] [1796125303.813872165] [global_costmap.global_costmap]: Activating
+[component_container-1] [INFO] [1796125303.813960460] [global_costmap.global_costmap]: Checking transform
+[component_container-1] [INFO] [1796125303.814041662] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125304.314115863] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125304.814121732] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125305.314130545] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125305.814137859] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125306.314121988] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125306.814133116] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125307.314119004] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125307.814104262] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125308.314113039] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125308.814122889] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125309.314132573] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125309.814116831] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125310.314132219] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125310.814126644] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125311.314125068] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125311.814237787] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125312.314128640] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125312.814123565] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125313.314127026] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125313.814104544] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125314.314119821] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125314.814110357] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125315.314115948] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125315.814127835] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125316.314126945] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125316.814124259] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125317.314130202] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125317.814111331] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125318.314162292] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125318.814137976] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125319.314110901] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125319.814122456] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125320.314099844] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125320.814126638] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125321.314122563] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125321.814126284] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125322.314111209] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125322.814129226] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125323.314137873] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125323.814128761] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125324.314121001] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125324.814148684] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125325.314123387] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125325.814130682] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125326.314129088] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125326.814137661] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125327.314130197] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125327.814129585] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125328.314126824] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125328.814119249] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125329.314124137] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125329.814184986] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125330.314109135] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125330.814128948] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125331.314128669] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125331.814124149] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125332.314106315] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125332.814127036] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125333.314133498] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125333.814122034] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125334.314109847] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125334.814121790] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125335.314127585] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125335.814129788] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125336.314189749] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125336.814841606] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125337.314125155] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125337.814115265] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125338.314320815] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125338.814108578] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125339.314121446] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125339.814158519] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125340.314183795] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125340.814118258] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125341.314134316] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125341.814116011] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125342.314352184] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125342.814131882] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125343.314130743] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125343.814143290] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125344.314132652] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125344.814135884] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125345.314128542] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125345.814125922] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125346.314131098] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125346.814145367] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125347.314165747] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125347.814591103] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125348.314124211] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125348.814489679] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125349.314128249] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125349.814125407] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125350.314135953] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125350.814121056] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125351.314123343] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125351.814120964] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125352.314122715] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125352.814110391] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125353.314125882] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125353.814122522] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125354.314133865] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125354.814125189] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125355.314122662] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125355.814188652] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125356.314101922] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125356.814143395] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125357.314117997] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125357.814133303] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125358.314122461] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125358.814132897] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125359.314111906] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125359.814124712] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125360.314128129] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125360.814127898] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125361.314125519] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125361.814129529] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125362.314129113] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125362.814136456] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125363.314128243] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [INFO] [1796125363.814114346] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container-1] [ERROR] [1796125363.814278455] [global_costmap.global_costmap]: Failed to activate global_costmap because transform from base_link to map did not become available before timeout
+[component_container-1] [ERROR] [1796125363.815856640] [lifecycle_manager_nav2]: Failed to change state for node: planner_server
+[component_container-1] [ERROR] [1796125363.816059119] [lifecycle_manager_nav2]: Failed to bring up all requested nodes. Aborting bringup.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [component_container-1]: sending signal 'SIGINT' to process[component_container-1]
+[component_container-1] [INFO] [1796125415.071099437] [rclcpp]: signal_handler(signum=2)
+[component_container-1] [INFO] [1796125415.071269659] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[component_container-1] [INFO] [1796125415.071451548] [controller_server]: Deactivating
+[component_container-1] [INFO] [1796125415.071577437] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[component_container-1] [INFO] [1796125415.071644400] [local_costmap.local_costmap]: Deactivating
+[component_container-1] [INFO] [1796125415.249379228] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125415.354563038] [controller_server]: Cleaning up
+[component_container-1] [INFO] [1796125415.364564826] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[component_container-1] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[component_container-1]          at line 127 in ./src/class_loader.cpp
+[component_container-1] [INFO] [1796125415.367542959] [local_costmap.local_costmap]: Cleaning up
+[component_container-1] [INFO] [1796125415.486959894] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125415.487056042] [lifecycle_manager_nav2]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_nav2)
+[component_container-1] [INFO] [1796125415.684766057] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[component_container-1] [INFO] [1796125415.685030853] [smoother_server]: Deactivating
+[component_container-1] [INFO] [1796125415.685099168] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125415.695525790] [smoother_server]: Cleaning up
+[component_container-1] [INFO] [1796125415.716600663] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125415.716723848] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[component_container-1] [INFO] [1796125415.716837737] [planner_server]: Cleaning up
+[component_container-1] [INFO] [1796125415.747881380] [global_costmap.global_costmap]: Cleaning up
+[component_container-1] [INFO] [1796125415.758886039] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[component_container-1] [INFO] [1796125415.759276095] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[component_container-1] [INFO] [1796125415.839635547] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125415.839750047] [route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[component_container-1] [INFO] [1796125415.839851788] [route_server]: Cleaning up
+[component_container-1] [INFO] [1796125415.878158178] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125415.878247549] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[component_container-1] [INFO] [1796125415.878361975] [behavior_server]: Cleaning up
+[component_container-1] [INFO] [1796125415.884521610] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125415.884613036] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[component_container-1] [INFO] [1796125415.884777944] [bt_navigator]: Cleaning up
+[component_container-1] [INFO] [1796125415.890256153] [bt_navigator_navigate_to_pose_rclcpp_node]: Destroying
+[component_container-1] [WARN] [1796125415.890390913] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[component_container-1] [INFO] [1796125415.954891811] [bt_navigator_navigate_through_poses_rclcpp_node]: Destroying
+[component_container-1] [WARN] [1796125415.955079552] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[component_container-1] [INFO] [1796125416.033081279] [bt_navigator]: Completed Cleaning up
+[component_container-1] [INFO] [1796125416.033838261] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[component_container-1] [INFO] [1796125416.033897446] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[component_container-1] [INFO] [1796125416.034028447] [waypoint_follower]: Cleaning up
+[component_container-1] [INFO] [1796125416.053465114] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[component_container-1] [INFO] [1796125416.053585818] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[component_container-1] [INFO] [1796125416.053740263] [velocity_smoother]: Cleaning up
+[component_container-1] [INFO] [1796125416.053819133] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[component_container-1] [INFO] [1796125416.053855800] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[component_container-1] [INFO] [1796125416.053958263] [collision_monitor]: Cleaning up
+[component_container-1] [INFO] [1796125416.054028282] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[component_container-1] [INFO] [1796125416.054085652] [collision_monitor]: [scan]: Destroying Scan
+[component_container-1] [INFO] [1796125416.054333708] [collision_monitor]: [robot_body]: Destroying ExclusionZone
+[component_container-1] [INFO] [1796125416.060050491] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[component_container-1] [INFO] [1796125416.060135658] [docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
+[component_container-1] [INFO] [1796125416.060250973] [docking_server]: Cleaning up docking_server
+[component_container-1] [INFO] [1796125416.101166755] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125416.101287903] [following_server]: Running Nav2 LifecycleNode rcl preshutdown (following_server)
+[component_container-1] [INFO] [1796125416.101431700] [following_server]: Cleaning up following_server
+[component_container-1] [INFO] [1796125416.139943072] [following_server]: Destroying bond (following_server) to lifecycle manager.
+[ERROR] [component_container-1]: process has died [pid 4763, exit code -11, cmd '/opt/ros/lyrical/lib/rclcpp_components/component_container --isolated --executor-type single-threaded --ros-args --log-level info --ros-args -r __node:=nav2_container -r __ns:=/ --params-file /tmp/launch_params_yeyl52d7 --params-file /tmp/launch_params_sa83rcq0 -r /tf:=tf -r /tf_static:=tf_static'].
+Exception ignored while calling deallocator <function Executor.__del__ at 0xffff869028d0>:
+Traceback (most recent call last):
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 348, in __del__
+    self._sigint_gc.destroy()
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/signals.py", line 70, in destroy
+    with self.handle:
+rclpy._rclpy_pybind11.InvalidHandle: cannot use Destroyable because destruction was requested

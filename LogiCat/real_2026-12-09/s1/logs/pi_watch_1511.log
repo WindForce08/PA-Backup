@@ -1,0 +1,23 @@
+Pi 응답 15:21:44
+== 접속됨: windforce08@windforce08-rbp4.local
+== 시계 차이 (Pi − PC, 10번 중 왕복이 가장 짧은 것)
+  차이 -1.9 ms (오차 ±7.4 ms) → 통과(0.1 s 안)
+== 장치·프로세스 (읽기만)
+-- 시각·켜진 시간
+2026-12-09 15:22:05 KST
+ 15:22:05 up 0 min,  1 user,  load average: 3.08, 0.89, 0.30
+-- 시계 동기화
+NTPSynchronized=yes
+TimeUSec=Wed 2026-12-09 15:22:05 KST
+-- 장치
+crw-rw---- 1 root dialout 166, 0 Sep 16 23:55 /dev/ttyACM0
+crw-rw---- 1 root dialout 188, 0 Sep 16 23:55 /dev/ttyUSB0
+-- /dev/ttyACM0·ttyUSB0을 연 프로세스 (내 사용자 것만 보임)
+  없음
+-- fuser
+-- tmux 세션
+no server running on /tmp/tmux-1000/default
+-- ROS·OpenCR 관련 프로세스
+  없음
+-- 이 셸의 ROS_DOMAIN_ID (.bashrc 기준): 없음
+rc=0 15:22:07

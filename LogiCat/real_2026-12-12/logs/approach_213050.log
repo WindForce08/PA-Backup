@@ -1,0 +1,25 @@
+21:30:51   arm #780793 state 0 phase 'move' holding True gripper +0.0215
+21:30:51   arm #780793 state 1 phase 'move' holding True gripper +0.0215
+21:30:52   arm #786510 state 0 phase 'move' holding False gripper -0.0100
+21:30:53   arm #786510 state 1 phase 'move' holding False gripper -0.0100
+21:30:53 observe pose: SUCCEEDED
+21:30:55   det bottle  0.87 posture 1 partial True base (+0.383, -0.018) h 0.167
+21:30:55   det carton  0.51 posture 1 partial True base (+0.538, -0.125) h 0.095
+21:30:55   det carton  0.81 posture 1 partial True base (+0.579, +0.082) h 0.078
+21:30:55 round 1: bottle at base (+0.383, -0.018), 0.383 m
+21:30:56   turn -8.0 deg -> -7.8
+21:31:00   forward +0.121 m -> 0.121
+21:31:01   det bottle  0.90 posture 1 partial False base (+0.264, +0.045) h 0.168
+21:31:01   det can     0.99 posture 1 partial False base (+0.422, -0.035) h 0.135
+21:31:01   det carton  0.96 posture 1 partial False base (+0.428, +0.168) h 0.118
+21:31:01 round 2: bottle at base (+0.264, +0.045), 0.268 m
+21:31:01 stand: bottle at base (+0.264, +0.045) partial False
+21:31:01   arm #786511 state 0 phase 'vla' holding False gripper -0.0100
+21:31:19   arm #786511 state 1 phase 'verify' holding True gripper -0.0042
+21:31:19 PICK: SUCCEEDED in 18.0 s, gripper -0.0042
+21:31:20   arm #786512 state 0 phase 'reach' holding True gripper -0.0042
+21:31:20   arm #786512 state 2 phase 'reach' holding True gripper -0.0042 fault F90 trajectory goal rejected
+21:31:20 PLACE: FAILED in 0.1 s, gripper -0.0042
+21:31:20   arm #786513 state 0 phase 'move' holding True gripper -0.0042
+21:31:21   arm #786513 state 2 phase 'move' holding True gripper -0.0042 fault F90 trajectory goal rejected
+21:31:21 observe pose: FAILED

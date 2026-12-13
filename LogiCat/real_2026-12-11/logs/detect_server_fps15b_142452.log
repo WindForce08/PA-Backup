@@ -1,0 +1,571 @@
+[INFO] [1796966693.622406214] [detect_server]: /detect ready: color /camera/color/image_raw/compressed, depth /camera/aligned_depth_to_color/image_raw/compressedDepth, info /camera/color/camera_info, compressed True, image qos reliable, images on_demand (linger 5.0 s), jaw mask on, tag size 0.048 m
+[INFO] [1796966765.950473148] [detect_server]: camera subscribed
+/home/pa31/GIT/LogiCat/install/logicat_perception/lib/python3.12/site-packages/logicat_perception/detect_server.py:76: RuntimeWarning: All-NaN slice encountered
+  med = np.nan_to_num(np.nanmedian(D, axis=0), nan=0.0)
+[INFO] [1796966766.528623953] [detect_server]:   obj 0: unknown shape, xyz (-0.182, -0.162, 0.582) m, height 0.131 m, 28996 px, edge True
+[INFO] [1796966766.529112066] [detect_server]: detect: 1 (unknown), camera 0.458 m, inliers 84%, 578 ms
+[INFO] [1796966767.043858782] [detect_server]:   obj 0: unknown shape, xyz (-0.182, -0.162, 0.582) m, height 0.131 m, 29080 px, edge True
+[INFO] [1796966767.044330137] [detect_server]: detect: 1 (unknown), camera 0.457 m, inliers 84%, 473 ms
+[INFO] [1796966767.557893639] [detect_server]:   obj 0: unknown shape, xyz (-0.182, -0.162, 0.582) m, height 0.131 m, 29052 px, edge True
+[INFO] [1796966767.558286984] [detect_server]: detect: 1 (unknown), camera 0.457 m, inliers 84%, 486 ms
+[INFO] [1796966768.062128091] [detect_server]:   obj 0: unknown shape, xyz (-0.182, -0.162, 0.582) m, height 0.131 m, 28921 px, edge True
+[INFO] [1796966768.062633587] [detect_server]: detect: 1 (unknown), camera 0.457 m, inliers 84%, 495 ms
+[INFO] [1796966768.592987145] [detect_server]:   obj 0: unknown shape, xyz (-0.181, -0.162, 0.582) m, height 0.131 m, 28934 px, edge True
+[INFO] [1796966768.593475307] [detect_server]: detect: 1 (unknown), camera 0.457 m, inliers 84%, 511 ms
+[INFO] [1796966773.898683386] [detect_server]: camera unsubscribed (idle)
+[INFO] [1796966776.669433638] [detect_server]: camera subscribed
+[INFO] [1796966777.431790339] [detect_server]:   obj 0: unknown shape, xyz (-0.182, -0.162, 0.582) m, height 0.131 m, 29075 px, edge True
+[INFO] [1796966777.432405946] [detect_server]: detect: 1 (unknown), camera 0.457 m, inliers 84%, 762 ms
+[INFO] [1796966778.185035651] [detect_server]:   obj 0: unknown shape, xyz (-0.157, -0.151, 0.577) m, height 0.133 m, 22985 px, edge True
+[INFO] [1796966778.185245704] [detect_server]:   obj 1: cylinder standing d47 L130 mm fit 0.56, xyz (-0.291, -0.192, 0.612) m, height 0.123 m, 4107 px, edge True
+[INFO] [1796966778.185404961] [detect_server]:   obj 2: cylinder lying d60 L153 mm fit 0.81, xyz (-0.333, -0.158, 0.633) m, height 0.059 m, 1716 px, edge True
+[INFO] [1796966778.185874478] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.457 m, inliers 84%, 645 ms
+[INFO] [1796966778.659528344] [detect_server]:   obj 0: unknown shape, xyz (-0.183, -0.162, 0.582) m, height 0.131 m, 29063 px, edge True
+[INFO] [1796966778.659943296] [detect_server]: detect: 1 (unknown), camera 0.457 m, inliers 83%, 466 ms
+[INFO] [1796966779.126720116] [detect_server]:   obj 0: unknown shape, xyz (-0.183, -0.162, 0.582) m, height 0.131 m, 29098 px, edge True
+[INFO] [1796966779.127119243] [detect_server]: detect: 1 (unknown), camera 0.457 m, inliers 84%, 462 ms
+[INFO] [1796966779.743646160] [detect_server]:   obj 0: unknown shape, xyz (-0.183, -0.163, 0.582) m, height 0.131 m, 29076 px, edge True
+[INFO] [1796966779.744047044] [detect_server]: detect: 1 (unknown), camera 0.457 m, inliers 84%, 605 ms
+[INFO] [1796966785.154116886] [detect_server]: camera unsubscribed (idle)
+[INFO] [1796966787.766909872] [detect_server]: camera subscribed
+[INFO] [1796966788.393788704] [detect_server]:   obj 0: unknown shape, xyz (-0.239, -0.197, 0.589) m, height 0.131 m, 16210 px, edge True
+[INFO] [1796966788.394032676] [detect_server]:   obj 1: unknown shape, xyz (-0.122, -0.136, 0.580) m, height 0.150 m, 15657 px, edge True
+[INFO] [1796966788.394485751] [detect_server]: detect: 2 (unknown, unknown), camera 0.457 m, inliers 83%, 627 ms
+[INFO] [1796966789.101530752] [detect_server]:   obj 0: unknown shape, xyz (-0.122, -0.136, 0.580) m, height 0.149 m, 16565 px, edge True
+[INFO] [1796966789.101778866] [detect_server]:   obj 1: unknown shape, xyz (-0.251, -0.199, 0.591) m, height 0.131 m, 15331 px, edge True
+[INFO] [1796966789.102203442] [detect_server]: detect: 2 (unknown, unknown), camera 0.457 m, inliers 83%, 702 ms
+[INFO] [1796966789.809370202] [detect_server]:   obj 0: unknown shape, xyz (-0.122, -0.136, 0.580) m, height 0.149 m, 16158 px, edge True
+[INFO] [1796966789.809605963] [detect_server]:   obj 1: unknown shape, xyz (-0.248, -0.198, 0.593) m, height 0.131 m, 15650 px, edge True
+[INFO] [1796966789.810041179] [detect_server]: detect: 2 (unknown, unknown), camera 0.458 m, inliers 83%, 703 ms
+[INFO] [1796966790.322213249] [detect_server]:   obj 0: unknown shape, xyz (-0.125, -0.136, 0.579) m, height 0.149 m, 16469 px, edge True
+[INFO] [1796966790.322416925] [detect_server]:   obj 1: unknown shape, xyz (-0.244, -0.198, 0.591) m, height 0.130 m, 15325 px, edge True
+[INFO] [1796966790.330973704] [detect_server]: detect: 2 (unknown, unknown), camera 0.457 m, inliers 83%, 515 ms
+[INFO] [1796966790.810845657] [detect_server]:   obj 0: unknown shape, xyz (-0.240, -0.197, 0.589) m, height 0.131 m, 16281 px, edge True
+[INFO] [1796966790.811128453] [detect_server]:   obj 1: unknown shape, xyz (-0.124, -0.134, 0.579) m, height 0.150 m, 15600 px, edge True
+[INFO] [1796966790.811638672] [detect_server]: detect: 2 (unknown, unknown), camera 0.457 m, inliers 83%, 477 ms
+[INFO] [1796966796.133175545] [detect_server]: camera unsubscribed (idle)
+[INFO] [1796966799.153246636] [detect_server]: camera subscribed
+[INFO] [1796966799.849233725] [detect_server]:   obj 0: unknown shape, xyz (-0.221, -0.194, 0.585) m, height 0.131 m, 17438 px, edge True
+[INFO] [1796966799.849539385] [detect_server]:   obj 1: unknown shape, xyz (-0.117, -0.134, 0.581) m, height 0.153 m, 14460 px, edge True
+[INFO] [1796966799.850103871] [detect_server]: detect: 2 (unknown, unknown), camera 0.457 m, inliers 83%, 696 ms
+[INFO] [1796966800.314921357] [detect_server]:   obj 0: unknown shape, xyz (-0.126, -0.141, 0.580) m, height 0.156 m, 17413 px, edge True
+[INFO] [1796966800.315120835] [detect_server]:   obj 1: unknown shape, xyz (-0.265, -0.200, 0.593) m, height 0.132 m, 14363 px, edge True
+[INFO] [1796966800.315492417] [detect_server]: detect: 2 (unknown, unknown), camera 0.457 m, inliers 83%, 454 ms
+[INFO] [1796966800.843977515] [detect_server]:   obj 0: unknown shape, xyz (-0.157, -0.150, 0.577) m, height 0.126 m, 22719 px, edge True
+[INFO] [1796966800.844181023] [detect_server]:   obj 1: cylinder standing d52 L121 mm fit 0.56, xyz (-0.287, -0.200, 0.623) m, height 0.115 m, 4792 px, edge True
+[INFO] [1796966800.844341565] [detect_server]:   obj 2: cylinder standing d50 L167 mm fit 0.90, xyz (-0.122, -0.178, 0.574) m, height 0.166 m, 2060 px, edge True
+[INFO] [1796966800.844498970] [detect_server]:   obj 3: cylinder lying d60 L141 mm fit 0.82, xyz (-0.283, -0.163, 0.634) m, height 0.061 m, 1952 px, edge True
+[INFO] [1796966800.844949381] [detect_server]: detect: 4 (unknown, can, bottle, can), camera 0.457 m, inliers 83%, 519 ms
+[INFO] [1796966801.366789578] [detect_server]:   obj 0: unknown shape, xyz (-0.153, -0.150, 0.578) m, height 0.127 m, 22445 px, edge True
+[INFO] [1796966801.367046300] [detect_server]:   obj 1: box 33x52x106 mm fit 0.51, xyz (-0.301, -0.202, 0.634) m, height 0.107 m, 5508 px, edge True
+[INFO] [1796966801.367233254] [detect_server]:   obj 2: cylinder standing d58 L178 mm fit 0.98, xyz (-0.126, -0.172, 0.564) m, height 0.176 m, 1861 px, edge True
+[INFO] [1796966801.367713169] [detect_server]: detect: 3 (unknown, carton, bottle), camera 0.457 m, inliers 83%, 518 ms
+[INFO] [1796966801.887815284] [detect_server]:   obj 0: unknown shape, xyz (-0.139, -0.192, 0.580) m, height 0.144 m, 21253 px, edge True
+[INFO] [1796966801.888055565] [detect_server]:   obj 1: cylinder lying d60 L171 mm fit 0.44, xyz (-0.004, -0.100, 0.583) m, height 0.065 m, 12882 px, edge False
+[INFO] [1796966801.888243861] [detect_server]:   obj 2: unknown shape, xyz (-0.011, -0.161, 0.530) m, height 0.185 m, 5221 px, edge True
+[INFO] [1796966801.888753041] [detect_server]: detect: 3 (unknown, bottle, unknown), camera 0.457 m, inliers 77%, 518 ms
+[INFO] [1796966807.120731354] [detect_server]: camera unsubscribed (idle)
+[INFO] [1796966809.961991545] [detect_server]: camera subscribed
+[INFO] [1796966810.700296583] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.070, 0.521) m, height 0.175 m, 71329 px, edge True
+[INFO] [1796966810.700507609] [detect_server]:   obj 1: cylinder lying d60 L160 mm fit 0.52, xyz (-0.280, -0.173, 0.641) m, height 0.066 m, 4204 px, edge True
+[INFO] [1796966810.700669650] [detect_server]:   obj 2: cylinder standing d54 L122 mm fit 0.61, xyz (-0.274, -0.208, 0.627) m, height 0.116 m, 1862 px, edge True
+[INFO] [1796966810.701123113] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 739 ms
+[INFO] [1796966811.444395322] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.069, 0.522) m, height 0.175 m, 70977 px, edge True
+[INFO] [1796966811.444608548] [detect_server]:   obj 1: cylinder lying d60 L165 mm fit 0.53, xyz (-0.281, -0.172, 0.641) m, height 0.066 m, 4312 px, edge True
+[INFO] [1796966811.444759639] [detect_server]:   obj 2: cylinder standing d55 L122 mm fit 0.65, xyz (-0.285, -0.195, 0.619) m, height 0.117 m, 2012 px, edge True
+[INFO] [1796966811.445200395] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 740 ms
+[INFO] [1796966812.037675398] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.070, 0.522) m, height 0.174 m, 71295 px, edge True
+[INFO] [1796966812.037886803] [detect_server]:   obj 1: cylinder lying d60 L163 mm fit 0.51, xyz (-0.282, -0.168, 0.638) m, height 0.066 m, 4191 px, edge True
+[INFO] [1796966812.038036843] [detect_server]:   obj 2: cylinder standing d58 L121 mm fit 0.68, xyz (-0.275, -0.202, 0.624) m, height 0.117 m, 2051 px, edge True
+[INFO] [1796966812.038532263] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 486 ms
+[INFO] [1796966812.764040947] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.070, 0.522) m, height 0.175 m, 70985 px, edge True
+[INFO] [1796966812.764249095] [detect_server]:   obj 1: cylinder lying d60 L161 mm fit 0.53, xyz (-0.280, -0.174, 0.642) m, height 0.066 m, 4239 px, edge True
+[INFO] [1796966812.764398879] [detect_server]:   obj 2: cylinder standing d52 L123 mm fit 0.64, xyz (-0.323, -0.216, 0.634) m, height 0.116 m, 1803 px, edge True
+[INFO] [1796966812.764869671] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 704 ms
+[INFO] [1796966813.510694088] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.069, 0.521) m, height 0.174 m, 71024 px, edge True
+[INFO] [1796966813.510971925] [detect_server]:   obj 1: cylinder lying d60 L162 mm fit 0.51, xyz (-0.279, -0.174, 0.642) m, height 0.064 m, 4067 px, edge True
+[INFO] [1796966813.511172104] [detect_server]:   obj 2: cylinder standing d57 L124 mm fit 0.64, xyz (-0.323, -0.215, 0.633) m, height 0.117 m, 2029 px, edge True
+[INFO] [1796966813.511756025] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 744 ms
+[INFO] [1796966818.797498920] [detect_server]: camera unsubscribed (idle)
+[INFO] [1796966822.190419565] [detect_server]: camera subscribed
+[INFO] [1796966822.973542768] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.069, 0.520) m, height 0.180 m, 70877 px, edge True
+[INFO] [1796966822.973757548] [detect_server]:   obj 1: cylinder lying d60 L160 mm fit 0.51, xyz (-0.282, -0.168, 0.638) m, height 0.067 m, 3883 px, edge True
+[INFO] [1796966822.973910627] [detect_server]:   obj 2: cylinder standing d59 L121 mm fit 0.71, xyz (-0.325, -0.205, 0.628) m, height 0.117 m, 2124 px, edge True
+[INFO] [1796966822.974365870] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 784 ms
+[INFO] [1796966823.506084596] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.069, 0.520) m, height 0.181 m, 70872 px, edge True
+[INFO] [1796966823.506302354] [detect_server]:   obj 1: cylinder standing d53 L120 mm fit 0.46, xyz (-0.320, -0.205, 0.628) m, height 0.113 m, 4112 px, edge True
+[INFO] [1796966823.506472247] [detect_server]:   obj 2: cylinder lying d60 L166 mm fit 0.74, xyz (-0.281, -0.173, 0.641) m, height 0.065 m, 1951 px, edge True
+[INFO] [1796966823.506916810] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 58%, 526 ms
+[INFO] [1796966823.996581755] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.069, 0.521) m, height 0.181 m, 71148 px, edge True
+[INFO] [1796966823.996809435] [detect_server]:   obj 1: cylinder standing d55 L119 mm fit 0.48, xyz (-0.279, -0.199, 0.623) m, height 0.113 m, 3911 px, edge True
+[INFO] [1796966823.996962779] [detect_server]:   obj 2: cylinder lying d60 L167 mm fit 0.73, xyz (-0.282, -0.170, 0.640) m, height 0.066 m, 2160 px, edge True
+[INFO] [1796966823.997432076] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 487 ms
+[INFO] [1796966824.573887950] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.069, 0.520) m, height 0.181 m, 70886 px, edge True
+[INFO] [1796966824.574100018] [detect_server]:   obj 1: cylinder lying d60 L158 mm fit 0.51, xyz (-0.281, -0.170, 0.639) m, height 0.067 m, 3908 px, edge True
+[INFO] [1796966824.574252869] [detect_server]:   obj 2: cylinder standing d48 L123 mm fit 0.70, xyz (-0.284, -0.205, 0.625) m, height 0.117 m, 2043 px, edge True
+[INFO] [1796966824.574695090] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 567 ms
+[INFO] [1796966825.261541750] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.069, 0.520) m, height 0.180 m, 70632 px, edge True
+[INFO] [1796966825.261807279] [detect_server]:   obj 1: cylinder lying d60 L157 mm fit 0.52, xyz (-0.281, -0.170, 0.640) m, height 0.066 m, 3921 px, edge True
+[INFO] [1796966825.262016231] [detect_server]:   obj 2: cylinder standing d49 L122 mm fit 0.69, xyz (-0.282, -0.209, 0.629) m, height 0.116 m, 1958 px, edge True
+[INFO] [1796966825.262639456] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.457 m, inliers 58%, 675 ms
+[INFO] [1796966830.815075550] [detect_server]: camera unsubscribed (idle)
+[INFO] [1796966833.804384300] [detect_server]: camera subscribed
+[INFO] [1796966834.448310190] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.070, 0.522) m, height 0.180 m, 70959 px, edge True
+[INFO] [1796966834.448531209] [detect_server]:   obj 1: cylinder lying d60 L153 mm fit 0.52, xyz (-0.281, -0.172, 0.640) m, height 0.067 m, 3991 px, edge True
+[INFO] [1796966834.448684565] [detect_server]:   obj 2: cylinder standing d53 L122 mm fit 0.64, xyz (-0.278, -0.215, 0.632) m, height 0.118 m, 1798 px, edge True
+[INFO] [1796966834.449174188] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 644 ms
+[INFO] [1796966835.001785322] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.069, 0.521) m, height 0.180 m, 70972 px, edge True
+[INFO] [1796966835.002008696] [detect_server]:   obj 1: cylinder lying d60 L155 mm fit 0.53, xyz (-0.282, -0.171, 0.640) m, height 0.067 m, 3922 px, edge True
+[INFO] [1796966835.002556525] [detect_server]:   obj 2: cylinder standing d59 L123 mm fit 0.66, xyz (-0.274, -0.207, 0.626) m, height 0.118 m, 2024 px, edge True
+[INFO] [1796966835.003014728] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 550 ms
+[INFO] [1796966835.621273471] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.069, 0.521) m, height 0.179 m, 70745 px, edge True
+[INFO] [1796966835.621514057] [detect_server]:   obj 1: cylinder standing d49 L119 mm fit 0.49, xyz (-0.286, -0.195, 0.621) m, height 0.112 m, 3952 px, edge True
+[INFO] [1796966835.621696968] [detect_server]:   obj 2: cylinder lying d60 L168 mm fit 0.74, xyz (-0.281, -0.171, 0.640) m, height 0.064 m, 2012 px, edge True
+[INFO] [1796966835.622164568] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.457 m, inliers 58%, 613 ms
+[INFO] [1796966836.355495995] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.069, 0.522) m, height 0.180 m, 70804 px, edge True
+[INFO] [1796966836.355754576] [detect_server]:   obj 1: cylinder lying d60 L161 mm fit 0.51, xyz (-0.281, -0.173, 0.641) m, height 0.067 m, 3922 px, edge True
+[INFO] [1796966836.355939207] [detect_server]:   obj 2: cylinder standing d60 L122 mm fit 0.71, xyz (-0.275, -0.204, 0.624) m, height 0.116 m, 2163 px, edge True
+[INFO] [1796966836.356466074] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 729 ms
+[INFO] [1796966836.947384886] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.068, 0.521) m, height 0.180 m, 70036 px, edge True
+[INFO] [1796966836.947656728] [detect_server]:   obj 1: cylinder lying d60 L150 mm fit 0.53, xyz (-0.283, -0.170, 0.639) m, height 0.067 m, 3951 px, edge True
+[INFO] [1796966836.947837111] [detect_server]:   obj 2: cylinder standing d57 L121 mm fit 0.61, xyz (-0.274, -0.208, 0.627) m, height 0.118 m, 1882 px, edge True
+[INFO] [1796966836.948377754] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 568 ms
+[INFO] [1796966842.658775009] [detect_server]: camera unsubscribed (idle)
+[INFO] [1796966845.041800554] [detect_server]: camera subscribed
+[INFO] [1796966845.798897929] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.070, 0.522) m, height 0.176 m, 71585 px, edge True
+[INFO] [1796966845.799183760] [detect_server]:   obj 1: cylinder lying d60 L153 mm fit 0.52, xyz (-0.281, -0.171, 0.640) m, height 0.066 m, 3924 px, edge True
+[INFO] [1796966845.799395666] [detect_server]:   obj 2: cylinder standing d58 L120 mm fit 0.69, xyz (-0.323, -0.215, 0.635) m, height 0.117 m, 1970 px, edge True
+[INFO] [1796966845.799982920] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.457 m, inliers 57%, 758 ms
+[INFO] [1796966846.300729969] [detect_server]:   obj 0: unknown shape, xyz (-0.073, -0.071, 0.522) m, height 0.175 m, 71504 px, edge True
+[INFO] [1796966846.300941249] [detect_server]:   obj 1: cylinder lying d60 L158 mm fit 0.51, xyz (-0.281, -0.172, 0.641) m, height 0.066 m, 3883 px, edge True
+[INFO] [1796966846.301090867] [detect_server]:   obj 2: cylinder standing d45 L122 mm fit 0.63, xyz (-0.319, -0.199, 0.623) m, height 0.117 m, 1935 px, edge True
+[INFO] [1796966846.301532371] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.457 m, inliers 57%, 497 ms
+[INFO] [1796966846.942488970] [detect_server]:   obj 0: unknown shape, xyz (-0.073, -0.069, 0.522) m, height 0.177 m, 70850 px, edge True
+[INFO] [1796966846.942718536] [detect_server]:   obj 1: cylinder lying d60 L154 mm fit 0.51, xyz (-0.281, -0.173, 0.641) m, height 0.067 m, 3943 px, edge True
+[INFO] [1796966846.942899026] [detect_server]:   obj 2: cylinder standing d56 L122 mm fit 0.70, xyz (-0.279, -0.198, 0.620) m, height 0.117 m, 2099 px, edge True
+[INFO] [1796966846.943423860] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 638 ms
+[INFO] [1796966847.600819405] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.068, 0.521) m, height 0.177 m, 70082 px, edge True
+[INFO] [1796966847.601049521] [detect_server]:   obj 1: cylinder lying d60 L165 mm fit 0.51, xyz (-0.279, -0.172, 0.641) m, height 0.065 m, 3898 px, edge True
+[INFO] [1796966847.601230694] [detect_server]:   obj 2: cylinder standing d55 L122 mm fit 0.68, xyz (-0.281, -0.194, 0.618) m, height 0.117 m, 2163 px, edge True
+[INFO] [1796966847.601754981] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 648 ms
+[INFO] [1796966848.293392132] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.069, 0.521) m, height 0.176 m, 70701 px, edge True
+[INFO] [1796966848.293653283] [detect_server]:   obj 1: cylinder lying d60 L161 mm fit 0.51, xyz (-0.281, -0.173, 0.642) m, height 0.066 m, 4006 px, edge True
+[INFO] [1796966848.293832997] [detect_server]:   obj 2: cylinder standing d59 L122 mm fit 0.67, xyz (-0.275, -0.209, 0.628) m, height 0.117 m, 1983 px, edge True
+[INFO] [1796966848.294386936] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 677 ms
+[INFO] [1796966853.620260793] [detect_server]: camera unsubscribed (idle)
+[INFO] [1796966862.994019934] [detect_server]: camera subscribed
+[INFO] [1796966863.740996487] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.069, 0.522) m, height 0.177 m, 70975 px, edge True
+[INFO] [1796966863.741203060] [detect_server]:   obj 1: cylinder lying d60 L155 mm fit 0.51, xyz (-0.281, -0.174, 0.642) m, height 0.066 m, 4015 px, edge True
+[INFO] [1796966863.741351887] [detect_server]:   obj 2: cylinder standing d57 L121 mm fit 0.71, xyz (-0.279, -0.199, 0.623) m, height 0.117 m, 2146 px, edge True
+[INFO] [1796966863.741818633] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 747 ms
+[INFO] [1796966864.315757354] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.068, 0.521) m, height 0.177 m, 70945 px, edge True
+[INFO] [1796966864.315979467] [detect_server]:   obj 1: cylinder lying d60 L162 mm fit 0.51, xyz (-0.282, -0.167, 0.638) m, height 0.067 m, 4124 px, edge True
+[INFO] [1796966864.316140085] [detect_server]:   obj 2: cylinder standing d56 L122 mm fit 0.75, xyz (-0.279, -0.204, 0.625) m, height 0.117 m, 2021 px, edge True
+[INFO] [1796966864.316601203] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 563 ms
+[INFO] [1796966864.850135773] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.069, 0.521) m, height 0.177 m, 70880 px, edge True
+[INFO] [1796966864.850341044] [detect_server]:   obj 1: cylinder lying d60 L159 mm fit 0.51, xyz (-0.280, -0.172, 0.641) m, height 0.066 m, 3992 px, edge True
+[INFO] [1796966864.850497530] [detect_server]:   obj 2: cylinder standing d53 L122 mm fit 0.68, xyz (-0.278, -0.208, 0.628) m, height 0.117 m, 2009 px, edge True
+[INFO] [1796966864.850954456] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 530 ms
+[INFO] [1796966865.395834569] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.070, 0.522) m, height 0.177 m, 71654 px, edge True
+[INFO] [1796966865.396042390] [detect_server]:   obj 1: cylinder standing d57 L119 mm fit 0.50, xyz (-0.278, -0.204, 0.627) m, height 0.114 m, 3935 px, edge True
+[INFO] [1796966865.396199069] [detect_server]:   obj 2: cylinder lying d60 L165 mm fit 0.73, xyz (-0.281, -0.172, 0.641) m, height 0.066 m, 2125 px, edge True
+[INFO] [1796966865.396645713] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 536 ms
+[INFO] [1796966866.045299229] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.070, 0.521) m, height 0.180 m, 71980 px, edge True
+[INFO] [1796966866.045531118] [detect_server]:   obj 1: cylinder lying d60 L163 mm fit 0.49, xyz (-0.279, -0.169, 0.639) m, height 0.066 m, 3751 px, edge True
+[INFO] [1796966866.045694694] [detect_server]:   obj 2: cylinder standing d56 L124 mm fit 0.63, xyz (-0.275, -0.207, 0.626) m, height 0.118 m, 1980 px, edge True
+[INFO] [1796966866.046182671] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 647 ms
+[INFO] [1796966866.589391996] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.521) m, height 0.180 m, 72120 px, edge True
+[INFO] [1796966866.590369287] [detect_server]:   obj 1: cylinder lying d60 L164 mm fit 0.52, xyz (-0.282, -0.169, 0.639) m, height 0.067 m, 3888 px, edge True
+[INFO] [1796966866.590553853] [detect_server]:   obj 2: cylinder standing d57 L122 mm fit 0.65, xyz (-0.275, -0.198, 0.621) m, height 0.117 m, 1977 px, edge True
+[INFO] [1796966866.591011577] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 537 ms
+[INFO] [1796966867.405812447] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.070, 0.522) m, height 0.177 m, 71521 px, edge True
+[INFO] [1796966867.406017032] [detect_server]:   obj 1: cylinder lying d60 L155 mm fit 0.53, xyz (-0.282, -0.170, 0.639) m, height 0.067 m, 3961 px, edge True
+[INFO] [1796966867.406174353] [detect_server]:   obj 2: cylinder standing d52 L122 mm fit 0.72, xyz (-0.281, -0.211, 0.630) m, height 0.119 m, 1900 px, edge True
+[INFO] [1796966867.406617251] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 808 ms
+[INFO] [1796966867.978733797] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.178 m, 72149 px, edge True
+[INFO] [1796966867.978973220] [detect_server]:   obj 1: cylinder lying d60 L155 mm fit 0.50, xyz (-0.282, -0.168, 0.638) m, height 0.067 m, 3836 px, edge True
+[INFO] [1796966867.979131533] [detect_server]:   obj 2: cylinder standing d50 L121 mm fit 0.72, xyz (-0.284, -0.206, 0.627) m, height 0.117 m, 2045 px, edge True
+[INFO] [1796966867.979586004] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 565 ms
+[INFO] [1796966868.501821145] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.521) m, height 0.178 m, 71052 px, edge True
+[INFO] [1796966868.502048448] [detect_server]:   obj 1: cylinder lying d60 L151 mm fit 0.51, xyz (-0.282, -0.170, 0.639) m, height 0.067 m, 3923 px, edge True
+[INFO] [1796966868.502208594] [detect_server]:   obj 2: cylinder standing d57 L123 mm fit 0.71, xyz (-0.278, -0.207, 0.626) m, height 0.118 m, 2020 px, edge True
+[INFO] [1796966868.502654305] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 520 ms
+[INFO] [1796966869.064790321] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.069, 0.522) m, height 0.177 m, 71117 px, edge True
+[INFO] [1796966869.065011523] [detect_server]:   obj 1: cylinder lying d60 L168 mm fit 0.51, xyz (-0.279, -0.176, 0.643) m, height 0.066 m, 4084 px, edge True
+[INFO] [1796966869.065167541] [detect_server]:   obj 2: cylinder standing d60 L123 mm fit 0.72, xyz (-0.278, -0.199, 0.621) m, height 0.117 m, 2167 px, edge True
+[INFO] [1796966869.065632041] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 552 ms
+[INFO] [1796966869.557578416] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.521) m, height 0.179 m, 70955 px, edge True
+[INFO] [1796966869.557794585] [detect_server]:   obj 1: cylinder lying d60 L163 mm fit 0.49, xyz (-0.280, -0.169, 0.639) m, height 0.066 m, 3683 px, edge True
+[INFO] [1796966869.557952173] [detect_server]:   obj 2: cylinder standing d59 L124 mm fit 0.72, xyz (-0.279, -0.199, 0.620) m, height 0.117 m, 2221 px, edge True
+[INFO] [1796966869.558385627] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 58%, 490 ms
+[INFO] [1796966870.068202378] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.070, 0.521) m, height 0.179 m, 72011 px, edge True
+[INFO] [1796966870.068447377] [detect_server]:   obj 1: cylinder standing d56 L121 mm fit 0.51, xyz (-0.282, -0.194, 0.619) m, height 0.113 m, 4088 px, edge True
+[INFO] [1796966870.068639898] [detect_server]:   obj 2: cylinder lying d60 L158 mm fit 0.75, xyz (-0.281, -0.172, 0.641) m, height 0.066 m, 1888 px, edge True
+[INFO] [1796966870.069197758] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 507 ms
+[INFO] [1796966870.606305012] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.071, 0.521) m, height 0.180 m, 72148 px, edge True
+[INFO] [1796966870.606525342] [detect_server]:   obj 1: cylinder standing d55 L121 mm fit 0.49, xyz (-0.326, -0.205, 0.628) m, height 0.113 m, 3881 px, edge True
+[INFO] [1796966870.606689175] [detect_server]:   obj 2: cylinder lying d60 L166 mm fit 0.69, xyz (-0.282, -0.169, 0.639) m, height 0.066 m, 1905 px, edge True
+[INFO] [1796966870.607127284] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 527 ms
+[INFO] [1796966871.112203748] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.071, 0.521) m, height 0.180 m, 71966 px, edge True
+[INFO] [1796966871.112475654] [detect_server]:   obj 1: cylinder lying d60 L160 mm fit 0.50, xyz (-0.282, -0.167, 0.638) m, height 0.068 m, 3790 px, edge True
+[INFO] [1796966871.112672129] [detect_server]:   obj 2: cylinder standing d57 L123 mm fit 0.73, xyz (-0.278, -0.207, 0.627) m, height 0.118 m, 2082 px, edge True
+[INFO] [1796966871.113234918] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 500 ms
+[INFO] [1796966871.678038574] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.071, 0.521) m, height 0.180 m, 71773 px, edge True
+[INFO] [1796966871.678289249] [detect_server]:   obj 1: cylinder standing d54 L122 mm fit 0.51, xyz (-0.282, -0.205, 0.626) m, height 0.114 m, 3946 px, edge True
+[INFO] [1796966871.678481248] [detect_server]:   obj 2: cylinder lying d60 L165 mm fit 0.76, xyz (-0.281, -0.169, 0.639) m, height 0.065 m, 1996 px, edge True
+[INFO] [1796966871.679008322] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 558 ms
+[INFO] [1796966872.159220738] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.071, 0.521) m, height 0.181 m, 72137 px, edge True
+[INFO] [1796966872.159461372] [detect_server]:   obj 1: cylinder lying d60 L163 mm fit 0.49, xyz (-0.282, -0.168, 0.639) m, height 0.068 m, 3894 px, edge True
+[INFO] [1796966872.159638052] [detect_server]:   obj 2: cylinder standing d56 L125 mm fit 0.66, xyz (-0.325, -0.213, 0.631) m, height 0.119 m, 1920 px, edge True
+[INFO] [1796966872.160146707] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 478 ms
+[INFO] [1796966872.752148545] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.071, 0.521) m, height 0.179 m, 72342 px, edge True
+[INFO] [1796966872.752417860] [detect_server]:   obj 1: cylinder standing d53 L121 mm fit 0.49, xyz (-0.285, -0.195, 0.620) m, height 0.112 m, 4032 px, edge True
+[INFO] [1796966872.752604730] [detect_server]:   obj 2: cylinder lying d60 L165 mm fit 0.77, xyz (-0.282, -0.168, 0.638) m, height 0.065 m, 1939 px, edge True
+[INFO] [1796966872.753141918] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 588 ms
+[INFO] [1796966873.319630060] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.070, 0.520) m, height 0.180 m, 71920 px, edge True
+[INFO] [1796966873.319841087] [detect_server]:   obj 1: cylinder standing d58 L121 mm fit 0.55, xyz (-0.280, -0.207, 0.627) m, height 0.114 m, 4045 px, edge True
+[INFO] [1796966873.328441152] [detect_server]:   obj 2: cylinder lying d60 L166 mm fit 0.73, xyz (-0.281, -0.169, 0.639) m, height 0.065 m, 1802 px, edge True
+[INFO] [1796966873.328899853] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 546 ms
+[INFO] [1796966873.850235844] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.071, 0.520) m, height 0.178 m, 72242 px, edge True
+[INFO] [1796966873.850464308] [detect_server]:   obj 1: cylinder standing d56 L121 mm fit 0.48, xyz (-0.327, -0.199, 0.624) m, height 0.113 m, 3961 px, edge True
+[INFO] [1796966873.850632024] [detect_server]:   obj 2: cylinder lying d60 L168 mm fit 0.69, xyz (-0.281, -0.166, 0.636) m, height 0.065 m, 1715 px, edge True
+[INFO] [1796966873.851084557] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 515 ms
+[INFO] [1796966874.418290326] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.072, 0.522) m, height 0.178 m, 72646 px, edge True
+[INFO] [1796966874.418496096] [detect_server]:   obj 1: cylinder standing d51 L120 mm fit 0.49, xyz (-0.280, -0.211, 0.631) m, height 0.114 m, 3556 px, edge True
+[INFO] [1796966874.418651384] [detect_server]:   obj 2: cylinder standing d56 L99 mm fit 0.78, xyz (-0.286, -0.157, 0.608) m, height 0.091 m, 2167 px, edge True
+[INFO] [1796966874.419044705] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.455 m, inliers 57%, 562 ms
+[INFO] [1796966874.975851084] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.071, 0.520) m, height 0.180 m, 71761 px, edge True
+[INFO] [1796966874.976057734] [detect_server]:   obj 1: cylinder lying d60 L153 mm fit 0.51, xyz (-0.282, -0.172, 0.641) m, height 0.067 m, 3774 px, edge True
+[INFO] [1796966874.976214616] [detect_server]:   obj 2: cylinder standing d51 L123 mm fit 0.67, xyz (-0.279, -0.208, 0.627) m, height 0.117 m, 1914 px, edge True
+[INFO] [1796966874.976666909] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 553 ms
+[INFO] [1796966875.689820623] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.071, 0.521) m, height 0.179 m, 72030 px, edge True
+[INFO] [1796966875.690104793] [detect_server]:   obj 1: cylinder standing d59 L121 mm fit 0.49, xyz (-0.327, -0.210, 0.631) m, height 0.115 m, 3880 px, edge True
+[INFO] [1796966875.695816966] [detect_server]:   obj 2: cylinder standing d56 L91 mm fit 0.77, xyz (-0.287, -0.146, 0.605) m, height 0.085 m, 1893 px, edge True
+[INFO] [1796966875.696380415] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 714 ms
+[INFO] [1796966876.272299488] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.071, 0.521) m, height 0.179 m, 72577 px, edge True
+[INFO] [1796966876.272502471] [detect_server]:   obj 1: cylinder lying d60 L154 mm fit 0.50, xyz (-0.282, -0.166, 0.637) m, height 0.067 m, 3711 px, edge True
+[INFO] [1796966876.272655996] [detect_server]:   obj 2: cylinder standing d48 L123 mm fit 0.69, xyz (-0.284, -0.207, 0.627) m, height 0.119 m, 1949 px, edge True
+[INFO] [1796966876.273123058] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 563 ms
+[INFO] [1796966876.765786613] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.072, 0.522) m, height 0.180 m, 72103 px, edge True
+[INFO] [1796966876.766022967] [detect_server]:   obj 1: cylinder lying d60 L160 mm fit 0.50, xyz (-0.281, -0.169, 0.639) m, height 0.066 m, 3747 px, edge True
+[INFO] [1796966876.766175866] [detect_server]:   obj 2: cylinder standing d48 L122 mm fit 0.68, xyz (-0.282, -0.211, 0.630) m, height 0.119 m, 1857 px, edge True
+[INFO] [1796966876.766619754] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 482 ms
+[INFO] [1796966877.367005473] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.072, 0.522) m, height 0.179 m, 72660 px, edge True
+[INFO] [1796966877.367216334] [detect_server]:   obj 1: cylinder lying d60 L165 mm fit 0.49, xyz (-0.281, -0.167, 0.638) m, height 0.066 m, 3621 px, edge True
+[INFO] [1796966877.367372692] [detect_server]:   obj 2: cylinder standing d56 L121 mm fit 0.73, xyz (-0.279, -0.204, 0.626) m, height 0.116 m, 2208 px, edge True
+[INFO] [1796966877.367830773] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 593 ms
+[INFO] [1796966877.845653463] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.072, 0.522) m, height 0.179 m, 72802 px, edge True
+[INFO] [1796966877.845881972] [detect_server]:   obj 1: cylinder lying d60 L162 mm fit 0.50, xyz (-0.281, -0.168, 0.638) m, height 0.067 m, 3817 px, edge True
+[INFO] [1796966877.846043592] [detect_server]:   obj 2: cylinder standing d54 L122 mm fit 0.69, xyz (-0.278, -0.214, 0.631) m, height 0.117 m, 1791 px, edge True
+[INFO] [1796966877.846480340] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 473 ms
+[INFO] [1796966878.337891961] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.521) m, height 0.179 m, 71923 px, edge True
+[INFO] [1796966878.338105104] [detect_server]:   obj 1: cylinder standing d50 L120 mm fit 0.49, xyz (-0.284, -0.209, 0.630) m, height 0.114 m, 3764 px, edge True
+[INFO] [1796966878.346661071] [detect_server]:   obj 2: cylinder standing d56 L95 mm fit 0.78, xyz (-0.289, -0.149, 0.604) m, height 0.087 m, 2006 px, edge True
+[INFO] [1796966878.347066900] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 495 ms
+[INFO] [1796966878.866829822] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.071, 0.521) m, height 0.178 m, 72161 px, edge True
+[INFO] [1796966878.867045524] [detect_server]:   obj 1: cylinder standing d58 L120 mm fit 0.51, xyz (-0.281, -0.190, 0.617) m, height 0.114 m, 3964 px, edge True
+[INFO] [1796966878.867197160] [detect_server]:   obj 2: cylinder lying d60 L167 mm fit 0.71, xyz (-0.282, -0.168, 0.638) m, height 0.064 m, 1753 px, edge True
+[INFO] [1796966878.867646050] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 516 ms
+[INFO] [1796966879.415409988] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.070, 0.520) m, height 0.180 m, 71376 px, edge True
+[INFO] [1796966879.415645213] [detect_server]:   obj 1: cylinder lying d60 L157 mm fit 0.51, xyz (-0.282, -0.165, 0.636) m, height 0.066 m, 3782 px, edge True
+[INFO] [1796966879.415831240] [detect_server]:   obj 2: cylinder standing d52 L123 mm fit 0.64, xyz (-0.319, -0.215, 0.633) m, height 0.118 m, 1850 px, edge True
+[INFO] [1796966879.416352932] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 532 ms
+[INFO] [1796966879.986832171] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.072, 0.522) m, height 0.178 m, 72406 px, edge True
+[INFO] [1796966879.987070524] [detect_server]:   obj 1: cylinder standing d53 L120 mm fit 0.50, xyz (-0.280, -0.199, 0.623) m, height 0.113 m, 4068 px, edge True
+[INFO] [1796966879.987259422] [detect_server]:   obj 2: cylinder lying d60 L158 mm fit 0.77, xyz (-0.283, -0.163, 0.635) m, height 0.064 m, 1713 px, edge True
+[INFO] [1796966879.987778443] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.455 m, inliers 57%, 563 ms
+[INFO] [1796966880.675895178] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.072, 0.522) m, height 0.176 m, 73521 px, edge True
+[INFO] [1796966880.676150290] [detect_server]:   obj 1: cylinder lying d60 L148 mm fit 0.50, xyz (-0.281, -0.164, 0.635) m, height 0.066 m, 3572 px, edge True
+[INFO] [1796966880.676344584] [detect_server]:   obj 2: cylinder standing d54 L122 mm fit 0.72, xyz (-0.280, -0.199, 0.622) m, height 0.118 m, 2228 px, edge True
+[INFO] [1796966880.676922537] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 678 ms
+[INFO] [1796966881.199604617] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.072, 0.522) m, height 0.177 m, 73187 px, edge True
+[INFO] [1796966881.199832050] [detect_server]:   obj 1: cylinder lying d60 L142 mm fit 0.50, xyz (-0.282, -0.166, 0.636) m, height 0.067 m, 3567 px, edge True
+[INFO] [1796966881.199987325] [detect_server]:   obj 2: cylinder standing d45 L121 mm fit 0.68, xyz (-0.283, -0.210, 0.630) m, height 0.117 m, 1906 px, edge True
+[INFO] [1796966881.200458694] [detect_server]: detect: 3 (unknown, can, can), camera 0.456 m, inliers 57%, 520 ms
+[INFO] [1796966881.733970754] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.072, 0.521) m, height 0.177 m, 73152 px, edge True
+[INFO] [1796966881.734180965] [detect_server]:   obj 1: cylinder lying d60 L135 mm fit 0.50, xyz (-0.282, -0.165, 0.636) m, height 0.067 m, 3544 px, edge True
+[INFO] [1796966881.734332305] [detect_server]:   obj 2: cylinder standing d58 L121 mm fit 0.71, xyz (-0.283, -0.194, 0.619) m, height 0.117 m, 2261 px, edge True
+[INFO] [1796966881.734767139] [detect_server]: detect: 3 (unknown, can, can), camera 0.456 m, inliers 57%, 526 ms
+[INFO] [1796966882.256666067] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.071, 0.522) m, height 0.178 m, 72586 px, edge True
+[INFO] [1796966882.256886249] [detect_server]:   obj 1: cylinder standing d52 L121 mm fit 0.51, xyz (-0.281, -0.210, 0.630) m, height 0.115 m, 3640 px, edge True
+[INFO] [1796966882.257048217] [detect_server]:   obj 2: cylinder standing d56 L97 mm fit 0.81, xyz (-0.332, -0.155, 0.608) m, height 0.090 m, 2209 px, edge True
+[INFO] [1796966882.257417067] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 518 ms
+[INFO] [1796966882.833398123] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.073, 0.523) m, height 0.176 m, 73245 px, edge True
+[INFO] [1796966882.833686092] [detect_server]:   obj 1: cylinder standing d49 L120 mm fit 0.55, xyz (-0.285, -0.203, 0.626) m, height 0.114 m, 3956 px, edge True
+[INFO] [1796966882.833872022] [detect_server]:   obj 2: cylinder standing d60 L90 mm fit 0.75, xyz (-0.334, -0.152, 0.611) m, height 0.086 m, 1694 px, edge True
+[INFO] [1796966882.834318921] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 571 ms
+[INFO] [1796966883.365201188] [detect_server]:   obj 0: unknown shape, xyz (-0.074, -0.071, 0.522) m, height 0.179 m, 72825 px, edge True
+[INFO] [1796966883.365438563] [detect_server]:   obj 1: cylinder lying d60 L147 mm fit 0.48, xyz (-0.281, -0.165, 0.636) m, height 0.066 m, 3539 px, edge True
+[INFO] [1796966883.365633423] [detect_server]:   obj 2: cylinder standing d60 L120 mm fit 0.76, xyz (-0.275, -0.203, 0.626) m, height 0.117 m, 2217 px, edge True
+[INFO] [1796966883.366145164] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 528 ms
+[INFO] [1796966883.919690776] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.072, 0.522) m, height 0.177 m, 72947 px, edge True
+[INFO] [1796966883.919903204] [detect_server]:   obj 1: cylinder standing d53 L120 mm fit 0.51, xyz (-0.281, -0.201, 0.624) m, height 0.113 m, 3985 px, edge True
+[INFO] [1796966883.920064531] [detect_server]:   obj 2: cylinder lying d60 L154 mm fit 0.79, xyz (-0.283, -0.164, 0.635) m, height 0.063 m, 1793 px, edge True
+[INFO] [1796966883.920517648] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 545 ms
+[INFO] [1796966884.462618860] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.072, 0.522) m, height 0.177 m, 72575 px, edge True
+[INFO] [1796966884.462881782] [detect_server]:   obj 1: cylinder standing d60 L119 mm fit 0.46, xyz (-0.273, -0.201, 0.625) m, height 0.113 m, 3751 px, edge True
+[INFO] [1796966884.463062143] [detect_server]:   obj 2: cylinder lying d60 L152 mm fit 0.76, xyz (-0.282, -0.163, 0.635) m, height 0.066 m, 2050 px, edge True
+[INFO] [1796966884.463516591] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 534 ms
+[INFO] [1796966885.020449192] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.072, 0.522) m, height 0.176 m, 72452 px, edge True
+[INFO] [1796966885.020712866] [detect_server]:   obj 1: cylinder standing d51 L119 mm fit 0.50, xyz (-0.321, -0.200, 0.626) m, height 0.112 m, 3968 px, edge True
+[INFO] [1796966885.020902382] [detect_server]:   obj 2: cylinder lying d60 L148 mm fit 0.72, xyz (-0.283, -0.167, 0.637) m, height 0.066 m, 1719 px, edge True
+[INFO] [1796966885.021404793] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 546 ms
+[INFO] [1796966885.647721106] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.072, 0.522) m, height 0.176 m, 72445 px, edge True
+[INFO] [1796966885.647974482] [detect_server]:   obj 1: cylinder standing d56 L120 mm fit 0.55, xyz (-0.282, -0.198, 0.622) m, height 0.114 m, 4233 px, edge True
+[INFO] [1796966885.648167917] [detect_server]:   obj 2: cylinder lying d60 L148 mm fit 0.81, xyz (-0.283, -0.165, 0.636) m, height 0.066 m, 1639 px, edge True
+[INFO] [1796966885.648732810] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 621 ms
+[INFO] [1796966886.358959361] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.178 m, 72036 px, edge True
+[INFO] [1796966886.359160529] [detect_server]:   obj 1: cylinder standing d53 L120 mm fit 0.49, xyz (-0.320, -0.213, 0.633) m, height 0.113 m, 3836 px, edge True
+[INFO] [1796966886.359317849] [detect_server]:   obj 2: cylinder standing d54 L97 mm fit 0.86, xyz (-0.290, -0.149, 0.603) m, height 0.089 m, 2004 px, edge True
+[INFO] [1796966886.359716684] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 699 ms
+[INFO] [1796966887.026314604] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.178 m, 72157 px, edge True
+[INFO] [1796966887.026550821] [detect_server]:   obj 1: cylinder standing d46 L120 mm fit 0.50, xyz (-0.284, -0.209, 0.630) m, height 0.113 m, 3576 px, edge True
+[INFO] [1796966887.026728433] [detect_server]:   obj 2: cylinder standing d50 L97 mm fit 0.79, xyz (-0.328, -0.157, 0.610) m, height 0.089 m, 2128 px, edge True
+[INFO] [1796966887.027166594] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 660 ms
+[INFO] [1796966887.573220533] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.521) m, height 0.178 m, 72442 px, edge True
+[INFO] [1796966887.573444638] [detect_server]:   obj 1: cylinder standing d60 L119 mm fit 0.54, xyz (-0.326, -0.197, 0.624) m, height 0.114 m, 4203 px, edge True
+[INFO] [1796966887.573617549] [detect_server]:   obj 2: cylinder lying d60 L156 mm fit 0.72, xyz (-0.282, -0.167, 0.638) m, height 0.066 m, 1523 px, edge True
+[INFO] [1796966887.574055505] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 524 ms
+[INFO] [1796966888.293692122] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.522) m, height 0.179 m, 71563 px, edge True
+[INFO] [1796966888.293955339] [detect_server]:   obj 1: cylinder standing d56 L119 mm fit 0.51, xyz (-0.324, -0.198, 0.624) m, height 0.113 m, 4139 px, edge True
+[INFO] [1796966888.294147930] [detect_server]:   obj 2: cylinder lying d60 L168 mm fit 0.72, xyz (-0.281, -0.167, 0.637) m, height 0.063 m, 1581 px, edge True
+[INFO] [1796966888.294711713] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 704 ms
+[INFO] [1796966888.858513040] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.071, 0.522) m, height 0.176 m, 72204 px, edge True
+[INFO] [1796966888.858753404] [detect_server]:   obj 1: cylinder standing d60 L119 mm fit 0.52, xyz (-0.328, -0.204, 0.628) m, height 0.113 m, 4032 px, edge True
+[INFO] [1796966888.858940219] [detect_server]:   obj 2: cylinder standing d56 L85 mm fit 0.74, xyz (-0.287, -0.138, 0.602) m, height 0.080 m, 1588 px, edge True
+[INFO] [1796966888.859391889] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 527 ms
+[INFO] [1796966889.404002441] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.521) m, height 0.178 m, 72198 px, edge True
+[INFO] [1796966889.404219495] [detect_server]:   obj 1: cylinder standing d51 L120 mm fit 0.52, xyz (-0.285, -0.197, 0.622) m, height 0.113 m, 4033 px, edge True
+[INFO] [1796966889.404374964] [detect_server]:   obj 2: cylinder lying d60 L149 mm fit 0.79, xyz (-0.282, -0.170, 0.640) m, height 0.065 m, 1824 px, edge True
+[INFO] [1796966889.404821756] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 534 ms
+[INFO] [1796966889.976336298] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.072, 0.522) m, height 0.177 m, 72852 px, edge True
+[INFO] [1796966889.976553535] [detect_server]:   obj 1: cylinder standing d60 L119 mm fit 0.50, xyz (-0.280, -0.207, 0.629) m, height 0.113 m, 4011 px, edge True
+[INFO] [1796966889.976711880] [detect_server]:   obj 2: cylinder standing d58 L90 mm fit 0.86, xyz (-0.336, -0.151, 0.610) m, height 0.085 m, 1782 px, edge True
+[INFO] [1796966889.977090095] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 566 ms
+[INFO] [1796966890.531220401] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.072, 0.522) m, height 0.176 m, 72819 px, edge True
+[INFO] [1796966890.531432571] [detect_server]:   obj 1: cylinder standing d56 L120 mm fit 0.54, xyz (-0.282, -0.196, 0.621) m, height 0.112 m, 4417 px, edge True
+[INFO] [1796966890.531593903] [detect_server]:   obj 2: cylinder lying d60 L156 mm fit 0.84, xyz (-0.282, -0.163, 0.634) m, height 0.062 m, 1542 px, edge True
+[INFO] [1796966890.532044510] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 551 ms
+[INFO] [1796966891.084334165] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.521) m, height 0.178 m, 71892 px, edge True
+[INFO] [1796966891.084549462] [detect_server]:   obj 1: cylinder lying d60 L150 mm fit 0.51, xyz (-0.282, -0.167, 0.638) m, height 0.066 m, 3715 px, edge True
+[INFO] [1796966891.084705397] [detect_server]:   obj 2: cylinder standing d56 L122 mm fit 0.78, xyz (-0.279, -0.206, 0.627) m, height 0.118 m, 2070 px, edge True
+[INFO] [1796966891.085153008] [detect_server]: detect: 3 (unknown, bottle, can), camera 0.456 m, inliers 57%, 547 ms
+[INFO] [1796966891.610887176] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.522) m, height 0.178 m, 71954 px, edge True
+[INFO] [1796966891.611135014] [detect_server]:   obj 1: cylinder standing d55 L119 mm fit 0.51, xyz (-0.284, -0.197, 0.622) m, height 0.113 m, 4234 px, edge True
+[INFO] [1796966891.611327571] [detect_server]:   obj 2: cylinder lying d60 L144 mm fit 0.82, xyz (-0.283, -0.167, 0.637) m, height 0.066 m, 1660 px, edge True
+[INFO] [1796966891.611868784] [detect_server]: detect: 3 (unknown, can, can), camera 0.456 m, inliers 57%, 520 ms
+[INFO] [1796966892.146533079] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.521) m, height 0.178 m, 72514 px, edge True
+[INFO] [1796966892.146737624] [detect_server]:   obj 1: cylinder standing d49 L120 mm fit 0.47, xyz (-0.319, -0.208, 0.630) m, height 0.113 m, 3870 px, edge True
+[INFO] [1796966892.146890318] [detect_server]:   obj 2: cylinder standing d59 L97 mm fit 0.79, xyz (-0.286, -0.148, 0.603) m, height 0.087 m, 1890 px, edge True
+[INFO] [1796966892.147285495] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 529 ms
+[INFO] [1796966892.679439325] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.072, 0.522) m, height 0.177 m, 72835 px, edge True
+[INFO] [1796966892.679688470] [detect_server]:   obj 1: cylinder lying d60 L139 mm fit 0.50, xyz (-0.282, -0.164, 0.635) m, height 0.066 m, 3628 px, edge True
+[INFO] [1796966892.679871787] [detect_server]:   obj 2: cylinder standing d52 L121 mm fit 0.73, xyz (-0.280, -0.209, 0.629) m, height 0.117 m, 1986 px, edge True
+[INFO] [1796966892.680399427] [detect_server]: detect: 3 (unknown, can, can), camera 0.456 m, inliers 57%, 529 ms
+[INFO] [1796966893.224412604] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.521) m, height 0.178 m, 72056 px, edge True
+[INFO] [1796966893.224662656] [detect_server]:   obj 1: cylinder lying d60 L143 mm fit 0.50, xyz (-0.282, -0.166, 0.637) m, height 0.067 m, 3579 px, edge True
+[INFO] [1796966893.224854967] [detect_server]:   obj 2: cylinder standing d49 L123 mm fit 0.73, xyz (-0.285, -0.206, 0.626) m, height 0.119 m, 2085 px, edge True
+[INFO] [1796966893.225387579] [detect_server]: detect: 3 (unknown, can, can), camera 0.456 m, inliers 57%, 522 ms
+[INFO] [1796966893.878569459] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.521) m, height 0.179 m, 71801 px, edge True
+[INFO] [1796966893.878811909] [detect_server]:   obj 1: cylinder lying d60 L140 mm fit 0.50, xyz (-0.283, -0.164, 0.635) m, height 0.067 m, 3649 px, edge True
+[INFO] [1796966893.878999359] [detect_server]:   obj 2: cylinder standing d54 L121 mm fit 0.74, xyz (-0.277, -0.208, 0.628) m, height 0.118 m, 1926 px, edge True
+[INFO] [1796966893.879539181] [detect_server]: detect: 3 (unknown, can, can), camera 0.456 m, inliers 57%, 618 ms
+[INFO] [1796966894.443899270] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.177 m, 72522 px, edge True
+[INFO] [1796966894.444115277] [detect_server]:   obj 1: cylinder standing d59 L121 mm fit 0.50, xyz (-0.276, -0.212, 0.631) m, height 0.114 m, 3581 px, edge True
+[INFO] [1796966894.444271791] [detect_server]:   obj 2: cylinder standing d54 L98 mm fit 0.77, xyz (-0.287, -0.158, 0.609) m, height 0.091 m, 2051 px, edge True
+[INFO] [1796966894.444660236] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.457 m, inliers 57%, 560 ms
+[INFO] [1796966895.033050274] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.521) m, height 0.178 m, 71960 px, edge True
+[INFO] [1796966895.033314557] [detect_server]:   obj 1: cylinder lying d60 L139 mm fit 0.48, xyz (-0.282, -0.164, 0.635) m, height 0.067 m, 3518 px, edge True
+[INFO] [1796966895.033520316] [detect_server]:   obj 2: cylinder standing d46 L122 mm fit 0.72, xyz (-0.285, -0.205, 0.626) m, height 0.117 m, 2104 px, edge True
+[INFO] [1796966895.034065270] [detect_server]: detect: 3 (unknown, can, can), camera 0.456 m, inliers 57%, 582 ms
+[INFO] [1796966895.703723883] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.522) m, height 0.179 m, 72119 px, edge True
+[INFO] [1796966895.703975203] [detect_server]:   obj 1: cylinder lying d60 L142 mm fit 0.50, xyz (-0.282, -0.165, 0.636) m, height 0.067 m, 3650 px, edge True
+[INFO] [1796966895.704175232] [detect_server]:   obj 2: cylinder standing d57 L124 mm fit 0.74, xyz (-0.278, -0.200, 0.621) m, height 0.116 m, 2237 px, edge True
+[INFO] [1796966895.704749323] [detect_server]: detect: 3 (unknown, can, can), camera 0.456 m, inliers 57%, 601 ms
+[INFO] [1796966896.291519365] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.521) m, height 0.178 m, 72167 px, edge True
+[INFO] [1796966896.291744270] [detect_server]:   obj 1: cylinder standing d57 L120 mm fit 0.51, xyz (-0.276, -0.207, 0.629) m, height 0.113 m, 3748 px, edge True
+[INFO] [1796966896.291909257] [detect_server]:   obj 2: cylinder standing d59 L96 mm fit 0.80, xyz (-0.286, -0.145, 0.601) m, height 0.088 m, 2069 px, edge True
+[INFO] [1796966896.309540405] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.455 m, inliers 57%, 536 ms
+[INFO] [1796966897.035146905] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.072, 0.522) m, height 0.177 m, 72710 px, edge True
+[INFO] [1796966897.035363894] [detect_server]:   obj 1: cylinder standing d47 L120 mm fit 0.50, xyz (-0.286, -0.205, 0.627) m, height 0.113 m, 3921 px, edge True
+[INFO] [1796966897.035523478] [detect_server]:   obj 2: cylinder standing d59 L89 mm fit 0.80, xyz (-0.338, -0.153, 0.613) m, height 0.085 m, 1843 px, edge True
+[INFO] [1796966897.035909556] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 716 ms
+[INFO] [1796966897.690399333] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.178 m, 72211 px, edge True
+[INFO] [1796966897.690652892] [detect_server]:   obj 1: cylinder standing d49 L120 mm fit 0.53, xyz (-0.283, -0.203, 0.626) m, height 0.113 m, 3981 px, edge True
+[INFO] [1796966897.690838348] [detect_server]:   obj 2: cylinder standing d51 L86 mm fit 0.79, xyz (-0.331, -0.147, 0.610) m, height 0.081 m, 1783 px, edge True
+[INFO] [1796966897.691298677] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 652 ms
+[INFO] [1796966898.255224657] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.177 m, 72884 px, edge True
+[INFO] [1796966898.255451351] [detect_server]:   obj 1: cylinder standing d46 L119 mm fit 0.50, xyz (-0.318, -0.201, 0.626) m, height 0.114 m, 4005 px, edge True
+[INFO] [1796966898.255608507] [detect_server]:   obj 2: cylinder lying d60 L145 mm fit 0.69, xyz (-0.282, -0.161, 0.633) m, height 0.065 m, 1643 px, edge True
+[INFO] [1796966898.256048299] [detect_server]: detect: 3 (unknown, can, can), camera 0.456 m, inliers 57%, 553 ms
+[INFO] [1796966898.824907986] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.521) m, height 0.178 m, 72329 px, edge True
+[INFO] [1796966898.825119276] [detect_server]:   obj 1: cylinder standing d59 L120 mm fit 0.49, xyz (-0.274, -0.210, 0.630) m, height 0.113 m, 3600 px, edge True
+[INFO] [1796966898.825280609] [detect_server]:   obj 2: cylinder standing d56 L97 mm fit 0.81, xyz (-0.286, -0.154, 0.607) m, height 0.090 m, 2185 px, edge True
+[INFO] [1796966898.825688851] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 563 ms
+[INFO] [1796966899.332550373] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.179 m, 72360 px, edge True
+[INFO] [1796966899.332762676] [detect_server]:   obj 1: cylinder standing d45 L121 mm fit 0.46, xyz (-0.283, -0.204, 0.626) m, height 0.114 m, 3677 px, edge True
+[INFO] [1796966899.332922199] [detect_server]:   obj 2: cylinder standing d57 L93 mm fit 0.77, xyz (-0.332, -0.153, 0.610) m, height 0.089 m, 2052 px, edge True
+[INFO] [1796966899.333296693] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.457 m, inliers 57%, 504 ms
+[INFO] [1796966899.888513595] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.072, 0.522) m, height 0.176 m, 72564 px, edge True
+[INFO] [1796966899.888747547] [detect_server]:   obj 1: cylinder standing d47 L119 mm fit 0.49, xyz (-0.285, -0.210, 0.631) m, height 0.113 m, 3662 px, edge True
+[INFO] [1796966899.888925794] [detect_server]:   obj 2: cylinder standing d59 L95 mm fit 0.82, xyz (-0.286, -0.148, 0.603) m, height 0.090 m, 2211 px, edge True
+[INFO] [1796966899.889360440] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 545 ms
+[INFO] [1796966900.403188939] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.179 m, 72380 px, edge True
+[INFO] [1796966900.403402006] [detect_server]:   obj 1: cylinder standing d57 L119 mm fit 0.55, xyz (-0.324, -0.204, 0.628) m, height 0.113 m, 4277 px, edge True
+[INFO] [1796966900.403559855] [detect_server]:   obj 2: cylinder lying d60 L161 mm fit 0.75, xyz (-0.282, -0.166, 0.637) m, height 0.065 m, 1505 px, edge True
+[INFO] [1796966900.403985613] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 512 ms
+[INFO] [1796966901.002779740] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.179 m, 71530 px, edge True
+[INFO] [1796966901.002990414] [detect_server]:   obj 1: cylinder standing d60 L119 mm fit 0.53, xyz (-0.325, -0.207, 0.630) m, height 0.112 m, 4167 px, edge True
+[INFO] [1796966901.003151008] [detect_server]:   obj 2: cylinder standing d56 L89 mm fit 0.81, xyz (-0.335, -0.149, 0.610) m, height 0.082 m, 1619 px, edge True
+[INFO] [1796966901.003543728] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 593 ms
+[INFO] [1796966901.646092237] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.179 m, 71778 px, edge True
+[INFO] [1796966901.646341967] [detect_server]:   obj 1: cylinder standing d56 L120 mm fit 0.46, xyz (-0.326, -0.214, 0.634) m, height 0.114 m, 3636 px, edge True
+[INFO] [1796966901.646534467] [detect_server]:   obj 2: cylinder standing d59 L97 mm fit 0.81, xyz (-0.335, -0.162, 0.614) m, height 0.091 m, 2175 px, edge True
+[INFO] [1796966901.646990422] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 637 ms
+[INFO] [1796966902.233957085] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.521) m, height 0.179 m, 72273 px, edge True
+[INFO] [1796966902.234222570] [detect_server]:   obj 1: cylinder standing d53 L120 mm fit 0.49, xyz (-0.278, -0.208, 0.628) m, height 0.114 m, 3662 px, edge True
+[INFO] [1796966902.234413752] [detect_server]:   obj 2: cylinder standing d58 L94 mm fit 0.80, xyz (-0.332, -0.153, 0.609) m, height 0.089 m, 2156 px, edge True
+[INFO] [1796966902.234883891] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 580 ms
+[INFO] [1796966903.095493131] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.178 m, 72061 px, edge True
+[INFO] [1796966903.095751404] [detect_server]:   obj 1: cylinder standing d59 L121 mm fit 0.55, xyz (-0.277, -0.206, 0.627) m, height 0.113 m, 3832 px, edge True
+[INFO] [1796966903.095928536] [detect_server]:   obj 2: cylinder standing d53 L92 mm fit 0.80, xyz (-0.290, -0.148, 0.605) m, height 0.087 m, 1936 px, edge True
+[INFO] [1796966903.096358078] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 852 ms
+[INFO] [1796966903.654181309] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.521) m, height 0.180 m, 71546 px, edge True
+[INFO] [1796966903.654394413] [detect_server]:   obj 1: cylinder standing d55 L120 mm fit 0.54, xyz (-0.279, -0.204, 0.626) m, height 0.114 m, 3856 px, edge True
+[INFO] [1796966903.654548212] [detect_server]:   obj 2: cylinder standing d48 L87 mm fit 0.77, xyz (-0.291, -0.144, 0.606) m, height 0.081 m, 1851 px, edge True
+[INFO] [1796966903.654926657] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 556 ms
+[INFO] [1796966904.207268818] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.179 m, 72115 px, edge True
+[INFO] [1796966904.207584574] [detect_server]:   obj 1: cylinder standing d56 L119 mm fit 0.55, xyz (-0.280, -0.207, 0.629) m, height 0.114 m, 3915 px, edge True
+[INFO] [1796966904.207853504] [detect_server]:   obj 2: cylinder standing d57 L93 mm fit 0.87, xyz (-0.336, -0.155, 0.611) m, height 0.087 m, 1875 px, edge True
+[INFO] [1796966904.208429736] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 549 ms
+[INFO] [1796966904.737866213] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.179 m, 71801 px, edge True
+[INFO] [1796966904.738096838] [detect_server]:   obj 1: cylinder standing d57 L120 mm fit 0.55, xyz (-0.326, -0.194, 0.621) m, height 0.114 m, 4121 px, edge True
+[INFO] [1796966904.738253387] [detect_server]:   obj 2: cylinder lying d60 L163 mm fit 0.68, xyz (-0.281, -0.167, 0.637) m, height 0.064 m, 1479 px, edge True
+[INFO] [1796966904.738725718] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 58%, 520 ms
+[INFO] [1796966905.327311726] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.522) m, height 0.179 m, 72035 px, edge True
+[INFO] [1796966905.327527605] [detect_server]:   obj 1: cylinder standing d52 L121 mm fit 0.49, xyz (-0.323, -0.204, 0.627) m, height 0.114 m, 3856 px, edge True
+[INFO] [1796966905.327682404] [detect_server]:   obj 2: cylinder standing d52 L93 mm fit 0.74, xyz (-0.293, -0.142, 0.601) m, height 0.084 m, 1694 px, edge True
+[INFO] [1796966905.328063284] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 578 ms
+[INFO] [1796966906.122534129] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.521) m, height 0.179 m, 71692 px, edge True
+[INFO] [1796966906.122829676] [detect_server]:   obj 1: cylinder standing d57 L120 mm fit 0.49, xyz (-0.276, -0.211, 0.631) m, height 0.115 m, 3586 px, edge True
+[INFO] [1796966906.123051069] [detect_server]:   obj 2: cylinder standing d60 L101 mm fit 0.83, xyz (-0.286, -0.152, 0.603) m, height 0.091 m, 2253 px, edge True
+[INFO] [1796966906.123631506] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 433 ms
+[INFO] [1796966906.819921000] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.178 m, 72307 px, edge True
+[INFO] [1796966906.820170153] [detect_server]:   obj 1: cylinder standing d53 L119 mm fit 0.47, xyz (-0.326, -0.206, 0.630) m, height 0.113 m, 3698 px, edge True
+[INFO] [1796966906.820357645] [detect_server]:   obj 2: cylinder standing d59 L89 mm fit 0.76, xyz (-0.290, -0.139, 0.601) m, height 0.083 m, 1891 px, edge True
+[INFO] [1796966906.820878948] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 675 ms
+[INFO] [1796966907.368585849] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.521) m, height 0.179 m, 71915 px, edge True
+[INFO] [1796966907.368797635] [detect_server]:   obj 1: cylinder standing d59 L121 mm fit 0.50, xyz (-0.277, -0.212, 0.631) m, height 0.114 m, 3655 px, edge True
+[INFO] [1796966907.368955003] [detect_server]:   obj 2: cylinder standing d52 L97 mm fit 0.79, xyz (-0.288, -0.157, 0.609) m, height 0.091 m, 2050 px, edge True
+[INFO] [1796966907.369323343] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 537 ms
+[INFO] [1796966907.940759542] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.521) m, height 0.179 m, 71591 px, edge True
+[INFO] [1796966907.940980159] [detect_server]:   obj 1: cylinder lying d60 L140 mm fit 0.50, xyz (-0.283, -0.165, 0.636) m, height 0.067 m, 3539 px, edge True
+[INFO] [1796966907.941135758] [detect_server]:   obj 2: cylinder standing d54 L121 mm fit 0.80, xyz (-0.282, -0.205, 0.626) m, height 0.117 m, 2093 px, edge True
+[INFO] [1796966907.941591598] [detect_server]: detect: 3 (unknown, can, can), camera 0.456 m, inliers 57%, 497 ms
+[INFO] [1796966908.492939151] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.521) m, height 0.179 m, 71735 px, edge True
+[INFO] [1796966908.493156676] [detect_server]:   obj 1: cylinder standing d55 L119 mm fit 0.52, xyz (-0.284, -0.204, 0.626) m, height 0.112 m, 4174 px, edge True
+[INFO] [1796966908.493313651] [detect_server]:   obj 2: cylinder standing d59 L86 mm fit 0.82, xyz (-0.337, -0.150, 0.612) m, height 0.082 m, 1585 px, edge True
+[INFO] [1796966908.493721782] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 541 ms
+[INFO] [1796966909.181694522] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.522) m, height 0.179 m, 71859 px, edge True
+[INFO] [1796966909.181966961] [detect_server]:   obj 1: cylinder standing d54 L119 mm fit 0.54, xyz (-0.324, -0.199, 0.625) m, height 0.113 m, 4037 px, edge True
+[INFO] [1796966909.182174238] [detect_server]:   obj 2: cylinder lying d60 L155 mm fit 0.69, xyz (-0.282, -0.165, 0.636) m, height 0.066 m, 1603 px, edge True
+[INFO] [1796966909.182813452] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 627 ms
+[INFO] [1796966909.685685900] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.521) m, height 0.179 m, 71702 px, edge True
+[INFO] [1796966909.685887483] [detect_server]:   obj 1: cylinder standing d59 L118 mm fit 0.55, xyz (-0.277, -0.202, 0.626) m, height 0.112 m, 4021 px, edge True
+[INFO] [1796966909.686042187] [detect_server]:   obj 2: cylinder lying d60 L154 mm fit 0.76, xyz (-0.281, -0.164, 0.636) m, height 0.066 m, 1767 px, edge True
+[INFO] [1796966909.686493996] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 495 ms
+[INFO] [1796966910.254680321] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.179 m, 71747 px, edge True
+[INFO] [1796966910.254905625] [detect_server]:   obj 1: cylinder standing d56 L120 mm fit 0.49, xyz (-0.328, -0.196, 0.623) m, height 0.113 m, 3961 px, edge True
+[INFO] [1796966910.255077407] [detect_server]:   obj 2: cylinder lying d60 L153 mm fit 0.69, xyz (-0.284, -0.168, 0.638) m, height 0.068 m, 1647 px, edge True
+[INFO] [1796966910.255585846] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 561 ms
+[INFO] [1796966910.769202667] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.521) m, height 0.178 m, 71845 px, edge True
+[INFO] [1796966910.769570045] [detect_server]:   obj 1: cylinder standing d55 L119 mm fit 0.51, xyz (-0.276, -0.204, 0.626) m, height 0.113 m, 3905 px, edge True
+[INFO] [1796966910.769724467] [detect_server]:   obj 2: cylinder standing d58 L90 mm fit 0.82, xyz (-0.334, -0.154, 0.612) m, height 0.087 m, 1882 px, edge True
+[INFO] [1796966910.770113935] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.455 m, inliers 57%, 506 ms
+[INFO] [1796966911.321431404] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.179 m, 72168 px, edge True
+[INFO] [1796966911.321653983] [detect_server]:   obj 1: cylinder standing d59 L119 mm fit 0.57, xyz (-0.278, -0.207, 0.629) m, height 0.113 m, 4005 px, edge True
+[INFO] [1796966911.321811875] [detect_server]:   obj 2: cylinder standing d51 L90 mm fit 0.80, xyz (-0.291, -0.147, 0.606) m, height 0.082 m, 1771 px, edge True
+[INFO] [1796966911.322194905] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 547 ms
+[INFO] [1796966911.814819346] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.179 m, 71670 px, edge True
+[INFO] [1796966911.815040684] [detect_server]:   obj 1: cylinder standing d56 L122 mm fit 0.53, xyz (-0.322, -0.208, 0.629) m, height 0.114 m, 4277 px, edge True
+[INFO] [1796966911.815196574] [detect_server]:   obj 2: cylinder standing d52 L80 mm fit 0.84, xyz (-0.333, -0.144, 0.611) m, height 0.077 m, 1540 px, edge True
+[INFO] [1796966911.823393286] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 489 ms
+[INFO] [1796966912.343242620] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.179 m, 71570 px, edge True
+[INFO] [1796966912.343456652] [detect_server]:   obj 1: cylinder standing d48 L119 mm fit 0.52, xyz (-0.286, -0.204, 0.627) m, height 0.114 m, 3851 px, edge True
+[INFO] [1796966912.343609538] [detect_server]:   obj 2: cylinder standing d55 L90 mm fit 0.82, xyz (-0.334, -0.152, 0.611) m, height 0.084 m, 1824 px, edge True
+[INFO] [1796966912.343977923] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 509 ms
+[INFO] [1796966912.911285625] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.179 m, 71333 px, edge True
+[INFO] [1796966912.911547274] [detect_server]:   obj 1: cylinder standing d53 L120 mm fit 0.50, xyz (-0.284, -0.189, 0.616) m, height 0.115 m, 3840 px, edge True
+[INFO] [1796966912.911733591] [detect_server]:   obj 2: cylinder lying d60 L165 mm fit 0.70, xyz (-0.280, -0.167, 0.637) m, height 0.065 m, 1774 px, edge True
+[INFO] [1796966912.912264319] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 563 ms
+[INFO] [1796966913.591333364] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.179 m, 71905 px, edge True
+[INFO] [1796966913.591587654] [detect_server]:   obj 1: cylinder standing d50 L120 mm fit 0.53, xyz (-0.283, -0.208, 0.629) m, height 0.114 m, 3724 px, edge True
+[INFO] [1796966913.591805638] [detect_server]:   obj 2: cylinder standing d56 L92 mm fit 0.84, xyz (-0.336, -0.159, 0.615) m, height 0.087 m, 2072 px, edge True
+[INFO] [1796966913.592342334] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 677 ms
+[INFO] [1796966914.178781856] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.179 m, 71808 px, edge True
+[INFO] [1796966914.182889003] [detect_server]:   obj 1: cylinder standing d55 L120 mm fit 0.51, xyz (-0.277, -0.209, 0.630) m, height 0.113 m, 3585 px, edge True
+[INFO] [1796966914.183134886] [detect_server]:   obj 2: cylinder standing d54 L93 mm fit 0.82, xyz (-0.291, -0.150, 0.606) m, height 0.088 m, 1993 px, edge True
+[INFO] [1796966914.183652520] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 585 ms
+[INFO] [1796966914.675914133] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.179 m, 71974 px, edge True
+[INFO] [1796966914.676124911] [detect_server]:   obj 1: cylinder standing d57 L122 mm fit 0.64, xyz (-0.326, -0.200, 0.624) m, height 0.113 m, 4290 px, edge True
+[INFO] [1796966914.676278853] [detect_server]:   obj 2: cylinder lying d60 L111 mm fit 0.67, xyz (-0.283, -0.180, 0.646) m, height 0.068 m, 662 px, edge False
+[INFO] [1796966914.676731407] [detect_server]: detect: 3 (unknown, can, unknown), camera 0.456 m, inliers 57%, 485 ms
+[INFO] [1796966915.447454556] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.523) m, height 0.178 m, 72212 px, edge True
+[INFO] [1796966915.447662687] [detect_server]:   obj 1: cylinder standing d50 L122 mm fit 0.58, xyz (-0.284, -0.208, 0.628) m, height 0.114 m, 3771 px, edge True
+[INFO] [1796966915.447815256] [detect_server]:   obj 2: cylinder standing d45 L89 mm fit 0.90, xyz (-0.331, -0.160, 0.617) m, height 0.085 m, 1482 px, edge True
+[INFO] [1796966915.448203932] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 737 ms
+[INFO] [1796966916.058190309] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.523) m, height 0.178 m, 72227 px, edge True
+[INFO] [1796966916.058473196] [detect_server]:   obj 1: cylinder standing d49 L121 mm fit 0.58, xyz (-0.320, -0.194, 0.620) m, height 0.112 m, 4094 px, edge True
+[INFO] [1796966916.058680761] [detect_server]:   obj 2: cylinder standing d53 L107 mm fit 0.64, xyz (-0.277, -0.239, 0.657) m, height 0.102 m, 907 px, edge True
+[INFO] [1796966916.059179143] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 601 ms
+[INFO] [1796966916.831199431] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.523) m, height 0.178 m, 71932 px, edge True
+[INFO] [1796966916.831414764] [detect_server]:   obj 1: cylinder standing d50 L120 mm fit 0.59, xyz (-0.282, -0.199, 0.623) m, height 0.113 m, 4087 px, edge True
+[INFO] [1796966916.831568537] [detect_server]:   obj 2: cylinder lying d60 L120 mm fit 0.82, xyz (-0.280, -0.177, 0.644) m, height 0.065 m, 1281 px, edge False
+[INFO] [1796966916.832006231] [detect_server]: detect: 3 (unknown, can, can), camera 0.456 m, inliers 58%, 763 ms
+[INFO] [1796966917.462014589] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.178 m, 72259 px, edge True
+[INFO] [1796966917.462281870] [detect_server]:   obj 1: cylinder standing d60 L120 mm fit 0.55, xyz (-0.330, -0.202, 0.626) m, height 0.113 m, 3976 px, edge True
+[INFO] [1796966917.462493385] [detect_server]:   obj 2: cylinder lying d60 L122 mm fit 0.70, xyz (-0.282, -0.176, 0.643) m, height 0.066 m, 1202 px, edge True
+[INFO] [1796966917.463088046] [detect_server]: detect: 3 (unknown, can, can), camera 0.456 m, inliers 57%, 579 ms
+[INFO] [1796966918.285166864] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.522) m, height 0.178 m, 72197 px, edge True
+[INFO] [1796966918.285399524] [detect_server]:   obj 1: cylinder standing d51 L120 mm fit 0.59, xyz (-0.283, -0.206, 0.627) m, height 0.114 m, 3799 px, edge True
+[INFO] [1796966918.285557314] [detect_server]:   obj 2: cylinder standing d57 L90 mm fit 0.89, xyz (-0.337, -0.159, 0.616) m, height 0.083 m, 1545 px, edge True
+[INFO] [1796966918.285942990] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 794 ms
+[INFO] [1796966918.898464848] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.523) m, height 0.178 m, 72302 px, edge True
+[INFO] [1796966918.899877857] [detect_server]:   obj 1: cylinder standing d52 L120 mm fit 0.62, xyz (-0.325, -0.196, 0.622) m, height 0.112 m, 4148 px, edge True
+[INFO] [1796966918.900054685] [detect_server]:   obj 2: cylinder standing d57 L107 mm fit 0.96, xyz (-0.274, -0.239, 0.657) m, height 0.103 m, 914 px, edge True
+[INFO] [1796966918.900469055] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 571 ms
+[INFO] [1796966919.433931607] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.071, 0.520) m, height 0.181 m, 71954 px, edge True
+[INFO] [1796966919.434126879] [detect_server]:   obj 1: cylinder standing d60 L121 mm fit 0.56, xyz (-0.327, -0.201, 0.625) m, height 0.114 m, 4250 px, edge True
+[INFO] [1796966919.434277522] [detect_server]:   obj 2: cylinder lying d60 L156 mm fit 0.77, xyz (-0.282, -0.164, 0.635) m, height 0.063 m, 1469 px, edge True
+[INFO] [1796966919.434724496] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.456 m, inliers 57%, 523 ms
+[INFO] [1796966920.029861575] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.071, 0.512) m, height 0.185 m, 72125 px, edge True
+[INFO] [1796966920.030080857] [detect_server]:   obj 1: cylinder standing d57 L122 mm fit 0.54, xyz (-0.278, -0.203, 0.624) m, height 0.115 m, 3628 px, edge True
+[INFO] [1796966920.030237139] [detect_server]:   obj 2: cylinder standing d56 L88 mm fit 0.87, xyz (-0.333, -0.147, 0.608) m, height 0.081 m, 1898 px, edge True
+[INFO] [1796966920.030386683] [detect_server]:   obj 3: unknown shape, xyz (-0.198, -0.188, 0.484) m, height 0.190 m, 1835 px, edge True
+[INFO] [1796966920.030783545] [detect_server]: detect: 4 (unknown, can, bottle, unknown), camera 0.456 m, inliers 57%, 586 ms
+[INFO] [1796966920.790171416] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.071, 0.513) m, height 0.182 m, 71992 px, edge True
+[INFO] [1796966920.790420827] [detect_server]:   obj 1: cylinder lying d60 L137 mm fit 0.51, xyz (-0.281, -0.159, 0.632) m, height 0.066 m, 3519 px, edge True
+[INFO] [1796966920.790607587] [detect_server]:   obj 2: cylinder standing d56 L122 mm fit 0.85, xyz (-0.280, -0.196, 0.619) m, height 0.118 m, 2060 px, edge True
+[INFO] [1796966920.790781980] [detect_server]:   obj 3: unknown shape, xyz (-0.199, -0.189, 0.484) m, height 0.189 m, 1698 px, edge True
+[INFO] [1796966920.791266254] [detect_server]: detect: 4 (unknown, can, can, unknown), camera 0.456 m, inliers 57%, 694 ms
+[INFO] [1796966921.496920962] [detect_server]:   obj 0: unknown shape, xyz (-0.076, -0.070, 0.515) m, height 0.182 m, 71616 px, edge True
+[INFO] [1796966921.497135774] [detect_server]:   obj 1: cylinder standing d49 L123 mm fit 0.54, xyz (-0.284, -0.201, 0.623) m, height 0.115 m, 3741 px, edge True
+[INFO] [1796966921.497289862] [detect_server]:   obj 2: cylinder standing d58 L88 mm fit 0.82, xyz (-0.336, -0.147, 0.609) m, height 0.083 m, 1814 px, edge True
+[INFO] [1796966921.497441251] [detect_server]:   obj 3: unknown shape, xyz (-0.199, -0.191, 0.487) m, height 0.187 m, 1750 px, edge True
+[INFO] [1796966921.497866341] [detect_server]: detect: 4 (unknown, can, bottle, unknown), camera 0.456 m, inliers 57%, 699 ms
+[INFO] [1796966922.033960313] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.070, 0.515) m, height 0.181 m, 71641 px, edge True
+[INFO] [1796966922.034160939] [detect_server]:   obj 1: cylinder standing d58 L121 mm fit 0.50, xyz (-0.275, -0.202, 0.624) m, height 0.114 m, 3579 px, edge True
+[INFO] [1796966922.034314927] [detect_server]:   obj 2: cylinder standing d56 L90 mm fit 0.77, xyz (-0.334, -0.154, 0.613) m, height 0.085 m, 1900 px, edge True
+[INFO] [1796966922.034467166] [detect_server]:   obj 3: unknown shape, xyz (-0.198, -0.191, 0.488) m, height 0.186 m, 1763 px, edge True
+[INFO] [1796966922.034851841] [detect_server]: detect: 4 (unknown, can, bottle, unknown), camera 0.456 m, inliers 57%, 526 ms
+[INFO] [1796966922.592185611] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.069, 0.513) m, height 0.180 m, 71417 px, edge True
+[INFO] [1796966922.592399235] [detect_server]:   obj 1: cylinder standing d53 L120 mm fit 0.50, xyz (-0.285, -0.191, 0.617) m, height 0.114 m, 3944 px, edge True
+[INFO] [1796966922.592559396] [detect_server]:   obj 2: unknown shape, xyz (-0.198, -0.191, 0.489) m, height 0.185 m, 1855 px, edge True
+[INFO] [1796966922.592712752] [detect_server]:   obj 3: cylinder lying d60 L128 mm fit 0.81, xyz (-0.281, -0.169, 0.639) m, height 0.065 m, 1488 px, edge True
+[INFO] [1796966922.593184894] [detect_server]: detect: 4 (unknown, can, unknown, can), camera 0.456 m, inliers 57%, 548 ms
+[INFO] [1796966923.139686588] [detect_server]:   obj 0: unknown shape, xyz (-0.075, -0.069, 0.514) m, height 0.181 m, 71394 px, edge True
+[INFO] [1796966923.139899890] [detect_server]:   obj 1: cylinder standing d56 L120 mm fit 0.56, xyz (-0.325, -0.198, 0.623) m, height 0.112 m, 4092 px, edge True
+[INFO] [1796966923.140058731] [detect_server]:   obj 2: unknown shape, xyz (-0.199, -0.191, 0.488) m, height 0.185 m, 1838 px, edge True
+[INFO] [1796966923.140202764] [detect_server]:   obj 3: cylinder lying d60 L130 mm fit 0.78, xyz (-0.283, -0.170, 0.639) m, height 0.065 m, 1345 px, edge True
+[INFO] [1796966923.140655168] [detect_server]: detect: 4 (unknown, can, unknown, can), camera 0.456 m, inliers 57%, 540 ms
+[ros2run]: Received signal:  Interrupt

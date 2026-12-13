@@ -1,0 +1,104 @@
+{
+ "URDF": {
+  "cam_height": 0.463,
+  "pitch_down_deg": 55.6,
+  "near_x_centre": 0.084,
+  "centre_hit_x": 0.284,
+  "far_x_top_row": 0.689,
+  "band0.35-0.6_m2": 0.128,
+  "band0.35-0.6_free_m2": 0.104,
+  "band0.35-0.6_x": [
+   0.078,
+   0.348
+  ],
+  "band0.6-1.0_m2": 0.29,
+  "band0.6-1.0_free_m2": 0.29,
+  "band0.6-1.0_x": [
+   0.21,
+   0.722
+  ],
+  "band0.35-1.0_m2": 0.411,
+  "band0.35-1.0_free_m2": 0.387,
+  "band0.35-1.0_x": [
+   0.078,
+   0.722
+  ],
+  "gripper_hides_m2": 0.032,
+  "gripper_hides_x": [
+   0.078,
+   0.258
+  ],
+  "width_x0.1": 0.485,
+  "width_x0.2": 0.545,
+  "width_x0.3": 0.604,
+  "width_x0.4": 0.664,
+  "width_x0.5": 0.723,
+  "width_x0.6": 0.783
+ },
+ "depth plane": {
+  "cam_height": 0.461,
+  "pitch_down_deg": 52.9,
+  "near_x_centre": 0.107,
+  "centre_hit_x": 0.316,
+  "far_x_top_row": 0.767,
+  "band0.35-0.6_m2": 0.117,
+  "band0.35-0.6_free_m2": 0.093,
+  "band0.35-0.6_x": [
+   0.102,
+   0.35
+  ],
+  "band0.6-1.0_m2": 0.355,
+  "band0.6-1.0_free_m2": 0.354,
+  "band0.6-1.0_x": [
+   0.22,
+   0.788
+  ],
+  "band0.35-1.0_m2": 0.465,
+  "band0.35-1.0_free_m2": 0.441,
+  "band0.35-1.0_x": [
+   0.102,
+   0.788
+  ],
+  "gripper_hides_m2": 0.033,
+  "gripper_hides_x": [
+   0.102,
+   0.289
+  ],
+  "width_x0.1": 0.101,
+  "width_x0.2": 0.539,
+  "width_x0.3": 0.602,
+  "width_x0.4": 0.666,
+  "width_x0.5": 0.729,
+  "width_x0.6": 0.793
+ },
+ "plane": {
+  "normal_diff_deg": 2.73
+ },
+ "column_u160_depth": {
+  "40": {
+   "measured": 0.805,
+   "urdf": 0.756,
+   "plane": 0.803
+  },
+  "120": {
+   "measured": 0.704,
+   "urdf": 0.674,
+   "plane": 0.706
+  },
+  "200": {
+   "measured": 0.628,
+   "urdf": 0.608,
+   "plane": 0.629
+  },
+  "280": {
+   "measured": 0.567,
+   "urdf": 0.554,
+   "plane": 0.568
+  },
+  "360": {
+   "measured": 0.517,
+   "urdf": 0.509,
+   "plane": 0.517
+  }
+ }
+}

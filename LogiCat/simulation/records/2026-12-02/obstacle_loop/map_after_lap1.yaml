@@ -1,0 +1,7 @@
+image: map_after_lap1.pgm
+mode: trinary
+resolution: 0.030
+origin: [-0.671, -0.635, 0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

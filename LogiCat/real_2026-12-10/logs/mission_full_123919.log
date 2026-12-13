@@ -1,0 +1,22 @@
+[INFO] [launch]: All log files can be found below /home/pa31/.ros/log/2026-12-10-12-39-19-849934-pa31-Legion-Pro-5-16IAX10-102872
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mission_node-1]: process started with pid [102901]
+[mission_node-1] [INFO] [1796873960.355245300] [hardware_state_machine]: up: 3 topic watches, battery on, localization on, camera off, 3 cancel targets
+[mission_node-1] [INFO] [1796873960.357936574] [planning_master]: grid 0.030 m, drive padding 0.190 m, rotate padding 0.280 m (measure them), LiDAR cells cleared after 3 passes
+[mission_node-1] [INFO] [1796873960.360542848] [planning_master]: target_planner: 2 viewpoints, 0 bins from the config, 3 tag ids
+[mission_node-1] [INFO] [1796873960.361059168] [planning_master]: room to turn: on, objects closer than 0.333 m are moved out first
+[mission_node-1] [WARN] [1796873996.482505403] [hardware_state_machine]: emergency stop received
+[mission_node-1] [ERROR] [1796873996.556143685] [hardware_state_machine]: IDLE -> FAULT: H07 estop received
+[mission_node-1] [INFO] [1796874003.167681961] [hardware_state_machine]: FAULT -> IDLE [H6] (/hw/reset)
+[mission_node-1] [INFO] [1796874040.545970676] [hardware_state_machine]: IDLE -> RUN [H1] (/hw/start)
+[mission_node-1] [INFO] [1796874040.566378887] [planning_master]: home pose (0.00, 0.00, 0 deg)
+[mission_node-1] [INFO] [1796874040.566480439] [planning_master]: WAIT -> PATH_PLANNING [S11] start or resume: objects recorded, on along the route
+[mission_node-1] [INFO] [1796874040.566602610] [planning_master]: A*: no path to (0.45, -0.25): no map (0.0 ms)
+[mission_node-1] [INFO] [1796874040.666353812] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P4] no path, viewpoint skipped, next viewpoint
+[mission_node-1] [INFO] [1796874040.666418071] [planning_master]: A*: no path to (0.45, -1.05): no map (0.0 ms)
+[mission_node-1] [INFO] [1796874040.766309281] [planning_master]: PATH_PLANNING -> FAULT [S14] F30 bin tags not read in front of the bins
+[mission_node-1] [INFO] [1796874041.966306390] [planning_master]: FAULT -> FAULT [R2] not recoverable (F30, fault 1)
+[mission_node-1] [ERROR] [1796874042.055707252] [hardware_state_machine]: RUN -> FAULT: F30 mission unrecoverable: bin tags not read in front of the bins
+[mission_node-1] [INFO] [1796874042.066342128] [planning_master]: FAULT -> WAIT [G1] hardware left RUN
+[mission_node-1] [WARN] [1796874046.235813338] [hardware_state_machine]: emergency stop received
+[mission_node-1] [INFO] [1796874051.983215940] [hardware_state_machine]: FAULT -> IDLE [H6] (/hw/reset)

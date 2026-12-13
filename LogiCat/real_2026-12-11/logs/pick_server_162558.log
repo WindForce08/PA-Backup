@@ -1,0 +1,20 @@
+[INFO] [1796973959.047997321] [pick_server]: /execute_pick ready: image /camera/relay/color/image_raw/compressed, 10 Hz x 5 pieces, joint1 held + relative
+[INFO] [1796974345.262636892] [pick_server]: execute_pick: gripper closed for detection: 0.0068 m
+[INFO] [1796974346.209307108] [pick_server]:   [0] can 0.99 standing  base (+0.279, +0.043) bbox [np.int32(278), np.int32(129), np.int32(352), np.int32(282)]
+[INFO] [1796974346.209810129] [pick_server]: execute_pick: >>> target [0] can 0.99 (detected standing), joint1 +0.119 rad, range 0.362 m
+[INFO] [1796974346.210021690] [pick_server]: execute_pick: 'pick up the standing can', joint1 +0.119 rad, range 0.362 m, grip current 90
+[INFO] [1796974354.893365078] [pick_server]: execute_pick: stopped: settled after 52 steps in 5.1 s (10.2 Hz), chunk latency median 163 ms (server), 166 ms (request -> answer)
+[INFO] [1796974355.953292511] [pick_server]: execute_pick: push: TCP 0.333 -> 0.348 m (object 0.362 m)
+[INFO] [1796974357.667234840] [pick_server]: execute_pick: grip (90 raw): gripper 0.0019 m -> HOLDING
+[INFO] [1796974360.568209497] [pick_server]: execute_pick: holding (0.0019 m) after settled
+[INFO] [1796974418.069164091] [pick_server]: execute_pick: gripper closed for detection: 0.0067 m
+[INFO] [1796974419.155893823] [pick_server]:   [0] bottle 0.84 standing  base (+0.271, +0.016) bbox [np.int32(307), np.int32(101), np.int32(385), np.int32(286)]
+[INFO] [1796974419.156058357] [pick_server]:   [1] can 0.69 lying  base (+0.385, -0.176) bbox [np.int32(453), np.int32(122), np.int32(629), np.int32(179)]
+[INFO] [1796974419.156187759] [pick_server]:   [2] can 0.91 lying partial  base (+0.379, +0.289) bbox [np.int32(0), np.int32(121), np.int32(141), np.int32(212)]
+[INFO] [1796974419.156973846] [pick_server]:   [2] skipped: partial (cut by the image edge or the gripper mask)
+[INFO] [1796974419.157109843] [pick_server]: execute_pick: >>> target [0] bottle 0.84 (detected standing), joint1 +0.045 rad, range 0.352 m
+[INFO] [1796974419.157283245] [pick_server]: execute_pick: 'pick up the standing bottle', joint1 +0.045 rad, range 0.352 m, grip current 90
+[INFO] [1796974428.477940094] [pick_server]: execute_pick: stopped: settled after 59 steps in 5.8 s (10.2 Hz), chunk latency median 169 ms (server), 173 ms (request -> answer)
+[INFO] [1796974430.305858479] [pick_server]: execute_pick: push: TCP 0.322 -> 0.349 m (object 0.352 m)
+[INFO] [1796974432.031284069] [pick_server]: execute_pick: grip (90 raw): gripper -0.0052 m -> HOLDING
+[INFO] [1796974434.977637857] [pick_server]: execute_pick: holding (-0.0052 m) after settled

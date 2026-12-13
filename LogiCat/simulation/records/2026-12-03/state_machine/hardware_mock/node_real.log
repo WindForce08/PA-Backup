@@ -1,0 +1,5 @@
+[INFO] [1796297395.292611017] [hardware_state_machine]: up: 3 topic watches, battery on, localization on, camera off, 12 cancel targets
+[INFO] [1796297395.297767671] [planning_master]: target_planner: 0 viewpoints, 0 bins from the config
+[ros2run]: Received signal:  Terminated
+[INFO] [1796297401.053431559] [rclcpp]: signal_handler(signum=15)
+[INFO] [1796297401.054558852] [rclcpp]: signal_handler(signum=15)

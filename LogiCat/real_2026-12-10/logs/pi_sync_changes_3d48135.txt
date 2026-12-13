@@ -1,0 +1,11 @@
+<fcsT...... logicat_mission/config/mission.yaml
+<fcsT...... logicat_mission/include/logicat_mission/planning/obstacle_grid.hpp
+<fcsT...... logicat_mission/include/logicat_mission/planning/path_planner.hpp
+<fcsT...... logicat_mission/include/logicat_mission/planning/target_planner.hpp
+<fcsT...... logicat_mission/src/planning/README.md
+<fcsT...... logicat_mission/src/planning/obstacle_grid.cpp
+<fcsT...... logicat_mission/src/planning/path_planner.cpp
+<fcsT...... logicat_mission/src/planning/planning_master.cpp
+<fcsT...... logicat_mission/src/planning/target_planner.cpp
+<fcsT...... logicat_mission/test/test_control_window.cpp
+<fcsT...... logicat_mission/test/test_obstacle_grid.cpp

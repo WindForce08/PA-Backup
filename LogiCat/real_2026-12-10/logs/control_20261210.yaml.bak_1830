@@ -1,0 +1,9 @@
+# control_master 실물 덮어쓰기 — 2026-12-10 16:5x. PC-3 real.launch.py control_params:=<이 파일>
+# (기본 logicat_control/config/control.yaml 위에 덮어씀)
+control_master:
+  ros__parameters:
+    gripper:
+      # holding = 위치 > grip_closed(-0.003) + empty_margin. 기본 0.002(기준 -0.001)는 빈 그리퍼 닫힘(-0.0030 ~ -0.00099)과
+      # 붙어 있어 빈 것을 '잡음'으로 봄. 손으로 쥔 캔 +0.0046 → 여유 0.0048 (기준 +0.0018). maze yaml planning_master grip 과 같게.
+      # 무른 물체(플라스틱 병 등)가 +0.0018 아래로 읽히면 '빈 것'(F21)이 된다: 물체마다 닫힌 값을 재 보고 조정.
+      empty_margin: 0.0048

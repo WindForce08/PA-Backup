@@ -1,0 +1,43 @@
+20:58:32   arm #767110 state 0 phase 'move' holding False gripper -0.0100
+20:58:34   arm #767110 state 1 phase 'move' holding False gripper -0.0100
+20:58:34 observe pose: SUCCEEDED
+20:58:37 search: nothing, turn 30 deg (1/11)
+20:58:43 search: nothing, turn 30 deg (2/11)
+20:58:50 search: nothing, turn 30 deg (3/11)
+20:58:55 search: nothing, turn 30 deg (4/11)
+20:59:01 search: nothing, turn 30 deg (5/11)
+20:59:07 search: nothing, turn 30 deg (6/11)
+20:59:14   det unknown 0.56 posture 2 partial False base (+0.440, +0.234) h 0.044
+20:59:14   det unknown 0.00 posture 0 partial False base (+0.408, +0.194) h 0.045
+20:59:14   det bottle  0.47 posture 1 partial True base (+0.435, +0.236) h 0.161
+20:59:14   det carton  0.47 posture 2 partial False base (+0.386, +0.246) h 0.058
+20:59:14   det can     0.49 posture 1 partial False base (+0.389, +0.181) h 0.142
+20:59:14   det unknown 0.68 posture 2 partial False base (+0.318, +0.247) h 0.019
+20:59:14   det unknown 0.00 posture 0 partial False base (+0.332, +0.301) h 0.017
+20:59:14 round 1: can at base (+0.389, +0.181), 0.429 m
+20:59:16   turn +20.2 deg -> +20.1
+20:59:20   forward +0.168 m -> 0.167
+20:59:23   det can     0.70 posture 2 partial False base (+0.263, +0.119) h 0.044
+20:59:23   det can     0.47 posture 2 partial False base (+0.230, +0.070) h 0.053
+20:59:23 round 2: can at base (+0.230, +0.070), 0.240 m
+20:59:24   turn +8.5 deg -> +8.1
+20:59:25   forward -0.022 m -> 0.000
+20:59:28   det carton  0.56 posture 2 partial False base (+0.317, +0.055) h 0.040
+20:59:28   det unknown 0.00 posture 0 partial False base (+0.286, +0.003) h 0.071
+20:59:28   det unknown 0.44 posture 2 partial False base (+0.242, +0.095) h 0.024
+20:59:28   det bottle  0.53 posture 1 partial False base (+0.310, -0.010) h 0.171
+20:59:28   det bottle  0.56 posture 1 partial False base (+0.351, +0.045) h 0.169
+20:59:28   det can     0.57 posture 1 partial False base (+0.333, +0.017) h 0.140
+20:59:28 round 3: can at base (+0.333, +0.017), 0.333 m
+20:59:30   turn -3.1 deg -> -3.1
+20:59:32   forward +0.071 m -> 0.072
+20:59:35   det can     0.54 posture 2 partial False base (+0.192, +0.093) h 0.046
+20:59:35   det unknown 0.00 posture 0 partial True base (+0.101, +0.046) h 0.200
+20:59:35   det bottle  0.66 posture 1 partial False base (+0.273, +0.059) h 0.174
+20:59:35   det carton  0.43 posture 1 partial False base (+0.233, +0.013) h 0.110
+20:59:35   det unknown 0.00 posture 0 partial False base (+0.119, +0.015) h 0.206
+20:59:35   det can     0.56 posture 1 partial False base (+0.204, +0.044) h 0.134
+20:59:35 stand: can at base (+0.204, +0.044) partial False
+20:59:35   arm #767111 state 0 phase 'vla' holding False gripper -0.0100
+21:00:05   arm #767111 state 2 phase 'verify' holding False gripper -0.0099 fault F21 vla: gripper reads empty (-0.0099 m)21:00:05 PICK: FAILED in 29.9 s, gripper -0.0100
+

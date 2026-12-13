@@ -1,0 +1,53 @@
+scenario miss: closing the gripper, waiting for the hardware state machine
+  HW 0 -> 1  /hw/start
+  MS WAIT -> SEARCH  W3: start or resume
+/hw/start: True RUN
+  MS SEARCH -> PATH_PLANNING  S1: object to pick
+  MS PATH_PLANNING -> PATH_TRACKING  P1: path found
+[INFO] [1796297691.465823263] [mission_mock_world]: follow_path FollowPath/general_goal_checker
+[INFO] [1796297692.775001574] [mission_mock_world]: follow_path Approach/precise_goal_checker
+  MS PATH_TRACKING -> PICK  K2: arrived at the object
+  MS PICK -> PICK  C8: missed, try again
+  MS PICK -> PATH_TRACKING  C7: picked, retreat
+  MS PATH_TRACKING -> PATH_PLANNING  K5: retreated, to the bin
+  MS PATH_PLANNING -> PATH_TRACKING  P1: path found
+[INFO] [1796297703.855848959] [mission_mock_world]: follow_path FollowPath/general_goal_checker
+[INFO] [1796297706.015495167] [mission_mock_world]: follow_path Approach/precise_goal_checker
+  MS PATH_TRACKING -> PLACE  K3: arrived at the bin
+  MS PLACE -> PATH_TRACKING  L3: placed, retreat
+  MS PATH_TRACKING -> PATH_PLANNING  K5: retreated, next object
+  MS PATH_PLANNING -> PATH_TRACKING  P1: path found
+[INFO] [1796297713.454312346] [mission_mock_world]: follow_path FollowPath/general_goal_checker
+[INFO] [1796297715.763184482] [mission_mock_world]: follow_path Approach/precise_goal_checker
+  MS PATH_TRACKING -> PICK  K2: arrived at the object
+  MS PICK -> PICK  C8: missed, try again
+  MS PICK -> PATH_TRACKING  C7: picked, retreat
+  MS PATH_TRACKING -> PATH_PLANNING  K5: retreated, to the bin
+  MS PATH_PLANNING -> PATH_TRACKING  P1: path found
+[INFO] [1796297726.254501042] [mission_mock_world]: follow_path FollowPath/general_goal_checker
+[INFO] [1796297730.167984806] [mission_mock_world]: follow_path Approach/precise_goal_checker
+  MS PATH_TRACKING -> PLACE  K3: arrived at the bin
+  MS PLACE -> PATH_TRACKING  L3: placed, retreat
+  MS PATH_TRACKING -> SEARCH  K5: retreated, search
+  MS SEARCH -> PATH_PLANNING  S5: nothing found, next viewpoint
+  MS PATH_PLANNING -> PATH_TRACKING  P1: path found
+[INFO] [1796297748.254786410] [mission_mock_world]: follow_path FollowPath/general_goal_checker
+  MS PATH_TRACKING -> SEARCH  K4: arrived at the viewpoint
+  MS SEARCH -> PATH_PLANNING  S1: object to pick
+  MS PATH_PLANNING -> PATH_TRACKING  P1: path found
+[INFO] [1796297764.556076747] [mission_mock_world]: follow_path FollowPath/general_goal_checker
+[INFO] [1796297765.762706252] [mission_mock_world]: follow_path Approach/precise_goal_checker
+  MS PATH_TRACKING -> PICK  K2: arrived at the object
+  MS PICK -> PICK  C8: missed, try again
+  MS PICK -> PATH_TRACKING  C7: picked, retreat
+  MS PATH_TRACKING -> PATH_PLANNING  K5: retreated, to the bin
+  MS PATH_PLANNING -> PATH_TRACKING  P1: path found
+[INFO] [1796297776.654509736] [mission_mock_world]: follow_path FollowPath/general_goal_checker
+[INFO] [1796297784.133651301] [mission_mock_world]: follow_path Approach/precise_goal_checker
+  MS PATH_TRACKING -> PLACE  K3: arrived at the bin
+  MS PLACE -> PATH_TRACKING  L4: placed, retreat
+  MS PATH_TRACKING -> DONE  K5: retreated, goal reached
+
+rows: W3 S1 P1 K2 C8 C7 K5 P1 K3 L3 K5 P1 K2 C8 C7 K5 P1 K3 L3 K5 S5 P1 K4 S1 P1 K2 C8 C7 K5 P1 K3 L4 K5
+final: DONE, placed 3/3, line "State: DONE | placed: 3/3"
+[PASS]

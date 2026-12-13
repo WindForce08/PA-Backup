@@ -1,0 +1,10 @@
+# 2026-12-11 14:44:25 pi_sync.sh run REF=28c8404 (28c8404) PI_IP=10.2.150.157  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_run_144425.log
+맞출 폴더 (Pi 에 있는 것만): logicat_interfaces logicat_mission tools turtlebot3_manipulation_bringup turtlebot3_manipulation_description turtlebot3_manipulation_hardware vendor yawcomp_localization_kit
+== 백업: ~/LogiCat/../LogiCat_src_bak_20261211_1444.tar.gz
+-rw-rw-r-- 1 windforce08 windforce08 11110417 Dec 11 14:44 ../LogiCat_src_bak_20261211_1444.tar.gz
+== rsync (지우기 없음)
+  바뀐 파일 수: 17
+28c8404 Merge origin/main (1e57e1b PR #39 #40 #42 #43 #44) into planning/sm-followups (pi_sync 2026-12-11 14:44:34)
+== 다시 비교 (0 이어야 함)
+0
+되돌리기: Pi 에서 cd ~/LogiCat && rm -rf src && tar xzf ../LogiCat_src_bak_20261211_1444.tar.gz

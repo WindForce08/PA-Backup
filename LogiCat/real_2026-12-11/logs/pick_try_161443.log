@@ -1,0 +1,7 @@
+  phase: detect  (gripper +nan)
+  phase: turn  (gripper -0.0100)
+  phase: approach  (gripper +0.0215)
+  phase: push  (gripper +0.0215)
+  phase: close  (gripper +0.0215)
+  phase: lift  (gripper -0.0048)
+result: success True, fault - , gripper -0.0081 m; 지금 -0.0081

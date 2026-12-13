@@ -1,0 +1,18 @@
+16:33:27   arm #743313 state 0 phase 'move' holding True gripper +0.0215
+16:33:27   arm #743313 state 1 phase 'move' holding True gripper +0.0215
+16:33:28   arm #744060 state 0 phase 'move' holding True gripper +0.0215
+16:33:29   arm #744060 state 1 phase 'move' holding True gripper +0.0215
+16:33:29 observe pose: SUCCEEDED
+16:33:30   det bottle  0.84 posture 1 partial True base (+0.267, -0.134) h 0.166
+16:33:30   det can     0.91 posture 2 partial False base (+0.506, +0.045) h 0.051
+16:33:30 round 1: bottle at base (+0.267, -0.134), 0.299 m
+16:33:33   turn -33.4 deg -> -33.2
+16:33:35   forward +0.036 m -> 0.035
+16:33:36   det bottle  0.86 posture 1 partial False base (+0.267, +0.026) h 0.165
+16:33:36   det can     0.42 posture 2 partial False base (+0.377, -0.175) h 0.036
+16:33:36   det can     0.93 posture 2 partial True base (+0.378, +0.294) h 0.054
+16:33:36 round 2: bottle at base (+0.267, +0.026), 0.268 m
+16:33:36 stand: bottle at base (+0.267, +0.026) partial False
+16:33:36   arm #744061 state 0 phase 'vla' holding True gripper +0.0215
+16:33:54   arm #744061 state 2 phase 'verify' holding False gripper -0.0056 fault F21 vla: gripper reads empty (-0.0056 m)
+16:33:55 PICK: FAILED in 18.1 s, gripper -0.0056

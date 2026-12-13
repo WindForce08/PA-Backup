@@ -1,0 +1,15 @@
+# 2026-12-08 실물 미로 값 (S1 logicat-c5). 저장소 밖 작업 파일. 원본: src/logicat_mission/config/maze.example.yaml
+# 쓰는 법: ros2 launch logicat_mission real.launch.py maze:=$HOME/GIT/LogiCat/maze_2026-12-08.yaml
+# 지도 원점 = 오늘 Cartographer를 켤 때의 로봇 자세(미로 시작 자리, 바닥 테이프). Cartographer를 다시 켜면 이 값은 무효.
+# 빈 목록 []은 ROS 매개변수 타입이 없어서 노드가 시작하지 않는다. 값이 없는 키는 주석으로 둔다.
+# 상태: G 단계 전, 값 없음(아래 키 모두 주석).
+planning_master:
+  ros__parameters:
+    target_planner:
+      bin_match_radius: 0.5   # mission.yaml과 같은 값. 나머지가 모두 주석이어도 파일이 유효하도록 둠
+      # 함까지 가는 길의 스캔 지점 [x, y, yaw_deg, ...] (map). 마지막 지점은 함이 보이는 자리.
+      # viewpoints: [0.0, 0.0, 0.0]
+      # 함 3개 대략 중심과 놓을 때 바라볼 방향 [x, y, yaw_deg] x 3 (map). 재질은 AprilTag(30 캔, 31 플라스틱, 32 종이)가 정함.
+      # bin_poses: [0.0, 0.0, 0.0,  0.0, 0.0, 0.0,  0.0, 0.0, 0.0]
+      # 시작 자세(선택). 없으면 미션 시작 때 로봇 자세.
+      # home_pose: [0.0, 0.0, 0.0]

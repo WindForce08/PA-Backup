@@ -1,0 +1,30 @@
+# 2026-12-10 10:05:47 pi_sync.sh build REF=origin/main (22c077c) PI_IP=10.2.150.170  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_build_100547.log
+맞출 폴더 (Pi 에 있는 것만): logicat_interfaces logicat_mission tools turtlebot3_manipulation_bringup turtlebot3_manipulation_description turtlebot3_manipulation_hardware vendor yawcomp_localization_kit
+colcon build --symlink-install --packages-select logicat_interfaces logicat_mission
+      |     ^~~~~~~~~
+In file included from /usr/include/c++/15/bits/stl_algobase.h:64,
+                 from /usr/include/c++/15/bits/stl_tree.h:65,
+                 from /usr/include/c++/15/map:64,
+                 from /home/windforce08/LogiCat/src/logicat_mission/include/logicat_mission/planning/target_planner.hpp:5,
+                 from /home/windforce08/LogiCat/src/logicat_mission/src/planning/target_planner.cpp:1:
+/usr/include/c++/15/bits/stl_pair.h: In instantiation of ‘constexpr std::pair<typename std::__strip_reference_wrapper<typename std::decay<_Tp>::type>::__type, typename std::__strip_reference_wrapper<typename std::decay<_Tp2>::type>::__type> std::make_pair(_T1&&, _T2&&) [with _T1 = const double&; _T2 = const double&; typename __strip_reference_wrapper<typename decay<_Tp>::type>::__type = double; typename decay<_Tp>::type = double; typename __strip_reference_wrapper<typename decay<_Tp2>::type>::__type = double; typename decay<_Tp2>::type = double]’:
+/home/windforce08/LogiCat/src/logicat_mission/src/planning/target_planner.cpp:572:30:   required from here
+  572 |     recorded = std::make_pair(o->pose.pose.position.x, o->pose.pose.position.y);
+      |                ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/stl_pair.h:1164:5: note: parameter passing for argument of type ‘std::pair<double, double>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+ 1164 |     make_pair(_T1&& __x, _T2&& __y)
+      |     ^~~~~~~~~
+c++: fatal error: Killed signal terminated program cc1plus
+compilation terminated.
+gmake[2]: *** [CMakeFiles/logicat_mission_core.dir/build.make:107: CMakeFiles/logicat_mission_core.dir/src/planning/planning_master.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:156: CMakeFiles/logicat_mission_core.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2
+---
+Failed   <<< logicat_mission [8min 22s, exited with code 2]
+
+Summary: 1 package finished [12min 23s]
+  1 package failed: logicat_mission
+  2 packages had stderr output: logicat_interfaces logicat_mission
+build rc=2
+pi_sync.sh: 줄 103: `"'을(를) 찾는 도중 예상치 못한 파일의 끝

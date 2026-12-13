@@ -1,0 +1,464 @@
+[INFO] [launch]: All log files can be found below /home/pa31/.ros/log/2026-12-10-21-43-03-520049-pa31-Legion-Pro-5-16IAX10-368101
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mission_node-1]: process started with pid [368105]
+[INFO] [detect_server-2]: process started with pid [368106]
+[INFO] [control_master-3]: process started with pid [368107]
+[mission_node-1] [INFO] [1796906583.614351404] [hardware_state_machine]: up: 3 topic watches, battery on, localization on, camera off, 3 cancel targets
+[mission_node-1] [INFO] [1796906583.620808724] [planning_master]: grid 0.030 m, drive padding 0.190 m, rotate padding 0.280 m (measure them), LiDAR cells cleared after 3 passes
+[mission_node-1] [INFO] [1796906583.631105146] [planning_master]: target_planner: 2 viewpoints, 3 bins from the config, 3 tag ids
+[mission_node-1] [INFO] [1796906583.631820095] [planning_master]: room to turn: on, objects closer than 0.333 m are moved out first
+[detect_server-2] [INFO] [1796906584.402316973] [detect_server]: /detect ready: color /camera/color/image_raw/compressed, depth /camera/aligned_depth_to_color/image_raw/compressedDepth, info /camera/color/camera_info, compressed True, image qos reliable, images on_demand (linger 5.0 s), jaw mask on, tag size 0.048 m
+[control_master-3] [INFO] [1796906584.803775188] [control_master]: control_master: PP fixed L_d 0.12, NORMAL 0.20 / APPROACH 0.04 / REVERSE 0.05 m/s, pose map -> base_footprint, pick_method dwell
+[mission_node-1] [INFO] [1796906640.650589783] [hardware_state_machine]: IDLE -> RUN [H1] (/hw/start)
+[mission_node-1] [INFO] [1796906640.745286821] [planning_master]: home pose (0.86, -0.84, 176 deg)
+[mission_node-1] [INFO] [1796906640.745376560] [planning_master]: WAIT -> SEARCH [W3] start: scan in place
+[mission_node-1] [INFO] [1796906640.750188637] [planning_master]: search: 8 steps, bins too
+[control_master-3] [INFO] [1796906642.513704935] [control_master]: arm goal 536512080: SUCCEEDED  
+[detect_server-2] [INFO] [1796906643.050740005] [detect_server]: camera subscribed
+[detect_server-2] /home/pa31/GIT/LogiCat/install/logicat_perception/lib/python3.12/site-packages/logicat_perception/detect_server.py:69: RuntimeWarning: All-NaN slice encountered
+[detect_server-2]   med = np.nan_to_num(np.nanmedian(D, axis=0), nan=0.0)
+[detect_server-2] [INFO] [1796906644.031173753] [detect_server]:   obj 0: unknown shape, xyz (0.131, -0.169, 0.535) m, height 0.164 m, 39712 px, edge True
+[detect_server-2] [INFO] [1796906644.036589341] [detect_server]: detect: 1 (unknown), camera 0.460 m, inliers 79%, 985 ms
+[mission_node-1] [INFO] [1796906644.045714245] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[control_master-3] [INFO] [1796906645.113582367] [control_master]: arm goal 536512081: SUCCEEDED  
+[detect_server-2] [INFO] [1796906646.781269552] [detect_server]:   obj 0: cylinder standing d58 L117 mm fit 1.00, xyz (0.279, -0.114, 0.541) m, height 0.109 m, 2706 px, edge True
+[detect_server-2] [INFO] [1796906646.787749971] [detect_server]: detect: 1 (bottle), camera 0.460 m, inliers 98%, 1041 ms
+[mission_node-1] [INFO] [1796906646.845394177] [planning_master]: object 1: bottle at (0.73, -0.41) (class not decided)
+[control_master-3] [INFO] [1796906647.913505287] [control_master]: arm goal 536512082: SUCCEEDED  
+[detect_server-2] [INFO] [1796906649.207895935] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 99%, 729 ms
+[control_master-3] [INFO] [1796906650.313793041] [control_master]: arm goal 536512083: SUCCEEDED  
+[detect_server-2] [INFO] [1796906651.708215609] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 98%, 861 ms
+[control_master-3] [INFO] [1796906652.873625233] [control_master]: arm goal 536512084: SUCCEEDED  
+[detect_server-2] [INFO] [1796906654.494877751] [detect_server]:   obj 0: cylinder standing d59 L168 mm fit 0.75, xyz (-0.081, -0.174, 0.561) m, height 0.164 m, 13046 px, edge True
+[detect_server-2] [INFO] [1796906654.495076645] [detect_server]:   obj 1: unknown shape, xyz (-0.033, -0.235, 0.630) m, height 0.103 m, 1537 px, edge True
+[detect_server-2] [INFO] [1796906654.501411156] [detect_server]: detect: 2 (bottle, unknown), camera 0.459 m, inliers 91%, 954 ms
+[mission_node-1] [INFO] [1796906654.545536596] [planning_master]: object 2: bottle at (0.77, -1.34) (class not decided)
+[mission_node-1] [INFO] [1796906654.545572794] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[control_master-3] [INFO] [1796906657.613496815] [control_master]: arm goal 536512085: SUCCEEDED  
+[detect_server-2] [INFO] [1796906659.267447453] [detect_server]:   obj 0: unknown shape, xyz (-0.513, -0.497, 1.337) m, height 0.152 m, 13718 px, edge True
+[detect_server-2] [INFO] [1796906659.267639621] [detect_server]:   obj 1: unknown shape, xyz (-0.099, -0.386, 1.119) m, height 0.174 m, 11117 px, edge True
+[detect_server-2] [INFO] [1796906659.267789612] [detect_server]:   obj 2: unknown shape, xyz (0.574, -0.515, 1.343) m, height 0.114 m, 6657 px, edge True
+[detect_server-2] [INFO] [1796906659.267935607] [detect_server]:   obj 3: cylinder lying d60 L136 mm fit 0.40, xyz (0.134, -0.554, 1.499) m, height 0.069 m, 1607 px, edge False
+[detect_server-2] [INFO] [1796906659.268082660] [detect_server]:   obj 4: unknown shape, xyz (0.182, -0.619, 1.487) m, height 0.099 m, 542 px, edge True
+[detect_server-2] [INFO] [1796906659.276537740] [detect_server]: detect: 5 (unknown, unknown, unknown, can, unknown), camera 0.365 m, inliers 80%, 1129 ms
+[mission_node-1] [INFO] [1796906659.345228378] [planning_master]: object 3: can at (-0.34, 0.14)
+[mission_node-1] [INFO] [1796906659.345273880] [planning_master]: 4 unknown object(s) at a wall or box not recorded
+[control_master-3] [INFO] [1796906660.473567763] [control_master]: arm goal 536512086: SUCCEEDED  
+[detect_server-2] [INFO] [1796906662.037918996] [detect_server]:   obj 0: unknown shape, xyz (-0.038, -0.283, 0.875) m, height 0.203 m, 36660 px, edge True
+[detect_server-2] [INFO] [1796906662.038115407] [detect_server]:   obj 1: unknown shape, xyz (-0.559, -0.499, 1.326) m, height 0.128 m, 8020 px, edge True
+[detect_server-2] [INFO] [1796906662.038263057] [detect_server]:   obj 2: cylinder standing d59 L157 mm fit 0.65, xyz (0.489, -0.356, 1.039) m, height 0.153 m, 4670 px, edge True
+[detect_server-2] [INFO] [1796906662.038404416] [detect_server]:   obj 3: unknown shape, xyz (0.426, -0.356, 1.142) m, height 0.033 m, 1167 px, edge True
+[detect_server-2] [INFO] [1796906662.043747350] [detect_server]: detect: 4 (unknown, unknown, bottle, unknown), camera 0.362 m, inliers 72%, 998 ms
+[mission_node-1] [INFO] [1796906662.145153563] [planning_master]: object 4: bottle at (-0.14, -0.32) (class not decided)
+[mission_node-1] [INFO] [1796906662.145199470] [planning_master]: 3 unknown object(s) at a wall or box not recorded
+[control_master-3] [INFO] [1796906663.233612240] [control_master]: arm goal 536512087: SUCCEEDED  
+[detect_server-2] [INFO] [1796906664.855276694] [detect_server]:   obj 0: unknown shape, xyz (-0.374, -0.419, 1.157) m, height 0.160 m, 17008 px, edge True
+[detect_server-2] [INFO] [1796906664.855508699] [detect_server]:   obj 1: unknown shape, xyz (0.365, -0.274, 0.844) m, height 0.175 m, 15354 px, edge True
+[detect_server-2] [INFO] [1796906664.855685915] [detect_server]:   obj 2: unknown shape, xyz (0.261, -0.566, 1.400) m, height 0.070 m, 3990 px, edge True
+[detect_server-2] [INFO] [1796906664.855856096] [detect_server]:   obj 3: unknown shape, xyz (-0.389, -0.241, 0.824) m, height 0.150 m, 3677 px, edge True
+[detect_server-2] [INFO] [1796906664.860367475] [detect_server]: detect: 4 (unknown, unknown, unknown, unknown), camera 0.356 m, inliers 78%, 1013 ms
+[mission_node-1] [INFO] [1796906664.945167950] [planning_master]: 4 unknown object(s) at a wall or box not recorded
+[control_master-3] [INFO] [1796906668.073581428] [control_master]: arm goal 536512088: SUCCEEDED  
+[mission_node-1] [INFO] [1796906668.145546770] [planning_master]: SEARCH -> PATH_PLANNING [S11] objects recorded, on along the route
+[mission_node-1] [INFO] [1796906668.150375435] [planning_master]: goal moved 0.05 m along its heading: a recorded object lies within the turning circle there
+[mission_node-1] [INFO] [1796906668.150445331] [planning_master]: arm 0.13 rad off the drive pose: move it there before driving
+[control_master-3] [INFO] [1796906669.213462528] [control_master]: arm goal 536512089: SUCCEEDED  
+[mission_node-1] [INFO] [1796906669.245529754] [planning_master]: A*: 25 poses, 0.87 m (0.3 ms)
+[mission_node-1] [INFO] [1796906669.245610202] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796906669.250136088] [planning_master]: track: follow 25 poses
+[detect_server-2] [INFO] [1796906669.504505539] [detect_server]: detect: 0 (-), camera 0.455 m, inliers 99%, 157 ms
+[detect_server-2] [INFO] [1796906670.661668677] [detect_server]: detect: 0 (-), camera 0.461 m, inliers 99%, 314 ms
+[detect_server-2] [INFO] [1796906671.547119448] [detect_server]:   obj 0: unknown shape, xyz (0.176, -0.103, 0.444) m, height 0.208 m, 30081 px, edge True
+[detect_server-2] [INFO] [1796906671.548567007] [detect_server]: detect: 1 (unknown), camera 0.459 m, inliers 84%, 101 ms
+[mission_node-1] [INFO] [1796906671.645474514] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906672.677639684] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 99%, 130 ms
+[detect_server-2] [INFO] [1796906673.906234593] [detect_server]:   obj 0: cylinder standing d59 L130 mm fit 0.58, xyz (-0.296, -0.127, 0.559) m, height 0.120 m, 4570 px, edge True
+[detect_server-2] [INFO] [1796906673.906457824] [detect_server]:   obj 1: unknown shape, xyz (-0.306, -0.235, 0.651) m, height 0.102 m, 2799 px, edge True
+[detect_server-2] [INFO] [1796906673.907771926] [detect_server]: detect: 2 (can, unknown), camera 0.461 m, inliers 96%, 261 ms
+[mission_node-1] [INFO] [1796906673.945763279] [planning_master]: object 5: can at (0.05, -0.75) (class not decided)
+[mission_node-1] [INFO] [1796906673.945799623] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906674.926227974] [detect_server]:   obj 0: cylinder lying d60 L109 mm fit 0.91, xyz (-0.318, -0.261, 0.698) m, height 0.061 m, 2404 px, edge True
+[detect_server-2] [INFO] [1796906674.927628089] [detect_server]: detect: 1 (unknown), camera 0.459 m, inliers 98%, 274 ms
+[mission_node-1] [INFO] [1796906674.945805266] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[control_master-3] [INFO] [1796906674.973694892] [control_master]: track goal 536512080: SUCCEEDED  
+[mission_node-1] [INFO] [1796906675.045178109] [planning_master]: PATH_TRACKING -> PATH_PLANNING [S11] objects recorded, on along the route
+[mission_node-1] [WARN] [1796906675.049799951] [planning_master]: object 1 lies 0.31 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906675.049953849] [planning_master]: A*: 21 poses, 0.62 m (0.1 ms)
+[mission_node-1] [INFO] [1796906675.145090103] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796906675.149837543] [planning_master]: track: follow 21 poses
+[detect_server-2] [INFO] [1796906675.893652502] [detect_server]:   obj 0: unknown shape, xyz (0.012, 0.077, 0.407) m, height 0.078 m, 325 px, edge False
+[detect_server-2] [INFO] [1796906675.896504262] [detect_server]: detect: 1 (unknown), camera 0.461 m, inliers 99%, 149 ms
+[mission_node-1] [INFO] [1796906675.945734366] [planning_master]: object 6: unknown at (0.43, -0.27) (class not decided)
+[detect_server-2] [INFO] [1796906677.105843716] [detect_server]:   obj 0: unknown shape, xyz (0.109, -0.077, 0.381) m, height 0.212 m, 28897 px, edge True
+[detect_server-2] [INFO] [1796906677.106031641] [detect_server]:   obj 1: cylinder lying d60 L55 mm fit 0.90, xyz (0.284, -0.036, 0.525) m, height 0.050 m, 1963 px, edge True
+[detect_server-2] [INFO] [1796906677.107291537] [detect_server]: detect: 2 (unknown, unknown), camera 0.460 m, inliers 83%, 260 ms
+[mission_node-1] [INFO] [1796906677.145661668] [planning_master]: object 7: unknown at (0.80, -0.46) (class not decided)
+[mission_node-1] [INFO] [1796906677.145695944] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906678.119574416] [detect_server]:   obj 0: unknown shape, xyz (-0.101, -0.069, 0.379) m, height 0.213 m, 39056 px, edge True
+[detect_server-2] [INFO] [1796906678.119789987] [detect_server]:   obj 1: box 48x137x47 mm fit 0.95, xyz (0.020, -0.124, 0.600) m, height 0.047 m, 6962 px, edge False
+[detect_server-2] [INFO] [1796906678.121096409] [detect_server]: detect: 2 (unknown, carton), camera 0.459 m, inliers 74%, 273 ms
+[mission_node-1] [INFO] [1796906678.144971064] [planning_master]: object 8: carton at (0.86, -0.47)
+[mission_node-1] [INFO] [1796906678.145004194] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906679.057373278] [detect_server]:   obj 0: cylinder lying d44 L132 mm fit 0.94, xyz (-0.252, -0.007, 0.537) m, height 0.050 m, 8751 px, edge True
+[detect_server-2] [INFO] [1796906679.059085281] [detect_server]: detect: 1 (can), camera 0.460 m, inliers 95%, 113 ms
+[mission_node-1] [INFO] [1796906679.145473837] [planning_master]: object 9: can at (0.89, -0.45) (class not decided)
+[detect_server-2] [INFO] [1796906680.200416879] [detect_server]: detect: 0 (-), camera 0.462 m, inliers 99%, 154 ms
+[detect_server-2] [INFO] [1796906681.508805741] [detect_server]:   obj 0: cylinder standing d60 L165 mm fit 0.63, xyz (0.063, -0.183, 0.570) m, height 0.159 m, 11803 px, edge True
+[detect_server-2] [INFO] [1796906681.509045020] [detect_server]:   obj 1: cylinder lying d44 L118 mm fit 0.91, xyz (0.284, -0.285, 0.702) m, height 0.037 m, 3431 px, edge True
+[detect_server-2] [INFO] [1796906681.509234171] [detect_server]:   obj 2: unknown shape, xyz (0.142, -0.226, 0.621) m, height 0.110 m, 3034 px, edge True
+[detect_server-2] [INFO] [1796906681.511559321] [detect_server]: detect: 3 (bottle, unknown, unknown), camera 0.464 m, inliers 89%, 280 ms
+[mission_node-1] [INFO] [1796906681.544847371] [planning_master]: object 10: bottle at (0.10, -0.73) (class not decided)
+[mission_node-1] [INFO] [1796906681.544883560] [planning_master]: object 11: unknown at (-0.16, -0.66) (class not decided)
+[mission_node-1] [INFO] [1796906681.544889994] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906682.260916044] [detect_server]:   obj 0: unknown shape, xyz (0.202, -0.062, 0.444) m, height 0.199 m, 14087 px, edge True
+[detect_server-2] [INFO] [1796906682.262349258] [detect_server]: detect: 1 (unknown), camera 0.461 m, inliers 92%, 116 ms
+[mission_node-1] [INFO] [1796906682.345012103] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906683.391656323] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 99%, 145 ms
+[control_master-3] [INFO] [1796906684.033720207] [control_master]: track goal 536512081: SUCCEEDED  
+[mission_node-1] [INFO] [1796906684.043701059] [planning_master]: PATH_TRACKING -> PATH_PLANNING [S15] route used up, bins not read yet, to the front of bin 1
+[mission_node-1] [WARN] [1796906684.047513782] [planning_master]: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+[mission_node-1] [INFO] [1796906684.047700184] [planning_master]: A*: 15 poses, 0.43 m (0.1 ms)
+[mission_node-1] [INFO] [1796906684.143887187] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796906684.147480505] [planning_master]: track: follow 15 poses, APPROACH for the last part
+[detect_server-2] [INFO] [1796906684.404024905] [detect_server]:   obj 0: unknown shape, xyz (-0.276, -0.231, 0.641) m, height 0.107 m, 12154 px, edge True
+[detect_server-2] [INFO] [1796906684.405422793] [detect_server]: detect: 1 (unknown), camera 0.459 m, inliers 93%, 158 ms
+[mission_node-1] [INFO] [1796906684.444260526] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906689.886835450] [detect_server]: camera unsubscribed (idle)
+[control_master-3] [INFO] [1796906693.814118582] [control_master]: track goal 536512082: SUCCEEDED  
+[mission_node-1] [INFO] [1796906693.844998623] [planning_master]: PATH_TRACKING -> SEARCH [K4] arrived at the viewpoint
+[mission_node-1] [INFO] [1796906693.849319126] [planning_master]: search: 1 steps, bins too
+[control_master-3] [INFO] [1796906696.873619255] [control_master]: arm goal 536512090: SUCCEEDED  
+[detect_server-2] [INFO] [1796906697.447955879] [detect_server]: camera subscribed
+[detect_server-2] [INFO] [1796906698.427044372] [detect_server]:   obj 0: unknown shape, xyz (-0.124, 0.095, 0.545) m, height 0.192 m, 15143 px, edge False
+[detect_server-2] [INFO] [1796906698.427231023] [detect_server]:   obj 1: unknown shape, xyz (0.195, -0.018, 0.578) m, height 0.176 m, 14449 px, edge True
+[detect_server-2] [INFO] [1796906698.428965429] [detect_server]: detect: 3 (unknown, unknown, bin_tag), camera 0.546 m, inliers 77%, 981 ms
+[mission_node-1] [WARN] [1796906698.443365534] [planning_master]: floor plane 90 deg / 0.18 m off TF: tags placed by TF, the objects of this view dropped
+[mission_node-1] [INFO] [1796906698.443409458] [planning_master]: bin 1: tag 31 -> plastic at (0.47, -1.77)
+[control_master-3] [INFO] [1796906701.533539487] [control_master]: arm goal 536512091: SUCCEEDED  
+[mission_node-1] [INFO] [1796906701.544535334] [planning_master]: SEARCH -> PATH_PLANNING [S15] route used up, bins not read yet, to the front of bin 0
+[mission_node-1] [WARN] [1796906701.549135535] [planning_master]: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+[mission_node-1] [INFO] [1796906701.549188423] [planning_master]: arm 0.15 rad off the drive pose: move it there before driving
+[control_master-3] [INFO] [1796906702.673731335] [control_master]: arm goal 536512092: SUCCEEDED  
+[mission_node-1] [WARN] [1796906702.744873687] [planning_master]: object 2 lies 0.25 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906702.745069070] [planning_master]: A*: 19 poses, 0.64 m (0.1 ms)
+[mission_node-1] [INFO] [1796906702.745116497] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796906702.749138035] [planning_master]: track: follow 19 poses, APPROACH for the last part
+[detect_server-2] [INFO] [1796906703.162908098] [detect_server]:   obj 0: cylinder lying d44 L171 mm fit 0.61, xyz (0.086, -0.239, 0.621) m, height 0.036 m, 6239 px, edge True
+[detect_server-2] [INFO] [1796906703.163112907] [detect_server]:   obj 1: cylinder standing d58 L141 mm fit 0.69, xyz (0.238, -0.178, 0.527) m, height 0.135 m, 4537 px, edge True
+[detect_server-2] [INFO] [1796906703.163293439] [detect_server]:   obj 2: cylinder lying d60 L88 mm fit 0.79, xyz (0.196, -0.232, 0.604) m, height 0.064 m, 1055 px, edge True
+[detect_server-2] [INFO] [1796906703.163473484] [detect_server]:   obj 3: cylinder lying d60 L71 mm fit 1.00, xyz (0.014, -0.155, 0.568) m, height 0.021 m, 963 px, edge False
+[detect_server-2] [INFO] [1796906703.165833965] [detect_server]: detect: 4 (bottle, can, unknown, unknown), camera 0.454 m, inliers 65%, 319 ms
+[mission_node-1] [INFO] [1796906703.245300790] [planning_master]: object 12: bottle at (0.47, -1.71) (class not decided)
+[mission_node-1] [INFO] [1796906703.245340666] [planning_master]: object 13: can at (0.32, -1.61) (class not decided)
+[mission_node-1] [INFO] [1796906703.245348711] [planning_master]: 2 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906704.145582420] [detect_server]:   obj 0: unknown shape, xyz (-0.093, -0.036, 0.368) m, height 0.213 m, 71386 px, edge True
+[detect_server-2] [INFO] [1796906704.145850533] [detect_server]:   obj 1: unknown shape, xyz (-0.084, -0.259, 0.666) m, height 0.122 m, 12792 px, edge True
+[detect_server-2] [INFO] [1796906704.146052670] [detect_server]:   obj 2: cylinder lying d60 L142 mm fit 0.45, xyz (0.240, -0.180, 0.627) m, height 0.068 m, 12766 px, edge True
+[detect_server-2] [INFO] [1796906704.146248328] [detect_server]:   obj 3: unknown shape, xyz (0.237, -0.238, 0.597) m, height 0.106 m, 4538 px, edge True
+[detect_server-2] [INFO] [1796906704.146441233] [detect_server]:   obj 4: unknown shape, xyz (0.122, -0.072, 0.571) m, height 0.062 m, 491 px, edge False
+[detect_server-2] [INFO] [1796906704.148053734] [detect_server]: detect: 5 (unknown, unknown, can, unknown, unknown), camera 0.462 m, inliers 36%, 301 ms
+[mission_node-1] [INFO] [1796906704.244025267] [planning_master]: object 14: can at (0.47, -1.74) (class not decided)
+[mission_node-1] [INFO] [1796906704.244060888] [planning_master]: 4 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906705.005231550] [detect_server]:   obj 0: unknown shape, xyz (0.089, -0.073, 0.391) m, height 0.213 m, 76480 px, edge True
+[detect_server-2] [INFO] [1796906705.005425413] [detect_server]:   obj 1: cylinder lying d60 L156 mm fit 0.54, xyz (0.292, -0.233, 0.658) m, height 0.068 m, 3300 px, edge True
+[detect_server-2] [INFO] [1796906705.005581957] [detect_server]:   obj 2: cylinder standing d58 L104 mm fit 0.78, xyz (0.186, -0.241, 0.642) m, height 0.102 m, 1350 px, edge True
+[detect_server-2] [INFO] [1796906705.006925676] [detect_server]: detect: 3 (unknown, bottle, bottle), camera 0.460 m, inliers 57%, 160 ms
+[mission_node-1] [INFO] [1796906705.045182413] [planning_master]: object 15: bottle at (0.86, -1.71) (class not decided)
+[mission_node-1] [INFO] [1796906705.045218623] [planning_master]: object 16: bottle at (0.91, -1.62) (class not decided)
+[mission_node-1] [INFO] [1796906705.045222864] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906705.963286786] [detect_server]:   obj 0: unknown shape, xyz (0.192, -0.036, 0.411) m, height 0.191 m, 8292 px, edge True
+[detect_server-2] [INFO] [1796906705.964506978] [detect_server]: detect: 1 (unknown), camera 0.460 m, inliers 95%, 117 ms
+[mission_node-1] [INFO] [1796906706.045624945] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906706.920549953] [detect_server]: detect: 0 (-), camera 0.462 m, inliers 100%, 74 ms
+[detect_server-2] [INFO] [1796906707.942824814] [detect_server]: detect: 0 (-), camera 0.461 m, inliers 99%, 96 ms
+[detect_server-2] [INFO] [1796906709.092005339] [detect_server]: detect: 0 (-), camera 0.459 m, inliers 100%, 145 ms
+[detect_server-2] [INFO] [1796906714.418907810] [detect_server]: camera unsubscribed (idle)
+[control_master-3] [INFO] [1796906718.053559384] [control_master]: track goal 536512083: SUCCEEDED  
+[mission_node-1] [INFO] [1796906718.143670286] [planning_master]: PATH_TRACKING -> SEARCH [K4] arrived at the viewpoint
+[mission_node-1] [INFO] [1796906718.147347121] [planning_master]: search: 1 steps, bins too
+[control_master-3] [INFO] [1796906721.113582118] [control_master]: arm goal 536512093: SUCCEEDED  
+[detect_server-2] [INFO] [1796906721.748072047] [detect_server]: camera subscribed
+[detect_server-2] [INFO] [1796906722.846728387] [detect_server]:   obj 0: cylinder standing d55 L123 mm fit 0.96, xyz (0.189, 0.080, 0.588) m, height 0.116 m, 2241 px, edge True
+[detect_server-2] [INFO] [1796906722.846920151] [detect_server]:   obj 1: unknown shape, xyz (0.011, -0.040, 0.549) m, height 0.025 m, 1150 px, edge False
+[detect_server-2] [INFO] [1796906722.847096227] [detect_server]:   obj 2: unknown shape, xyz (-0.172, 0.022, 0.376) m, height 0.193 m, 1065 px, edge False
+[detect_server-2] [INFO] [1796906722.848620647] [detect_server]: detect: 4 (can, unknown, unknown, bin_tag), camera 0.513 m, inliers 94%, 1100 ms
+[mission_node-1] [WARN] [1796906722.945345789] [planning_master]: floor plane 91 deg / 0.15 m off TF: tags placed by TF, the objects of this view dropped
+[mission_node-1] [INFO] [1796906722.945393861] [planning_master]: bin 0: tag 32 -> paper at (1.09, -1.72)
+[control_master-3] [INFO] [1796906726.013529247] [control_master]: arm goal 536512094: SUCCEEDED  
+[mission_node-1] [INFO] [1796906726.044409947] [planning_master]: SEARCH -> PATH_PLANNING [S15] route used up, bins not read yet, to the front of bin 2
+[mission_node-1] [INFO] [1796906726.048460285] [planning_master]: arm 0.17 rad off the drive pose: move it there before driving
+[control_master-3] [INFO] [1796906727.113538426] [control_master]: arm goal 536512095: SUCCEEDED  
+[mission_node-1] [WARN] [1796906727.144710678] [planning_master]: object 2 lies 0.23 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906727.144760499] [planning_master]: A*: no path to (-0.03, -1.23): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906727.146024608] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P4] no path, bin front skipped, to the front of bin 2
+[mission_node-1] [WARN] [1796906727.150419298] [planning_master]: object 2 lies 0.23 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906727.150436221] [planning_master]: A*: no path to (-0.03, -1.23): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906727.245904296] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P4] no path, bin front skipped, to the front of bin 2
+[mission_node-1] [WARN] [1796906727.250704091] [planning_master]: object 2 lies 0.23 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906727.250870512] [planning_master]: A*: 37 poses, 1.16 m (0.1 ms)
+[mission_node-1] [INFO] [1796906727.344424001] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796906727.349047063] [planning_master]: track: follow 37 poses, APPROACH for the last part
+[detect_server-2] [INFO] [1796906727.880954033] [detect_server]:   obj 0: unknown shape, xyz (-0.030, -0.208, 0.603) m, height 0.152 m, 23264 px, edge True
+[detect_server-2] [INFO] [1796906727.881186563] [detect_server]:   obj 1: unknown shape, xyz (0.210, -0.245, 0.641) m, height 0.079 m, 11660 px, edge True
+[detect_server-2] [INFO] [1796906727.881368149] [detect_server]:   obj 2: cylinder standing d57 L119 mm fit 0.45, xyz (-0.275, -0.196, 0.617) m, height 0.116 m, 5573 px, edge True
+[detect_server-2] [INFO] [1796906727.881544524] [detect_server]:   obj 3: cylinder lying d60 L121 mm fit 0.98, xyz (-0.101, -0.024, 0.533) m, height 0.027 m, 1742 px, edge False
+[detect_server-2] [INFO] [1796906727.881718079] [detect_server]:   obj 4: cylinder standing d48 L84 mm fit 0.72, xyz (-0.330, -0.178, 0.628) m, height 0.077 m, 1096 px, edge True
+[detect_server-2] [INFO] [1796906727.881890358] [detect_server]:   obj 5: cylinder lying d60 L49 mm fit 0.77, xyz (-0.110, -0.123, 0.598) m, height 0.027 m, 852 px, edge False
+[detect_server-2] [INFO] [1796906727.884612973] [detect_server]: detect: 6 (unknown, unknown, can, can, bottle, unknown), camera 0.460 m, inliers 68%, 438 ms
+[mission_node-1] [INFO] [1796906727.945130363] [planning_master]: object 17: can at (1.30, -1.69) (class not decided)
+[mission_node-1] [WARN] [1796906727.945165475] [planning_master]: object 3 (can) seen again 2.20 m away (conf 0.78 >= 0.32): moved
+[mission_node-1] [INFO] [1796906727.945193129] [planning_master]: object 18: bottle at (1.35, -1.68) (class not decided)
+[mission_node-1] [INFO] [1796906727.945199018] [planning_master]: 3 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906728.757727337] [detect_server]:   obj 0: unknown shape, xyz (-0.186, -0.207, 0.595) m, height 0.147 m, 37079 px, edge True
+[detect_server-2] [INFO] [1796906728.757946020] [detect_server]:   obj 1: cylinder lying d60 L69 mm fit 0.95, xyz (-0.121, -0.049, 0.550) m, height 0.034 m, 710 px, edge False
+[detect_server-2] [INFO] [1796906728.758127651] [detect_server]:   obj 2: unknown shape, xyz (-0.101, -0.130, 0.448) m, height 0.160 m, 582 px, edge False
+[detect_server-2] [INFO] [1796906728.759629846] [detect_server]: detect: 3 (unknown, unknown, unknown), camera 0.462 m, inliers 52%, 214 ms
+[mission_node-1] [INFO] [1796906728.844765546] [planning_master]: 3 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906729.664536798] [detect_server]:   obj 0: unknown shape, xyz (-0.240, -0.190, 0.576) m, height 0.149 m, 14787 px, edge True
+[detect_server-2] [INFO] [1796906729.666119047] [detect_server]: detect: 1 (unknown), camera 0.461 m, inliers 70%, 119 ms
+[mission_node-1] [INFO] [1796906729.745267459] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906730.657057426] [detect_server]: detect: 0 (-), camera 0.459 m, inliers 96%, 110 ms
+[detect_server-2] [INFO] [1796906731.917022133] [detect_server]:   obj 0: unknown shape, xyz (0.012, 0.080, 0.410) m, height 0.076 m, 305 px, edge False
+[detect_server-2] [INFO] [1796906731.921793074] [detect_server]: detect: 1 (unknown), camera 0.459 m, inliers 98%, 275 ms
+[mission_node-1] [INFO] [1796906731.944903485] [planning_master]: object 19: unknown at (0.85, -1.13) (class not decided)
+[detect_server-2] [INFO] [1796906733.358879520] [detect_server]:   obj 0: cylinder lying d49 L130 mm fit 0.87, xyz (0.260, -0.227, 0.662) m, height 0.048 m, 6418 px, edge True
+[detect_server-2] [INFO] [1796906733.359073003] [detect_server]:   obj 1: unknown shape, xyz (0.013, 0.079, 0.409) m, height 0.079 m, 405 px, edge False
+[detect_server-2] [INFO] [1796906733.360431397] [detect_server]: detect: 2 (can, unknown), camera 0.461 m, inliers 96%, 124 ms
+[mission_node-1] [INFO] [1796906733.445187517] [planning_master]: object 20: can at (0.92, -0.53) (class not decided)
+[mission_node-1] [INFO] [1796906733.445228734] [planning_master]: object 21: unknown at (0.79, -0.97) (class not decided)
+[detect_server-2] [INFO] [1796906733.812595354] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 99%, 65 ms
+[mission_node-1] [WARN] [1796906733.845178916] [planning_master]: path blocked ahead (pose 10 of 37): stop and replan
+[mission_node-1] [INFO] [1796906733.845347792] [planning_master]: PATH_TRACKING -> PATH_PLANNING [K14] path blocked ahead, replan
+[mission_node-1] [INFO] [1796906733.850332211] [planning_master]: object 21 lies 0.02 m away, within the turning circle: drive forward 0.35 m before planning
+[mission_node-1] [INFO] [1796906733.850369291] [planning_master]: room to turn: drive forward 0.35 m
+[control_master-3] [INFO] [1796906733.853562088] [control_master]: track goal 536512084: CANCELED  stopped by goal 536512085
+[control_master-3] [INFO] [1796906733.853701081] [control_master]: track goal 536512085: SUCCEEDED  stopped
+[detect_server-2] [INFO] [1796906738.888129829] [detect_server]: camera unsubscribed (idle)
+[control_master-3] [INFO] [1796906739.913639931] [control_master]: track goal 536512086: SUCCEEDED  
+[mission_node-1] [INFO] [1796906739.945202738] [planning_master]: A*: 18 poses, 0.65 m (0.1 ms)
+[mission_node-1] [INFO] [1796906739.945260389] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796906739.949894624] [planning_master]: track: follow 18 poses, APPROACH for the last part
+[detect_server-2] [INFO] [1796906740.048246225] [detect_server]: camera subscribed
+[detect_server-2] [INFO] [1796906740.308120614] [detect_server]:   obj 0: unknown shape, xyz (-0.203, -0.156, 0.532) m, height 0.179 m, 24544 px, edge True
+[detect_server-2] [INFO] [1796906740.308357759] [detect_server]:   obj 1: unknown shape, xyz (-0.069, -0.135, 0.480) m, height 0.202 m, 16954 px, edge True
+[detect_server-2] [INFO] [1796906740.311489931] [detect_server]: detect: 2 (unknown, unknown), camera 0.461 m, inliers 78%, 263 ms
+[mission_node-1] [INFO] [1796906740.345075628] [planning_master]: 2 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906741.257126959] [detect_server]:   obj 0: unknown shape, xyz (0.055, -0.135, 0.474) m, height 0.200 m, 16645 px, edge True
+[detect_server-2] [INFO] [1796906741.257321211] [detect_server]:   obj 1: cylinder standing d52 L159 mm fit 0.40, xyz (-0.050, -0.184, 0.575) m, height 0.152 m, 10692 px, edge True
+[detect_server-2] [INFO] [1796906741.257479192] [detect_server]:   obj 2: unknown shape, xyz (-0.153, -0.215, 0.612) m, height 0.122 m, 9063 px, edge True
+[detect_server-2] [INFO] [1796906741.258657460] [detect_server]: detect: 3 (unknown, bottle, unknown), camera 0.460 m, inliers 78%, 212 ms
+[mission_node-1] [INFO] [1796906741.345361754] [planning_master]: object 22: bottle at (-0.01, -0.82) (class not decided)
+[mission_node-1] [INFO] [1796906741.345400384] [planning_master]: 2 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906742.369963015] [detect_server]:   obj 0: unknown shape, xyz (0.252, -0.180, 0.565) m, height 0.133 m, 14966 px, edge True
+[detect_server-2] [INFO] [1796906742.371411051] [detect_server]: detect: 1 (unknown), camera 0.458 m, inliers 92%, 225 ms
+[mission_node-1] [INFO] [1796906742.445045680] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906743.405742020] [detect_server]:   obj 0: unknown shape, xyz (0.167, -0.110, 0.458) m, height 0.210 m, 46376 px, edge True
+[detect_server-2] [INFO] [1796906743.405945331] [detect_server]:   obj 1: cylinder lying d60 L55 mm fit 0.75, xyz (-0.349, -0.248, 0.696) m, height 0.061 m, 2154 px, edge True
+[detect_server-2] [INFO] [1796906743.407347466] [detect_server]: detect: 2 (unknown, unknown), camera 0.456 m, inliers 75%, 161 ms
+[mission_node-1] [INFO] [1796906743.444925901] [planning_master]: object 23: unknown at (-0.07, -1.49) (class not decided)
+[mission_node-1] [INFO] [1796906743.444956463] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906748.887316615] [detect_server]: camera unsubscribed (idle)
+[control_master-3] [INFO] [1796906750.793662023] [control_master]: track goal 536512087: SUCCEEDED  
+[mission_node-1] [INFO] [1796906750.844409988] [planning_master]: PATH_TRACKING -> SEARCH [K4] arrived at the viewpoint
+[mission_node-1] [INFO] [1796906750.848237771] [planning_master]: search: 1 steps, bins too
+[control_master-3] [INFO] [1796906753.973669529] [control_master]: arm goal 536512096: SUCCEEDED  
+[detect_server-2] [INFO] [1796906754.548236176] [detect_server]: camera subscribed
+[detect_server-2] [INFO] [1796906755.597764759] [detect_server]:   obj 0: unknown shape, xyz (-0.111, 0.072, 0.577) m, height 0.211 m, 20228 px, edge True
+[detect_server-2] [INFO] [1796906755.597988659] [detect_server]:   obj 1: unknown shape, xyz (0.139, -0.007, 0.474) m, height 0.212 m, 12534 px, edge True
+[detect_server-2] [INFO] [1796906755.598165817] [detect_server]:   obj 2: cylinder lying d49 L162 mm fit 0.52, xyz (0.217, -0.089, 0.591) m, height 0.056 m, 11209 px, edge True
+[detect_server-2] [INFO] [1796906755.598338131] [detect_server]:   obj 3: cylinder lying d60 L114 mm fit 0.55, xyz (-0.298, -0.026, 0.572) m, height 0.066 m, 4016 px, edge True
+[detect_server-2] [INFO] [1796906755.598508528] [detect_server]:   obj 4: box 57x32x82 mm fit 0.62, xyz (0.271, -0.033, 0.610) m, height 0.082 m, 3151 px, edge True
+[detect_server-2] [INFO] [1796906755.598683573] [detect_server]:   obj 5: cylinder standing d57 L125 mm fit 0.78, xyz (-0.249, 0.005, 0.556) m, height 0.122 m, 1712 px, edge True
+[detect_server-2] [INFO] [1796906755.600848563] [detect_server]: detect: 6 (unknown, unknown, bottle, unknown, carton, can), camera 0.561 m, inliers 72%, 1052 ms
+[mission_node-1] [WARN] [1796906755.644412437] [planning_master]: floor plane 91 deg / 0.20 m off TF: tags placed by TF, the objects of this view dropped
+[control_master-3] [INFO] [1796906758.713521575] [control_master]: arm goal 536512097: SUCCEEDED  
+[mission_node-1] [INFO] [1796906758.762727980] [planning_master]: SEARCH -> PATH_PLANNING [E1] nothing found, no viewpoint left, explore a frontier
+[mission_node-1] [WARN] [1796906758.766802036] [planning_master]: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+[mission_node-1] [INFO] [1796906758.766932751] [planning_master]: arm 0.13 rad off the drive pose: move it there before driving
+[control_master-3] [INFO] [1796906759.853535184] [control_master]: arm goal 536512098: SUCCEEDED  
+[mission_node-1] [WARN] [1796906759.944242434] [planning_master]: object 23 lies 0.30 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906759.944450682] [planning_master]: A*: no path to (0.01, -1.08): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796906759.945139230] [planning_master]: frontier goal (0.01, -1.08) unreachable: skipped
+[mission_node-1] [INFO] [1796906759.962147873] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] no path, viewpoint skipped, no viewpoint left, explore a frontier
+[mission_node-1] [WARN] [1796906759.965840610] [planning_master]: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+[mission_node-1] [WARN] [1796906759.965911999] [planning_master]: object 23 lies 0.30 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906759.965927012] [planning_master]: A*: no path to (0.07, -0.78): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796906760.044381148] [planning_master]: frontier goal (0.07, -0.78) unreachable: skipped
+[mission_node-1] [INFO] [1796906760.060262962] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] no path, viewpoint skipped, no viewpoint left, explore a frontier
+[mission_node-1] [WARN] [1796906760.064036559] [planning_master]: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+[mission_node-1] [WARN] [1796906760.064114042] [planning_master]: object 23 lies 0.30 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906760.064300146] [planning_master]: A*: 28 poses, 1.01 m (0.2 ms)
+[mission_node-1] [INFO] [1796906760.143426843] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796906760.146614587] [planning_master]: track: follow 28 poses
+[detect_server-2] [INFO] [1796906760.476250275] [detect_server]:   obj 0: unknown shape, xyz (-0.225, -0.240, 0.649) m, height 0.136 m, 31898 px, edge True
+[detect_server-2] [INFO] [1796906760.476441419] [detect_server]:   obj 1: cylinder lying d60 L117 mm fit 0.52, xyz (0.281, -0.268, 0.687) m, height 0.085 m, 6002 px, edge True
+[detect_server-2] [INFO] [1796906760.479545903] [detect_server]: detect: 2 (unknown, unknown), camera 0.459 m, inliers 52%, 233 ms
+[mission_node-1] [INFO] [1796906760.543995454] [planning_master]: 2 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906761.493882281] [detect_server]:   obj 0: unknown shape, xyz (0.110, -0.240, 0.645) m, height 0.110 m, 24246 px, edge True
+[detect_server-2] [INFO] [1796906761.494069765] [detect_server]:   obj 1: cylinder standing d60 L96 mm fit 0.79, xyz (-0.326, -0.259, 0.678) m, height 0.090 m, 3803 px, edge True
+[detect_server-2] [INFO] [1796906761.495551714] [detect_server]: detect: 2 (unknown, bottle), camera 0.459 m, inliers 75%, 248 ms
+[mission_node-1] [INFO] [1796906761.543457399] [planning_master]: object 24: bottle at (0.52, -1.62) (class not decided)
+[mission_node-1] [INFO] [1796906761.543486189] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906762.627691111] [detect_server]:   obj 0: unknown shape, xyz (0.206, -0.238, 0.643) m, height 0.103 m, 12379 px, edge True
+[detect_server-2] [INFO] [1796906762.629852623] [detect_server]: detect: 1 (unknown), camera 0.459 m, inliers 90%, 285 ms
+[mission_node-1] [INFO] [1796906762.644655337] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906763.622552516] [detect_server]:   obj 0: unknown shape, xyz (0.235, -0.211, 0.603) m, height 0.124 m, 9305 px, edge True
+[detect_server-2] [INFO] [1796906763.622747055] [detect_server]:   obj 1: cylinder lying d44 L82 mm fit 0.76, xyz (0.134, -0.286, 0.708) m, height 0.040 m, 2387 px, edge True
+[detect_server-2] [INFO] [1796906763.625224247] [detect_server]: detect: 2 (unknown, unknown), camera 0.459 m, inliers 93%, 215 ms
+[mission_node-1] [INFO] [1796906763.644428005] [planning_master]: 2 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906764.590170678] [detect_server]:   obj 0: cylinder standing d55 L132 mm fit 0.93, xyz (0.269, -0.177, 0.578) m, height 0.129 m, 3279 px, edge True
+[detect_server-2] [INFO] [1796906764.592698062] [detect_server]: detect: 1 (can), camera 0.459 m, inliers 97%, 146 ms
+[mission_node-1] [INFO] [1796906764.644801268] [planning_master]: object 25: can at (0.28, -1.55) (class not decided)
+[detect_server-2] [INFO] [1796906765.751462251] [detect_server]:   obj 0: cylinder lying d44 L61 mm fit 0.83, xyz (0.321, -0.264, 0.685) m, height 0.049 m, 2518 px, edge True
+[detect_server-2] [INFO] [1796906765.753720895] [detect_server]: detect: 1 (unknown), camera 0.459 m, inliers 98%, 209 ms
+[mission_node-1] [INFO] [1796906765.844079177] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906766.724786583] [detect_server]: detect: 0 (-), camera 0.459 m, inliers 99%, 150 ms
+[detect_server-2] [INFO] [1796906767.728539518] [detect_server]: detect: 0 (-), camera 0.459 m, inliers 99%, 82 ms
+[detect_server-2] [INFO] [1796906768.955245477] [detect_server]:   obj 0: cylinder standing d60 L173 mm fit 0.85, xyz (-0.201, -0.007, 0.462) m, height 0.158 m, 9977 px, edge True
+[detect_server-2] [INFO] [1796906768.956751426] [detect_server]: detect: 1 (bottle), camera 0.459 m, inliers 94%, 210 ms
+[mission_node-1] [INFO] [1796906769.045520487] [planning_master]: object 26: bottle at (0.08, -0.84) (class not decided)
+[mission_node-1] [WARN] [1796906769.944480403] [planning_master]: path blocked ahead (pose 7 of 28): stop and replan
+[mission_node-1] [INFO] [1796906769.944762349] [planning_master]: PATH_TRACKING -> PATH_PLANNING [K14] path blocked ahead, replan
+[detect_server-2] [WARN] [1796906769.946518402] [detect_server]: detect: 0/1 frames (canceled)
+[mission_node-1] [WARN] [1796906769.948778640] [planning_master]: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+[mission_node-1] [WARN] [1796906769.948850948] [planning_master]: object 26 lies 0.23 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906769.949061114] [planning_master]: A*: 27 poses, 0.89 m (0.2 ms)
+[control_master-3] [INFO] [1796906769.953646855] [control_master]: track goal 536512088: CANCELED  stopped by goal 536512089
+[control_master-3] [INFO] [1796906769.953784501] [control_master]: track goal 536512089: SUCCEEDED  stopped
+[mission_node-1] [WARN] [1796906770.044958576] [planning_master]: path collides 0.15 m along its start and no straight move gives room to turn
+[mission_node-1] [WARN] [1796906770.046062611] [planning_master]: frontier goal (0.25, -0.39) unreachable: skipped
+[mission_node-1] [INFO] [1796906770.062747925] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] path collides with the footprint, viewpoint skipped, no viewpoint left, explore a frontier
+[mission_node-1] [WARN] [1796906770.067365077] [planning_master]: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+[mission_node-1] [WARN] [1796906770.067459293] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906770.067497607] [planning_master]: A*: no path to (0.49, -0.18): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796906770.145528668] [planning_master]: frontier goal (0.49, -0.18) unreachable: skipped
+[mission_node-1] [INFO] [1796906770.159942826] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] no path, viewpoint skipped, no viewpoint left, explore a frontier
+[mission_node-1] [WARN] [1796906770.163914399] [planning_master]: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+[mission_node-1] [WARN] [1796906770.164007685] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906770.164028240] [planning_master]: A*: no path to (0.16, -1.38): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796906770.245644201] [planning_master]: frontier goal (0.16, -1.38) unreachable: skipped
+[mission_node-1] [INFO] [1796906770.261865309] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] no path, viewpoint skipped, no viewpoint left, explore a frontier
+[mission_node-1] [WARN] [1796906770.266350956] [planning_master]: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+[mission_node-1] [WARN] [1796906770.266435571] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906770.266457726] [planning_master]: A*: no path to (0.73, -0.39): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906770.346063541] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P9] no path, object 8 blocks the way: pick it
+[mission_node-1] [WARN] [1796906770.355369529] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906770.355492733] [planning_master]: A*: 20 poses, 0.73 m (0.1 ms)
+[mission_node-1] [INFO] [1796906770.444629377] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [WARN] [1796906770.453436859] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906770.453582606] [planning_master]: A*: 24 poses, 0.80 m (0.1 ms)
+[mission_node-1] [INFO] [1796906770.545238887] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [WARN] [1796906770.554594132] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906770.554646409] [planning_master]: A*: no path to (0.58, -0.52): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906770.645292343] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [WARN] [1796906770.654948607] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906770.654977876] [planning_master]: A*: no path to (0.91, -0.75): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906770.744526111] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [WARN] [1796906770.752928839] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906770.752957376] [planning_master]: A*: no path to (0.59, -0.38): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906770.844753734] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [WARN] [1796906770.853432081] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906770.853459771] [planning_master]: A*: no path to (1.04, -0.69): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906770.944529126] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [WARN] [1796906770.952841127] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906770.952864767] [planning_master]: A*: no path to (0.68, -0.26): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906771.044755979] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [WARN] [1796906771.054052191] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906771.054078364] [planning_master]: A*: no path to (1.07, -0.29): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796906771.145499278] [planning_master]: object 8 (carton) unreachable: no path
+[mission_node-1] [INFO] [1796906771.145553574] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S15] route used up, bins not read yet, to the front of bin 2
+[mission_node-1] [WARN] [1796906771.149648868] [planning_master]: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+[mission_node-1] [WARN] [1796906771.149761250] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906771.149780798] [planning_master]: A*: no path to (-0.03, -1.23): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906771.245767069] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S17] bin tags not read in front of the bins, look at bin 2 once more from farther
+[mission_node-1] [WARN] [1796906771.249739908] [planning_master]: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+[mission_node-1] [WARN] [1796906771.249843948] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906771.249925049] [planning_master]: A*: 10 poses, 0.30 m (0.0 ms)
+[mission_node-1] [WARN] [1796906771.344816357] [planning_master]: path collides 0.11 m along its start and no straight move gives room to turn
+[mission_node-1] [INFO] [1796906771.346386818] [planning_master]: bin 2: can inferred from the other two tags (its front could not be reached)
+[mission_node-1] [INFO] [1796906771.346532743] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S18] object to pick
+[mission_node-1] [WARN] [1796906771.354705287] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906771.354726612] [planning_master]: A*: no path to (0.88, -1.37): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906771.444340004] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [WARN] [1796906771.452271040] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906771.452297499] [planning_master]: A*: no path to (0.84, -1.51): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906771.544482460] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [WARN] [1796906771.552603331] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906771.552626060] [planning_master]: A*: no path to (0.98, -1.27): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906771.644277018] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [WARN] [1796906771.652420556] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906771.652441909] [planning_master]: A*: no path to (0.89, -1.65): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906771.744880174] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [WARN] [1796906771.753700181] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906771.753725572] [planning_master]: A*: no path to (1.12, -1.23): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906771.844880756] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [WARN] [1796906771.854250419] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906771.854283375] [planning_master]: A*: no path to (0.99, -1.75): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906771.944403700] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [WARN] [1796906771.952354683] [planning_master]: object 26 lies 0.22 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906771.952379063] [planning_master]: A*: no path to (1.26, -1.26): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796906772.044629079] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [WARN] [1796906772.053616739] [planning_master]: object 26 lies 0.23 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906772.053642845] [planning_master]: A*: no path to (1.37, -1.64): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796906772.147007223] [planning_master]: object 3 (can) unreachable: no path
+[mission_node-1] [WARN] [1796906772.147142382] [planning_master]: object 26 (bottle) unreachable: class unclear
+[mission_node-1] [INFO] [1796906772.161517951] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] nothing usable here, no viewpoint left, explore a frontier
+[mission_node-1] [WARN] [1796906772.165563439] [planning_master]: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+[mission_node-1] [WARN] [1796906772.165645411] [planning_master]: object 26 lies 0.23 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906772.165663073] [planning_master]: A*: no path to (0.73, -0.39): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796906772.245629737] [planning_master]: frontier goal (0.73, -0.39) unreachable: skipped
+[mission_node-1] [INFO] [1796906772.259866087] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] no path, viewpoint skipped, no viewpoint left, explore a frontier
+[mission_node-1] [WARN] [1796906772.263895937] [planning_master]: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+[mission_node-1] [WARN] [1796906772.263999712] [planning_master]: object 26 lies 0.23 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906772.264165001] [planning_master]: A*: 24 poses, 0.79 m (0.1 ms)
+[mission_node-1] [INFO] [1796906772.344488444] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796906772.348498352] [planning_master]: track: follow 24 poses
+[detect_server-2] [INFO] [1796906772.576478327] [detect_server]: detect: 0 (-), camera 0.461 m, inliers 99%, 130 ms
+[detect_server-2] [INFO] [1796906773.655018500] [detect_server]: detect: 0 (-), camera 0.461 m, inliers 99%, 209 ms
+[detect_server-2] [INFO] [1796906774.569856830] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 99%, 122 ms
+[detect_server-2] [INFO] [1796906775.743396310] [detect_server]: detect: 0 (-), camera 0.458 m, inliers 99%, 198 ms
+[control_master-3] [INFO] [1796906776.553514346] [control_master]: track goal 536512090: SUCCEEDED  
+[mission_node-1] [INFO] [1796906776.645055867] [planning_master]: frontier goal (0.91, -0.78, 57 deg) visited: not offered again facing that way
+[mission_node-1] [WARN] [1796906776.645165635] [planning_master]: object 21 (unknown) unreachable: class unclear
+[mission_node-1] [INFO] [1796906776.659802731] [planning_master]: PATH_TRACKING -> PATH_PLANNING [E1] nothing usable here, no viewpoint left, explore a frontier
+[mission_node-1] [WARN] [1796906776.664277423] [planning_master]: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+[mission_node-1] [WARN] [1796906776.664533830] [planning_master]: object 21 lies 0.03 m away, within the turning circle: no room to move straight, plan anyway (a turn here may sweep it)
+[mission_node-1] [INFO] [1796906776.664607349] [planning_master]: A*: 8 poses, 0.28 m (0.0 ms)
+[mission_node-1] [INFO] [1796906776.744250922] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796906776.748364142] [planning_master]: track: follow 8 poses
+[detect_server-2] [INFO] [1796906776.866166454] [detect_server]:   obj 0: cylinder lying d44 L126 mm fit 0.92, xyz (-0.210, -0.150, 0.623) m, height 0.047 m, 6692 px, edge False
+[detect_server-2] [INFO] [1796906776.866352123] [detect_server]:   obj 1: cylinder lying d60 L105 mm fit 0.99, xyz (0.288, -0.258, 0.667) m, height 0.052 m, 2319 px, edge True
+[detect_server-2] [INFO] [1796906776.866798777] [detect_server]: detect: 2 (can, unknown), camera 0.460 m, inliers 94%, 321 ms
+[mission_node-1] [INFO] [1796906776.944058115] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906777.904010111] [detect_server]:   obj 0: cylinder lying d44 L129 mm fit 0.93, xyz (-0.202, -0.137, 0.612) m, height 0.047 m, 6977 px, edge False
+[detect_server-2] [INFO] [1796906777.904199197] [detect_server]:   obj 1: cylinder lying d60 L110 mm fit 0.97, xyz (0.316, -0.282, 0.679) m, height 0.056 m, 2879 px, edge True
+[detect_server-2] [INFO] [1796906777.904350391] [detect_server]:   obj 2: cylinder lying d60 L88 mm fit 0.87, xyz (-0.313, -0.251, 0.678) m, height 0.068 m, 1883 px, edge True
+[detect_server-2] [INFO] [1796906777.904829298] [detect_server]: detect: 3 (can, unknown, unknown), camera 0.460 m, inliers 93%, 258 ms
+[mission_node-1] [INFO] [1796906777.945245349] [planning_master]: 2 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906778.955134795] [detect_server]:   obj 0: unknown shape, xyz (-0.175, -0.259, 0.673) m, height 0.078 m, 18995 px, edge True
+[detect_server-2] [INFO] [1796906778.955590283] [detect_server]: detect: 1 (unknown), camera 0.460 m, inliers 90%, 209 ms
+[mission_node-1] [INFO] [1796906779.044960602] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906780.049010065] [detect_server]:   obj 0: unknown shape, xyz (-0.272, -0.230, 0.651) m, height 0.120 m, 15953 px, edge True
+[detect_server-2] [INFO] [1796906780.049226920] [detect_server]:   obj 1: unknown shape, xyz (0.256, -0.246, 0.674) m, height 0.076 m, 8227 px, edge True
+[detect_server-2] [INFO] [1796906780.049617755] [detect_server]: detect: 2 (unknown, unknown), camera 0.459 m, inliers 86%, 204 ms
+[mission_node-1] [INFO] [1796906780.144829934] [planning_master]: 2 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906780.998546932] [detect_server]:   obj 0: unknown shape, xyz (-0.234, -0.209, 0.603) m, height 0.126 m, 21518 px, edge True
+[detect_server-2] [INFO] [1796906780.998743108] [detect_server]:   obj 1: cylinder lying d49 L147 mm fit 0.58, xyz (0.267, -0.221, 0.650) m, height 0.063 m, 4288 px, edge True
+[detect_server-2] [INFO] [1796906780.999166990] [detect_server]: detect: 2 (unknown, bottle), camera 0.457 m, inliers 85%, 152 ms
+[mission_node-1] [INFO] [1796906781.044949813] [planning_master]: object 27: bottle at (1.01, -1.54) (class not decided)
+[mission_node-1] [INFO] [1796906781.044979979] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906782.121664271] [detect_server]:   obj 0: unknown shape, xyz (-0.166, -0.226, 0.630) m, height 0.116 m, 32289 px, edge True
+[detect_server-2] [INFO] [1796906782.122066280] [detect_server]: detect: 1 (unknown), camera 0.460 m, inliers 83%, 176 ms
+[mission_node-1] [INFO] [1796906782.143612587] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[detect_server-2] [INFO] [1796906783.125119267] [detect_server]:   obj 0: unknown shape, xyz (0.018, -0.253, 0.657) m, height 0.073 m, 30866 px, edge True
+[detect_server-2] [INFO] [1796906783.125524709] [detect_server]: detect: 1 (unknown), camera 0.460 m, inliers 84%, 179 ms
+[mission_node-1] [INFO] [1796906783.144999774] [planning_master]: 1 unknown object(s) at a wall or box not recorded
+[mission_node-1] [ERROR] [1796906783.715222725] [hardware_state_machine]: RUN -> FAULT: H04 battery 10.99 V
+[mission_node-1] [INFO] [1796906783.744999805] [planning_master]: PATH_TRACKING -> WAIT [G1] hardware left RUN
+[control_master-3] [INFO] [1796906783.753656785] [control_master]: track goal 536512091: CANCELED  stopped by goal 536512092
+[control_master-3] [INFO] [1796906783.753837239] [control_master]: track goal 536512092: SUCCEEDED  stopped
+[detect_server-2] [INFO] [1796906788.320307948] [detect_server]: camera unsubscribed (idle)
+[mission_node-1] [INFO] [1796906842.690520890] [rclcpp]: signal_handler(signum=2)
+[INFO] [detect_server-2]: process has finished cleanly [pid 368106]
+[INFO] [control_master-3]: process has finished cleanly [pid 368107]
+[INFO] [mission_node-1]: process has finished cleanly [pid 368105]

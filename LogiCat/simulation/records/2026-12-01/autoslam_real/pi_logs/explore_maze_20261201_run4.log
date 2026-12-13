@@ -1,0 +1,19 @@
+[INFO] [launch]: All log files can be found below /home/windforce08/.ros/log/2026-12-01-21-30-00-076532-windforce08-rbp4-13702
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [explore-1]: process started with pid [13741]
+[explore-1] [INFO] [1796128202.748118249] [explore_node]: Waiting for costmap to become available, topic: /global_costmap/static_layer
+[explore-1] [INFO] [1796128204.909133447] [explore_node]: Waiting to connect to move_base nav2 server
+[explore-1] [INFO] [1796128204.912290696] [explore_node]: Connected to move_base nav2 server
+[explore-1] [ERROR] [1796128217.214202891] [explore_node]: Extrapolation Error looking up robot pose: Lookup would require extrapolation into the future.  Requested time 1796128216.913126 but the latest data is at time 1796128213.236643, when looking up transform from frame [base_link] to frame [map]
+[explore-1] 
+[explore-1] [ERROR] [1796128221.213109486] [explore_node]: Extrapolation Error looking up robot pose: Lookup would require extrapolation into the future.  Requested time 1796128220.912787 but the latest data is at time 1796128213.236643, when looking up transform from frame [base_link] to frame [map]
+[explore-1] 
+[explore-1] [ERROR] [1796128225.213223478] [explore_node]: Extrapolation Error looking up robot pose: Lookup would require extrapolation into the future.  Requested time 1796128224.912850 but the latest data is at time 1796128213.236643, when looking up transform from frame [base_link] to frame [map]
+[explore-1] 
+[explore-1] [WARN] [1796128225.227163740] [explore_node]: All frontiers traversed/tried out, stopping.
+[explore-1] [INFO] [1796128225.228418858] [explore_node]: Exploration stopped.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [explore-1]: sending signal 'SIGINT' to process[explore-1]
+[explore-1] [INFO] [1796128265.171230747] [rclcpp]: signal_handler(signum=2)
+[explore-1] [INFO] [1796128265.173566393] [explore_node]: Exploration stopped.
+[INFO] [explore-1]: process has finished cleanly [pid 13741]

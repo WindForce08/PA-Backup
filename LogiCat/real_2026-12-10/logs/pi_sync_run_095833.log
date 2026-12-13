@@ -1,0 +1,9 @@
+# 2026-12-10 09:58:33 pi_sync.sh run REF=origin/main (22c077c) PI_IP=local  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_run_095833.log
+== 백업: /tmp/claude-1000/s/439314370204/scratchpad/fakepi/../LogiCat_src_bak_20261210_0958.tar.gz
+-rw-rw-r-- 1 pa31 pa31 121110850 Dec 10 09:58 ../LogiCat_src_bak_20261210_0958.tar.gz
+== rsync (지우기 없음)
+  바뀐 파일 수: 96
+22c077c Merge pull request #22 from JunmyeongPark/learning/robot-run-mine-rest (pi_sync 2026-12-10 09:58:37)
+== 다시 비교 (0 이어야 함)
+0
+되돌리기: Pi 에서 cd ~/LogiCat && rm -rf src && tar xzf ../LogiCat_src_bak_20261210_0958.tar.gz

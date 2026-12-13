@@ -1,0 +1,16 @@
+sim    1.2 s  wall     1 s  true (0.96, 0.87)  path 0.1 m  map free 8.3 m2 known 8.9 m2  status exploration_started
+sim   34.9 s  wall    30 s  true (2.60, 1.58)  path 2.3 m  map free 15.0 m2 known 16.0 m2  status exploration_started
+sim   70.2 s  wall    60 s  true (3.40, 3.64)  path 5.0 m  map free 20.1 m2 known 21.5 m2  status exploration_started
+sim  105.4 s  wall    91 s  true (2.37, 4.76)  path 7.2 m  map free 25.2 m2 known 26.9 m2  status exploration_started
+sim  140.7 s  wall   121 s  true (4.03, 4.46)  path 9.8 m  map free 26.6 m2 known 28.3 m2  status exploration_started
+sim  176.1 s  wall   151 s  true (3.67, 2.97)  path 11.9 m  map free 26.6 m2 known 28.3 m2  status exploration_started
+sim  211.4 s  wall   181 s  true (2.63, 1.65)  path 14.1 m  map free 26.6 m2 known 28.4 m2  status exploration_started
+sim  245.2 s  wall   210 s  true (2.45, 0.44)  path 15.7 m  map free 26.6 m2 known 28.6 m2  status exploration_started
+sim  280.4 s  wall   240 s  true (2.80, 0.98)  path 16.4 m  map free 26.6 m2 known 28.5 m2  status exploration_started
+sim  316.1 s  wall   270 s  true (2.73, 1.25)  path 16.7 m  map free 26.6 m2 known 28.5 m2  status exploration_started
+sim  351.0 s  wall   301 s  true (3.09, 2.34)  path 18.3 m  map free 26.6 m2 known 28.6 m2  status exploration_started
+sim  384.9 s  wall   331 s  true (2.74, 4.01)  path 20.8 m  map free 26.7 m2 known 28.6 m2  status exploration_started
+sim  416.1 s  wall   361 s  true (1.20, 5.46)  path 23.2 m  map free 26.9 m2 known 28.8 m2  status exploration_started
+END: exploration_complete; sim 422.4 s, wall 367 s, path 23.6 m
+status log: [(-3.3, 'exploration_started'), (421.9, 'exploration_complete')]
+map->world t=(0.559, 0.546) yaw=0.17 deg

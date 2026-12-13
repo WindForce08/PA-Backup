@@ -1,0 +1,9 @@
+   10s | exploration_started    | odom (+0.38,-0.02,  +8°) path 0.00 m | near 0.37 m | bat 12.00 V | goals 1 repl 0 ok 0 fail 0 recov 0 | cm 0 miss 0 tf 0 | cpu 54% 52°C
+   40s | exploration_started    | odom (-0.02,+0.73,+166°) path 1.10 m | near 0.25 m | bat 11.95 V | goals 13 repl 6 ok 0 fail 1 recov 0 | cm 0 miss 94 tf 0 | cpu 63% 55°C
+   70s | exploration_started    | odom (-0.02,+0.73,+164°) path 1.11 m | near 0.26 m | bat 11.95 V | goals 16 repl 7 ok 0 fail 5 recov 1 | cm 0 miss 325 tf 0 | cpu 60% 57°C
+      last fail: .740233384] [bt_navigator]: Goal failed error_code:105 error_msg:'Failed to make progress'
+  100s | exploration_complete   | odom (-0.02,+0.73,+167°) path 1.12 m | near 0.26 m | bat 11.97 V | goals 16 repl 7 ok 0 fail 8 recov 1 | cm 0 miss 328 tf 0 | cpu 38% 52°C
+      explore: [explore-1] [WARN] [1796210754.095045875] [explore_node]: All frontiers traversed/tried out, stopping.
+      explore: [explore-1] [INFO] [1796210754.095345998] [explore_node]: Exploration stopped.
+      last fail: ator]: Goal failed error_code:102 error_msg:'Failed to transform end pose to global frame'
+WATCH END: exploration_complete; odom path 1.12 m

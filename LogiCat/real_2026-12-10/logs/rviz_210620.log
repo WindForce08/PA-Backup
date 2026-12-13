@@ -1,0 +1,574 @@
+[INFO] [1796904380.836346616] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796904380.836419680] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1796904380.850779211] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796904381.026274137] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796904382.414293689] [rviz2]: Trying to create a map of size 78 x 90 using 1 swatches
+[INFO] [1796904394.250638260] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904381.681 for reason 'discarding message because the queue is full'
+[INFO] [1796904430.752473118] [rviz2]: Setting estimate pose: Frame:map, Position(1.23208, 0.199527, 0), Orientation(0, 0, -0.999709, 0.0241186) = Angle: -3.09335
+[INFO] [1796904455.627383720] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904454.435 for reason 'discarding message because the queue is full'
+[INFO] [1796904510.418661466] [rviz2]: Trying to create a map of size 78 x 90 using 1 swatches
+[INFO] [1796904524.490553183] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904523.376 for reason 'discarding message because the queue is full'
+[INFO] [1796904584.587047843] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904583.443 for reason 'discarding message because the queue is full'
+[INFO] [1796904585.616173032] [rviz2]: Trying to create a map of size 78 x 90 using 1 swatches
+[INFO] [1796904587.145961276] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904586.030 for reason 'discarding message because the queue is full'
+[INFO] [1796904589.769834665] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904588.615 for reason 'discarding message because the queue is full'
+[INFO] [1796904592.329918597] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904591.200 for reason 'discarding message because the queue is full'
+[INFO] [1796904594.892080930] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904593.789 for reason 'discarding message because the queue is full'
+[INFO] [1796904597.514546937] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904596.381 for reason 'discarding message because the queue is full'
+[INFO] [1796904600.075324282] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904598.972 for reason 'discarding message because the queue is full'
+[INFO] [1796904602.698381600] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904601.559 for reason 'discarding message because the queue is full'
+[INFO] [1796904605.259638621] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904604.145 for reason 'discarding message because the queue is full'
+[INFO] [1796904607.882437586] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904606.732 for reason 'discarding message because the queue is full'
+[INFO] [1796904610.443893397] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904609.318 for reason 'discarding message because the queue is full'
+[INFO] [1796904613.002152670] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904611.901 for reason 'discarding message because the queue is full'
+[INFO] [1796904615.627477641] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904614.491 for reason 'discarding message because the queue is full'
+[INFO] [1796904618.185913305] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904617.084 for reason 'discarding message because the queue is full'
+[INFO] [1796904620.811188845] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904619.678 for reason 'discarding message because the queue is full'
+[INFO] [1796904623.436010090] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904622.275 for reason 'discarding message because the queue is full'
+[INFO] [1796904625.993906360] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904624.877 for reason 'discarding message because the queue is full'
+[INFO] [1796904628.619932044] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904627.478 for reason 'discarding message because the queue is full'
+[INFO] [1796904631.178764875] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904630.076 for reason 'discarding message because the queue is full'
+[INFO] [1796904633.804150272] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904632.668 for reason 'discarding message because the queue is full'
+[INFO] [1796904636.362756706] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904635.258 for reason 'discarding message because the queue is full'
+[INFO] [1796904638.922598448] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904637.751 for reason 'discarding message because the queue is full'
+[INFO] [1796904641.484275209] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904640.345 for reason 'discarding message because the queue is full'
+[INFO] [1796904644.042910378] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904642.937 for reason 'discarding message because the queue is full'
+[INFO] [1796904646.667536088] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904645.532 for reason 'discarding message because the queue is full'
+[INFO] [1796904649.291219933] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904648.129 for reason 'discarding message because the queue is full'
+[INFO] [1796904651.851941348] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904650.723 for reason 'discarding message because the queue is full'
+[ERROR] [1796904653.608521871] [rviz2]: Lookup would require extrapolation into the past.  Requested time 1796904652.918725 but the earliest data is at time 1796904653.519795, when looking up transform from frame [base_scan] to frame [map]
+[ERROR] [1796904653.608572233] [rviz2]: Lookup would require extrapolation into the past.  Requested time 1796904653.018527 but the earliest data is at time 1796904653.519795, when looking up transform from frame [base_scan] to frame [map]
+[ERROR] [1796904653.608586156] [rviz2]: Lookup would require extrapolation into the past.  Requested time 1796904653.118854 but the earliest data is at time 1796904653.519795, when looking up transform from frame [base_scan] to frame [map]
+[ERROR] [1796904653.608599909] [rviz2]: Lookup would require extrapolation into the past.  Requested time 1796904653.218997 but the earliest data is at time 1796904653.519795, when looking up transform from frame [base_scan] to frame [map]
+[ERROR] [1796904653.608612208] [rviz2]: Lookup would require extrapolation into the past.  Requested time 1796904653.318970 but the earliest data is at time 1796904653.519795, when looking up transform from frame [base_scan] to frame [map]
+[INFO] [1796904663.543831099] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904653.518 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1796904715.745739870] [rviz2]: Setting estimate pose: Frame:map, Position(0.373674, 0.317971, 0), Orientation(0, 0, -0.709802, 0.704402) = Angle: -1.57843
+[INFO] [1796904748.043909081] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904746.831 for reason 'discarding message because the queue is full'
+[INFO] [1796904824.202522645] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904823.096 for reason 'discarding message because the queue is full'
+[INFO] [1796904912.330084103] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904911.179 for reason 'discarding message because the queue is full'
+[INFO] [1796904914.889907972] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904913.770 for reason 'discarding message because the queue is full'
+[INFO] [1796904917.451143488] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904916.361 for reason 'discarding message because the queue is full'
+[INFO] [1796904920.074041720] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904918.950 for reason 'discarding message because the queue is full'
+[INFO] [1796904922.635430384] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904921.541 for reason 'discarding message because the queue is full'
+[INFO] [1796904925.258164832] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904924.132 for reason 'discarding message because the queue is full'
+[INFO] [1796904927.819136381] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904926.724 for reason 'discarding message because the queue is full'
+[INFO] [1796904930.443072787] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904929.314 for reason 'discarding message because the queue is full'
+[INFO] [1796904933.003995671] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904931.901 for reason 'discarding message because the queue is full'
+[INFO] [1796904935.627822389] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904934.491 for reason 'discarding message because the queue is full'
+[INFO] [1796904938.185898192] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904937.080 for reason 'discarding message because the queue is full'
+[INFO] [1796904940.812241631] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904939.667 for reason 'discarding message because the queue is full'
+[INFO] [1796904943.370135048] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904942.256 for reason 'discarding message because the queue is full'
+[INFO] [1796904945.994573270] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904944.846 for reason 'discarding message because the queue is full'
+[INFO] [1796904948.554855423] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904947.435 for reason 'discarding message because the queue is full'
+[INFO] [1796904951.113836887] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904950.024 for reason 'discarding message because the queue is full'
+[INFO] [1796904953.738178512] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904952.616 for reason 'discarding message because the queue is full'
+[INFO] [1796904956.298556249] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904955.209 for reason 'discarding message because the queue is full'
+[INFO] [1796904958.923012182] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904957.799 for reason 'discarding message because the queue is full'
+[INFO] [1796904971.321949055] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796904961.281 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[WARN] [1796905052.944198396] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905053.199480815] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905053.455994143] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905053.647784503] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905053.968937565] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905054.160576445] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905054.480637623] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905054.673383334] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905054.992489227] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905055.184963393] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905055.441613356] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905055.762090660] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905055.952543898] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905056.275460131] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905056.464389837] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905056.785275350] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905056.976086701] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905057.233434851] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905057.425726006] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905057.746336665] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905057.938720629] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905058.258466257] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905058.451980331] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905058.770203246] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905058.960364964] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905059.216305900] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905059.409472567] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905059.729632955] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905059.922125333] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905060.242899482] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905060.434950982] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905060.754597864] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905060.946660584] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905061.266053112] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905061.457955640] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905061.711835463] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905061.905708531] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905062.224621266] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905062.417476525] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905062.739063529] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905062.931184666] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905063.250056468] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905063.441157509] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905063.695910031] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905063.887489997] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905064.208359754] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905064.402197030] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905064.720715305] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905065.041171583] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905065.232987934] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905065.490635648] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905065.680615177] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905066.000941623] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905066.192792920] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905066.512234275] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905066.704465100] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905067.023977545] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905067.216968872] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905067.472573777] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905067.728884834] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905067.984205135] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905068.176920050] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905068.496465008] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905068.752623316] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905069.008505903] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905069.199572982] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905069.520624745] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905069.712194253] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905069.970170883] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905070.224597824] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905070.481697783] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905070.672372507] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905070.992828715] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905071.184671066] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905071.505127597] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905071.696709173] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905071.954052586] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905072.208642609] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905072.528649505] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905072.656966924] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905072.978409070] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905073.168077962] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905073.489879973] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905073.679659486] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905073.937398195] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905074.191698316] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905074.450121456] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905074.642239937] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905074.961933839] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905075.281721240] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905075.473954575] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905075.794149172] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905075.985525450] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905076.240083242] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905076.433789949] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905076.752758228] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905076.946164556] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905077.266066386] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905077.457627439] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905077.778916049] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905077.969323511] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905078.225586741] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905078.499122559] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905078.735947716] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905078.930135331] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905079.248055176] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905079.441914645] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905079.759671958] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905079.984676849] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905080.209325718] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905080.466321119] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905080.719986353] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905080.912144748] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905081.232698104] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905081.424243359] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905081.744491600] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905081.936647364] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905082.256407033] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905082.449531183] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905082.704428585] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905082.896200578] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905083.217140337] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905083.408645905] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905083.728781998] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905083.920724008] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905084.239823780] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905084.432781222] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905084.691173534] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905084.880260088] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905085.200846638] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905085.522264740] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905085.712869115] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905086.032283000] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905086.225186868] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905086.482414043] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905086.674509401] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905086.994871360] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905087.186832771] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905087.505974589] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905087.698862664] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905088.017706023] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905088.210264484] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905088.464224898] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905088.720410788] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905088.977809952] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905089.169417610] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905089.490067187] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905089.682859388] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905090.003055490] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905090.193987847] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905090.514169910] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905090.706760071] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905090.960860635] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905091.154231668] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905091.471896798] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905091.665985537] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905091.986898116] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905092.177400809] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905092.498674304] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905092.690994906] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905093.011077467] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905093.202484788] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905093.456987507] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905093.647974075] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905093.969227071] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905094.162669225] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905094.480136256] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905094.735818799] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905094.994728630] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905095.248116474] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905095.441268923] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905095.760405201] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905095.952958749] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905096.272009728] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905096.464711071] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905096.719722359] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905096.976462183] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905097.232489802] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905097.423731114] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905097.744392427] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905097.936259706] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905098.256516303] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905098.447874851] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905098.767879089] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905098.960583547] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905099.472060480] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905099.730341974] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905100.751990044] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905101.201863595] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905101.714208120] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905105.234342098] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905105.423961960] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[INFO] [1796905252.637553716] [rviz2]: Setting estimate pose: Frame:map, Position(0.423082, -0.982799, 0), Orientation(0, 0, -0.709137, 0.705071) = Angle: -1.57655
+[INFO] [1796905347.146162113] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905346.046 for reason 'discarding message because the queue is full'
+[WARN] [1796905401.935812508] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905402.256750272] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905402.448153173] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905402.768206783] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905402.960660413] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905403.215933100] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905403.472512110] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905403.728752443] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905403.920126352] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905404.239733936] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905404.447759843] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905404.752518381] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905404.961081982] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905405.283660830] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905405.456255200] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905405.711975229] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905405.968624443] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905406.223048118] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905406.415997169] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905406.736920831] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905406.943743791] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905407.248105429] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905407.463313305] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905407.760106346] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905407.967835571] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905408.209269516] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905408.463834699] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905408.722024793] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905408.911260030] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905409.248273411] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905409.425997020] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905409.766948957] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905409.935689109] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905410.257168000] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905410.447875126] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905410.706330803] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905410.959874200] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905411.217515248] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905411.407659781] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905411.727622639] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905411.919777388] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905412.256511050] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905412.434098934] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905412.769932400] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905412.944482532] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905413.263778746] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905413.456596210] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905413.714085442] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905413.967838502] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905414.228401607] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905414.424205111] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905414.737986510] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905414.951207978] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905415.247999622] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905415.456971705] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905415.783277374] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905415.952221700] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905416.218354461] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905416.402170752] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905416.721358342] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905416.911468011] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905417.233606602] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905417.424278777] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905417.764848668] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905417.959917105] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905418.275550389] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905418.450727137] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905418.724507291] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905418.960104978] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905419.217142945] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905419.537458670] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905419.729848544] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905419.920576829] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905420.368052143] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905420.433692681] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905420.752623813] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905420.943907418] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905421.201337818] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905421.456917030] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905421.714545946] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905421.906247888] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905422.225592527] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905422.415573357] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905422.738178512] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905422.928176684] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905423.249557584] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905423.458262958] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905423.698477973] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905423.952429994] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905424.210247022] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905424.401121104] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905424.722014767] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905424.914183014] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905425.233825004] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905425.423899340] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905425.746598898] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905425.936307233] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905426.194068846] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905426.447777846] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905426.705980964] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905426.898025673] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905427.230085793] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905427.419545294] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905427.746809644] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905427.984795218] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905428.242205589] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905428.495846542] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905428.687328193] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905429.007587729] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905429.203921513] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905429.519976134] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905429.714740503] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905430.034021378] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905430.225949209] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905430.479520177] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905430.738183351] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905430.993036494] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905431.183721189] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905431.504424973] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905431.695482334] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905432.017103274] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905432.209351217] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905432.527513801] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905432.722981892] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905432.976264396] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905433.234550412] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905433.487856681] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905433.679992423] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905433.999729611] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905434.192538479] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905434.528550612] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905434.704885427] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905435.026481147] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905435.221978135] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905435.472268318] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905435.751904201] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905435.983590910] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905436.200004319] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905436.495505572] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905436.687585938] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905437.007507174] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905437.200146013] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905437.519077602] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905437.711919286] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905437.973673274] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905438.226107276] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905438.480565675] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905438.672739697] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905438.992696993] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905439.184625020] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905439.507071623] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905439.696720245] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905440.017346111] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905440.208354499] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905440.720446526] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905440.787366525] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905440.975722852] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905441.167969302] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905441.552148314] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905441.680083531] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905442.000485889] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905442.191546706] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905442.511625443] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905442.704211093] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905443.024134117] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905443.215760818] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905443.472350017] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905443.664003999] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905443.983810848] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905444.176058603] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905444.496264546] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905444.688339101] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905445.008146137] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905445.199761363] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905445.520513005] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905445.712403489] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905445.968817876] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905446.160098260] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905446.508581942] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905446.672357395] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905447.008083904] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905447.183994326] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905447.503922227] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905447.695896675] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905448.016621086] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905448.207937698] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905448.465403457] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905448.655853780] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905449.167702895] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905450.512273760] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905451.792198145] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905451.857318473] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905451.921068197] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905452.051125136] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[INFO] [1796905452.427500883] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905450.521 for reason 'discarding message because the queue is full'
+[INFO] [1796905455.050304281] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905453.913 for reason 'discarding message because the queue is full'
+[INFO] [1796905457.611818614] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905456.511 for reason 'discarding message because the queue is full'
+[INFO] [1796905460.234261103] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905459.109 for reason 'discarding message because the queue is full'
+[INFO] [1796905462.795755390] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905461.706 for reason 'discarding message because the queue is full'
+[INFO] [1796905465.418358615] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905464.304 for reason 'discarding message because the queue is full'
+[INFO] [1796905468.041811099] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905466.901 for reason 'discarding message because the queue is full'
+[INFO] [1796905470.601953681] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905469.497 for reason 'discarding message because the queue is full'
+[INFO] [1796905473.226253015] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905472.092 for reason 'discarding message because the queue is full'
+[INFO] [1796905475.785862091] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905474.687 for reason 'discarding message because the queue is full'
+[INFO] [1796905478.410116167] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905477.285 for reason 'discarding message because the queue is full'
+[INFO] [1796905481.035949859] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905479.882 for reason 'discarding message because the queue is full'
+[INFO] [1796905483.594797084] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905482.480 for reason 'discarding message because the queue is full'
+[INFO] [1796905486.218551685] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905485.079 for reason 'discarding message because the queue is full'
+[INFO] [1796905488.778803340] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905487.680 for reason 'discarding message because the queue is full'
+[INFO] [1796905491.402127403] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905490.281 for reason 'discarding message because the queue is full'
+[INFO] [1796905494.029052248] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905492.881 for reason 'discarding message because the queue is full'
+[INFO] [1796905496.586278032] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905495.480 for reason 'discarding message because the queue is full'
+[INFO] [1796905499.212352392] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905498.077 for reason 'discarding message because the queue is full'
+[INFO] [1796905501.769890342] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905500.674 for reason 'discarding message because the queue is full'
+[INFO] [1796905504.396548678] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905503.271 for reason 'discarding message because the queue is full'
+[INFO] [1796905507.018670123] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905505.868 for reason 'discarding message because the queue is full'
+[INFO] [1796905509.580128830] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905508.468 for reason 'discarding message because the queue is full'
+[INFO] [1796905512.202441665] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905511.069 for reason 'discarding message because the queue is full'
+[INFO] [1796905514.764144466] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905513.668 for reason 'discarding message because the queue is full'
+[INFO] [1796905517.388174406] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905516.267 for reason 'discarding message because the queue is full'
+[INFO] [1796905520.010568875] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905518.868 for reason 'discarding message because the queue is full'
+[INFO] [1796905522.571321376] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905521.466 for reason 'discarding message because the queue is full'
+[INFO] [1796905525.194668674] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905524.063 for reason 'discarding message because the queue is full'
+[INFO] [1796905527.755872976] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905526.657 for reason 'discarding message because the queue is full'
+[INFO] [1796905530.316518390] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905529.154 for reason 'discarding message because the queue is full'
+[INFO] [1796905532.874499989] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905531.752 for reason 'discarding message because the queue is full'
+[INFO] [1796905535.435298866] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905534.347 for reason 'discarding message because the queue is full'
+[INFO] [1796905537.996387027] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905536.845 for reason 'discarding message because the queue is full'
+[INFO] [1796905540.554482089] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905539.444 for reason 'discarding message because the queue is full'
+[INFO] [1796905543.178824588] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905542.043 for reason 'discarding message because the queue is full'
+[INFO] [1796905545.738965934] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905544.640 for reason 'discarding message because the queue is full'
+[INFO] [1796905548.362695594] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905547.236 for reason 'discarding message because the queue is full'
+[INFO] [1796905550.988584608] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905549.834 for reason 'discarding message because the queue is full'
+[INFO] [1796905553.546821966] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905552.431 for reason 'discarding message because the queue is full'
+[INFO] [1796905556.172407899] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905555.028 for reason 'discarding message because the queue is full'
+[INFO] [1796905558.730126775] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905557.625 for reason 'discarding message because the queue is full'
+[INFO] [1796905561.356679596] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905560.222 for reason 'discarding message because the queue is full'
+[INFO] [1796905563.914059302] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905562.821 for reason 'discarding message because the queue is full'
+[INFO] [1796905566.540104270] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905565.420 for reason 'discarding message because the queue is full'
+[INFO] [1796905569.163782833] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905568.017 for reason 'discarding message because the queue is full'
+[INFO] [1796905571.724250464] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905570.612 for reason 'discarding message because the queue is full'
+[INFO] [1796905574.349106969] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905573.210 for reason 'discarding message because the queue is full'
+[INFO] [1796905576.908479186] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905575.806 for reason 'discarding message because the queue is full'
+[INFO] [1796905579.532089004] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905578.403 for reason 'discarding message because the queue is full'
+[INFO] [1796905582.155545243] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905581.001 for reason 'discarding message because the queue is full'
+[INFO] [1796905584.716610546] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905583.600 for reason 'discarding message because the queue is full'
+[INFO] [1796905587.339690307] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905586.200 for reason 'discarding message because the queue is full'
+[INFO] [1796905589.900181140] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905588.797 for reason 'discarding message because the queue is full'
+[INFO] [1796905592.523783560] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905591.394 for reason 'discarding message because the queue is full'
+[INFO] [1796905595.084549284] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905593.990 for reason 'discarding message because the queue is full'
+[INFO] [1796905597.706994624] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905596.587 for reason 'discarding message because the queue is full'
+[INFO] [1796905600.331803277] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905599.182 for reason 'discarding message because the queue is full'
+[INFO] [1796905602.891356155] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905601.779 for reason 'discarding message because the queue is full'
+[INFO] [1796905605.515700883] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905604.378 for reason 'discarding message because the queue is full'
+[INFO] [1796905608.075072427] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905606.978 for reason 'discarding message because the queue is full'
+[INFO] [1796905610.699940813] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905609.576 for reason 'discarding message because the queue is full'
+[INFO] [1796905613.325367142] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905612.173 for reason 'discarding message because the queue is full'
+[INFO] [1796905615.882813563] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905614.772 for reason 'discarding message because the queue is full'
+[INFO] [1796905618.507551504] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905617.371 for reason 'discarding message because the queue is full'
+[INFO] [1796905621.067058244] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905619.967 for reason 'discarding message because the queue is full'
+[INFO] [1796905623.693411726] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905622.563 for reason 'discarding message because the queue is full'
+[INFO] [1796905626.250502145] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905625.158 for reason 'discarding message because the queue is full'
+[INFO] [1796905628.875812963] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905627.754 for reason 'discarding message because the queue is full'
+[INFO] [1796905631.501718501] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905630.350 for reason 'discarding message because the queue is full'
+[INFO] [1796905634.058637289] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905632.950 for reason 'discarding message because the queue is full'
+[INFO] [1796905636.685006065] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905635.549 for reason 'discarding message because the queue is full'
+[INFO] [1796905639.242497990] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905638.150 for reason 'discarding message because the queue is full'
+[INFO] [1796905641.868872656] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905640.747 for reason 'discarding message because the queue is full'
+[INFO] [1796905644.427286757] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905643.342 for reason 'discarding message because the queue is full'
+[INFO] [1796905647.053336680] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905645.938 for reason 'discarding message because the queue is full'
+[INFO] [1796905649.678150224] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905648.537 for reason 'discarding message because the queue is full'
+[INFO] [1796905652.237881142] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905651.136 for reason 'discarding message because the queue is full'
+[INFO] [1796905654.862558982] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905653.734 for reason 'discarding message because the queue is full'
+[INFO] [1796905657.420197666] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905656.331 for reason 'discarding message because the queue is full'
+[INFO] [1796905660.045364508] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905658.928 for reason 'discarding message because the queue is full'
+[INFO] [1796905662.668384287] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905661.525 for reason 'discarding message because the queue is full'
+[INFO] [1796905665.228318847] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905664.122 for reason 'discarding message because the queue is full'
+[WARN] [1796905666.965079268] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905666.965126952] [rviz2]: orientation shape_scale contains NaN: Vector3(-nan, 1, 0.001)
+[WARN] [1796905667.282126918] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1796905667.472342069] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[INFO] [1796905667.850413440] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905666.220 for reason 'discarding message because the queue is full'
+[INFO] [1796905676.621625528] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796905666.620 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1796905679.189408598] [rviz2]: Setting estimate pose: Frame:map, Position(0.676542, -1.01033, 0), Orientation(0, 0, -0.810011, 0.586415) = Angle: -1.88834
+[INFO] [1796905702.340412464] [rviz2]: Setting estimate pose: Frame:map, Position(0.647512, -1.59659, 0), Orientation(0, 0, 0.503551, 0.863965) = Angle: 1.05541
+[INFO] [1796906422.154352177] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906421.013 for reason 'discarding message because the queue is full'
+[INFO] [1796906502.857680474] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906501.768 for reason 'discarding message because the queue is full'
+[INFO] [1796906571.338189196] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906570.249 for reason 'discarding message because the queue is full'
+[INFO] [1796906612.135343852] [rviz2]: Setting estimate pose: Frame:map, Position(1.15292, -0.800438, 0), Orientation(0, 0, 0.998396, 0.0566232) = Angle: 3.02829
+[INFO] [1796906784.777645602] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906783.634 for reason 'discarding message because the queue is full'
+[INFO] [1796906787.338554598] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906786.228 for reason 'discarding message because the queue is full'
+[INFO] [1796906789.961776476] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906788.819 for reason 'discarding message because the queue is full'
+[INFO] [1796906792.521899269] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906791.412 for reason 'discarding message because the queue is full'
+[INFO] [1796906795.145934521] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906794.004 for reason 'discarding message because the queue is full'
+[INFO] [1796906797.706386014] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906796.597 for reason 'discarding message because the queue is full'
+[INFO] [1796906800.330918985] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906799.192 for reason 'discarding message because the queue is full'
+[INFO] [1796906802.889945666] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906801.786 for reason 'discarding message because the queue is full'
+[INFO] [1796906805.513937075] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906804.380 for reason 'discarding message because the queue is full'
+[INFO] [1796906808.075596282] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906806.973 for reason 'discarding message because the queue is full'
+[INFO] [1796906810.698347743] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906809.564 for reason 'discarding message because the queue is full'
+[INFO] [1796906813.259788434] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906812.155 for reason 'discarding message because the queue is full'
+[INFO] [1796906815.881846796] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906814.746 for reason 'discarding message because the queue is full'
+[INFO] [1796906818.442975974] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906817.338 for reason 'discarding message because the queue is full'
+[INFO] [1796906821.065866117] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906819.931 for reason 'discarding message because the queue is full'
+[INFO] [1796906823.627186004] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906822.523 for reason 'discarding message because the queue is full'
+[INFO] [1796906826.250773800] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906825.115 for reason 'discarding message because the queue is full'
+[INFO] [1796906828.811675124] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906827.707 for reason 'discarding message because the queue is full'
+[INFO] [1796906831.434837289] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906830.299 for reason 'discarding message because the queue is full'
+[INFO] [1796906833.996012727] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906832.892 for reason 'discarding message because the queue is full'
+[INFO] [1796906836.618475953] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906835.486 for reason 'discarding message because the queue is full'
+[INFO] [1796906839.180125855] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906838.080 for reason 'discarding message because the queue is full'
+[INFO] [1796906841.802558288] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796906840.674 for reason 'discarding message because the queue is full'
+[INFO] [1796906842.707124392] [rclcpp]: signal_handler(signum=2)

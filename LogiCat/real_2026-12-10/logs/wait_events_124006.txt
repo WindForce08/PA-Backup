@@ -1,0 +1,28 @@
+header:
+  stamp:
+    sec: 1796873996
+    nanosec: 556196885
+  frame_id: ''
+machine: 0
+from_state: 0
+to_state: 2
+reason: 'H4: monitor: H07 estop received'
+fault:
+  code: H07
+  detail: estop received
+state_line: 'State: FAULT | code: H07 | estop received | battery: 12.02 V'
+---
+header:
+  stamp:
+    sec: 1796874003
+    nanosec: 167715508
+  frame_id: ''
+machine: 0
+from_state: 2
+to_state: 0
+reason: 'H6: /hw/reset'
+fault:
+  code: ''
+  detail: ''
+state_line: 'State: IDLE | battery: 12.02 V'
+---

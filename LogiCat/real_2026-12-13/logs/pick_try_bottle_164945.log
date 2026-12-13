@@ -1,0 +1,9 @@
+  phase: detect  (gripper -0.0053)
+  phase: turn  (gripper -0.0099)
+  phase: approach  (gripper +0.0215)
+  phase: push  (gripper +0.0215)
+  phase: close  (gripper +0.0215)
+  phase: lift  (gripper -0.0025)
+result: success True, fault - , gripper -0.0100 m; 지금 -0.0100
+terminate called without an active exception
+timeout: 감시 중인 명령에서 코어 덤프

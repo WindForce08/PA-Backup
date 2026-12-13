@@ -1,0 +1,10 @@
+occupied cells 1546: distance to true surfaces median 0.0 cm, 95% 0.8 cm, max 2.1 cm, within 5 cm 100.0%
+true free floor 27.12 m2: mapped free 97.0%, unknown 1.4%, marked occupied 1.6%
+Stand1 (70 mm, below the scan plane) footprint in map: free 95%, occupied 3%, unknown 2%
+Stand2 (70 mm, below the scan plane) footprint in map: free 88%, occupied 5%, unknown 8%
+Stand3 (70 mm, below the scan plane) footprint in map: free 92%, occupied 3%, unknown 5%
+  space1 (x<1.46, y>4.9)       mapped free  95.8%
+  space2 (x>3.0, y>4.4)        mapped free  95.6%
+  space3 (x>2.96, y<1.5)       mapped free  97.4%
+  start/bins (x<1.46, y<3.2)   mapped free  95.0%
+end-pose transform (0.578, 0.545, 0.04 deg) -> best fit (0.563, 0.550, -0.06 deg): shift 1.6 cm, -0.10 deg

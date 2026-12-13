@@ -1,0 +1,396 @@
+21:08:28 미션 State: WAIT | phase: route | hw: IDLE | placed: 0/1 
+21:08:54 HW 0->1 H1: /hw/start
+21:08:54 MS 0->1 W3: start: scan in place
+21:08:54 미션 State: SEARCH | phase: route | step: 0/8 | placed: 0/1 
+21:09:21 MS 2->2 act/arm_to_travel_pose: arm 0.11 rad off the drive pose: move it there before driving
+21:09:21 MS 1->2 S3: class unclear, look again from closer
+21:09:22 미션 State: PATH_PLANNING | phase: route | task: object | object: bottle | attempt: 1 | placed: 0/1 
+21:09:22 MS 2->2 P2: path collides with the footprint, next approach direction
+21:09:22 MS 2->3 P1: path found
+21:09:23 미션 State: PATH_TRACKING | phase: route | task: object | object: bottle | mode: normal | placed: 0/1 
+21:09:29 MS 3->1 K1: arrived to look again
+21:09:30 미션 State: SEARCH | phase: route | step: 0/3 | placed: 0/1 
+21:09:38 MS 1->2 S5: nothing found, next viewpoint
+21:09:38 MS 2->2 P4: path collides with the footprint, viewpoint skipped, next viewpoint
+21:09:38 MS 2->2 E1: path collides with the footprint, viewpoint skipped, no viewpoint left, explore a frontier
+21:09:38 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+21:09:38 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+21:09:38 MS 2->2 E1: path collides with the footprint, viewpoint skipped, no viewpoint left, explore a frontier
+21:09:39 MS 2->2 E1: path collides with the footprint, viewpoint skipped, no viewpoint left, explore a frontier
+21:09:39 MS 2->3 P1: path found
+21:09:39 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+21:09:41 MS 3->2 K14: path blocked ahead, replan
+21:09:41 MS 2->2 P4: path collides with the footprint, viewpoint skipped, no viewpoint left, bins not read yet, to the front of bin 0
+21:09:41 MS 2->2 P4: path collides with the footprint, bin front skipped, to the front of bin 1
+21:09:41 MS 2->2 P4: path collides with the footprint, bin front skipped, to the front of bin 2
+21:09:41 MS 2->2 P4: no path, bin front skipped, to the front of bin 0
+21:09:42 MS 2->2 P4: path collides with the footprint, bin front skipped, to the front of bin 0
+21:09:42 MS 2->2 P4: path collides with the footprint, bin front skipped, to the front of bin 0
+21:09:42 MS 2->2 S17: bin tags not read in front of the bins, look at bin 0 once more from farther
+21:09:42 MS 2->6 S14: F30 bin tags not read in front of the bins
+21:09:42 미션 State: FAULT | phase: route | code: F30 | in: PATH_PLANNING | placed: 0/1 F30
+21:09:43 MS 6->6 R2: not recoverable (F30, fault 1)
+21:09:43 HW 1->2 H5: monitor: F30 mission unrecoverable: bin tags not read in front of the bins
+21:09:43 MS 6->0 G1: hardware left RUN
+21:09:44 미션 State: WAIT | phase: route | hw: FAULT | placed: 0/1 F30
+21:10:38 미션 State: WAIT | phase: route | hw: IDLE | placed: 0/1 
+21:10:39 HW 0->2 H4: monitor: H05 diff_drive_controller inactive
+21:10:53 HW 2->0 H6: /hw/reset
+21:12:41 HW 0->1 H1: /hw/start
+21:12:41 MS 0->1 W3: start: scan in place
+21:12:42 미션 State: SEARCH | phase: route | step: 0/8 | placed: 0/1 
+21:13:09 MS 2->2 act/arm_to_travel_pose: arm 0.17 rad off the drive pose: move it there before driving
+21:13:09 MS 1->2 S11: objects recorded, on along the route
+21:13:10 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+21:13:10 MS 2->3 P1: path found
+21:13:11 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+21:13:18 HW 1->0 H3: /hw/stop
+21:13:18 MS 3->0 G1: hardware left RUN
+21:13:18 미션 State: WAIT | phase: route | hw: IDLE | placed: 0/1 
+21:13:57 HW 0->1 H1: /hw/start
+21:13:57 MS 0->2 S11: start or resume: objects recorded, on along the route
+21:13:57 MS 2->3 P1: path found
+21:13:58 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+21:14:03 MS 3->2 K14: path blocked ahead, replan
+21:14:03 MS 2->2 P9: no path, object 1 blocks the way: pick it
+21:14:04 MS 2->2 P2: no path, next approach direction
+21:14:04 미션 State: PATH_PLANNING | phase: route | task: object | object: bottle | attempt: 2 | placed: 0/1 
+21:14:04 MS 2->3 P1: path found
+21:14:05 미션 State: PATH_TRACKING | phase: route | task: object | object: bottle | mode: normal | placed: 0/1 
+21:14:08 MS 3->4 K2: arrived at the object
+21:14:09 미션 State: PICK | phase: route | object: bottle | attempt: 1 | placed: 0/1 
+21:14:12 MS 4->1 C3: object not where expected
+21:14:13 미션 State: SEARCH | phase: route | step: 0/8 | placed: 0/1 
+21:14:39 MS 2->2 act/arm_to_travel_pose: arm 0.11 rad off the drive pose: move it there before driving
+21:14:39 MS 1->2 S15: route used up, bins not read yet, to the front of bin 1
+21:14:40 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+21:14:41 MS 2->2 act/clear_before_plan: object 13 lies 0.28 m away, within the turning circle: drive forward 0.31 m before planning
+21:14:46 MS 2->3 P1: path found
+21:14:47 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+21:14:51 MS 2->2 act/clear_before_plan: object 13 lies 0.32 m away, within the turning circle: drive backward 0.07 m before planning
+21:14:51 MS 3->2 K14: path blocked ahead, replan
+21:14:51 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+21:14:56 MS 2->3 P1: path found
+21:14:57 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+21:15:00 MS 3->1 K4: arrived at the viewpoint
+21:15:00 미션 State: SEARCH | phase: route | step: 0/1 | placed: 0/1 
+21:15:08 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:15:08 MS 2->2 act/arm_to_travel_pose: arm 0.13 rad off the drive pose: move it there before driving
+21:15:08 MS 1->2 S15: route used up, bins not read yet, to the front of bin 2
+21:15:08 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+21:15:09 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:15:09 MS 2->2 P4: no path, bin front skipped, to the front of bin 0
+21:15:09 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:15:09 MS 2->2 P4: no path, bin front skipped, to the front of bin 2
+21:15:09 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:15:09 MS 2->2 P4: no path, bin front skipped, to the front of bin 2
+21:15:09 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:15:09 MS 2->2 P4: no path, bin front skipped, to the front of bin 2
+21:15:09 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:15:09 MS 2->2 S17: bin tags not read in front of the bins, look at bin 2 once more from farther
+21:15:10 MS 2->6 S14: F30 bin tags not read in front of the bins
+21:15:10 미션 State: FAULT | phase: route | code: F30 | in: PATH_PLANNING | placed: 0/1 F30
+21:15:11 MS 6->6 R2: not recoverable (F30, fault 1)
+21:15:11 HW 1->2 H5: monitor: F30 mission unrecoverable: bin tags not read in front of the bins
+21:15:11 MS 6->0 G1: hardware left RUN
+21:15:11 미션 State: WAIT | phase: route | hw: FAULT | placed: 0/1 F30
+21:15:46 미션 State: WAIT | phase: route | hw: IDLE | placed: 0/1 
+21:15:47 HW 0->2 H4: monitor: H05 diff_drive_controller inactive
+21:16:01 HW 2->0 H6: /hw/reset
+21:18:01 HW 0->1 H1: /hw/start
+21:18:01 MS 0->1 W3: start: scan in place
+21:18:02 미션 State: SEARCH | phase: route | step: 0/8 | placed: 0/1 
+21:18:28 MS 1->2 S11: objects recorded, on along the route
+21:18:28 MS 2->3 P1: path found
+21:18:29 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+21:18:39 MS 3->2 S11: objects recorded, on along the route
+21:18:39 MS 2->3 P1: path found
+21:18:45 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:18:45 MS 3->2 S15: route used up, bins not read yet, to the front of bin 0
+21:18:45 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:18:45 MS 2->2 P4: no path, bin front skipped, to the front of bin 0
+21:18:45 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:18:45 MS 2->2 P4: no path, bin front skipped, to the front of bin 0
+21:18:45 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:18:45 MS 2->2 P4: no path, bin front skipped, to the front of bin 0
+21:18:45 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+21:18:45 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:18:45 MS 2->2 P4: no path, bin front skipped, to the front of bin 0
+21:18:46 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:18:46 MS 2->2 P4: no path, bin front skipped, to the front of bin 0
+21:18:46 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:18:46 MS 2->2 S17: bin tags not read in front of the bins, look at bin 0 once more from farther
+21:18:46 MS 2->2 S18: object to pick
+21:18:46 MS 2->3 P1: path found
+21:18:46 미션 State: PATH_TRACKING | phase: deliver | task: object | object: bottle | mode: normal | placed: 0/1 
+21:18:57 MS 3->4 K2: arrived at the object
+21:18:57 미션 State: PICK | phase: deliver | object: bottle | attempt: 1 | placed: 0/1 
+21:19:01 MS 4->2 C6: class unclear, look again from closer
+21:19:01 MS 2->2 P2: no path, next approach direction
+21:19:01 MS 2->2 P2: no path, next approach direction
+21:19:01 MS 2->3 P1: path found
+21:19:02 미션 State: PATH_TRACKING | phase: deliver | task: object | object: bottle | mode: normal | placed: 0/1 
+21:19:14 MS 3->1 K1: arrived to look again
+21:19:15 미션 State: SEARCH | phase: deliver | step: 0/3 | placed: 0/1 
+21:19:16 HW 1->0 H3: /hw/stop
+21:19:16 MS 1->0 G1: hardware left RUN
+21:19:17 미션 State: WAIT | phase: deliver | hw: IDLE | placed: 0/1 
+21:21:12 HW 0->1 H1: /hw/start
+21:21:12 MS 2->2 act/arm_to_travel_pose: arm 0.26 rad off the drive pose: move it there before driving
+21:21:12 MS 0->2 W3: start or resume: object to pick
+21:21:12 미션 State: PATH_PLANNING | phase: deliver | task: object | object: bottle | attempt: 3 | placed: 0/1 
+21:21:13 MS 2->2 P2: no path, next approach direction
+21:21:13 MS 2->2 P2: no path, next approach direction
+21:21:13 MS 2->2 P2: no path, next approach direction
+21:21:13 MS 2->2 P2: no path, next approach direction
+21:21:13 MS 2->2 P2: no path, next approach direction
+21:21:13 MS 2->2 S3: class unclear, look again from closer
+21:21:13 MS 2->2 P2: path collides with the footprint, next approach direction
+21:21:13 MS 2->2 P2: no path, next approach direction
+21:21:14 MS 2->2 P2: path collides with the footprint, next approach direction
+21:21:14 MS 2->2 P2: no path, next approach direction
+21:21:14 MS 2->2 P2: no path, next approach direction
+21:21:14 MS 2->2 P2: no path, next approach direction
+21:21:14 MS 2->2 P2: no path, next approach direction
+21:21:14 MS 2->2 S3: class unclear, look again from closer
+21:21:14 MS 2->2 P2: path collides with the footprint, next approach direction
+21:21:14 MS 2->2 P2: no path, next approach direction
+21:21:14 MS 2->3 P1: path found
+21:21:15 미션 State: PATH_TRACKING | phase: deliver | task: object | object: carton | mode: normal | placed: 0/1 
+21:21:26 MS 3->1 K1: arrived to look again
+21:21:27 미션 State: SEARCH | phase: deliver | step: 0/3 | placed: 0/1 
+21:21:36 MS 1->2 S3: class unclear, look again from closer
+21:21:36 MS 2->3 P1: path found
+21:21:36 미션 State: PATH_TRACKING | phase: deliver | task: object | object: carton | mode: normal | placed: 0/1 
+21:21:42 HW 1->0 H3: /hw/stop
+21:21:42 MS 3->0 G1: hardware left RUN
+21:21:42 미션 State: WAIT | phase: deliver | hw: IDLE | placed: 0/1 
+21:24:11 HW 0->2 H4: monitor: H05 /scan silent 1.08 s; H05 /odom silent 1.08 s; H05 /joint_states silent 1.08 s
+21:27:33 HW 0->2 H4: monitor: H05 diff_drive_controller inactive
+21:27:46 HW 2->0 H6: /hw/reset
+21:28:56 HW 0->1 H1: /hw/start
+21:28:56 MS 0->1 W3: start: scan in place
+21:28:56 미션 State: SEARCH | phase: route | step: 0/8 | placed: 0/1 
+21:29:23 MS 1->2 S11: objects recorded, on along the route
+21:29:23 MS 2->3 P1: path found
+21:29:24 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+21:29:31 MS 2->2 act/goal_moved: goal moved 0.19 m along its heading: a recorded object lies within the turning circle there
+21:29:31 MS 3->2 K14: path blocked ahead, replan
+21:29:31 MS 2->3 P1: path found
+21:29:35 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:29:35 MS 3->2 S11: objects recorded, on along the route
+21:29:35 MS 2->3 P1: path found
+21:29:46 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:29:46 MS 2->2 act/clear_before_plan: object 1 lies 0.25 m away, within the turning circle: drive forward 0.35 m before planning
+21:29:46 MS 3->2 S15: route used up, bins not read yet, to the front of bin 1
+21:29:47 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+21:29:52 MS 2->3 P1: path found
+21:29:53 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+21:30:03 MS 3->1 K4: arrived at the viewpoint
+21:30:04 미션 State: SEARCH | phase: route | step: 0/1 | placed: 0/1 
+21:30:11 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:30:11 MS 2->2 act/arm_to_travel_pose: arm 0.17 rad off the drive pose: move it there before driving
+21:30:11 MS 1->2 S15: route used up, bins not read yet, to the front of bin 0
+21:30:12 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+21:30:12 MS 2->2 P4: no path, bin front skipped, to the front of bin 2
+21:30:12 MS 2->3 P1: path found
+21:30:13 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+21:30:31 MS 3->1 K4: arrived at the viewpoint
+21:30:32 미션 State: SEARCH | phase: route | step: 0/1 | placed: 0/1 
+21:30:39 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:30:39 MS 2->2 act/arm_to_travel_pose: arm 0.17 rad off the drive pose: move it there before driving
+21:30:39 MS 1->2 S15: route used up, bins not read yet, to the front of bin 0
+21:30:40 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+21:30:40 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:30:40 MS 2->2 P4: no path, bin front skipped, to the front of bin 0
+21:30:41 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:30:41 MS 2->2 P4: no path, bin front skipped, to the front of bin 0
+21:30:41 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:30:41 MS 2->2 S17: bin tags not read in front of the bins, look at bin 0 once more from farther
+21:30:41 MS 2->2 S18: object to pick
+21:30:41 MS 2->2 P2: no path, next approach direction
+21:30:41 MS 2->2 P2: no path, next approach direction
+21:30:41 MS 2->2 P2: no path, next approach direction
+21:30:41 MS 2->2 P2: path collides with the footprint, next approach direction
+21:30:41 MS 2->2 P2: no path, next approach direction
+21:30:41 MS 2->3 P1: path found
+21:30:42 미션 State: PATH_TRACKING | phase: deliver | task: object | object: can | mode: normal | placed: 0/1 
+21:30:56 MS 3->4 K2: arrived at the object
+21:30:56 미션 State: PICK | phase: deliver | object: can | attempt: 1 | placed: 0/1 
+21:31:00 MS 4->1 C3: object not where expected
+21:31:01 미션 State: SEARCH | phase: deliver | step: 0/5 | placed: 0/1 
+21:31:16 MS 2->2 act/arm_to_travel_pose: arm 0.19 rad off the drive pose: move it there before driving
+21:31:16 MS 1->2 S1: object to pick
+21:31:17 미션 State: PATH_PLANNING | phase: deliver | task: object | object: bottle | attempt: 1 | placed: 0/1 
+21:31:17 MS 2->2 act/arm_to_travel_pose: arm 0.16 rad off the drive pose: move it there before driving
+21:31:17 MS 2->2 P2: no path, next approach direction
+21:31:19 MS 2->2 act/reverse_out: path collides 0.12 m along its start: no room to turn here, back out 3 poses the way it came in, then plan again
+21:31:23 MS 2->3 P1: path found
+21:31:24 미션 State: PATH_TRACKING | phase: deliver | task: object | object: bottle | mode: normal | placed: 0/1 
+21:31:39 MS 3->4 K2: arrived at the object
+21:31:39 미션 State: PICK | phase: deliver | object: bottle | attempt: 1 | placed: 0/1 
+21:31:43 MS 4->2 C1: out of reach, approach again
+21:31:43 MS 2->2 P2: no path, next approach direction
+21:31:43 MS 2->2 P2: no path, next approach direction
+21:31:44 MS 2->2 P2: no path, next approach direction
+21:31:44 MS 2->2 P2: no path, next approach direction
+21:31:44 MS 2->2 P2: no path, next approach direction
+21:31:44 MS 2->2 P2: no path, next approach direction
+21:31:44 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:31:44 MS 2->2 E1: nothing usable here, no viewpoint left, explore a frontier
+21:31:44 미션 State: PATH_PLANNING | phase: explore | task: viewpoint | attempt: 1 | placed: 0/1 
+21:31:44 MS 2->3 P1: path found
+21:31:45 미션 State: PATH_TRACKING | phase: explore | task: viewpoint | mode: normal | placed: 0/1 
+21:31:52 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:31:52 MS 3->2 E1: nothing usable here, no viewpoint left, explore a frontier
+21:31:53 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:31:53 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+21:31:53 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+21:31:53 MS 2->3 P1: path found
+21:32:04 MS 3->2 E1: nothing usable here, no viewpoint left, explore a frontier
+21:32:04 MS 2->3 P1: path found
+21:32:12 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:32:12 MS 3->2 E1: nothing usable here, no viewpoint left, explore a frontier
+21:32:12 MS 2->2 act/goal_moved: goal moved 0.20 m along its heading: a recorded object lies within the turning circle there
+21:32:12 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+21:32:12 MS 2->2 act/goal_moved: goal moved 0.08 m along its heading: a recorded object lies within the turning circle there
+21:32:12 MS 2->2 E1: path collides with the footprint, viewpoint skipped, no viewpoint left, explore a frontier
+21:32:12 미션 State: PATH_PLANNING | phase: explore | task: viewpoint | attempt: 1 | placed: 0/1 
+21:32:12 MS 2->3 P1: path found
+21:32:13 미션 State: PATH_TRACKING | phase: explore | task: viewpoint | mode: normal | placed: 0/1 
+21:32:15 MS 2->2 act/clear_before_plan: object 39 lies 0.32 m away, within the turning circle: drive forward 0.05 m before planning
+21:32:15 MS 3->2 E1: nothing usable here, no viewpoint left, explore a frontier
+21:32:15 미션 State: PATH_PLANNING | phase: explore | task: viewpoint | attempt: 1 | placed: 0/1 
+21:32:16 MS 2->3 P1: path found
+21:32:16 미션 State: PATH_TRACKING | phase: explore | task: viewpoint | mode: normal | placed: 0/1 
+21:32:19 MS 2->2 act/clear_before_plan: object 9 lies 0.31 m away, within the turning circle: drive forward 0.08 m before planning
+21:32:19 MS 3->2 E1: nothing usable here, no viewpoint left, explore a frontier
+21:32:20 미션 State: PATH_PLANNING | phase: explore | task: viewpoint | attempt: 1 | placed: 0/1 
+21:32:22 MS 2->3 P1: path found
+21:32:22 미션 State: PATH_TRACKING | phase: explore | task: viewpoint | mode: normal | placed: 0/1 
+21:32:27 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:32:27 MS 3->2 E1: nothing usable here, no viewpoint left, explore a frontier
+21:32:27 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+21:32:27 MS 2->3 P1: path found
+21:32:29 MS 3->2 K14: path blocked ahead, replan
+21:32:29 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:32:29 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+21:32:29 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:32:29 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+21:32:29 MS 2->3 P1: path found
+21:32:46 MS 3->2 K4: object to pick
+21:32:47 미션 State: PATH_PLANNING | phase: deliver | task: object | object: can | attempt: 1 | placed: 0/1 
+21:32:47 MS 2->2 P2: path collides with the footprint, next approach direction
+21:32:47 MS 2->3 P1: path found
+21:32:48 미션 State: PATH_TRACKING | phase: deliver | task: object | object: can | mode: normal | placed: 0/1 
+21:32:57 MS 3->4 K2: arrived at the object
+21:32:58 미션 State: PICK | phase: deliver | object: can | attempt: 1 | placed: 0/1 
+21:33:07 MS 2->2 act/arm_to_travel_pose: arm 0.14 rad off the carry pose: move it there before driving
+21:33:07 MS 4->2 C7: picked, to the bin
+21:33:08 미션 State: PATH_PLANNING | phase: deliver | task: bin | bin: can | attempt: 1 | placed: 0/1 
+21:33:08 MS 2->2 act/arm_to_travel_pose: arm 0.21 rad off the carry pose: move it there before driving
+21:33:08 MS 2->2 P2: no path, next approach direction
+21:33:09 MS 2->2 P2: no path, next approach direction
+21:33:10 MS 2->2 P2: no path, next approach direction
+21:33:10 MS 2->2 P2: no path, next approach direction
+21:33:10 MS 2->2 P2: no path, next approach direction
+21:33:10 MS 2->2 P2: no path, next approach direction
+21:33:10 MS 2->2 P2: no path, next approach direction
+21:33:10 MS 2->5 X1: no path, object 2 blocks the way: put the held object down behind
+21:33:11 미션 State: PLACE | phase: deliver | object: can | bin: can | placed: 0/1 
+21:33:23 MS 5->3 X2: put down behind, retreat
+21:33:23 미션 State: PATH_TRACKING | phase: deliver | task: retreat | mode: retreat | placed: 0/1 
+21:33:33 HW 1->0 H3: /hw/stop
+21:33:33 MS 3->0 G1: hardware left RUN
+21:33:33 미션 State: WAIT | phase: deliver | hw: IDLE | placed: 0/1 
+21:44:00 HW 0->1 H1: /hw/start
+21:44:00 MS 0->1 W3: start: scan in place
+21:44:01 미션 State: SEARCH | phase: route | step: 0/8 | placed: 0/1 
+21:44:28 MS 2->2 act/goal_moved: goal moved 0.05 m along its heading: a recorded object lies within the turning circle there
+21:44:28 MS 2->2 act/arm_to_travel_pose: arm 0.13 rad off the drive pose: move it there before driving
+21:44:28 MS 1->2 S11: objects recorded, on along the route
+21:44:28 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+21:44:29 MS 2->3 P1: path found
+21:44:29 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+21:44:35 MS 3->2 S11: objects recorded, on along the route
+21:44:35 MS 2->3 P1: path found
+21:44:44 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:44:44 MS 3->2 S15: route used up, bins not read yet, to the front of bin 1
+21:44:44 MS 2->3 P1: path found
+21:44:53 MS 3->1 K4: arrived at the viewpoint
+21:44:54 미션 State: SEARCH | phase: route | step: 0/1 | placed: 0/1 
+21:45:01 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:45:01 MS 2->2 act/arm_to_travel_pose: arm 0.15 rad off the drive pose: move it there before driving
+21:45:01 MS 1->2 S15: route used up, bins not read yet, to the front of bin 0
+21:45:02 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+21:45:02 MS 2->3 P1: path found
+21:45:03 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+21:45:18 MS 3->1 K4: arrived at the viewpoint
+21:45:18 미션 State: SEARCH | phase: route | step: 0/1 | placed: 0/1 
+21:45:26 MS 2->2 act/arm_to_travel_pose: arm 0.17 rad off the drive pose: move it there before driving
+21:45:26 MS 1->2 S15: route used up, bins not read yet, to the front of bin 2
+21:45:26 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+21:45:27 MS 2->2 P4: no path, bin front skipped, to the front of bin 2
+21:45:27 MS 2->2 P4: no path, bin front skipped, to the front of bin 2
+21:45:27 MS 2->3 P1: path found
+21:45:27 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+21:45:33 MS 2->2 act/clear_before_plan: object 21 lies 0.02 m away, within the turning circle: drive forward 0.35 m before planning
+21:45:33 MS 3->2 K14: path blocked ahead, replan
+21:45:34 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+21:45:39 MS 2->3 P1: path found
+21:45:40 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+21:45:50 MS 3->1 K4: arrived at the viewpoint
+21:45:51 미션 State: SEARCH | phase: route | step: 0/1 | placed: 0/1 
+21:45:58 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:45:58 MS 2->2 act/arm_to_travel_pose: arm 0.13 rad off the drive pose: move it there before driving
+21:45:58 MS 1->2 E1: nothing found, no viewpoint left, explore a frontier
+21:45:59 미션 State: PATH_PLANNING | phase: route | task: viewpoint | attempt: 1 | placed: 0/1 
+21:45:59 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:45:59 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+21:46:00 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:46:00 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+21:46:00 MS 2->3 P1: path found
+21:46:00 미션 State: PATH_TRACKING | phase: route | task: viewpoint | mode: normal | placed: 0/1 
+21:46:09 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:46:09 MS 3->2 K14: path blocked ahead, replan
+21:46:10 MS 2->2 act/straight_stuck_warn: path collides 0.15 m along its start and no straight move gives room to turn
+21:46:10 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:46:10 MS 2->2 E1: path collides with the footprint, viewpoint skipped, no viewpoint left, explore a frontier
+21:46:10 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:46:10 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+21:46:10 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:46:10 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+21:46:10 MS 2->2 P9: no path, object 8 blocks the way: pick it
+21:46:10 MS 2->2 P2: path collides with the footprint, next approach direction
+21:46:10 MS 2->2 P2: path collides with the footprint, next approach direction
+21:46:10 MS 2->2 P2: no path, next approach direction
+21:46:10 MS 2->2 P2: no path, next approach direction
+21:46:10 미션 State: PATH_PLANNING | phase: route | task: object | object: carton | attempt: 5 | placed: 0/1 
+21:46:10 MS 2->2 P2: no path, next approach direction
+21:46:10 MS 2->2 P2: no path, next approach direction
+21:46:11 MS 2->2 P2: no path, next approach direction
+21:46:11 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:46:11 MS 2->2 S15: route used up, bins not read yet, to the front of bin 2
+21:46:11 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:46:11 MS 2->2 S17: bin tags not read in front of the bins, look at bin 2 once more from farther
+21:46:11 MS 2->2 act/straight_stuck_warn: path collides 0.11 m along its start and no straight move gives room to turn
+21:46:11 MS 2->2 S18: object to pick
+21:46:11 MS 2->2 P2: no path, next approach direction
+21:46:11 MS 2->2 P2: no path, next approach direction
+21:46:11 MS 2->2 P2: no path, next approach direction
+21:46:11 MS 2->2 P2: no path, next approach direction
+21:46:11 MS 2->2 P2: no path, next approach direction
+21:46:11 MS 2->2 P2: no path, next approach direction
+21:46:12 MS 2->2 P2: no path, next approach direction
+21:46:12 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:46:12 MS 2->2 E1: nothing usable here, no viewpoint left, explore a frontier
+21:46:12 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:46:12 MS 2->2 E1: no path, viewpoint skipped, no viewpoint left, explore a frontier
+21:46:12 MS 2->3 P1: path found
+21:46:12 미션 State: PATH_TRACKING | phase: explore | task: viewpoint | mode: normal | placed: 0/1 
+21:46:16 MS 2->2 act/goal_turn_warn: a recorded object lies within the turning circle at the goal and no move along its heading clears it: plan anyway (the turn there may sweep it)
+21:46:16 MS 3->2 E1: nothing usable here, no viewpoint left, explore a frontier
+21:46:16 MS 2->3 P1: path found
+21:46:23 HW 1->2 H4: monitor: H04 battery 10.99 V
+21:46:23 MS 3->0 G1: hardware left RUN
+21:46:23 미션 State: WAIT | phase: explore | hw: FAULT | placed: 0/1 

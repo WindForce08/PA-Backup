@@ -1,0 +1,7 @@
+[INFO] [1796897784.195197922] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796897784.195285679] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1796897784.210206961] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796897784.473174576] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796897786.001579544] [rviz2]: Trying to create a map of size 78 x 90 using 1 swatches
+[INFO] [1796897816.658701668] [rviz2]: Setting estimate pose: Frame:map, Position(1.06111, -1.24444, 0), Orientation(0, 0, 0.957481, 0.288497) = Angle: 2.55628
+[INFO] [1796897820.482664942] [rviz2]: Setting estimate pose: Frame:map, Position(-0.3, 0.122222, 0), Orientation(0, 0, 0, 1) = Angle: 0

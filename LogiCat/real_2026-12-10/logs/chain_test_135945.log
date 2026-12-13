@@ -1,0 +1,19 @@
+map 위치 x -0.068 y -0.736 yaw -109.6°
+== STRAIGHT +0.10 m (id 787862, 4 s 뒤 STOP)
+   결과: SUCCEEDED, 남은 0.004
+   /cmd_vel_smoothed 112개, 움직임 평균 v +0.050 w +0.000
+   /cmd_vel          57개, 움직임 평균 v +0.050 w +0.001  (smoothed 보다 +0.04 s)
+   /odom 바퀴        움직임 평균 v +0.034 w -0.000
+   collision_monitor: 상태 메시지 없음
+== SPIN +30° (id 787863, 3 s 뒤 STOP)
+   결과: CANCELED 'stopped by goal 787864' (STOP 으로 끊음), 남은 0.511
+   /cmd_vel_smoothed 155개, 움직임 평균 v +0.000 w +0.585
+   /cmd_vel          74개, 움직임 평균 v +0.000 w +0.569  (smoothed 보다 +0.04 s)
+   /odom 바퀴        움직임 평균 v -0.000 w +0.442
+   collision_monitor: 상태 메시지 없음
+== NORMAL 0.30 m (map 경로, 0.20 m/s) (id 787865, 4 s 뒤 STOP)
+   결과: SUCCEEDED, 남은 0.000
+   /cmd_vel_smoothed 5개, 움직임 평균 v +0.000 w +0.000
+   /cmd_vel          5개, 움직임 평균 v +0.000 w +0.000
+   /odom 바퀴        움직임 평균 v +0.000 w +0.000
+   collision_monitor: 상태 메시지 없음

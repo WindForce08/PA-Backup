@@ -1,0 +1,399 @@
+[INFO] [launch]: All log files can be found below /home/pa31/.ros/log/2026-12-03-20-32-04-724862-pa31-Legion-Pro-5-16IAX10-908351
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [908368]
+[INFO] [ros2_control_node-2]: process started with pid [908369]
+[INFO] [spawner-3]: process started with pid [908370]
+[robot_state_publisher-1] [INFO] [1796297524.825323140] [robot_state_publisher]: Robot initialized
+[ros2_control_node-2] [INFO] [1796297524.832768508] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[ros2_control_node-2] [INFO] [1796297524.836940658] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[ros2_control_node-2] [INFO] [1796297524.836983787] [controller_manager]: update rate is 50 Hz
+[ros2_control_node-2] [INFO] [1796297524.836988196] [controller_manager]: Overruns handling is : enabled
+[ros2_control_node-2] [INFO] [1796297524.836991498] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[ros2_control_node-2] [WARN] [1796297524.837043588] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[ros2_control_node-2] [INFO] [1796297525.013346681] [controller_manager]: Received robot description from topic.
+[ros2_control_node-2] [INFO] [1796297525.013429590] [controller_manager]: Enforcing command limits is enabled...
+[ros2_control_node-2] [INFO] [1796297525.015667292] [controller_manager]: Using JointLimiter for joint 'gripper_right_joint' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-0.01, 0.019]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796297525.015682770] [controller_manager]: Creating JointSaturationLimiter for joint 'gripper_right_joint' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796297525.015694150] [controller_manager]: Using JointLimiter for joint 'joint3' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-0.942478, 1.5708]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796297525.015697696] [controller_manager]: Creating JointSaturationLimiter for joint 'joint3' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796297525.015702796] [controller_manager]: Using JointLimiter for joint 'joint2' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-2.13628, 1.5708]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796297525.015706022] [controller_manager]: Creating JointSaturationLimiter for joint 'joint2' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796297525.015711610] [controller_manager]: Using JointLimiter for joint 'wheel_right_joint' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [24.5]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: false [nan]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796297525.015714921] [controller_manager]: Creating JointSaturationLimiter for joint 'wheel_right_joint' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796297525.015720207] [controller_manager]: Using JointLimiter for joint 'gripper_left_joint' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-0.01, 0.019]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796297525.015723488] [controller_manager]: Creating JointSaturationLimiter for joint 'gripper_left_joint' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796297525.015728531] [controller_manager]: Using JointLimiter for joint 'joint4' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-1.3, 1.35]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796297525.015731816] [controller_manager]: Creating JointSaturationLimiter for joint 'joint4' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796297525.015754506] [controller_manager]: Using JointLimiter for joint 'joint1' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: true [-1.52, 1.52]
+[ros2_control_node-2]   has velocity limits: true [4.8]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [1]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796297525.015758263] [controller_manager]: Creating JointSaturationLimiter for joint 'joint1' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796297525.015763344] [controller_manager]: Using JointLimiter for joint 'wheel_left_joint' in hardware 'TurtleBot3ManipulationSystem' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [24.5]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: false [nan]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1796297525.015767375] [controller_manager]: Creating JointSaturationLimiter for joint 'wheel_left_joint' in hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796297525.016717434] [controller_manager]: Loading hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [INFO] [1796297525.017117576] [controller_manager]: Loaded hardware 'TurtleBot3ManipulationSystem' from plugin 'mock_components/GenericSystem'
+[ros2_control_node-2] [INFO] [1796297525.017170477] [controller_manager]: Initialize hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [INFO] [1796297525.019737276] [controller_manager]: Successful initialization of hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796297525.019903163] [controller_manager]: Activating component 'TurtleBot3ManipulationSystem'.
+[ros2_control_node-2] [INFO] [1796297525.019915954] [resource_manager]: 'configure' hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [INFO] [1796297525.019925246] [resource_manager]: Successful 'configure' of hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796297525.019931620] [resource_manager]: 'activate' hardware 'TurtleBot3ManipulationSystem' 
+[ros2_control_node-2] [INFO] [1796297525.019936895] [resource_manager]: Successful 'activate' of hardware 'TurtleBot3ManipulationSystem'
+[ros2_control_node-2] [INFO] [1796297525.019995202] [controller_manager]: Registering statistics for : TurtleBot3ManipulationSystem
+[ros2_control_node-2] [INFO] [1796297525.020036637] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[spawner-3] [INFO] [1796297525.060815175] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-3] [INFO] [1796297525.393861225] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1796297525.477560539] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[ros2_control_node-2] [INFO] [1796297525.477596194] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1796297525.478581326] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: '--ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-3] [INFO] [1796297525.498374196] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1796297525.580202960] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1796297525.580303283] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. Will try to publish all available state interfaces of the URDF joints.
+[spawner-3] [INFO] [1796297525.599480286] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for diff_drive_controller
+[spawner-3] [INFO] [1796297525.602078334] [spawner_joint_state_broadcaster]: Setting controller param "params_file" to "['/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml']" for diff_drive_controller
+[ros2_control_node-2] [INFO] [1796297525.605774923] [controller_manager]: Loading controller : 'diff_drive_controller' of type 'diff_drive_controller/DiffDriveController'
+[ros2_control_node-2] [INFO] [1796297525.605845744] [controller_manager]: Loading controller 'diff_drive_controller'
+[ros2_control_node-2] [INFO] [1796297525.607326177] [controller_manager]: Controller 'diff_drive_controller' node arguments: '--ros-args --params-file /home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml --ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-3] [INFO] [1796297525.617971097] [spawner_joint_state_broadcaster]: Loaded diff_drive_controller
+[ros2_control_node-2] [INFO] [1796297525.618321771] [controller_manager]: Configuring controller: 'diff_drive_controller'
+[ros2_control_node-2] [WARN] [1796297525.620381966] [diff_drive_controller]: Please use tilde ('~') character in 'tf_frame_prefix' as it replaced with node namespace
+[spawner-3] [INFO] [1796297525.639081338] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for arm_controller
+[spawner-3] [INFO] [1796297525.641541439] [spawner_joint_state_broadcaster]: Setting controller param "params_file" to "['/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml']" for arm_controller
+[ros2_control_node-2] [INFO] [1796297525.645463314] [controller_manager]: Loading controller : 'arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-2] [INFO] [1796297525.645501430] [controller_manager]: Loading controller 'arm_controller'
+[ros2_control_node-2] [INFO] [1796297525.647096939] [controller_manager]: Controller 'arm_controller' node arguments: '--ros-args --params-file /home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml --ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-3] [INFO] [1796297525.657966399] [spawner_joint_state_broadcaster]: Loaded arm_controller
+[ros2_control_node-2] [INFO] [1796297525.658214250] [controller_manager]: Configuring controller: 'arm_controller'
+[ros2_control_node-2] [INFO] [1796297525.658292985] [arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ros2_control_node-2] [INFO] [1796297525.658307564] [arm_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[ros2_control_node-2] [INFO] [1796297525.658322705] [arm_controller]: Using 'splines' interpolation method.
+[ros2_control_node-2] [INFO] [1796297525.659453341] [arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[ros2_control_node-2] [INFO] [1796297525.662350572] [arm_controller]: Setting initial scaling factor to 1.000000
+[ros2_control_node-2] [INFO] [1796297525.662364989] [arm_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[spawner-3] [INFO] [1796297525.678284197] [spawner_joint_state_broadcaster]: Setting controller param "node_options_args" to "['-r', '/diff_drive_controller/cmd_vel:=/cmd_vel', '-r', '/diff_drive_controller/odom:=/odom', '-r', '/imu_broadcaster/imu:=/imu']" for gripper_controller
+[spawner-3] [INFO] [1796297525.680862536] [spawner_joint_state_broadcaster]: Setting controller param "params_file" to "['/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml']" for gripper_controller
+[ros2_control_node-2] [INFO] [1796297525.684739957] [controller_manager]: Loading controller : 'gripper_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-2] [INFO] [1796297525.684761831] [controller_manager]: Loading controller 'gripper_controller'
+[ros2_control_node-2] [INFO] [1796297525.684825459] [controller_manager]: Controller 'gripper_controller' node arguments: '--ros-args --params-file /home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_bringup/share/turtlebot3_manipulation_bringup/config/hardware_controller_manager.yaml --ros-args -r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'
+[spawner-3] [INFO] [1796297525.698030665] [spawner_joint_state_broadcaster]: Loaded gripper_controller
+[ros2_control_node-2] [INFO] [1796297525.698279877] [controller_manager]: Configuring controller: 'gripper_controller'
+[ros2_control_node-2] [INFO] [1796297525.698340139] [gripper_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ros2_control_node-2] [INFO] [1796297525.698349004] [gripper_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[ros2_control_node-2] [INFO] [1796297525.698353144] [gripper_controller]: Using 'splines' interpolation method.
+[ros2_control_node-2] [INFO] [1796297525.698935563] [gripper_controller]: Action status changes will be monitored at 20.00 Hz.
+[ros2_control_node-2] [INFO] [1796297525.700006163] [gripper_controller]: Setting initial scaling factor to 1.000000
+[ros2_control_node-2] [INFO] [1796297525.700015868] [gripper_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[ros2_control_node-2] [INFO] [1796297525.799768222] [controller_manager]: Activating controllers: [ joint_state_broadcaster diff_drive_controller arm_controller gripper_controller ]
+[ros2_control_node-2] [INFO] [1796297525.817329142] [controller_manager]: Requested controller switch from non-realtime loop
+[ros2_control_node-2] [INFO] [1796297525.817643033] [controller_manager]: Successfully switched controllers!
+[spawner-3] [INFO] [1796297525.838354229] [spawner_joint_state_broadcaster]: Configured and activated all the parsed controllers list : ['joint_state_broadcaster', 'diff_drive_controller', 'arm_controller', 'gripper_controller']!
+[INFO] [spawner-3]: process has finished cleanly [pid 908370]
+[ros2_control_node-2] [WARN] [1796297526.137423093] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297527.157393295] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297528.157438000] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297529.157475904] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297530.177305618] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297531.177450316] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297532.197458861] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297533.217458642] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297534.237418171] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297535.237436412] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297536.257309299] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297536.437636602] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297536.437678879] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297537.257320339] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297537.457412417] [gripper_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297538.257417422] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297538.550340987] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297538.550379459] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297539.277306341] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297539.377397619] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.920433, velocity: -1.633084], command: [Joint: 'joint3', position: -0.950478], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297539.557407611] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297540.277440962] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297540.304290813] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297540.304311851] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [ERROR] [1796297540.397309231] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -0.946104], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297541.297322716] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297541.297362811] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297541.397361050] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.072000], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297542.007243181] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297542.007280097] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297542.317440952] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297542.397386056] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -0.988074], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297543.017341102] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297543.337308751] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297543.397386326] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.072000], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297543.761764336] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297543.761788135] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297544.337414042] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297544.397444097] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.033738], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297544.777373493] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297545.337505770] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297545.417414663] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.072000], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297545.515201006] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297545.515230906] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297546.357308846] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297546.437411205] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.070661], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297546.497411739] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [INFO] [1796297547.219312974] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297547.219343985] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297547.357317625] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297548.237388607] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297548.357376633] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297549.377422394] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297550.377425337] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297551.397404300] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297552.417306481] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297552.850032277] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297552.850060686] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297553.417361669] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297553.677356098] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.920390, velocity: -1.650176], command: [Joint: 'joint3', position: -0.950332], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297553.857397125] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297554.437285757] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297554.604773945] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297554.604799827] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [ERROR] [1796297554.677393065] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.072000], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [WARN] [1796297555.437307793] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297555.617307516] [gripper_controller]: Goal reached, success!
+[ros2_control_node-2] [ERROR] [1796297555.677457384] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.072000], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297555.973694540] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297555.973734219] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297556.437311552] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297556.977404097] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297557.437360512] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297558.437697812] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297559.457311318] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297560.457321203] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297561.457348212] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297562.457382727] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297563.477336586] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297564.251547984] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297564.251582630] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297564.477369401] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297565.237352861] [gripper_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297565.497435327] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297565.557149888] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297565.557178955] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297566.517322552] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297566.537328162] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297567.537322905] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297568.537377521] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297569.557335478] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297570.577394498] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297571.577396564] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297572.150323066] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297572.150364974] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297572.597321093] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297572.977316294] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.920417, velocity: -1.633791], command: [Joint: 'joint3', position: -0.950425], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297573.137318356] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297573.597322271] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297573.853871983] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297573.853895002] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [ERROR] [1796297573.977417144] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.072000], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [WARN] [1796297574.617437898] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297574.857308935] [gripper_controller]: Goal reached, success!
+[ros2_control_node-2] [ERROR] [1796297574.997315396] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.072000], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297575.218432597] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297575.218461830] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297575.637307084] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297576.237312690] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297576.637381662] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297577.637392961] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297578.657314244] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297579.677309543] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297580.677325310] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297581.677328213] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297582.677402524] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297583.697411246] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297584.697452353] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297585.717351956] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297586.251436783] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297586.251477221] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297586.717378742] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297587.237310329] [gripper_controller]: Goal reached, success!
+[ros2_control_node-2] [INFO] [1796297587.557022063] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297587.557060099] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297587.737313165] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297588.537324047] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297588.737465196] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297589.250006580] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297589.250030825] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297589.757300116] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297590.077295247] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.920386, velocity: -1.636550], command: [Joint: 'joint3', position: -0.950376], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297590.257358079] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297590.757420900] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297591.004105433] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297591.004140303] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [ERROR] [1796297591.077382080] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -0.944831], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [WARN] [1796297591.777311970] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297592.017300810] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [ERROR] [1796297592.097296250] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.072000], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297592.757507146] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297592.757537713] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297592.777441459] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297593.097306027] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -0.977192], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297593.777410332] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297593.777443868] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297594.097399546] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.072000], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297594.510794641] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297594.510824367] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297594.797384842] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297595.097416783] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.026418], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297595.497363312] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297595.797461287] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297596.097428243] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.072000], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297596.214982835] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297596.215012248] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297596.817428555] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297597.117358999] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.069645], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297597.217312324] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297597.837319093] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297597.970887118] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297597.970922103] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297598.837401722] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297598.977302817] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297599.857348647] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297600.857355979] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297601.877399118] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297602.897378930] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297603.917355253] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297604.937305283] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297605.650095440] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297605.650121115] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297605.937307059] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297606.477324404] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.920530, velocity: -1.638504], command: [Joint: 'joint3', position: -0.950439], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297606.637351133] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297606.937314064] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297607.352941829] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297607.352978490] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [ERROR] [1796297607.477326270] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -0.949384], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [WARN] [1796297607.957303562] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297608.357351473] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [ERROR] [1796297608.497359003] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.072000], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [WARN] [1796297608.957313369] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297609.106785525] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297609.106815576] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [ERROR] [1796297609.517354522] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -0.991835], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [WARN] [1796297609.957378963] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297610.097359574] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [ERROR] [1796297610.517424590] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.072000], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297610.809426765] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297610.809453656] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297610.957392712] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297611.537325157] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.050280], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297611.797370347] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297611.957435144] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297612.513164393] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297612.513193785] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [ERROR] [1796297612.557315262] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -0.943821], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [WARN] [1796297612.957435544] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297613.497424678] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [ERROR] [1796297613.557322223] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.072000], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [WARN] [1796297613.977317945] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297614.216075084] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297614.216105310] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297614.977347732] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297615.197345384] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297615.977370086] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297616.997351358] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297618.017371541] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297619.037302495] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297619.350036845] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297619.350081489] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297620.037318525] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297620.177315648] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.920536, velocity: -1.642620], command: [Joint: 'joint3', position: -0.950430], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297620.337313444] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [INFO] [1796297621.055370927] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297621.055398245] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297621.057382706] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297621.177316900] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.072000], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297622.057293850] [gripper_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297622.077315602] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [ERROR] [1796297622.197316276] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'joint3', (actual: [Joint: 'joint3', position: -0.942478, velocity: 0.000000], command: [Joint: 'joint3', position: -1.072000], limited: [Joint: 'joint3', position: -0.942478]) with desired period : 0.020000 sec.
+[ros2_control_node-2] [INFO] [1796297622.421023008] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297622.421052623] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297623.097313164] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297623.417310453] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297624.097393705] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297625.117389322] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297626.137371824] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297627.137374367] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297628.157307784] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297629.157329310] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297630.157360021] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297631.177314091] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297632.197348773] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297633.197368179] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297634.197404970] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297635.217323468] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297636.237322900] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297637.257358745] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297638.277319552] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297639.297313916] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297640.297315599] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297641.297342906] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297642.317399995] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1796297643.337403159] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297643.351399781] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297643.351448455] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1796297644.357376157] [gripper_controller]: Goal reached, success!
+[ros2_control_node-2] [WARN] [1796297644.357439535] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297644.716503402] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297644.716543660] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297645.377360478] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297645.697461146] [arm_controller]: Goal reached, success!
+[ros2_control_node-2] [INFO] [1796297646.350091719] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1796297646.350117376] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [WARN] [1796297646.397370461] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [INFO] [1796297646.921678336] [arm_controller]: Got request to cancel goal
+[ros2_control_node-2] [INFO] [1796297646.921707949] [arm_controller]: Canceling active action goal because cancel callback received.
+[ros2_control_node-2] [INFO] [1796297646.921929118] [controller_manager]: Deactivating controllers: [ diff_drive_controller ]
+[ros2_control_node-2] [INFO] [1796297646.937331030] [controller_manager]: Requested controller switch from non-realtime loop
+[ros2_control_node-2] [INFO] [1796297646.937403771] [controller_manager]: Deactivated controllers: [ diff_drive_controller ]
+[ros2_control_node-2] [INFO] [1796297646.937408021] [controller_manager]: Successfully switched controllers!

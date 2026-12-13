@@ -1,0 +1,117 @@
+[INFO] [launch]: All log files can be found below /home/pa31/.ros/log/2026-12-02-19-20-14-036235-pa31-Legion-Pro-5-16IAX10-114657
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [online_node-1]: process started with pid [114664]
+[INFO] [cartographer_occupancy_grid_node-2]: process started with pid [114665]
+[online_node-1] [INFO] [1796206814.131251367] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 configuration_file_resolver.cc:41] Found '/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/turtlebot3_2d.lua' for 'turtlebot3_2d.lua'.
+[online_node-1] [INFO] [1796206814.131471621] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 configuration_file_resolver.cc:41] Found '/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/map_builder.lua' for 'map_builder.lua'.
+[online_node-1] [INFO] [1796206814.131495496] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 configuration_file_resolver.cc:41] Found '/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/map_builder.lua' for 'map_builder.lua'.
+[online_node-1] [INFO] [1796206814.131526064] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 configuration_file_resolver.cc:41] Found '/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/pose_graph.lua' for 'pose_graph.lua'.
+[online_node-1] [INFO] [1796206814.131536929] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 configuration_file_resolver.cc:41] Found '/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/pose_graph.lua' for 'pose_graph.lua'.
+[online_node-1] [INFO] [1796206814.131602724] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 configuration_file_resolver.cc:41] Found '/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/trajectory_builder.lua' for 'trajectory_builder.lua'.
+[online_node-1] [INFO] [1796206814.131613284] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 configuration_file_resolver.cc:41] Found '/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/trajectory_builder.lua' for 'trajectory_builder.lua'.
+[online_node-1] [INFO] [1796206814.131635204] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 configuration_file_resolver.cc:41] Found '/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/trajectory_builder_2d.lua' for 'trajectory_builder_2d.lua'.
+[online_node-1] [INFO] [1796206814.131645433] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 configuration_file_resolver.cc:41] Found '/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/trajectory_builder_2d.lua' for 'trajectory_builder_2d.lua'.
+[online_node-1] [INFO] [1796206814.131715305] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 configuration_file_resolver.cc:41] Found '/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/trajectory_builder_3d.lua' for 'trajectory_builder_3d.lua'.
+[online_node-1] [INFO] [1796206814.131726885] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 configuration_file_resolver.cc:41] Found '/home/pa31/GIT/LogiCat/install/turtlebot3_manipulation_cartographer/share/turtlebot3_manipulation_cartographer/config/trajectory_builder_3d.lua' for 'trajectory_builder_3d.lua'.
+[online_node-1] [INFO] [1796206814.149203604] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 map_builder_bridge.cpp:136] Added trajectory with ID '0'.
+[online_node-1] [INFO] [1796206814.396456671] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 ordered_multi_queue.cc:172] All sensor data for trajectory 0 is available starting at '639318036143856173'.
+[online_node-1] [INFO] [1796206814.401887234] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 local_trajectory_builder_2d.cc:312] Extrapolator not yet initialized.
+[online_node-1] [INFO] [1796206814.401952779] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 local_trajectory_builder_2d.cc:135] Extrapolator is still initializing.
+[online_node-1] [INFO] [1796206814.483594732] [cartographer logger]: I20261202 19:20:14.-2147483648 114664 pose_graph_2d.cc:148] Inserted submap (0, 0).
+[online_node-1] [INFO] [1796206829.155088355] [cartographer logger]: I20261202 19:20:29.-2147483648 114664 collated_trajectory_builder.cc:81] odom rate: 21.06 Hz 4.75e-02 s +/- 1.20e-02 s (pulsed at 99.77% real time)
+[online_node-1] [INFO] [1796206829.155110380] [cartographer logger]: I20261202 19:20:29.-2147483648 114664 collated_trajectory_builder.cc:81] scan rate: 10.01 Hz 9.99e-02 s +/- 3.54e-04 s (pulsed at 100.09% real time)
+[online_node-1] [INFO] [1796206844.215815405] [cartographer logger]: I20261202 19:20:44.-2147483648 114664 collated_trajectory_builder.cc:81] odom rate: 21.02 Hz 4.76e-02 s +/- 1.23e-02 s (pulsed at 99.85% real time)
+[online_node-1] [INFO] [1796206844.215838818] [cartographer logger]: I20261202 19:20:44.-2147483648 114664 collated_trajectory_builder.cc:81] scan rate: 10.03 Hz 9.97e-02 s +/- 2.99e-04 s (pulsed at 100.15% real time)
+[online_node-1] [INFO] [1796206847.734883162] [cartographer logger]: I20261202 19:20:47.-2147483648 114664 pose_graph_2d.cc:148] Inserted submap (0, 1).
+[online_node-1] [INFO] [1796206847.734962974] [cartographer logger]: I20261202 19:20:47.-2147483648 114701 pose_graph_2d.cc:538] Remaining work items in queue: 0
+[online_node-1] [INFO] [1796206847.734989632] [cartographer logger]: I20261202 19:20:47.-2147483648 114701 constraint_builder_2d.cc:290] 0 computations resulted in 0 additional constraints.
+[online_node-1] [INFO] [1796206847.734998175] [cartographer logger]: I20261202 19:20:47.-2147483648 114701 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 0
+[online_node-1] [INFO] [1796206859.215919544] [cartographer logger]: I20261202 19:20:59.-2147483648 114664 collated_trajectory_builder.cc:81] odom rate: 20.92 Hz 4.78e-02 s +/- 1.22e-02 s (pulsed at 100.55% real time)
+[online_node-1] [INFO] [1796206859.215945574] [cartographer logger]: I20261202 19:20:59.-2147483648 114664 collated_trajectory_builder.cc:81] scan rate: 10.01 Hz 9.99e-02 s +/- 4.76e-04 s (pulsed at 100.18% real time)
+[online_node-1] [INFO] [1796206864.455930182] [cartographer logger]: I20261202 19:21:04.-2147483648 114664 motion_filter.cc:42] Motion filter reduced the number of nodes to 31.2%.
+[online_node-1] [INFO] [1796206870.973298478] [cartographer logger]: I20261202 19:21:10.-2147483648 114664 pose_graph_2d.cc:148] Inserted submap (0, 2).
+[online_node-1] [INFO] [1796206870.979525919] [cartographer logger]: I20261202 19:21:10.-2147483648 114703 constraint_builder_2d.cc:275] Node (0, 180) with 203 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 79.5%.
+[online_node-1] [INFO] [1796206871.260266192] [cartographer logger]: I20261202 19:21:11.-2147483648 114702 pose_graph_2d.cc:538] Remaining work items in queue: 0
+[online_node-1] [INFO] [1796206871.260298157] [cartographer logger]: I20261202 19:21:11.-2147483648 114702 constraint_builder_2d.cc:290] 1 computations resulted in 1 additional constraints.
+[online_node-1] [INFO] [1796206871.260324867] [cartographer logger]: I20261202 19:21:11.-2147483648 114702 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 1  Min: 0.795111  Max: 0.795111  Mean: 0.795111
+[online_node-1] [INFO] [1796206871.487064340] [cartographer logger]: I20261202 19:21:11.-2147483648 114704 constraint_builder_2d.cc:275] Node (0, 183) with 207 points on submap (0, 0) differs by translation 0.00 rotation 0.001 with score 82.2%.
+[online_node-1] [INFO] [1796206871.973214992] [cartographer logger]: I20261202 19:21:11.-2147483648 114703 constraint_builder_2d.cc:275] Node (0, 186) with 207 points on submap (0, 0) differs by translation 0.00 rotation 0.000 with score 83.4%.
+[online_node-1] [INFO] [1796206872.588462744] [cartographer logger]: I20261202 19:21:12.-2147483648 114702 constraint_builder_2d.cc:275] Node (0, 190) with 202 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 79.9%.
+[online_node-1] [INFO] [1796206873.906459208] [cartographer logger]: I20261202 19:21:13.-2147483648 114704 constraint_builder_2d.cc:275] Node (0, 193) with 202 points on submap (0, 0) differs by translation 0.00 rotation 0.003 with score 79.2%.
+[online_node-1] [INFO] [1796206874.249851486] [cartographer logger]: I20261202 19:21:14.-2147483648 114664 collated_trajectory_builder.cc:81] odom rate: 21.10 Hz 4.74e-02 s +/- 1.16e-02 s (pulsed at 100.09% real time)
+[online_node-1] [INFO] [1796206874.249879165] [cartographer logger]: I20261202 19:21:14.-2147483648 114664 collated_trajectory_builder.cc:81] scan rate: 10.03 Hz 9.97e-02 s +/- 4.63e-04 s (pulsed at 99.89% real time)
+[online_node-1] [INFO] [1796206874.277877823] [cartographer logger]: I20261202 19:21:14.-2147483648 114701 constraint_builder_2d.cc:275] Node (0, 196) with 204 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 81.6%.
+[online_node-1] [INFO] [1796206876.965694955] [cartographer logger]: I20261202 19:21:16.-2147483648 114701 constraint_builder_2d.cc:275] Node (0, 200) with 202 points on submap (0, 0) differs by translation 0.00 rotation 0.000 with score 82.3%.
+[online_node-1] [INFO] [1796206877.374464267] [cartographer logger]: I20261202 19:21:17.-2147483648 114703 constraint_builder_2d.cc:275] Node (0, 203) with 204 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 80.2%.
+[online_node-1] [INFO] [1796206877.987838502] [cartographer logger]: I20261202 19:21:17.-2147483648 114703 constraint_builder_2d.cc:275] Node (0, 206) with 203 points on submap (0, 0) differs by translation 0.00 rotation 0.000 with score 81.6%.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [cartographer_occupancy_grid_node-2]: sending signal 'SIGINT' to process[cartographer_occupancy_grid_node-2]
+[INFO] [online_node-1]: sending signal 'SIGINT' to process[online_node-1]
+[online_node-1] [INFO] [1796206878.486444521] [rclcpp]: signal_handler(signum=2)
+[cartographer_occupancy_grid_node-2] [INFO] [1796206878.486445503] [rclcpp]: signal_handler(signum=2)
+[online_node-1] [INFO] [1796206878.487458096] [cartographer logger]: I20261202 19:21:18.-2147483648 114664 node.cpp:569] Shutdown the subscriber of [scan]
+[online_node-1] [INFO] [1796206878.487639774] [cartographer logger]: I20261202 19:21:18.-2147483648 114664 node.cpp:569] Shutdown the subscriber of [odom]
+[online_node-1] [INFO] [1796206878.487650510] [cartographer logger]: I20261202 19:21:18.-2147483648 114664 map_builder_bridge.cpp:152] Finishing trajectory with ID '0'...
+[online_node-1] [WARN] [1796206878.493214483] [cartographer logger]: W20261202 19:21:18.-2147483648 114664 node.cpp:773] Can't run final optimization if there are one or more active trajectories. Trying to finish trajectory with ID 0 now.
+[online_node-1] [INFO] [1796206878.493235459] [cartographer logger]: I20261202 19:21:18.-2147483648 114704 pose_graph_2d.cc:538] Remaining work items in queue: 0
+[online_node-1] [INFO] [1796206878.493249685] [cartographer logger]: I20261202 19:21:18.-2147483648 114664 node.cpp:551] Trajectory 0 already pending to finish.
+[online_node-1] [INFO] [1796206878.493257333] [cartographer logger]: I20261202 19:21:18.-2147483648 114704 constraint_builder_2d.cc:290] 8 computations resulted in 8 additional constraints.
+[online_node-1] [INFO] [1796206878.493265329] [cartographer logger]: I20261202 19:21:18.-2147483648 114664 map_builder_bridge.cpp:161] Running final trajectory optimization...
+[online_node-1] [INFO] [1796206878.493296734] [cartographer logger]: I20261202 19:21:18.-2147483648 114704 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 9  Min: 0.792122  Max: 0.833996  Mean: 0.810853
+[online_node-1] [0.792122, 0.796309)	                ####	Count: 2 (22.2222%)	Total: 2 (22.2222%)
+[online_node-1] [0.796309, 0.800497)	                  ##	Count: 1 (11.1111%)	Total: 3 (33.3333%)
+[online_node-1] [0.800497, 0.804684)	                  ##	Count: 1 (11.1111%)	Total: 4 (44.4444%)
+[online_node-1] [0.804684, 0.808872)	                    	Count: 0 (0%)	Total: 4 (44.4444%)
+[online_node-1] [0.808872, 0.813059)	                    	Count: 0 (0%)	Total: 4 (44.4444%)
+[online_node-1] [0.813059, 0.817247)	                ####	Count: 2 (22.2222%)	Total: 6 (66.6667%)
+[online_node-1] [0.817247, 0.821434)	                    	Count: 0 (0%)	Total: 6 (66.6667%)
+[online_node-1] [0.821434, 0.825621)	                ####	Count: 2 (22.2222%)	Total: 8 (88.8889%)
+[online_node-1] [0.825621, 0.829809)	                    	Count: 0 (0%)	Total: 8 (88.8889%)
+[online_node-1] [0.829809, 0.833996]	                  ##	Count: 1 (11.1111%)	Total: 9 (100%)
+[online_node-1] [INFO] [1796206878.497285430] [cartographer logger]: I20261202 19:21:18.-2147483648 114704 pose_graph_2d.cc:538] Remaining work items in queue: 1
+[online_node-1] [INFO] [1796206878.497308156] [cartographer logger]: I20261202 19:21:18.-2147483648 114704 constraint_builder_2d.cc:290] 0 computations resulted in 0 additional constraints.
+[online_node-1] [INFO] [1796206878.497342024] [cartographer logger]: I20261202 19:21:18.-2147483648 114704 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 9  Min: 0.792122  Max: 0.833996  Mean: 0.810853
+[online_node-1] [0.792122, 0.796309)	                ####	Count: 2 (22.2222%)	Total: 2 (22.2222%)
+[online_node-1] [0.796309, 0.800497)	                  ##	Count: 1 (11.1111%)	Total: 3 (33.3333%)
+[online_node-1] [0.800497, 0.804684)	                  ##	Count: 1 (11.1111%)	Total: 4 (44.4444%)
+[online_node-1] [0.804684, 0.808872)	                    	Count: 0 (0%)	Total: 4 (44.4444%)
+[online_node-1] [0.808872, 0.813059)	                    	Count: 0 (0%)	Total: 4 (44.4444%)
+[online_node-1] [0.813059, 0.817247)	                ####	Count: 2 (22.2222%)	Total: 6 (66.6667%)
+[online_node-1] [0.817247, 0.821434)	                    	Count: 0 (0%)	Total: 6 (66.6667%)
+[online_node-1] [0.821434, 0.825621)	                ####	Count: 2 (22.2222%)	Total: 8 (88.8889%)
+[online_node-1] [0.825621, 0.829809)	                    	Count: 0 (0%)	Total: 8 (88.8889%)
+[online_node-1] [0.829809, 0.833996]	                  ##	Count: 1 (11.1111%)	Total: 9 (100%)
+[online_node-1] [INFO] [1796206878.499245993] [cartographer logger]: I20261202 19:21:18.-2147483648 114702 constraint_builder_2d.cc:290] 0 computations resulted in 0 additional constraints.
+[online_node-1] [INFO] [1796206878.499294613] [cartographer logger]: I20261202 19:21:18.-2147483648 114702 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 9  Min: 0.792122  Max: 0.833996  Mean: 0.810853
+[online_node-1] [0.792122, 0.796309)	                ####	Count: 2 (22.2222%)	Total: 2 (22.2222%)
+[online_node-1] [0.796309, 0.800497)	                  ##	Count: 1 (11.1111%)	Total: 3 (33.3333%)
+[online_node-1] [0.800497, 0.804684)	                  ##	Count: 1 (11.1111%)	Total: 4 (44.4444%)
+[online_node-1] [0.804684, 0.808872)	                    	Count: 0 (0%)	Total: 4 (44.4444%)
+[online_node-1] [0.808872, 0.813059)	                    	Count: 0 (0%)	Total: 4 (44.4444%)
+[online_node-1] [0.813059, 0.817247)	                ####	Count: 2 (22.2222%)	Total: 6 (66.6667%)
+[online_node-1] [0.817247, 0.821434)	                    	Count: 0 (0%)	Total: 6 (66.6667%)
+[online_node-1] [0.821434, 0.825621)	                ####	Count: 2 (22.2222%)	Total: 8 (88.8889%)
+[online_node-1] [0.825621, 0.829809)	                    	Count: 0 (0%)	Total: 8 (88.8889%)
+[online_node-1] [0.829809, 0.833996]	                  ##	Count: 1 (11.1111%)	Total: 9 (100%)
+[online_node-1] [KOptimizing: Done.     
+[online_node-1] [INFO] [1796206878.505726126] [cartographer logger]: I20261202 19:21:18.-2147483648 114701 constraint_builder_2d.cc:290] 0 computations resulted in 0 additional constraints.
+[online_node-1] [INFO] [1796206878.505773552] [cartographer logger]: I20261202 19:21:18.-2147483648 114701 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 9  Min: 0.792122  Max: 0.833996  Mean: 0.810853
+[online_node-1] [0.792122, 0.796309)	                ####	Count: 2 (22.2222%)	Total: 2 (22.2222%)
+[online_node-1] [0.796309, 0.800497)	                  ##	Count: 1 (11.1111%)	Total: 3 (33.3333%)
+[online_node-1] [0.800497, 0.804684)	                  ##	Count: 1 (11.1111%)	Total: 4 (44.4444%)
+[online_node-1] [0.804684, 0.808872)	                    	Count: 0 (0%)	Total: 4 (44.4444%)
+[online_node-1] [0.808872, 0.813059)	                    	Count: 0 (0%)	Total: 4 (44.4444%)
+[online_node-1] [0.813059, 0.817247)	                ####	Count: 2 (22.2222%)	Total: 6 (66.6667%)
+[online_node-1] [0.817247, 0.821434)	                    	Count: 0 (0%)	Total: 6 (66.6667%)
+[online_node-1] [0.821434, 0.825621)	                ####	Count: 2 (22.2222%)	Total: 8 (88.8889%)
+[online_node-1] [0.825621, 0.829809)	                    	Count: 0 (0%)	Total: 8 (88.8889%)
+[online_node-1] [0.829809, 0.833996]	                  ##	Count: 1 (11.1111%)	Total: 9 (100%)
+[online_node-1] [KOptimizing: Done.     
+[INFO] [cartographer_occupancy_grid_node-2]: process has finished cleanly [pid 114665]
+[INFO] [online_node-1]: process has finished cleanly [pid 114664]

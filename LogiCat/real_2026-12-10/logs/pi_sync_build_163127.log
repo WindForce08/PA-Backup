@@ -1,0 +1,30 @@
+# 2026-12-13 16:31:27 pi_sync.sh build REF=7e6b740 (7e6b740) PI_IP=192.168.50.100  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_build_163127.log
+OVERLAY: yawcomp_localization_kit 은 작업 트리 판 (diff 해시 a9c7048, 커밋 7e6b740 와 다른 파일: 1개)
+맞출 폴더 (Pi 에 있는 것만): logicat_camera_relay logicat_interfaces logicat_localization logicat_mission tools turtlebot3_manipulation_bringup turtlebot3_manipulation_description turtlebot3_manipulation_hardware vendor yawcomp_localization_kit
+colcon build --symlink-install --packages-select logicat_camera_relay logicat_localization turtlebot3_manipulation_hardware turtlebot3_manipulation_bringup
+Finished <<< turtlebot3_manipulation_hardware [30.8s]
+Starting >>> logicat_localization
+--- stderr: logicat_localization
+/home/windforce08/LogiCat/src/logicat_localization/src/start_pose_fit_node.cpp: In member function ‘std::pair<double, double> {anonymous}::Scorer::fit(double, double, double) const’:
+/home/windforce08/LogiCat/src/logicat_localization/src/start_pose_fit_node.cpp:171:3: note: parameter passing for argument of type ‘std::pair<double, double>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+  171 |   {
+      |   ^
+---
+Finished <<< logicat_localization [5min 29s]
+Starting >>> turtlebot3_manipulation_bringup
+--- stderr: turtlebot3_manipulation_bringup
+CMake Deprecation Warning at CMakeLists.txt:4 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+---
+Finished <<< turtlebot3_manipulation_bringup [1.87s]
+
+Summary: 4 packages finished [7min 1s]
+  2 packages had stderr output: logicat_localization turtlebot3_manipulation_bringup
+build rc=0

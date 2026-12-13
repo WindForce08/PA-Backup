@@ -1,0 +1,15 @@
+# Maze values for the real mission (real.launch.py maze:=<copy of this file>). Decided on the maze map
+# (Cartographer map, origin = robot pose when Cartographer started). Copy, fill in, uncomment.
+# An empty list [] has no type in ROS parameters (the node would not start): leave a key commented until it has values.
+planning_master:
+  ros__parameters:
+    objects_goal: 1           # 12-09 첫 시험: 물체 1개 (mission.yaml 기본 3)
+    target_planner:
+      bin_match_radius: 0.5   # same as mission.yaml; keeps this file valid while everything else is commented
+      # Route toward the bins: scan stops, last one looks at the bins. [x, y, yaw_deg, ...] map frame.
+      viewpoints: [0.45, -0.25, 90.0,  0.45, -1.05, -90.0]   # 12-09 21:3x maze_20261209_v2 지도
+      # Approximate bin centres; the AprilTag (30 can, 31 plastic, 32 paper; mission.yaml) decides the material.
+      # yaw = direction the robot faces when placing.
+      bin_poses: [-0.04, -1.70, -90.0,  0.47, -1.70, -90.0]   # 태그 30 두 곳 (31·32 미확인)
+      # Start pose; default = the robot pose when the mission starts.
+      # home_pose: [0.0, 0.0, 0.0]

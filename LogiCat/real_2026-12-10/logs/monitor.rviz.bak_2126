@@ -1,0 +1,149 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: grid 1 m
+      Cell Size: 1
+      Plane Cell Count: 6
+      Reference Frame: map
+      Value: true
+    - Class: rviz_default_plugins/Map
+      Enabled: true
+      Name: map (지도)
+      Alpha: 0.8
+      Color Scheme: map
+      Draw Behind: true
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /map
+      Value: true
+    - Class: rviz_default_plugins/Map
+      Enabled: true
+      Name: planning_grid (장애물·여유)
+      Alpha: 0.4
+      Color Scheme: costmap
+      Draw Behind: false
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /planning_grid
+      Value: true
+    - Class: rviz_default_plugins/Map
+      Enabled: false
+      Name: coverage (본 바닥)
+      Alpha: 0.4
+      Color Scheme: map
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /coverage
+      Value: false
+    - Class: rviz_default_plugins/LaserScan
+      Enabled: true
+      Name: scan (라이다)
+      Color Transformer: FlatColor
+      Color: 239; 41; 41
+      Size (m): 0.03
+      Style: Flat Squares
+      Decay Time: 0
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /scan
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Enabled: true
+      Name: robot
+      Alpha: 0.8
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot_description
+      Value: true
+    - Class: rviz_default_plugins/PoseWithCovariance
+      Enabled: true
+      Name: amcl_pose (위치 추정)
+      Color: 25; 255; 0
+      Shape: Arrow
+      Covariance:
+        Value: true
+      Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /amcl_pose
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Enabled: false
+      Name: TF
+      Show Names: false
+      Value: false
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: color (손목 카메라)
+      Topic:
+        Depth: 2
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /camera/color/image_raw/compressed
+      Value: true
+    - Class: rviz_default_plugins/Image
+      Enabled: false
+      Name: depth (켜면 Wi-Fi 부하, 미션 중 끄기)
+      Normalize Range: false
+      Min Value: 0
+      Max Value: 2000
+      Topic:
+        Depth: 2
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /camera/aligned_depth_to_color/image_raw/compressedDepth
+      Value: false
+  Enabled: true
+  Global Options:
+    Background Color: 40; 40; 40
+    Fixed Frame: map
+    Frame Rate: 15
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Value: /initialpose
+    - Class: rviz_default_plugins/Measure
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Scale: 180
+      X: 0.4
+      Y: -0.6
+      Angle: 0
+    Saved: ~
+Window Geometry:
+  Height: 950
+  Width: 1500
+  X: 40
+  Y: 40

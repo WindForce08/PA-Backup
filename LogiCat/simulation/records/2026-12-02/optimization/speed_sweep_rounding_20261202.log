@@ -1,0 +1,14 @@
+12 setpoints, about 54 s. Ctrl+C stops the wheels.
+  [ 1/12] v +0.018 m/s  w +0.000 rad/s
+  [ 2/12] v +0.038 m/s  w +0.000 rad/s
+  [ 3/12] v +0.078 m/s  w +0.000 rad/s
+  [ 4/12] v +0.150 m/s  w +0.000 rad/s
+  [ 5/12] v -0.018 m/s  w +0.000 rad/s
+  [ 6/12] v -0.078 m/s  w +0.000 rad/s
+  [ 7/12] v +0.000 m/s  w +0.018 rad/s
+  [ 8/12] v +0.000 m/s  w +0.078 rad/s
+  [ 9/12] v +0.000 m/s  w +0.388 rad/s
+  [10/12] v +0.000 m/s  w -0.018 rad/s
+  [11/12] v +0.000 m/s  w -0.078 rad/s
+  [12/12] v +0.000 m/s  w -0.388 rad/s
+done: 1159 odom rows -> /home/windforce08/speed_sweep_rounding_20261202.csv

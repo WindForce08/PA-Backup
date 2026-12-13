@@ -1,0 +1,23 @@
+Starting >>> logicat_interfaces
+Starting >>> turtlebot3_manipulation_hardware
+Finished <<< logicat_interfaces [0.46s]
+Starting >>> logicat_control
+Starting >>> logicat_executor
+Starting >>> logicat_mission
+Starting >>> logicat_perception
+Finished <<< logicat_control [2.77s]
+Finished <<< logicat_perception [2.83s]
+Finished <<< logicat_executor [2.91s]
+Finished <<< turtlebot3_manipulation_hardware [5.44s]
+Starting >>> turtlebot3_manipulation_bringup
+[5.599s] ERROR:colcon.colcon_cmake.task.cmake.build:Failed to find the following files:
+- /home/pa31/GIT/LogiCat/install/logicat_camera_relay/share/logicat_camera_relay/package.sh
+Check that the following packages have been built:
+- logicat_camera_relay
+Failed   <<< turtlebot3_manipulation_bringup [0.01s, exited with code 1]
+Aborted  <<< logicat_mission [30.2s]
+
+Summary: 5 packages finished [30.8s]
+  1 package failed: turtlebot3_manipulation_bringup
+  1 package aborted: logicat_mission
+  1 package had stderr output: logicat_mission

@@ -1,0 +1,74 @@
+{
+ "nominal drive_pose": {
+  "cam_xyz": [
+   -0.0096,
+   0.0323,
+   0.3684
+  ],
+  "pitch_down_deg": 28.0,
+  "yaw_deg": 1.6,
+  "centre_hit": [
+   0.684,
+   0.051
+  ],
+  "bottom_centre_hit": [
+   0.321,
+   0.049
+  ],
+  "bottom_left": [
+   0.329,
+   0.304
+  ],
+  "bottom_right": [
+   0.314,
+   -0.187
+  ],
+  "horizon_row": 0,
+  "floor_fraction_of_image": 1.0,
+  "band_x": [
+   0.316,
+   0.919
+  ],
+  "band_area_m2": 0.377,
+  "width_at_x0.3": null,
+  "width_at_x0.5": 0.659,
+  "width_at_x0.7": 0.843,
+  "width_at_x1.0": null
+ },
+ "measured now": {
+  "cam_xyz": [
+   -0.0054,
+   0.0322,
+   0.3626
+  ],
+  "pitch_down_deg": 30.3,
+  "yaw_deg": 1.5,
+  "centre_hit": [
+   0.614,
+   0.049
+  ],
+  "bottom_centre_hit": [
+   0.294,
+   0.048
+  ],
+  "bottom_left": [
+   0.302,
+   0.289
+  ],
+  "bottom_right": [
+   0.287,
+   -0.177
+  ],
+  "horizon_row": 0,
+  "floor_fraction_of_image": 1.0,
+  "band_x": [
+   0.289,
+   0.926
+  ],
+  "band_area_m2": 0.393,
+  "width_at_x0.3": 0.476,
+  "width_at_x0.5": 0.656,
+  "width_at_x0.7": 0.836,
+  "width_at_x1.0": null
+ }
+}

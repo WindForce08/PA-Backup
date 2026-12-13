@@ -1,0 +1,329 @@
+[INFO] [launch]: All log files can be found below /home/pa31/.ros/log/2026-12-02-18-21-11-810871-pa31-Legion-Pro-5-16IAX10-55319
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [online_node-1]: process started with pid [55322]
+[INFO] [cartographer_occupancy_grid_node-2]: process started with pid [55323]
+[online_node-1] [INFO] [1796203271.943398143] [cartographer logger]: I20261202 18:21:11.-2147483648 55322 configuration_file_resolver.cc:41] Found '/home/pa31/GIT/LogiCat/simulation/records/2026-12-02/optimization/carto_200hz/turtlebot3_2d.lua' for 'turtlebot3_2d.lua'.
+[online_node-1] [INFO] [1796203271.943624540] [cartographer logger]: I20261202 18:21:11.-2147483648 55322 configuration_file_resolver.cc:41] Found '/opt/ros/lyrical/share/cartographer/configuration_files/map_builder.lua' for 'map_builder.lua'.
+[online_node-1] [INFO] [1796203271.943644333] [cartographer logger]: I20261202 18:21:11.-2147483648 55322 configuration_file_resolver.cc:41] Found '/opt/ros/lyrical/share/cartographer/configuration_files/map_builder.lua' for 'map_builder.lua'.
+[online_node-1] [INFO] [1796203271.943758038] [cartographer logger]: I20261202 18:21:11.-2147483648 55322 configuration_file_resolver.cc:41] Found '/opt/ros/lyrical/share/cartographer/configuration_files/pose_graph.lua' for 'pose_graph.lua'.
+[online_node-1] [INFO] [1796203271.943771706] [cartographer logger]: I20261202 18:21:11.-2147483648 55322 configuration_file_resolver.cc:41] Found '/opt/ros/lyrical/share/cartographer/configuration_files/pose_graph.lua' for 'pose_graph.lua'.
+[online_node-1] [INFO] [1796203271.943915699] [cartographer logger]: I20261202 18:21:11.-2147483648 55322 configuration_file_resolver.cc:41] Found '/opt/ros/lyrical/share/cartographer/configuration_files/trajectory_builder.lua' for 'trajectory_builder.lua'.
+[online_node-1] [INFO] [1796203271.943928152] [cartographer logger]: I20261202 18:21:11.-2147483648 55322 configuration_file_resolver.cc:41] Found '/opt/ros/lyrical/share/cartographer/configuration_files/trajectory_builder.lua' for 'trajectory_builder.lua'.
+[online_node-1] [INFO] [1796203271.944028814] [cartographer logger]: I20261202 18:21:11.-2147483648 55322 configuration_file_resolver.cc:41] Found '/opt/ros/lyrical/share/cartographer/configuration_files/trajectory_builder_2d.lua' for 'trajectory_builder_2d.lua'.
+[online_node-1] [INFO] [1796203271.944041008] [cartographer logger]: I20261202 18:21:11.-2147483648 55322 configuration_file_resolver.cc:41] Found '/opt/ros/lyrical/share/cartographer/configuration_files/trajectory_builder_2d.lua' for 'trajectory_builder_2d.lua'.
+[online_node-1] [INFO] [1796203271.944174615] [cartographer logger]: I20261202 18:21:11.-2147483648 55322 configuration_file_resolver.cc:41] Found '/opt/ros/lyrical/share/cartographer/configuration_files/trajectory_builder_3d.lua' for 'trajectory_builder_3d.lua'.
+[online_node-1] [INFO] [1796203271.944190495] [cartographer logger]: I20261202 18:21:11.-2147483648 55322 configuration_file_resolver.cc:41] Found '/opt/ros/lyrical/share/cartographer/configuration_files/trajectory_builder_3d.lua' for 'trajectory_builder_3d.lua'.
+[online_node-1] [INFO] [1796203271.960471518] [cartographer logger]: I20261202 18:21:11.-2147483648 55322 map_builder_bridge.cpp:136] Added trajectory with ID '0'.
+[online_node-1] [WARN] [1796203272.417463683] [cartographer logger]: W20261202 18:21:12.-2147483648 55322 tf_bridge.cpp:53] "imu_link" passed to lookupTransform argument target_frame does not exist. 
+[online_node-1] [INFO] [1796203272.468734250] [cartographer logger]: I20261202 18:21:12.-2147483648 55322 ordered_multi_queue.cc:172] All sensor data for trajectory 0 is available starting at '639318000722098359'.
+[online_node-1] [INFO] [1796203272.468760393] [cartographer logger]: I20261202 18:21:12.-2147483648 55322 local_trajectory_builder_2d.cc:312] Extrapolator not yet initialized.
+[online_node-1] [INFO] [1796203272.468896730] [cartographer logger]: I20261202 18:21:12.-2147483648 55322 local_trajectory_builder_2d.cc:135] Extrapolator is still initializing.
+[online_node-1] [INFO] [1796203272.470499734] [cartographer logger]: I20261202 18:21:12.-2147483648 55322 pose_graph_2d.cc:148] Inserted submap (0, 0).
+[online_node-1] [INFO] [1796203286.993618129] [cartographer logger]: I20261202 18:21:26.-2147483648 55322 collated_trajectory_builder.cc:81] odom rate: 21.08 Hz 4.74e-02 s +/- 1.19e-02 s (pulsed at 101.73% real time)
+[online_node-1] [INFO] [1796203286.993638654] [cartographer logger]: I20261202 18:21:26.-2147483648 55322 collated_trajectory_builder.cc:81] scan rate: 10.01 Hz 9.99e-02 s +/- 3.59e-04 s (pulsed at 101.11% real time)
+[online_node-1] [INFO] [1796203300.466112335] [cartographer logger]: I20261202 18:21:40.-2147483648 55322 pose_graph_2d.cc:148] Inserted submap (0, 1).
+[online_node-1] [INFO] [1796203300.466303095] [cartographer logger]: I20261202 18:21:40.-2147483648 55364 pose_graph_2d.cc:538] Remaining work items in queue: 0
+[online_node-1] [INFO] [1796203300.466328056] [cartographer logger]: I20261202 18:21:40.-2147483648 55364 constraint_builder_2d.cc:290] 0 computations resulted in 0 additional constraints.
+[online_node-1] [INFO] [1796203300.466335843] [cartographer logger]: I20261202 18:21:40.-2147483648 55364 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 0
+[online_node-1] [INFO] [1796203302.034766194] [cartographer logger]: I20261202 18:21:42.-2147483648 55322 collated_trajectory_builder.cc:81] odom rate: 20.93 Hz 4.78e-02 s +/- 1.22e-02 s (pulsed at 100.29% real time)
+[online_node-1] [INFO] [1796203302.034790161] [cartographer logger]: I20261202 18:21:42.-2147483648 55322 collated_trajectory_builder.cc:81] scan rate: 10.01 Hz 9.99e-02 s +/- 5.01e-04 s (pulsed at 99.98% real time)
+[online_node-1] [INFO] [1796203317.078805405] [cartographer logger]: I20261202 18:21:57.-2147483648 55322 collated_trajectory_builder.cc:81] odom rate: 21.07 Hz 4.75e-02 s +/- 1.19e-02 s (pulsed at 99.93% real time)
+[online_node-1] [INFO] [1796203317.078830194] [cartographer logger]: I20261202 18:21:57.-2147483648 55322 collated_trajectory_builder.cc:81] scan rate: 10.02 Hz 9.98e-02 s +/- 3.76e-04 s (pulsed at 100.08% real time)
+[online_node-1] [INFO] [1796203322.301990630] [cartographer logger]: I20261202 18:22:02.-2147483648 55322 motion_filter.cc:42] Motion filter reduced the number of nodes to 33.8%.
+[online_node-1] [INFO] [1796203326.303142137] [cartographer logger]: I20261202 18:22:06.-2147483648 55322 pose_graph_2d.cc:148] Inserted submap (0, 2).
+[online_node-1] [INFO] [1796203326.308921477] [cartographer logger]: I20261202 18:22:06.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 180) with 202 points on submap (0, 0) differs by translation 0.00 rotation 0.004 with score 80.6%.
+[online_node-1] [INFO] [1796203326.894756321] [cartographer logger]: I20261202 18:22:06.-2147483648 55367 pose_graph_2d.cc:538] Remaining work items in queue: 0
+[online_node-1] [INFO] [1796203326.894788239] [cartographer logger]: I20261202 18:22:06.-2147483648 55367 constraint_builder_2d.cc:290] 1 computations resulted in 1 additional constraints.
+[online_node-1] [INFO] [1796203326.894813759] [cartographer logger]: I20261202 18:22:06.-2147483648 55367 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 1  Min: 0.806441  Max: 0.806441  Mean: 0.806441
+[online_node-1] [INFO] [1796203327.612677227] [cartographer logger]: I20261202 18:22:07.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 183) with 205 points on submap (0, 0) differs by translation 0.00 rotation 0.001 with score 83.3%.
+[online_node-1] [INFO] [1796203328.305212163] [cartographer logger]: I20261202 18:22:08.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 186) with 201 points on submap (0, 0) differs by translation 0.00 rotation 0.001 with score 82.7%.
+[online_node-1] [INFO] [1796203329.897685999] [cartographer logger]: I20261202 18:22:09.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 190) with 203 points on submap (0, 0) differs by translation 0.00 rotation 0.001 with score 78.2%.
+[online_node-1] [INFO] [1796203330.985591921] [cartographer logger]: I20261202 18:22:10.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 193) with 204 points on submap (0, 0) differs by translation 0.00 rotation 0.004 with score 78.7%.
+[online_node-1] [INFO] [1796203331.893390120] [cartographer logger]: I20261202 18:22:11.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 196) with 202 points on submap (0, 0) differs by translation 0.00 rotation 0.001 with score 81.2%.
+[online_node-1] [INFO] [1796203332.085601341] [cartographer logger]: I20261202 18:22:12.-2147483648 55322 collated_trajectory_builder.cc:81] odom rate: 21.04 Hz 4.75e-02 s +/- 1.14e-02 s (pulsed at 100.56% real time)
+[online_node-1] [INFO] [1796203332.085627257] [cartographer logger]: I20261202 18:22:12.-2147483648 55322 collated_trajectory_builder.cc:81] scan rate: 10.01 Hz 9.99e-02 s +/- 4.66e-04 s (pulsed at 100.15% real time)
+[online_node-1] [INFO] [1796203332.560674521] [cartographer logger]: I20261202 18:22:12.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 200) with 206 points on submap (0, 0) differs by translation 0.00 rotation 0.004 with score 77.0%.
+[online_node-1] [INFO] [1796203333.971475761] [cartographer logger]: I20261202 18:22:13.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 203) with 200 points on submap (0, 0) differs by translation 0.00 rotation 0.001 with score 66.2%.
+[online_node-1] [INFO] [1796203334.271210227] [cartographer logger]: I20261202 18:22:14.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 206) with 202 points on submap (0, 0) differs by translation 0.00 rotation 0.003 with score 67.1%.
+[online_node-1] [INFO] [1796203336.593366797] [cartographer logger]: I20261202 18:22:16.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 210) with 203 points on submap (0, 0) differs by translation 0.00 rotation 0.003 with score 68.2%.
+[online_node-1] [INFO] [1796203337.472273270] [cartographer logger]: I20261202 18:22:17.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 213) with 201 points on submap (0, 0) differs by translation 0.00 rotation 0.001 with score 73.1%.
+[online_node-1] [INFO] [1796203338.095585489] [cartographer logger]: I20261202 18:22:18.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 216) with 206 points on submap (0, 0) differs by translation 0.00 rotation 0.000 with score 77.6%.
+[online_node-1] [INFO] [1796203339.165900927] [cartographer logger]: I20261202 18:22:19.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 220) with 208 points on submap (0, 0) differs by translation 0.00 rotation 0.003 with score 75.3%.
+[online_node-1] [INFO] [1796203339.578949302] [cartographer logger]: I20261202 18:22:19.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 223) with 205 points on submap (0, 0) differs by translation 0.00 rotation 0.000 with score 75.9%.
+[online_node-1] [INFO] [1796203340.175324240] [cartographer logger]: I20261202 18:22:20.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 226) with 202 points on submap (0, 0) differs by translation 0.00 rotation 0.001 with score 80.1%.
+[online_node-1] [INFO] [1796203340.957265268] [cartographer logger]: I20261202 18:22:20.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 230) with 206 points on submap (0, 0) differs by translation 0.00 rotation 0.000 with score 81.6%.
+[online_node-1] [INFO] [1796203341.775699662] [cartographer logger]: I20261202 18:22:21.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 233) with 211 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 81.0%.
+[online_node-1] [INFO] [1796203342.531650568] [cartographer logger]: I20261202 18:22:22.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 236) with 203 points on submap (0, 0) differs by translation 0.00 rotation 0.003 with score 81.0%.
+[online_node-1] [INFO] [1796203342.970128599] [cartographer logger]: I20261202 18:22:22.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 240) with 201 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 79.9%.
+[online_node-1] [INFO] [1796203343.835015065] [cartographer logger]: I20261202 18:22:23.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 243) with 200 points on submap (0, 0) differs by translation 0.00 rotation 0.001 with score 82.1%.
+[online_node-1] [INFO] [1796203344.459447419] [cartographer logger]: I20261202 18:22:24.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 246) with 205 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 81.1%.
+[online_node-1] [INFO] [1796203345.180377669] [cartographer logger]: I20261202 18:22:25.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 250) with 211 points on submap (0, 0) differs by translation 0.00 rotation 0.000 with score 80.5%.
+[online_node-1] [INFO] [1796203345.845703720] [cartographer logger]: I20261202 18:22:25.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 253) with 204 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 79.8%.
+[online_node-1] [INFO] [1796203346.537083756] [cartographer logger]: I20261202 18:22:26.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 256) with 201 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 77.5%.
+[online_node-1] [INFO] [1796203347.125086575] [cartographer logger]: I20261202 18:22:27.-2147483648 55322 collated_trajectory_builder.cc:81] odom rate: 20.96 Hz 4.77e-02 s +/- 1.20e-02 s (pulsed at 99.85% real time)
+[online_node-1] [INFO] [1796203347.125108490] [cartographer logger]: I20261202 18:22:27.-2147483648 55322 collated_trajectory_builder.cc:81] scan rate: 10.02 Hz 9.98e-02 s +/- 3.18e-04 s (pulsed at 100.19% real time)
+[online_node-1] [INFO] [1796203352.066328683] [cartographer logger]: I20261202 18:22:32.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 0) with 203 points on submap (0, 1) differs by translation 0.01 rotation 0.002 with score 80.6%.
+[online_node-1] [INFO] [1796203352.066468772] [cartographer logger]: I20261202 18:22:32.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 6) with 209 points on submap (0, 1) differs by translation 0.01 rotation 0.000 with score 81.7%.
+[online_node-1] [INFO] [1796203352.066490353] [cartographer logger]: I20261202 18:22:32.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 10) with 207 points on submap (0, 1) differs by translation 0.01 rotation 0.001 with score 79.0%.
+[online_node-1] [INFO] [1796203352.066583631] [cartographer logger]: I20261202 18:22:32.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 3) with 206 points on submap (0, 1) differs by translation 0.00 rotation 0.002 with score 79.7%.
+[online_node-1] [INFO] [1796203352.068722902] [cartographer logger]: I20261202 18:22:32.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 20) with 201 points on submap (0, 1) differs by translation 0.00 rotation 0.000 with score 79.2%.
+[online_node-1] [INFO] [1796203352.068824590] [cartographer logger]: I20261202 18:22:32.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 16) with 208 points on submap (0, 1) differs by translation 0.00 rotation 0.000 with score 80.3%.
+[online_node-1] [INFO] [1796203352.068898991] [cartographer logger]: I20261202 18:22:32.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 23) with 203 points on submap (0, 1) differs by translation 0.01 rotation 0.001 with score 81.2%.
+[online_node-1] [INFO] [1796203352.068991796] [cartographer logger]: I20261202 18:22:32.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 26) with 201 points on submap (0, 1) differs by translation 0.01 rotation 0.001 with score 80.2%.
+[online_node-1] [INFO] [1796203352.071271545] [cartographer logger]: I20261202 18:22:32.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 30) with 204 points on submap (0, 1) differs by translation 0.00 rotation 0.001 with score 77.5%.
+[online_node-1] [INFO] [1796203352.071280376] [cartographer logger]: I20261202 18:22:32.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 33) with 204 points on submap (0, 1) differs by translation 0.00 rotation 0.001 with score 79.2%.
+[online_node-1] [INFO] [1796203352.071351824] [cartographer logger]: I20261202 18:22:32.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 36) with 204 points on submap (0, 1) differs by translation 0.01 rotation 0.001 with score 78.7%.
+[online_node-1] [INFO] [1796203352.071370012] [cartographer logger]: I20261202 18:22:32.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 40) with 205 points on submap (0, 1) differs by translation 0.00 rotation 0.000 with score 80.5%.
+[online_node-1] [INFO] [1796203352.073744998] [cartographer logger]: I20261202 18:22:32.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 46) with 202 points on submap (0, 1) differs by translation 0.00 rotation 0.003 with score 80.8%.
+[online_node-1] [INFO] [1796203352.073830084] [cartographer logger]: I20261202 18:22:32.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 50) with 202 points on submap (0, 1) differs by translation 0.00 rotation 0.002 with score 79.8%.
+[online_node-1] [INFO] [1796203352.073845872] [cartographer logger]: I20261202 18:22:32.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 43) with 204 points on submap (0, 1) differs by translation 0.00 rotation 0.002 with score 76.0%.
+[online_node-1] [INFO] [1796203352.073885202] [cartographer logger]: I20261202 18:22:32.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 53) with 208 points on submap (0, 1) differs by translation 0.00 rotation 0.003 with score 78.3%.
+[online_node-1] [INFO] [1796203352.076268424] [cartographer logger]: I20261202 18:22:32.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 66) with 201 points on submap (0, 1) differs by translation 0.00 rotation 0.000 with score 77.6%.
+[online_node-1] [INFO] [1796203352.076313628] [cartographer logger]: I20261202 18:22:32.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 56) with 205 points on submap (0, 1) differs by translation 0.00 rotation 0.002 with score 80.1%.
+[online_node-1] [INFO] [1796203352.076393504] [cartographer logger]: I20261202 18:22:32.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 60) with 210 points on submap (0, 1) differs by translation 0.01 rotation 0.001 with score 78.4%.
+[online_node-1] [INFO] [1796203352.076439468] [cartographer logger]: I20261202 18:22:32.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 63) with 211 points on submap (0, 1) differs by translation 0.00 rotation 0.000 with score 76.7%.
+[online_node-1] [INFO] [1796203352.078795391] [cartographer logger]: I20261202 18:22:32.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 70) with 202 points on submap (0, 1) differs by translation 0.00 rotation 0.002 with score 77.2%.
+[online_node-1] [INFO] [1796203352.078877139] [cartographer logger]: I20261202 18:22:32.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 73) with 205 points on submap (0, 1) differs by translation 0.00 rotation 0.002 with score 76.5%.
+[online_node-1] [INFO] [1796203352.078949181] [cartographer logger]: I20261202 18:22:32.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 80) with 208 points on submap (0, 1) differs by translation 0.00 rotation 0.001 with score 78.6%.
+[online_node-1] [INFO] [1796203352.079021329] [cartographer logger]: I20261202 18:22:32.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 76) with 208 points on submap (0, 1) differs by translation 0.01 rotation 0.003 with score 78.0%.
+[online_node-1] [INFO] [1796203352.081317890] [cartographer logger]: I20261202 18:22:32.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 83) with 204 points on submap (0, 1) differs by translation 0.01 rotation 0.005 with score 77.4%.
+[online_node-1] [INFO] [1796203352.081358301] [cartographer logger]: I20261202 18:22:32.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 86) with 203 points on submap (0, 1) differs by translation 0.00 rotation 0.002 with score 75.7%.
+[online_node-1] [INFO] [1796203352.081537703] [cartographer logger]: I20261202 18:22:32.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 13) with 207 points on submap (0, 1) differs by translation 0.01 rotation 0.003 with score 77.6%.
+[online_node-1] [INFO] [1796203352.249220651] [cartographer logger]: I20261202 18:22:32.-2147483648 55322 pose_graph_2d.cc:148] Inserted submap (0, 3).
+[online_node-1] [INFO] [1796203352.252481707] [cartographer logger]: I20261202 18:22:32.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 270) with 202 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 69.5%.
+[online_node-1] [INFO] [1796203352.252563531] [cartographer logger]: I20261202 18:22:32.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 270) with 202 points on submap (0, 1) differs by translation 0.00 rotation 0.002 with score 70.5%.
+[online_node-1] [INFO] [1796203352.832696646] [cartographer logger]: I20261202 18:22:32.-2147483648 55367 pose_graph_2d.cc:538] Remaining work items in queue: 0
+[online_node-1] [INFO] [1796203352.832730116] [cartographer logger]: I20261202 18:22:32.-2147483648 55367 constraint_builder_2d.cc:290] 55 computations resulted in 52 additional constraints.
+[online_node-1] [INFO] [1796203352.832778735] [cartographer logger]: I20261202 18:22:32.-2147483648 55367 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 53  Min: 0.661694  Max: 0.832893  Mean: 0.780437
+[online_node-1] [0.661694, 0.678814)	                   #	Count: 2 (3.77358%)	Total: 2 (3.77358%)
+[online_node-1] [0.678814, 0.695934)	                   #	Count: 2 (3.77358%)	Total: 4 (7.54717%)
+[online_node-1] [0.695934, 0.713054)	                    	Count: 1 (1.88679%)	Total: 5 (9.43396%)
+[online_node-1] [0.713054, 0.730174)	                    	Count: 0 (0%)	Total: 5 (9.43396%)
+[online_node-1] [0.730174, 0.747294)	                    	Count: 1 (1.88679%)	Total: 6 (11.3208%)
+[online_node-1] [0.747294, 0.764414)	                  ##	Count: 4 (7.54717%)	Total: 10 (18.8679%)
+[online_node-1] [0.764414, 0.781534)	                ####	Count: 11 (20.7547%)	Total: 21 (39.6226%)
+[online_node-1] [0.781534, 0.798653)	               #####	Count: 12 (22.6415%)	Total: 33 (62.2642%)
+[online_node-1] [0.798653, 0.815773)	              ######	Count: 15 (28.3019%)	Total: 48 (90.566%)
+[online_node-1] [0.815773, 0.832893]	                  ##	Count: 5 (9.43396%)	Total: 53 (100%)
+[online_node-1] [INFO] [1796203352.938157122] [cartographer logger]: I20261202 18:22:32.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 273) with 207 points on submap (0, 1) differs by translation 0.00 rotation 0.001 with score 72.6%.
+[online_node-1] [INFO] [1796203352.938215508] [cartographer logger]: I20261202 18:22:32.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 273) with 207 points on submap (0, 0) differs by translation 0.00 rotation 0.003 with score 68.0%.
+[online_node-1] [INFO] [1796203353.835276589] [cartographer logger]: I20261202 18:22:33.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 276) with 207 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 71.3%.
+[online_node-1] [INFO] [1796203353.835458695] [cartographer logger]: I20261202 18:22:33.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 276) with 207 points on submap (0, 1) differs by translation 0.00 rotation 0.003 with score 71.9%.
+[online_node-1] [INFO] [1796203354.780164529] [cartographer logger]: I20261202 18:22:34.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 280) with 210 points on submap (0, 0) differs by translation 0.00 rotation 0.003 with score 70.9%.
+[online_node-1] [INFO] [1796203354.780390154] [cartographer logger]: I20261202 18:22:34.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 280) with 210 points on submap (0, 1) differs by translation 0.00 rotation 0.003 with score 70.9%.
+[online_node-1] [INFO] [1796203355.140722834] [cartographer logger]: I20261202 18:22:35.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 283) with 202 points on submap (0, 0) differs by translation 0.00 rotation 0.003 with score 72.5%.
+[online_node-1] [INFO] [1796203355.140856965] [cartographer logger]: I20261202 18:22:35.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 283) with 202 points on submap (0, 1) differs by translation 0.00 rotation 0.004 with score 72.9%.
+[online_node-1] [INFO] [1796203355.463049630] [cartographer logger]: I20261202 18:22:35.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 286) with 202 points on submap (0, 0) differs by translation 0.00 rotation 0.001 with score 76.4%.
+[online_node-1] [INFO] [1796203355.463115296] [cartographer logger]: I20261202 18:22:35.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 286) with 202 points on submap (0, 1) differs by translation 0.00 rotation 0.002 with score 74.9%.
+[online_node-1] [INFO] [1796203356.879959991] [cartographer logger]: I20261202 18:22:36.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 290) with 202 points on submap (0, 0) differs by translation 0.01 rotation 0.004 with score 71.9%.
+[online_node-1] [INFO] [1796203356.880131437] [cartographer logger]: I20261202 18:22:36.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 290) with 202 points on submap (0, 1) differs by translation 0.01 rotation 0.002 with score 74.4%.
+[online_node-1] [INFO] [1796203357.562891050] [cartographer logger]: I20261202 18:22:37.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 293) with 202 points on submap (0, 0) differs by translation 0.00 rotation 0.003 with score 73.0%.
+[online_node-1] [INFO] [1796203357.563069003] [cartographer logger]: I20261202 18:22:37.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 293) with 202 points on submap (0, 1) differs by translation 0.01 rotation 0.001 with score 72.2%.
+[online_node-1] [INFO] [1796203359.053976999] [cartographer logger]: I20261202 18:22:39.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 296) with 200 points on submap (0, 0) differs by translation 0.01 rotation 0.002 with score 75.8%.
+[online_node-1] [INFO] [1796203359.054116185] [cartographer logger]: I20261202 18:22:39.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 296) with 200 points on submap (0, 1) differs by translation 0.01 rotation 0.000 with score 75.4%.
+[online_node-1] [INFO] [1796203360.331405422] [cartographer logger]: I20261202 18:22:40.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 300) with 205 points on submap (0, 1) differs by translation 0.00 rotation 0.004 with score 77.4%.
+[online_node-1] [INFO] [1796203360.331439844] [cartographer logger]: I20261202 18:22:40.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 300) with 205 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 76.7%.
+[online_node-1] [INFO] [1796203360.943900647] [cartographer logger]: I20261202 18:22:40.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 303) with 201 points on submap (0, 0) differs by translation 0.00 rotation 0.001 with score 77.7%.
+[online_node-1] [INFO] [1796203360.944004394] [cartographer logger]: I20261202 18:22:40.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 303) with 201 points on submap (0, 1) differs by translation 0.00 rotation 0.000 with score 77.5%.
+[online_node-1] [INFO] [1796203361.446675756] [cartographer logger]: I20261202 18:22:41.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 306) with 205 points on submap (0, 0) differs by translation 0.00 rotation 0.003 with score 75.9%.
+[online_node-1] [INFO] [1796203361.446743373] [cartographer logger]: I20261202 18:22:41.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 306) with 205 points on submap (0, 1) differs by translation 0.00 rotation 0.000 with score 77.0%.
+[online_node-1] [INFO] [1796203362.149059396] [cartographer logger]: I20261202 18:22:42.-2147483648 55322 collated_trajectory_builder.cc:81] odom rate: 20.85 Hz 4.80e-02 s +/- 1.23e-02 s (pulsed at 100.53% real time)
+[online_node-1] [INFO] [1796203362.149080546] [cartographer logger]: I20261202 18:22:42.-2147483648 55322 collated_trajectory_builder.cc:81] scan rate: 10.02 Hz 9.98e-02 s +/- 4.33e-04 s (pulsed at 99.99% real time)
+[online_node-1] [INFO] [1796203362.532326578] [cartographer logger]: I20261202 18:22:42.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 310) with 201 points on submap (0, 0) differs by translation 0.00 rotation 0.001 with score 77.2%.
+[online_node-1] [INFO] [1796203362.532473942] [cartographer logger]: I20261202 18:22:42.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 310) with 201 points on submap (0, 1) differs by translation 0.01 rotation 0.004 with score 76.9%.
+[online_node-1] [INFO] [1796203363.814581038] [cartographer logger]: I20261202 18:22:43.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 313) with 200 points on submap (0, 0) differs by translation 0.01 rotation 0.002 with score 76.1%.
+[online_node-1] [INFO] [1796203363.814717475] [cartographer logger]: I20261202 18:22:43.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 313) with 200 points on submap (0, 1) differs by translation 0.01 rotation 0.001 with score 76.6%.
+[online_node-1] [INFO] [1796203364.549511790] [cartographer logger]: I20261202 18:22:44.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 316) with 215 points on submap (0, 0) differs by translation 0.01 rotation 0.002 with score 77.4%.
+[online_node-1] [INFO] [1796203364.549725620] [cartographer logger]: I20261202 18:22:44.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 316) with 215 points on submap (0, 1) differs by translation 0.01 rotation 0.004 with score 75.0%.
+[online_node-1] [INFO] [1796203366.486647414] [cartographer logger]: I20261202 18:22:46.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 320) with 211 points on submap (0, 0) differs by translation 0.01 rotation 0.001 with score 73.3%.
+[online_node-1] [INFO] [1796203366.486674573] [cartographer logger]: I20261202 18:22:46.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 320) with 211 points on submap (0, 1) differs by translation 0.01 rotation 0.001 with score 75.5%.
+[online_node-1] [INFO] [1796203367.035501335] [cartographer logger]: I20261202 18:22:47.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 323) with 200 points on submap (0, 0) differs by translation 0.01 rotation 0.001 with score 77.2%.
+[online_node-1] [INFO] [1796203367.035599986] [cartographer logger]: I20261202 18:22:47.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 323) with 200 points on submap (0, 1) differs by translation 0.01 rotation 0.001 with score 75.7%.
+[online_node-1] [INFO] [1796203367.701888393] [cartographer logger]: I20261202 18:22:47.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 326) with 203 points on submap (0, 0) differs by translation 0.01 rotation 0.003 with score 74.9%.
+[online_node-1] [INFO] [1796203367.701975820] [cartographer logger]: I20261202 18:22:47.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 326) with 203 points on submap (0, 1) differs by translation 0.01 rotation 0.003 with score 74.1%.
+[online_node-1] [INFO] [1796203368.214643658] [cartographer logger]: I20261202 18:22:48.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 330) with 200 points on submap (0, 1) differs by translation 0.01 rotation 0.004 with score 72.9%.
+[online_node-1] [INFO] [1796203368.214678989] [cartographer logger]: I20261202 18:22:48.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 330) with 200 points on submap (0, 0) differs by translation 0.02 rotation 0.003 with score 74.0%.
+[online_node-1] [INFO] [1796203369.496570696] [cartographer logger]: I20261202 18:22:49.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 333) with 207 points on submap (0, 0) differs by translation 0.00 rotation 0.003 with score 70.1%.
+[online_node-1] [INFO] [1796203369.496658985] [cartographer logger]: I20261202 18:22:49.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 333) with 207 points on submap (0, 1) differs by translation 0.00 rotation 0.001 with score 70.7%.
+[online_node-1] [INFO] [1796203370.209783376] [cartographer logger]: I20261202 18:22:50.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 336) with 205 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 73.0%.
+[online_node-1] [INFO] [1796203370.209946782] [cartographer logger]: I20261202 18:22:50.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 336) with 205 points on submap (0, 1) differs by translation 0.00 rotation 0.002 with score 72.5%.
+[online_node-1] [INFO] [1796203371.312240539] [cartographer logger]: I20261202 18:22:51.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 340) with 202 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 70.7%.
+[online_node-1] [INFO] [1796203371.312268317] [cartographer logger]: I20261202 18:22:51.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 340) with 202 points on submap (0, 1) differs by translation 0.00 rotation 0.001 with score 72.9%.
+[online_node-1] [INFO] [1796203372.202333700] [cartographer logger]: I20261202 18:22:52.-2147483648 55322 motion_filter.cc:42] Motion filter reduced the number of nodes to 34.2%.
+[online_node-1] [INFO] [1796203373.977019542] [cartographer logger]: I20261202 18:22:53.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 343) with 210 points on submap (0, 0) differs by translation 0.01 rotation 0.002 with score 71.6%.
+[online_node-1] [INFO] [1796203373.977204187] [cartographer logger]: I20261202 18:22:53.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 343) with 210 points on submap (0, 1) differs by translation 0.00 rotation 0.003 with score 73.6%.
+[online_node-1] [INFO] [1796203374.964988183] [cartographer logger]: I20261202 18:22:54.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 346) with 201 points on submap (0, 0) differs by translation 0.01 rotation 0.002 with score 73.5%.
+[online_node-1] [INFO] [1796203374.965165643] [cartographer logger]: I20261202 18:22:54.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 346) with 201 points on submap (0, 1) differs by translation 0.01 rotation 0.003 with score 73.0%.
+[online_node-1] [INFO] [1796203376.418554904] [cartographer logger]: I20261202 18:22:56.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 350) with 212 points on submap (0, 0) differs by translation 0.01 rotation 0.000 with score 72.1%.
+[online_node-1] [INFO] [1796203376.418761829] [cartographer logger]: I20261202 18:22:56.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 350) with 212 points on submap (0, 1) differs by translation 0.00 rotation 0.000 with score 74.2%.
+[online_node-1] [INFO] [1796203377.159210497] [cartographer logger]: I20261202 18:22:57.-2147483648 55322 collated_trajectory_builder.cc:81] odom rate: 21.02 Hz 4.76e-02 s +/- 1.19e-02 s (pulsed at 100.37% real time)
+[online_node-1] [INFO] [1796203377.159232328] [cartographer logger]: I20261202 18:22:57.-2147483648 55322 collated_trajectory_builder.cc:81] scan rate: 10.02 Hz 9.98e-02 s +/- 5.81e-04 s (pulsed at 99.48% real time)
+[online_node-1] [INFO] [1796203378.107715907] [cartographer logger]: I20261202 18:22:58.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 353) with 203 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 74.8%.
+[online_node-1] [INFO] [1796203378.107877642] [cartographer logger]: I20261202 18:22:58.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 353) with 203 points on submap (0, 1) differs by translation 0.00 rotation 0.000 with score 76.0%.
+[online_node-1] [INFO] [1796203378.996812315] [cartographer logger]: I20261202 18:22:58.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 356) with 200 points on submap (0, 0) differs by translation 0.01 rotation 0.002 with score 75.9%.
+[online_node-1] [INFO] [1796203378.996924327] [cartographer logger]: I20261202 18:22:58.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 356) with 200 points on submap (0, 1) differs by translation 0.00 rotation 0.003 with score 74.3%.
+[online_node-1] [INFO] [1796203379.913408100] [cartographer logger]: I20261202 18:22:59.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 6) with 209 points on submap (0, 2) differs by translation 0.00 rotation 0.003 with score 77.4%.
+[online_node-1] [INFO] [1796203379.913503967] [cartographer logger]: I20261202 18:22:59.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 3) with 206 points on submap (0, 2) differs by translation 0.01 rotation 0.003 with score 76.2%.
+[online_node-1] [INFO] [1796203379.913531158] [cartographer logger]: I20261202 18:22:59.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 0) with 203 points on submap (0, 2) differs by translation 0.01 rotation 0.002 with score 77.4%.
+[online_node-1] [INFO] [1796203379.913662477] [cartographer logger]: I20261202 18:22:59.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 10) with 207 points on submap (0, 2) differs by translation 0.01 rotation 0.000 with score 76.0%.
+[online_node-1] [INFO] [1796203379.915884221] [cartographer logger]: I20261202 18:22:59.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 20) with 201 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 76.8%.
+[online_node-1] [INFO] [1796203379.915895200] [cartographer logger]: I20261202 18:22:59.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 13) with 207 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 76.3%.
+[online_node-1] [INFO] [1796203379.915979964] [cartographer logger]: I20261202 18:22:59.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 16) with 208 points on submap (0, 2) differs by translation 0.01 rotation 0.002 with score 77.2%.
+[online_node-1] [INFO] [1796203379.916109422] [cartographer logger]: I20261202 18:22:59.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 23) with 203 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 77.2%.
+[online_node-1] [INFO] [1796203379.918237260] [cartographer logger]: I20261202 18:22:59.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 26) with 201 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 77.8%.
+[online_node-1] [INFO] [1796203379.918337646] [cartographer logger]: I20261202 18:22:59.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 30) with 204 points on submap (0, 2) differs by translation 0.01 rotation 0.003 with score 76.0%.
+[online_node-1] [INFO] [1796203379.918368627] [cartographer logger]: I20261202 18:22:59.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 33) with 204 points on submap (0, 2) differs by translation 0.01 rotation 0.002 with score 77.7%.
+[online_node-1] [INFO] [1796203379.918454758] [cartographer logger]: I20261202 18:22:59.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 36) with 204 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 77.1%.
+[online_node-1] [INFO] [1796203379.920659624] [cartographer logger]: I20261202 18:22:59.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 40) with 205 points on submap (0, 2) differs by translation 0.00 rotation 0.001 with score 77.5%.
+[online_node-1] [INFO] [1796203379.920729876] [cartographer logger]: I20261202 18:22:59.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 46) with 202 points on submap (0, 2) differs by translation 0.00 rotation 0.001 with score 77.5%.
+[online_node-1] [INFO] [1796203379.920765156] [cartographer logger]: I20261202 18:22:59.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 43) with 204 points on submap (0, 2) differs by translation 0.00 rotation 0.002 with score 74.6%.
+[online_node-1] [INFO] [1796203379.920851294] [cartographer logger]: I20261202 18:22:59.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 50) with 202 points on submap (0, 2) differs by translation 0.00 rotation 0.002 with score 76.7%.
+[online_node-1] [INFO] [1796203379.923115628] [cartographer logger]: I20261202 18:22:59.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 53) with 208 points on submap (0, 2) differs by translation 0.00 rotation 0.003 with score 75.7%.
+[online_node-1] [INFO] [1796203379.923158015] [cartographer logger]: I20261202 18:22:59.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 60) with 210 points on submap (0, 2) differs by translation 0.00 rotation 0.001 with score 75.9%.
+[online_node-1] [INFO] [1796203379.923195359] [cartographer logger]: I20261202 18:22:59.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 56) with 205 points on submap (0, 2) differs by translation 0.00 rotation 0.002 with score 76.9%.
+[online_node-1] [INFO] [1796203379.923408473] [cartographer logger]: I20261202 18:22:59.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 63) with 211 points on submap (0, 2) differs by translation 0.00 rotation 0.001 with score 75.3%.
+[online_node-1] [INFO] [1796203379.925456094] [cartographer logger]: I20261202 18:22:59.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 66) with 201 points on submap (0, 2) differs by translation 0.00 rotation 0.001 with score 77.2%.
+[online_node-1] [INFO] [1796203379.925597148] [cartographer logger]: I20261202 18:22:59.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 70) with 202 points on submap (0, 2) differs by translation 0.00 rotation 0.003 with score 74.9%.
+[online_node-1] [INFO] [1796203379.925625877] [cartographer logger]: I20261202 18:22:59.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 73) with 205 points on submap (0, 2) differs by translation 0.00 rotation 0.000 with score 76.0%.
+[online_node-1] [INFO] [1796203379.925823981] [cartographer logger]: I20261202 18:22:59.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 76) with 208 points on submap (0, 2) differs by translation 0.01 rotation 0.002 with score 76.6%.
+[online_node-1] [INFO] [1796203379.927883305] [cartographer logger]: I20261202 18:22:59.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 80) with 208 points on submap (0, 2) differs by translation 0.00 rotation 0.002 with score 76.7%.
+[online_node-1] [INFO] [1796203379.928082047] [cartographer logger]: I20261202 18:22:59.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 86) with 203 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 74.4%.
+[online_node-1] [INFO] [1796203379.928136000] [cartographer logger]: I20261202 18:22:59.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 83) with 204 points on submap (0, 2) differs by translation 0.01 rotation 0.004 with score 74.5%.
+[online_node-1] [INFO] [1796203379.928306216] [cartographer logger]: I20261202 18:22:59.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 90) with 205 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 75.7%.
+[online_node-1] [INFO] [1796203379.930472166] [cartographer logger]: I20261202 18:22:59.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 93) with 205 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 74.7%.
+[online_node-1] [INFO] [1796203379.930624511] [cartographer logger]: I20261202 18:22:59.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 96) with 201 points on submap (0, 2) differs by translation 0.01 rotation 0.002 with score 72.9%.
+[online_node-1] [INFO] [1796203379.930780458] [cartographer logger]: I20261202 18:22:59.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 103) with 203 points on submap (0, 2) differs by translation 0.00 rotation 0.002 with score 77.9%.
+[online_node-1] [INFO] [1796203379.930977272] [cartographer logger]: I20261202 18:22:59.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 100) with 208 points on submap (0, 2) differs by translation 0.01 rotation 0.003 with score 73.5%.
+[online_node-1] [INFO] [1796203379.933063800] [cartographer logger]: I20261202 18:22:59.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 106) with 208 points on submap (0, 2) differs by translation 0.00 rotation 0.002 with score 79.6%.
+[online_node-1] [INFO] [1796203379.933203659] [cartographer logger]: I20261202 18:22:59.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 110) with 204 points on submap (0, 2) differs by translation 0.00 rotation 0.001 with score 80.1%.
+[online_node-1] [INFO] [1796203379.933396656] [cartographer logger]: I20261202 18:22:59.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 113) with 211 points on submap (0, 2) differs by translation 0.00 rotation 0.000 with score 80.6%.
+[online_node-1] [INFO] [1796203379.933531777] [cartographer logger]: I20261202 18:22:59.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 116) with 206 points on submap (0, 2) differs by translation 0.00 rotation 0.001 with score 78.5%.
+[online_node-1] [INFO] [1796203379.935591429] [cartographer logger]: I20261202 18:22:59.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 120) with 208 points on submap (0, 2) differs by translation 0.01 rotation 0.003 with score 77.9%.
+[online_node-1] [INFO] [1796203379.935717132] [cartographer logger]: I20261202 18:22:59.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 123) with 203 points on submap (0, 2) differs by translation 0.00 rotation 0.005 with score 77.8%.
+[online_node-1] [INFO] [1796203379.935905974] [cartographer logger]: I20261202 18:22:59.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 126) with 210 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 79.4%.
+[online_node-1] [INFO] [1796203379.936082176] [cartographer logger]: I20261202 18:22:59.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 130) with 207 points on submap (0, 2) differs by translation 0.00 rotation 0.000 with score 79.3%.
+[online_node-1] [INFO] [1796203379.938131875] [cartographer logger]: I20261202 18:22:59.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 133) with 203 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 79.6%.
+[online_node-1] [INFO] [1796203379.938199516] [cartographer logger]: I20261202 18:22:59.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 136) with 200 points on submap (0, 2) differs by translation 0.00 rotation 0.000 with score 79.1%.
+[online_node-1] [INFO] [1796203379.938497868] [cartographer logger]: I20261202 18:22:59.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 140) with 204 points on submap (0, 2) differs by translation 0.00 rotation 0.001 with score 80.6%.
+[online_node-1] [INFO] [1796203379.938622911] [cartographer logger]: I20261202 18:22:59.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 143) with 206 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 81.9%.
+[online_node-1] [INFO] [1796203379.940653643] [cartographer logger]: I20261202 18:22:59.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 146) with 210 points on submap (0, 2) differs by translation 0.00 rotation 0.000 with score 80.1%.
+[online_node-1] [INFO] [1796203379.940776102] [cartographer logger]: I20261202 18:22:59.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 150) with 203 points on submap (0, 2) differs by translation 0.01 rotation 0.002 with score 81.2%.
+[online_node-1] [INFO] [1796203379.941054120] [cartographer logger]: I20261202 18:22:59.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 153) with 211 points on submap (0, 2) differs by translation 0.01 rotation 0.003 with score 78.0%.
+[online_node-1] [INFO] [1796203379.941263120] [cartographer logger]: I20261202 18:22:59.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 156) with 208 points on submap (0, 2) differs by translation 0.00 rotation 0.001 with score 80.7%.
+[online_node-1] [INFO] [1796203379.943339846] [cartographer logger]: I20261202 18:22:59.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 160) with 213 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 79.9%.
+[online_node-1] [INFO] [1796203379.943354883] [cartographer logger]: I20261202 18:22:59.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 163) with 209 points on submap (0, 2) differs by translation 0.00 rotation 0.003 with score 81.2%.
+[online_node-1] [INFO] [1796203379.943599543] [cartographer logger]: I20261202 18:22:59.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 166) with 203 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 82.7%.
+[online_node-1] [INFO] [1796203379.943958667] [cartographer logger]: I20261202 18:22:59.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 170) with 209 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 80.6%.
+[online_node-1] [INFO] [1796203379.945835995] [cartographer logger]: I20261202 18:22:59.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 176) with 205 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 82.8%.
+[online_node-1] [INFO] [1796203379.945937903] [cartographer logger]: I20261202 18:22:59.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 173) with 206 points on submap (0, 2) differs by translation 0.01 rotation 0.001 with score 83.5%.
+[online_node-1] [INFO] [1796203380.085787816] [cartographer logger]: I20261202 18:23:00.-2147483648 55322 pose_graph_2d.cc:148] Inserted submap (0, 4).
+[online_node-1] [INFO] [1796203380.088393964] [cartographer logger]: I20261202 18:23:00.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 360) with 204 points on submap (0, 1) differs by translation 0.00 rotation 0.001 with score 76.2%.
+[online_node-1] [INFO] [1796203380.088541048] [cartographer logger]: I20261202 18:23:00.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 360) with 204 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 74.8%.
+[online_node-1] [INFO] [1796203380.088689584] [cartographer logger]: I20261202 18:23:00.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 360) with 204 points on submap (0, 2) differs by translation 0.00 rotation 0.000 with score 77.5%.
+[online_node-1] [INFO] [1796203380.619311871] [cartographer logger]: I20261202 18:23:00.-2147483648 55365 pose_graph_2d.cc:538] Remaining work items in queue: 0
+[online_node-1] [INFO] [1796203380.622081073] [cartographer logger]: I20261202 18:23:00.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 363) with 216 points on submap (0, 2) differs by translation 0.00 rotation 0.001 with score 77.4%.
+[online_node-1] [INFO] [1796203380.622589216] [cartographer logger]: I20261202 18:23:00.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 363) with 216 points on submap (0, 1) differs by translation 0.00 rotation 0.002 with score 75.0%.
+[online_node-1] [INFO] [1796203380.622631994] [cartographer logger]: I20261202 18:23:00.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 363) with 216 points on submap (0, 0) differs by translation 0.00 rotation 0.000 with score 75.9%.
+[online_node-1] [INFO] [1796203380.622655328] [cartographer logger]: I20261202 18:23:00.-2147483648 55365 constraint_builder_2d.cc:290] 112 computations resulted in 112 additional constraints.
+[online_node-1] [INFO] [1796203380.622699041] [cartographer logger]: I20261202 18:23:00.-2147483648 55365 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 165  Min: 0.661694  Max: 0.835016  Mean: 0.766613
+[online_node-1] [0.661694, 0.679026)	                    	Count: 2 (1.21212%)	Total: 2 (1.21212%)
+[online_node-1] [0.679026, 0.696358)	                    	Count: 3 (1.81818%)	Total: 5 (3.0303%)
+[online_node-1] [0.696358, 0.713691)	                   #	Count: 7 (4.24242%)	Total: 12 (7.27273%)
+[online_node-1] [0.713691, 0.731023)	                  ##	Count: 16 (9.69697%)	Total: 28 (16.9697%)
+[online_node-1] [0.731023, 0.748355)	                  ##	Count: 15 (9.09091%)	Total: 43 (26.0606%)
+[online_node-1] [0.748355, 0.765687)	                ####	Count: 31 (18.7879%)	Total: 74 (44.8485%)
+[online_node-1] [0.765687, 0.783019)	               #####	Count: 41 (24.8485%)	Total: 115 (69.697%)
+[online_node-1] [0.783019, 0.800352)	                  ##	Count: 19 (11.5152%)	Total: 134 (81.2121%)
+[online_node-1] [0.800352, 0.817684)	                 ###	Count: 24 (14.5455%)	Total: 158 (95.7576%)
+[online_node-1] [0.817684, 0.835016]	                   #	Count: 7 (4.24242%)	Total: 165 (100%)
+[online_node-1] [INFO] [1796203381.700514450] [cartographer logger]: I20261202 18:23:01.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 366) with 207 points on submap (0, 0) differs by translation 0.00 rotation 0.003 with score 75.7%.
+[online_node-1] [INFO] [1796203381.700666433] [cartographer logger]: I20261202 18:23:01.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 366) with 207 points on submap (0, 1) differs by translation 0.00 rotation 0.003 with score 74.5%.
+[online_node-1] [INFO] [1796203381.700820394] [cartographer logger]: I20261202 18:23:01.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 366) with 207 points on submap (0, 2) differs by translation 0.00 rotation 0.003 with score 75.5%.
+[online_node-1] [INFO] [1796203382.596181254] [cartographer logger]: I20261202 18:23:02.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 370) with 204 points on submap (0, 1) differs by translation 0.00 rotation 0.004 with score 74.5%.
+[online_node-1] [INFO] [1796203382.596328280] [cartographer logger]: I20261202 18:23:02.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 370) with 204 points on submap (0, 0) differs by translation 0.00 rotation 0.003 with score 75.3%.
+[online_node-1] [INFO] [1796203382.596530812] [cartographer logger]: I20261202 18:23:02.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 370) with 204 points on submap (0, 2) differs by translation 0.00 rotation 0.003 with score 76.0%.
+[online_node-1] [INFO] [1796203383.205398883] [cartographer logger]: I20261202 18:23:03.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 373) with 206 points on submap (0, 0) differs by translation 0.00 rotation 0.001 with score 76.9%.
+[online_node-1] [INFO] [1796203383.205779155] [cartographer logger]: I20261202 18:23:03.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 373) with 206 points on submap (0, 1) differs by translation 0.00 rotation 0.002 with score 75.5%.
+[online_node-1] [INFO] [1796203383.205808020] [cartographer logger]: I20261202 18:23:03.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 373) with 206 points on submap (0, 2) differs by translation 0.00 rotation 0.002 with score 76.8%.
+[online_node-1] [INFO] [1796203383.913209082] [cartographer logger]: I20261202 18:23:03.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 376) with 204 points on submap (0, 0) differs by translation 0.00 rotation 0.002 with score 76.8%.
+[online_node-1] [INFO] [1796203383.913566292] [cartographer logger]: I20261202 18:23:03.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 376) with 204 points on submap (0, 1) differs by translation 0.00 rotation 0.001 with score 76.8%.
+[online_node-1] [INFO] [1796203383.913599996] [cartographer logger]: I20261202 18:23:03.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 376) with 204 points on submap (0, 2) differs by translation 0.00 rotation 0.002 with score 78.9%.
+[online_node-1] [INFO] [1796203385.283212556] [cartographer logger]: I20261202 18:23:05.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 380) with 207 points on submap (0, 0) differs by translation 0.00 rotation 0.001 with score 77.5%.
+[online_node-1] [INFO] [1796203385.283725517] [cartographer logger]: I20261202 18:23:05.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 380) with 207 points on submap (0, 1) differs by translation 0.00 rotation 0.001 with score 77.1%.
+[online_node-1] [INFO] [1796203385.283767454] [cartographer logger]: I20261202 18:23:05.-2147483648 55367 constraint_builder_2d.cc:275] Node (0, 380) with 207 points on submap (0, 2) differs by translation 0.00 rotation 0.001 with score 78.8%.
+[online_node-1] [INFO] [1796203386.392968951] [cartographer logger]: I20261202 18:23:06.-2147483648 55365 constraint_builder_2d.cc:275] Node (0, 383) with 210 points on submap (0, 2) differs by translation 0.01 rotation 0.002 with score 78.9%.
+[online_node-1] [INFO] [1796203386.393239186] [cartographer logger]: I20261202 18:23:06.-2147483648 55366 constraint_builder_2d.cc:275] Node (0, 383) with 210 points on submap (0, 0) differs by translation 0.01 rotation 0.003 with score 75.7%.
+[online_node-1] [INFO] [1796203386.393350963] [cartographer logger]: I20261202 18:23:06.-2147483648 55364 constraint_builder_2d.cc:275] Node (0, 383) with 210 points on submap (0, 1) differs by translation 0.01 rotation 0.003 with score 77.1%.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [cartographer_occupancy_grid_node-2]: sending signal 'SIGINT' to process[cartographer_occupancy_grid_node-2]
+[INFO] [online_node-1]: sending signal 'SIGINT' to process[online_node-1]
+[online_node-1] [INFO] [1796203387.081455170] [rclcpp]: signal_handler(signum=2)
+[cartographer_occupancy_grid_node-2] [INFO] [1796203387.081444577] [rclcpp]: signal_handler(signum=2)
+[online_node-1] [INFO] [1796203387.089617889] [cartographer logger]: I20261202 18:23:07.-2147483648 55322 node.cpp:569] Shutdown the subscriber of [scan]
+[online_node-1] [INFO] [1796203387.089892486] [cartographer logger]: I20261202 18:23:07.-2147483648 55322 node.cpp:569] Shutdown the subscriber of [odom]
+[online_node-1] [INFO] [1796203387.089901199] [cartographer logger]: I20261202 18:23:07.-2147483648 55322 map_builder_bridge.cpp:152] Finishing trajectory with ID '0'...
+[online_node-1] [WARN] [1796203387.089972335] [cartographer logger]: W20261202 18:23:07.-2147483648 55322 node.cpp:773] Can't run final optimization if there are one or more active trajectories. Trying to finish trajectory with ID 0 now.
+[online_node-1] [INFO] [1796203387.089980314] [cartographer logger]: I20261202 18:23:07.-2147483648 55322 node.cpp:551] Trajectory 0 already pending to finish.
+[online_node-1] [INFO] [1796203387.089986518] [cartographer logger]: I20261202 18:23:07.-2147483648 55322 map_builder_bridge.cpp:161] Running final trajectory optimization...
+[online_node-1] [INFO] [1796203387.090000091] [cartographer logger]: I20261202 18:23:07.-2147483648 55367 pose_graph_2d.cc:538] Remaining work items in queue: 0
+[online_node-1] [INFO] [1796203387.090026577] [cartographer logger]: I20261202 18:23:07.-2147483648 55367 constraint_builder_2d.cc:290] 18 computations resulted in 18 additional constraints.
+[online_node-1] [INFO] [1796203387.090053893] [cartographer logger]: I20261202 18:23:07.-2147483648 55367 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 183  Min: 0.661694  Max: 0.835016  Mean: 0.766532
+[online_node-1] [0.661694, 0.679026)	                    	Count: 2 (1.0929%)	Total: 2 (1.0929%)
+[online_node-1] [0.679026, 0.696358)	                    	Count: 3 (1.63934%)	Total: 5 (2.73224%)
+[online_node-1] [0.696358, 0.713691)	                   #	Count: 7 (3.82514%)	Total: 12 (6.55738%)
+[online_node-1] [0.713691, 0.731023)	                  ##	Count: 16 (8.74317%)	Total: 28 (15.3005%)
+[online_node-1] [0.731023, 0.748355)	                  ##	Count: 17 (9.28962%)	Total: 45 (24.5902%)
+[online_node-1] [0.748355, 0.765687)	                ####	Count: 37 (20.2186%)	Total: 82 (44.8087%)
+[online_node-1] [0.765687, 0.783019)	               #####	Count: 48 (26.2295%)	Total: 130 (71.0383%)
+[online_node-1] [0.783019, 0.800352)	                  ##	Count: 22 (12.0219%)	Total: 152 (83.0601%)
+[online_node-1] [0.800352, 0.817684)	                 ###	Count: 24 (13.1148%)	Total: 176 (96.1749%)
+[online_node-1] [0.817684, 0.835016]	                   #	Count: 7 (3.82514%)	Total: 183 (100%)
+[online_node-1] [INFO] [1796203387.097773408] [cartographer logger]: I20261202 18:23:07.-2147483648 55367 pose_graph_2d.cc:538] Remaining work items in queue: 1
+[online_node-1] [INFO] [1796203387.097805060] [cartographer logger]: I20261202 18:23:07.-2147483648 55367 constraint_builder_2d.cc:290] 0 computations resulted in 0 additional constraints.
+[online_node-1] [INFO] [1796203387.097857723] [cartographer logger]: I20261202 18:23:07.-2147483648 55367 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 183  Min: 0.661694  Max: 0.835016  Mean: 0.766532
+[online_node-1] [0.661694, 0.679026)	                    	Count: 2 (1.0929%)	Total: 2 (1.0929%)
+[online_node-1] [0.679026, 0.696358)	                    	Count: 3 (1.63934%)	Total: 5 (2.73224%)
+[online_node-1] [0.696358, 0.713691)	                   #	Count: 7 (3.82514%)	Total: 12 (6.55738%)
+[online_node-1] [0.713691, 0.731023)	                  ##	Count: 16 (8.74317%)	Total: 28 (15.3005%)
+[online_node-1] [0.731023, 0.748355)	                  ##	Count: 17 (9.28962%)	Total: 45 (24.5902%)
+[online_node-1] [0.748355, 0.765687)	                ####	Count: 37 (20.2186%)	Total: 82 (44.8087%)
+[online_node-1] [0.765687, 0.783019)	               #####	Count: 48 (26.2295%)	Total: 130 (71.0383%)
+[online_node-1] [0.783019, 0.800352)	                  ##	Count: 22 (12.0219%)	Total: 152 (83.0601%)
+[online_node-1] [0.800352, 0.817684)	                 ###	Count: 24 (13.1148%)	Total: 176 (96.1749%)
+[online_node-1] [0.817684, 0.835016]	                   #	Count: 7 (3.82514%)	Total: 183 (100%)
+[online_node-1] [INFO] [1796203387.101464005] [cartographer logger]: I20261202 18:23:07.-2147483648 55364 constraint_builder_2d.cc:290] 0 computations resulted in 0 additional constraints.
+[online_node-1] [INFO] [1796203387.101502593] [cartographer logger]: I20261202 18:23:07.-2147483648 55364 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 183  Min: 0.661694  Max: 0.835016  Mean: 0.766532
+[online_node-1] [0.661694, 0.679026)	                    	Count: 2 (1.0929%)	Total: 2 (1.0929%)
+[online_node-1] [0.679026, 0.696358)	                    	Count: 3 (1.63934%)	Total: 5 (2.73224%)
+[online_node-1] [0.696358, 0.713691)	                   #	Count: 7 (3.82514%)	Total: 12 (6.55738%)
+[online_node-1] [0.713691, 0.731023)	                  ##	Count: 16 (8.74317%)	Total: 28 (15.3005%)
+[online_node-1] [0.731023, 0.748355)	                  ##	Count: 17 (9.28962%)	Total: 45 (24.5902%)
+[online_node-1] [0.748355, 0.765687)	                ####	Count: 37 (20.2186%)	Total: 82 (44.8087%)
+[online_node-1] [0.765687, 0.783019)	               #####	Count: 48 (26.2295%)	Total: 130 (71.0383%)
+[online_node-1] [0.783019, 0.800352)	                  ##	Count: 22 (12.0219%)	Total: 152 (83.0601%)
+[online_node-1] [0.800352, 0.817684)	                 ###	Count: 24 (13.1148%)	Total: 176 (96.1749%)
+[online_node-1] [0.817684, 0.835016]	                   #	Count: 7 (3.82514%)	Total: 183 (100%)
+[online_node-1] [KOptimizing: Done.     
+[online_node-1] [INFO] [1796203387.107741909] [cartographer logger]: I20261202 18:23:07.-2147483648 55365 constraint_builder_2d.cc:290] 0 computations resulted in 0 additional constraints.
+[online_node-1] [INFO] [1796203387.107793459] [cartographer logger]: I20261202 18:23:07.-2147483648 55365 constraint_builder_2d.cc:292] Score histogram:
+[online_node-1] Count: 183  Min: 0.661694  Max: 0.835016  Mean: 0.766532
+[online_node-1] [0.661694, 0.679026)	                    	Count: 2 (1.0929%)	Total: 2 (1.0929%)
+[online_node-1] [0.679026, 0.696358)	                    	Count: 3 (1.63934%)	Total: 5 (2.73224%)
+[online_node-1] [0.696358, 0.713691)	                   #	Count: 7 (3.82514%)	Total: 12 (6.55738%)
+[online_node-1] [0.713691, 0.731023)	                  ##	Count: 16 (8.74317%)	Total: 28 (15.3005%)
+[online_node-1] [0.731023, 0.748355)	                  ##	Count: 17 (9.28962%)	Total: 45 (24.5902%)
+[online_node-1] [0.748355, 0.765687)	                ####	Count: 37 (20.2186%)	Total: 82 (44.8087%)
+[online_node-1] [0.765687, 0.783019)	               #####	Count: 48 (26.2295%)	Total: 130 (71.0383%)
+[online_node-1] [0.783019, 0.800352)	                  ##	Count: 22 (12.0219%)	Total: 152 (83.0601%)
+[online_node-1] [0.800352, 0.817684)	                 ###	Count: 24 (13.1148%)	Total: 176 (96.1749%)
+[online_node-1] [0.817684, 0.835016]	                   #	Count: 7 (3.82514%)	Total: 183 (100%)
+[online_node-1] [KOptimizing: Done.     
+[INFO] [cartographer_occupancy_grid_node-2]: process has finished cleanly [pid 55323]
+[INFO] [online_node-1]: process has finished cleanly [pid 55322]

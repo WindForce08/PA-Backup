@@ -1,0 +1,24 @@
+# 12-10 사본 (원본 real_2026-12-09/detect_20261209.yaml)
+# /detect server parameters for the real mission (logicat_perception detect_server, docs/real-robot-test-guide.md E).
+#   cp src/logicat_mission/config/real_detect.example.yaml ~/real_detect.yaml    # outside the repository; edit there
+#   ros2 launch logicat_mission real.launch.py detect_params:=$HOME/real_detect.yaml ...
+# Every value below is the code default (logicat_perception/detect_server.py) unless marked MEASURE.
+detect_server:
+  ros__parameters:
+    # MEASURE on your robot: outer edge of the black square of the printed bin tags [m]. 0.10 is a placeholder.
+    # A wrong size scales every tag distance (bin position and the bin_check_distance stop) by the same factor.
+    tag_size: 0.048   # 12-10 카메라 추정 4.6-4.9 cm (depth/PnP 비). 자로 재서 확정할 것
+    tag_ids: [30, 31, 32]        # AprilTag 36h11 ids on the bins, same as mission.yaml target_planner.bin_tag_ids
+    # Wrist D435 topics from robot.launch.py (camera_name 'camera', namespace ''). Change only if your camera differs.
+    color_topic: /camera/color/image_raw/compressed
+    image_reliability: reliable   # Wi-Fi: best_effort 깊이 0장 (12-10)
+    image_subscription: on_demand # 16:0x 임시: /detect 요청 때만 카메라 구독 → 주행 중 카메라 데이터 0 (Wi-Fi 절반 줄임)
+    image_linger: 5.0             # 마지막 요청 뒤 이만큼 구독 유지 (탐색 중 연속 요청은 다시 연결 안 함)
+    depth_topic: /camera/aligned_depth_to_color/image_raw/compressedDepth
+    info_topic: /camera/color/camera_info
+    compressed: true             # false: raw sensor_msgs/Image topics (e.g. on the Pi itself)
+    # Closed-jaw mask for 640 x 480 colour images. "" = the package's wrist_jaw_mask.png, "none" = no mask.
+    # It assumes the gripper is closed (about -0.003): close it before the floor/object checks.
+    jaw_mask: ""
+    default_frames: 5            # frames per request (median depth)
+    frame_timeout: 0.0           # s without a colour + depth pair -> H03; 0 = wait until frames come (no timeouts, 2026-12-09)

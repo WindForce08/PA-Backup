@@ -1,0 +1,450 @@
+21:13:46 라이다 (0.35, -0.05, 133°) 맞음 66%
+21:13:48 라이다 (0.35, -0.05, 133°) 맞음 69%
+21:13:50 라이다 (0.35, -0.05, 134°) 맞음 67%
+21:13:52 라이다 (0.36, -0.05, 134°) 맞음 70%
+21:13:54 라이다 (0.35, -0.05, 134°) 맞음 63%
+21:13:56 라이다 (0.35, -0.05, 134°) 맞음 64%
+21:14:10 라이다 (0.43, -0.54, 114°) 맞음 45%
+21:14:12 라이다 (0.43, -0.54, 113°) 맞음 51%
+21:14:14 라이다 (0.42, -0.53, 110°) 맞음 54%
+21:14:16 라이다 (0.42, -0.54, 110°) 맞음 50%
+21:14:18 라이다 (0.42, -0.53, 111°) 맞음 54%
+21:14:20 라이다 (0.42, -0.53, 109°) 맞음 62%
+21:14:22 라이다 (0.43, -0.53, 109°) 맞음 62%
+21:14:24 라이다 (0.43, -0.53, 108°) 맞음 61%
+21:14:26 라이다 (0.43, -0.52, 108°) 맞음 68%
+21:14:28 라이다 (0.44, -0.52, 109°) 맞음 63%
+21:14:30 라이다 (0.44, -0.51, 109°) 맞음 61%
+21:14:32 라이다 (0.44, -0.51, 109°) 맞음 65%
+21:14:34 라이다 (0.44, -0.51, 109°) 맞음 64%
+21:14:36 라이다 (0.44, -0.51, 109°) 맞음 65%
+21:14:38 라이다 (0.44, -0.50, 109°) 맞음 64%
+21:14:40 라이다 (0.44, -0.50, 109°) 맞음 65%
+21:14:42 라이다 (0.41, -0.42, 108°) 맞음 67%
+21:14:44 라이다 (0.38, -0.32, 108°) 맞음 66%
+21:14:46 라이다 (0.35, -0.23, 108°) 맞음 66%
+21:14:52 라이다 (0.35, -0.22, -89°) 맞음 59%
+21:14:54 라이다 (0.38, -0.18, -92°) 맞음 68%
+21:14:56 라이다 (0.39, -0.14, -90°) 맞음 50%
+21:15:02 라이다 (0.40, -0.79, -79°) 맞음 56%
+21:15:04 라이다 (0.40, -0.79, -77°) 맞음 57%
+21:15:06 라이다 (0.39, -0.80, -80°) 맞음 59%
+21:15:08 라이다 (0.39, -0.78, -80°) 맞음 61%
+21:15:10 라이다 (0.39, -0.77, -81°) 맞음 61%
+21:15:13 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904912.5
+21:15:15 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904914.5
+21:15:17 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904916.6
+21:15:19 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904918.6
+21:15:21 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904920.6
+21:15:23 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904922.6
+21:15:25 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904924.6
+21:15:27 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904926.6
+21:15:29 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904928.6
+21:15:31 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904930.6
+21:15:33 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904932.5
+21:15:35 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904934.5
+21:15:37 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904936.5
+21:15:39 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904938.5
+21:15:41 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904940.6
+21:15:43 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904942.6
+21:15:45 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904944.6
+21:15:47 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904946.6
+21:15:49 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904948.6
+21:15:51 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904950.6
+21:15:53 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904952.6
+21:15:55 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904954.6
+21:15:57 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904956.6
+21:15:59 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904958.5
+21:16:01 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796904960.5
+21:16:02 라이다 (0.39, -0.78, -80°) 맞음 62%
+21:16:04 라이다 (0.39, -0.78, -81°) 맞음 62%
+21:16:06 라이다 (0.39, -0.78, -81°) 맞음 61%
+21:16:08 라이다 (0.39, -0.77, -81°) 맞음 62%
+21:16:10 라이다 (0.39, -0.77, -81°) 맞음 62%
+21:16:12 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:16:14 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:16:16 라이다 (0.38, -0.78, -80°) 맞음 61%
+21:16:18 라이다 (0.38, -0.78, -80°) 맞음 62%
+21:16:20 라이다 (0.39, -0.77, -81°) 맞음 62%
+21:16:22 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:16:24 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:16:26 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:16:28 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:16:30 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:16:32 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:16:34 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:16:36 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:16:38 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:16:40 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:16:42 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:16:44 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:16:46 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:16:48 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:16:50 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:16:52 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:16:54 라이다 (0.37, -0.79, -80°) 맞음 61%
+21:16:56 라이다 (0.37, -0.79, -80°) 맞음 62%
+21:16:58 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:17:00 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:17:02 라이다 (0.37, -0.79, -80°) 맞음 61%
+21:17:04 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:17:06 라이다 (0.37, -0.79, -80°) 맞음 61%
+21:17:08 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:17:10 라이다 (0.37, -0.79, -80°) 맞음 62%
+21:17:12 라이다 (0.37, -0.79, -80°) 맞음 61%
+21:17:14 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:17:16 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:17:18 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:17:20 라이다 (0.37, -0.79, -80°) 맞음 61%
+21:17:22 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:17:24 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:17:26 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:17:28 라이다 (0.37, -0.79, -80°) 맞음 62%
+21:17:30 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:17:32 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:17:34 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:17:36 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:17:38 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:17:40 라이다 (0.37, -0.79, -80°) 맞음 61%
+21:17:42 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:17:44 라이다 (0.37, -0.79, -80°) 맞음 62%
+21:17:46 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:17:48 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:17:50 라이다 (0.37, -0.79, -80°) 맞음 62%
+21:17:52 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:17:54 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:17:56 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:17:58 라이다 (0.37, -0.79, -80°) 맞음 61%
+21:18:00 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:18:02 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:18:04 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:18:06 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:18:08 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:18:10 라이다 (0.37, -0.79, -80°) 맞음 61%
+21:18:12 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:18:14 라이다 (0.37, -0.79, -80°) 맞음 58%
+21:18:16 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:18:18 라이다 (0.37, -0.79, -80°) 맞음 59%
+21:18:20 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:18:22 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:18:24 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:18:26 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:18:28 라이다 (0.37, -0.79, -80°) 맞음 60%
+21:18:30 라이다 (0.36, -0.79, -67°) 맞음 60%
+21:18:32 라이다 (0.36, -0.79, -60°) 맞음 60%
+21:18:38 라이다 (0.42, -0.53, 54°) 맞음 63%
+21:18:46 라이다 (0.47, -0.87, -91°) 맞음 55%
+21:18:50 라이다 (0.36, -1.22, -79°) 맞음 51%
+21:18:52 라이다 (0.37, -1.32, -75°) 맞음 49%
+21:18:58 라이다 (0.40, -1.40, -95°) 맞음 41%
+21:19:00 라이다 (0.39, -1.41, -94°) 맞음 42%
+21:19:14 라이다 (0.49, -1.43, -70°) 맞음 34%  낮음 1/2
+21:19:16 라이다 (0.51, -1.45, -68°) 맞음 31%  낮음 2/2
+21:19:16 !! 위치 추정이 지도와 안 맞음 → /hw/stop
+21:19:18 라이다 (0.51, -1.45, -67°) 맞음 32%  낮음 3/2
+21:19:20 라이다 (0.51, -1.45, -67°) 맞음 30%  낮음 4/2
+21:19:22 라이다 (0.51, -1.47, -67°) 맞음 23%  낮음 5/2
+21:19:24 라이다 (0.53, -1.47, -66°) 맞음 23%  낮음 6/2
+21:19:26 라이다 (0.56, -1.46, -65°) 맞음 33%  낮음 7/2
+21:19:28 라이다 (0.54, -1.47, -66°) 맞음 25%  낮음 8/2
+21:19:30 라이다 (0.56, -1.46, -65°) 맞음 33%  낮음 9/2
+21:19:32 라이다 (0.57, -1.46, -64°) 맞음 38%  낮음 10/2
+21:19:34 라이다 (0.58, -1.46, -64°) 맞음 40%  낮음 11/2
+21:19:36 라이다 (0.58, -1.45, -64°) 맞음 43%
+21:19:38 라이다 (0.58, -1.46, -64°) 맞음 43%
+21:19:40 라이다 (0.57, -1.47, -64°) 맞음 37%  낮음 1/2
+21:19:42 라이다 (0.57, -1.47, -64°) 맞음 36%  낮음 2/2
+21:19:42 !! 위치 추정이 지도와 안 맞음 → /hw/stop
+21:19:44 라이다 (0.58, -1.47, -64°) 맞음 37%  낮음 3/2
+21:19:46 라이다 (0.58, -1.47, -64°) 맞음 38%  낮음 4/2
+21:19:48 라이다 (0.57, -1.47, -64°) 맞음 37%  낮음 5/2
+21:19:50 라이다 (0.56, -1.47, -64°) 맞음 30%  낮음 6/2
+21:19:52 라이다 (0.57, -1.47, -64°) 맞음 34%  낮음 7/2
+21:19:54 라이다 (0.56, -1.47, -65°) 맞음 29%  낮음 8/2
+21:19:56 라이다 (0.56, -1.48, -65°) 맞음 28%  낮음 9/2
+21:19:58 라이다 (0.55, -1.48, -65°) 맞음 25%  낮음 10/2
+21:20:00 라이다 (0.55, -1.48, -65°) 맞음 25%  낮음 11/2
+21:20:02 라이다 (0.56, -1.47, -64°) 맞음 28%  낮음 12/2
+21:20:04 라이다 (0.57, -1.47, -64°) 맞음 35%  낮음 13/2
+21:20:06 라이다 (0.59, -1.47, -64°) 맞음 36%  낮음 14/2
+21:20:08 라이다 (0.59, -1.47, -64°) 맞음 39%  낮음 15/2
+21:20:10 라이다 (0.59, -1.47, -64°) 맞음 39%  낮음 16/2
+21:20:12 라이다 (0.58, -1.46, -64°) 맞음 39%  낮음 17/2
+21:20:14 라이다 (0.60, -1.46, -64°) 맞음 42%
+21:20:16 라이다 (0.58, -1.46, -64°) 맞음 39%  낮음 1/2
+21:20:18 라이다 (0.58, -1.47, -64°) 맞음 38%  낮음 2/2
+21:20:18 !! 위치 추정이 지도와 안 맞음 → /hw/stop
+21:20:20 라이다 (0.58, -1.47, -64°) 맞음 36%  낮음 3/2
+21:20:22 라이다 (0.57, -1.47, -65°) 맞음 28%  낮음 4/2
+21:20:24 라이다 (0.57, -1.47, -65°) 맞음 25%  낮음 5/2
+21:20:26 라이다 (0.59, -1.46, -64°) 맞음 31%  낮음 6/2
+21:20:28 라이다 (0.59, -1.46, -64°) 맞음 27%  낮음 7/2
+21:20:30 라이다 (0.58, -1.44, -81°) 맞음 7%  낮음 8/2
+21:20:32 라이다 (0.53, -1.40, -77°) 맞음 9%  낮음 9/2
+21:20:34 라이다 (0.54, -1.34, -73°) 맞음 12%  낮음 10/2
+21:20:36 라이다 (0.53, -1.28, -72°) 맞음 19%  낮음 11/2
+21:20:38 라이다 (0.51, -1.25, -72°) 맞음 19%  낮음 12/2
+21:20:40 라이다 (0.50, -1.25, -72°) 맞음 20%  낮음 13/2
+21:20:42 라이다 (0.49, -1.25, -72°) 맞음 19%  낮음 14/2
+21:20:44 라이다 (0.47, -1.26, -73°) 맞음 18%  낮음 15/2
+21:20:46 라이다 (0.47, -1.26, -73°) 맞음 18%  낮음 16/2
+21:20:48 라이다 (0.48, -1.26, -72°) 맞음 18%  낮음 17/2
+21:20:50 라이다 (0.48, -1.25, -72°) 맞음 17%  낮음 18/2
+21:20:52 라이다 (0.49, -1.26, -73°) 맞음 18%  낮음 19/2
+21:20:54 라이다 (0.44, -1.03, -92°) 맞음 28%  낮음 20/2
+21:20:56 라이다 (0.41, -1.15, -91°) 맞음 54%
+21:20:58 라이다 (0.41, -1.15, -91°) 맞음 53%
+21:21:00 라이다 (0.41, -1.16, -92°) 맞음 50%
+21:21:02 라이다 (0.41, -1.15, -92°) 맞음 53%
+21:21:04 라이다 (0.41, -1.14, -92°) 맞음 53%
+21:21:06 라이다 (0.40, -1.14, -92°) 맞음 50%
+21:21:08 라이다 (0.40, -1.13, -92°) 맞음 53%
+21:21:10 라이다 (0.40, -1.13, -92°) 맞음 53%
+21:21:12 라이다 (0.40, -1.14, -92°) 맞음 55%
+21:21:14 라이다 (0.40, -1.13, -92°) 맞음 52%
+21:21:18 라이다 (0.42, -1.17, 44°) 맞음 25%  낮음 1/2
+21:21:28 라이다 (0.64, -1.13, -38°) 맞음 59%
+21:21:30 라이다 (0.63, -1.14, -40°) 맞음 53%
+21:21:32 라이다 (0.63, -1.15, -40°) 맞음 51%
+21:21:34 라이다 (0.62, -1.15, -40°) 맞음 50%
+21:21:36 라이다 (0.62, -1.15, -40°) 맞음 50%
+21:21:40 라이다 (0.61, -1.18, 47°) 맞음 35%  낮음 1/2
+21:21:42 라이다 (0.62, -1.17, 61°) 맞음 35%  낮음 2/2
+21:21:42 !! 위치 추정이 지도와 안 맞음 → /hw/stop
+21:21:44 라이다 (0.62, -1.16, 68°) 맞음 36%  낮음 3/2
+21:21:46 라이다 (0.61, -1.16, 68°) 맞음 37%  낮음 4/2
+21:21:48 라이다 (0.61, -1.16, 68°) 맞음 36%  낮음 5/2
+21:21:50 라이다 (0.61, -1.15, 69°) 맞음 42%
+21:21:52 라이다 (0.61, -1.14, 69°) 맞음 43%
+21:21:54 라이다 (0.61, -1.15, 69°) 맞음 42%
+21:21:56 라이다 (0.61, -1.14, 69°) 맞음 43%
+21:21:58 라이다 (0.61, -1.15, 69°) 맞음 41%
+21:22:00 라이다 (0.61, -1.15, 69°) 맞음 41%
+21:22:02 라이다 (0.61, -1.15, 69°) 맞음 41%
+21:22:04 라이다 (0.61, -1.15, 69°) 맞음 40%  낮음 1/2
+21:22:06 라이다 (0.62, -1.16, 69°) 맞음 40%
+21:22:08 라이다 (0.62, -1.16, 70°) 맞음 40%  낮음 1/2
+21:22:10 라이다 (0.62, -1.16, 70°) 맞음 40%  낮음 2/2
+21:22:10 !! 위치 추정이 지도와 안 맞음 → /hw/stop
+21:22:12 라이다 (0.63, -1.16, 70°) 맞음 40%
+21:22:14 라이다 (0.62, -1.16, 70°) 맞음 40%  낮음 1/2
+21:22:16 라이다 (0.62, -1.15, 70°) 맞음 40%  낮음 2/2
+21:22:16 !! 위치 추정이 지도와 안 맞음 → /hw/stop
+21:22:18 라이다 (0.62, -1.15, 69°) 맞음 40%
+21:22:20 라이다 (0.62, -1.16, 70°) 맞음 40%
+21:22:22 라이다 (0.62, -1.16, 70°) 맞음 40%  낮음 1/2
+21:22:24 라이다 (0.62, -1.16, 70°) 맞음 40%  낮음 2/2
+21:22:24 !! 위치 추정이 지도와 안 맞음 → /hw/stop
+21:22:26 라이다 (0.62, -1.15, 70°) 맞음 40%  낮음 3/2
+21:22:28 라이다 (0.62, -1.15, 69°) 맞음 40%  낮음 4/2
+21:22:30 라이다 (0.62, -1.15, 69°) 맞음 40%
+21:22:32 라이다 (0.62, -1.15, 69°) 맞음 40%  낮음 1/2
+21:22:34 라이다 (0.62, -1.15, 69°) 맞음 40%  낮음 2/2
+21:22:34 !! 위치 추정이 지도와 안 맞음 → /hw/stop
+21:22:36 라이다 (0.62, -1.15, 69°) 맞음 40%  낮음 3/2
+21:22:38 라이다 (0.62, -1.15, 69°) 맞음 39%  낮음 4/2
+21:22:40 라이다 (0.62, -1.15, 69°) 맞음 40%
+21:22:42 라이다 (0.61, -1.15, 69°) 맞음 40%
+21:22:44 라이다 (0.61, -1.15, 69°) 맞음 41%
+21:22:46 라이다 (0.61, -1.15, 69°) 맞음 41%
+21:22:48 라이다 (0.61, -1.15, 69°) 맞음 42%
+21:22:50 라이다 (0.60, -1.15, 68°) 맞음 42%
+21:22:52 라이다 (0.61, -1.15, 69°) 맞음 43%
+21:22:54 라이다 (0.61, -1.15, 69°) 맞음 42%
+21:22:56 라이다 (0.61, -1.15, 69°) 맞음 42%
+21:22:58 라이다 (0.61, -1.15, 69°) 맞음 41%
+21:23:00 라이다 (0.61, -1.15, 69°) 맞음 42%
+21:23:02 라이다 (0.62, -1.15, 69°) 맞음 40%  낮음 1/2
+21:23:04 라이다 (0.62, -1.15, 70°) 맞음 40%  낮음 2/2
+21:23:04 !! 위치 추정이 지도와 안 맞음 → /hw/stop
+21:23:06 라이다 (0.62, -1.15, 70°) 맞음 40%
+21:23:08 라이다 (0.62, -1.15, 70°) 맞음 40%  낮음 1/2
+21:23:10 라이다 (0.62, -1.16, 70°) 맞음 40%  낮음 2/2
+21:23:10 !! 위치 추정이 지도와 안 맞음 → /hw/stop
+21:23:12 라이다 (0.63, -1.16, 70°) 맞음 39%  낮음 3/2
+21:23:14 라이다 (0.63, -1.16, 70°) 맞음 39%  낮음 4/2
+21:23:16 라이다 (0.63, -1.16, 70°) 맞음 38%  낮음 5/2
+21:23:18 라이다 (0.64, -1.16, 70°) 맞음 38%  낮음 6/2
+21:23:20 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 7/2
+21:23:22 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 8/2
+21:23:24 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 9/2
+21:23:26 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 10/2
+21:23:28 라이다 (0.64, -1.16, 71°) 맞음 39%  낮음 11/2
+21:23:30 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 12/2
+21:23:32 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 13/2
+21:23:34 라이다 (0.64, -1.16, 71°) 맞음 39%  낮음 14/2
+21:23:36 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 15/2
+21:23:38 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 16/2
+21:23:40 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 17/2
+21:23:42 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 18/2
+21:23:44 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 19/2
+21:23:46 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 20/2
+21:23:48 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 21/2
+21:23:50 라이다 (0.64, -1.16, 71°) 맞음 39%  낮음 22/2
+21:23:52 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 23/2
+21:23:54 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 24/2
+21:23:56 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 25/2
+21:23:58 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 26/2
+21:24:00 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 27/2
+21:24:02 라이다 (0.64, -1.16, 71°) 맞음 39%  낮음 28/2
+21:24:04 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 29/2
+21:24:06 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 30/2
+21:24:08 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 31/2
+21:24:10 라이다 (0.64, -1.16, 71°) 맞음 38%  낮음 32/2
+21:24:13 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905452.6
+21:24:15 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905454.6
+21:24:17 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905456.6
+21:24:19 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905458.6
+21:24:21 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905460.6
+21:24:23 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905462.6
+21:24:25 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905464.6
+21:24:27 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905466.6
+21:24:29 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905468.5
+21:24:31 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905470.5
+21:24:33 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905472.5
+21:24:35 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905474.5
+21:24:37 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905476.5
+21:24:39 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905478.5
+21:24:41 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905480.5
+21:24:43 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905482.5
+21:24:45 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905484.5
+21:24:47 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905486.5
+21:24:49 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905488.5
+21:24:51 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905490.5
+21:24:53 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905492.5
+21:24:55 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905494.5
+21:24:57 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905496.5
+21:24:59 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905498.5
+21:25:01 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905500.5
+21:25:03 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905502.5
+21:25:05 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905504.5
+21:25:07 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905506.6
+21:25:09 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905508.5
+21:25:11 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905510.5
+21:25:13 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905512.6
+21:25:15 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905514.6
+21:25:17 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905516.6
+21:25:19 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905518.6
+21:25:21 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905520.6
+21:25:23 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905522.6
+21:25:25 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905524.6
+21:25:27 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905526.6
+21:25:29 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905528.6
+21:25:31 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905530.6
+21:25:33 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905532.6
+21:25:35 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905534.6
+21:25:37 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905536.6
+21:25:39 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905538.6
+21:25:41 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905540.6
+21:25:43 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905542.6
+21:25:45 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905544.6
+21:25:47 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905546.6
+21:25:49 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905548.6
+21:25:51 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905550.6
+21:25:53 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905552.6
+21:25:55 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905554.6
+21:25:57 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905556.6
+21:25:59 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905558.6
+21:26:01 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905560.6
+21:26:03 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905562.6
+21:26:05 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905564.6
+21:26:07 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905566.6
+21:26:09 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905568.6
+21:26:11 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905570.6
+21:26:13 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905572.6
+21:26:15 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905574.6
+21:26:17 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905576.6
+21:26:19 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905578.6
+21:26:21 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905580.6
+21:26:23 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905582.5
+21:26:25 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905584.5
+21:26:27 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905586.5
+21:26:29 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905588.5
+21:26:31 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905590.5
+21:26:33 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905592.5
+21:26:35 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905594.5
+21:26:37 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905596.5
+21:26:39 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905598.5
+21:26:41 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905600.5
+21:26:43 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905602.5
+21:26:45 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905604.5
+21:26:47 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905606.5
+21:26:49 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905608.5
+21:26:51 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905610.5
+21:26:53 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905612.5
+21:26:55 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905614.5
+21:26:57 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905616.5
+21:26:59 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905618.5
+21:27:01 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905620.6
+21:27:03 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905622.6
+21:27:05 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905624.6
+21:27:07 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905626.6
+21:27:09 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905628.6
+21:27:11 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905630.6
+21:27:13 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905632.6
+21:27:15 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905634.6
+21:27:17 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905636.6
+21:27:19 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905638.6
+21:27:21 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905640.6
+21:27:23 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905642.6
+21:27:25 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905644.6
+21:27:27 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905646.6
+21:27:29 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905648.6
+21:27:31 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905650.6
+21:27:33 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905652.6
+21:27:35 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905654.6
+21:27:37 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905656.6
+21:27:39 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905658.6
+21:27:41 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905660.6
+21:27:43 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905662.6
+21:27:45 TF map->base_scan 없음: Lookup would require extrapolation into the future.  Requested time 1796905664.6
+21:27:47 TF map->base_scan 없음: Lookup would require extrapolation into the past.  Requested time 1796905666.620
+21:27:48 라이다 (-0.15, 0.09, -4°) 맞음 1%  낮음 33/2
+21:27:50 라이다 (-0.15, 0.09, -4°) 맞음 1%  낮음 34/2
+21:27:52 라이다 (-0.15, 0.09, -4°) 맞음 2%  낮음 35/2
+21:27:54 라이다 (-0.15, 0.09, -4°) 맞음 1%  낮음 36/2
+21:27:56 라이다 (-0.15, 0.09, -4°) 맞음 2%  낮음 37/2
+21:27:58 라이다 (-0.15, 0.09, -4°) 맞음 1%  낮음 38/2
+21:28:00 라이다 (0.50, -0.83, -108°) 맞음 16%  낮음 39/2
+21:28:02 라이다 (0.17, -0.20, -106°) 맞음 41%
+21:28:04 라이다 (0.15, -0.13, -107°) 맞음 55%
+21:28:06 라이다 (0.15, -0.13, -108°) 맞음 56%
+21:28:08 라이다 (0.16, -0.13, -107°) 맞음 58%
+21:28:10 라이다 (0.15, -0.13, -108°) 맞음 56%
+21:28:12 라이다 (0.14, -0.12, -109°) 맞음 59%
+21:28:14 라이다 (0.14, -0.13, -109°) 맞음 57%
+21:28:16 라이다 (0.13, -0.12, -109°) 맞음 57%
+21:28:18 라이다 (0.13, -0.11, -110°) 맞음 55%
+21:28:20 라이다 (0.13, -0.11, -110°) 맞음 54%
+21:28:22 라이다 (0.12, -0.10, -110°) 맞음 49%
+21:28:24 라이다 (0.55, -1.30, 59°) 맞음 20%  낮음 1/2
+21:28:26 라이다 (0.60, -1.22, 63°) 맞음 30%  낮음 2/2
+21:28:26 !! 위치 추정이 지도와 안 맞음 → /hw/stop
+21:28:28 라이다 (0.64, -1.18, 69°) 맞음 33%  낮음 3/2
+21:28:30 라이다 (0.67, -1.16, 73°) 맞음 34%  낮음 4/2
+21:28:32 라이다 (0.67, -1.16, 73°) 맞음 34%  낮음 5/2
+21:28:34 라이다 (0.67, -1.15, 73°) 맞음 34%  낮음 6/2
+21:28:36 라이다 (0.68, -1.15, 73°) 맞음 34%  낮음 7/2
+21:28:38 라이다 (0.68, -1.15, 73°) 맞음 34%  낮음 8/2
+21:28:40 라이다 (0.68, -1.15, 73°) 맞음 35%  낮음 9/2
+21:28:42 라이다 (0.68, -1.15, 73°) 맞음 34%  낮음 10/2
+21:28:44 라이다 (0.68, -1.15, 73°) 맞음 34%  낮음 11/2
+21:28:46 라이다 (0.68, -1.15, 73°) 맞음 34%  낮음 12/2
+21:28:48 라이다 (0.68, -1.15, 73°) 맞음 34%  낮음 13/2
+Traceback (most recent call last):
+  File "/home/pa31/GIT/LogiCat/real_2026-12-10/loc_guard.py", line 69, in <module>
+    rclpy.init(); rclpy.spin(Guard())
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/__init__.py", line 324, in spin
+    executor.spin_once()
+  File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 1033, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 1013, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 983, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 889, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException

@@ -1,0 +1,17 @@
+control_master 기다리는 중 (/arm/goal 구독자)
+시작 관절 [-0.003, -0.445, -1.062, +1.988] grip +0.0215  odom ?
+== 주행 STRAIGHT +0.20 m (id 670871)  시작 odom ?
+   → SUCCEEDED (4.1 s)
+   끝 odom x +0.202 y +0.000 yaw -0.0°
+== 주행 SPIN +90° (id 670872)  시작 odom x +0.202 y +0.000 yaw -0.0°
+   → SUCCEEDED (3.4 s)
+   끝 odom x +0.202 y +0.000 yaw +90.4°
+== 주행 SPIN -90° (id 670873)  시작 odom x +0.202 y +0.000 yaw +90.4°
+   → SUCCEEDED (3.4 s)
+   끝 odom x +0.202 y +0.000 yaw +0.9°
+== 주행 STRAIGHT -0.10 m (id 670874)  시작 odom x +0.202 y +0.000 yaw +0.9°
+   → SUCCEEDED (2.1 s)
+   끝 odom x +0.098 y -0.002 yaw +1.0°
+== 주행 NORMAL 0.30 m (앞 직선, 끝 0.10 m APPROACH, precise_end) (id 670875)  시작 odom x +0.098 y -0.002 yaw +1.0°
+   → SUCCEEDED (6.1 s)
+   끝 odom x +0.383 y +0.003 yaw +1.2°

@@ -1,0 +1,4 @@
+[INFO] [1796818422.442841047] [control_master]: control_master: PP fixed L_d 0.12, NORMAL 0.20 / APPROACH 0.04 / REVERSE 0.05 m/s, pose map -> base_footprint, pick_method ik
+[INFO] [1796818444.214987508] [control_master]: arm goal 7101: SUCCEEDED  
+[INFO] [1796818518.634987543] [control_master]: arm goal 7102: SUCCEEDED  
+[ros2run]: Received signal:  Interrupt

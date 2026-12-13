@@ -1,0 +1,218 @@
+{
+ "label": "relay15_jpeg90_b",
+ "profile": "읽지 않음",
+ "phases": {
+  "idle": {
+   "seconds": 20.1,
+   "scan": {
+    "hz": 10.06,
+    "max_gap": 0.288,
+    "gaps_over": 0
+   },
+   "joints": {
+    "hz": 20.97,
+    "max_gap": 0.221,
+    "gaps_over": 0
+   },
+   "ping": {
+    "avg": 10.8,
+    "p95": 22.8,
+    "max": 55.1,
+    "lost": 0,
+    "n": 101
+   },
+   "rx_mbit": {
+    "avg": 0.71,
+    "max": 4.16
+   },
+   "pi_top": {
+    "load": "2.19, 2.07, 1.57",
+    "procs": [
+     [
+      "realsense2_came",
+      109.9
+     ],
+     [
+      "python3",
+      20.8
+     ],
+     [
+      "ros2_control_no",
+      17.8
+     ],
+     [
+      "kworker/u17:3-brcmf_wq/mmc1:0001:1",
+      3.0
+     ]
+    ]
+   }
+  },
+  "color": {
+   "seconds": 30.1,
+   "scan": {
+    "hz": 10.0,
+    "max_gap": 0.229,
+    "gaps_over": 0
+   },
+   "joints": {
+    "hz": 20.74,
+    "max_gap": 0.19,
+    "gaps_over": 0
+   },
+   "color": {
+    "hz": 11.17,
+    "max_gap": 0.31,
+    "gaps_over": 0,
+    "kb": 99.9,
+    "delay_med": 0.314,
+    "delay_max": 0.422
+   },
+   "ping": {
+    "avg": 38.4,
+    "p95": 74.1,
+    "max": 129.0,
+    "lost": 0,
+    "n": 149
+   },
+   "rx_mbit": {
+    "avg": 10.05,
+    "max": 11.41
+   },
+   "pi_top": {
+    "load": "2.91, 2.26, 1.65",
+    "procs": [
+     [
+      "realsense2_came",
+      109.8
+     ],
+     [
+      "python3",
+      24.5
+     ],
+     [
+      "ros2_control_no",
+      21.6
+     ]
+    ]
+   }
+  },
+  "search": {
+   "seconds": 90.0,
+   "scan": {
+    "hz": 8.93,
+    "max_gap": 0.551,
+    "gaps_over": 1
+   },
+   "joints": {
+    "hz": 19.4,
+    "max_gap": 0.206,
+    "gaps_over": 0
+   },
+   "color": {
+    "hz": 7.76,
+    "max_gap": 0.558,
+    "gaps_over": 1,
+    "kb": 97.6,
+    "delay_med": 0.762,
+    "delay_max": 0.939
+   },
+   "ping": {
+    "avg": 441.8,
+    "p95": 616.0,
+    "max": 677.0,
+    "lost": 361,
+    "n": 779
+   },
+   "rx_mbit": {
+    "avg": 16.73,
+    "max": 20.06
+   },
+   "detect": {
+    "n": 30,
+    "avg": 1.41,
+    "max": 3.08,
+    "capture_avg": 1.13,
+    "capture_max": 2.79,
+    "faults": {}
+   },
+   "pi_top": {
+    "load": "2.38, 2.21, 1.67",
+    "procs": [
+     [
+      "realsense2_came",
+      109.9
+     ],
+     [
+      "python3",
+      17.8
+     ],
+     [
+      "ros2_control_no",
+      16.8
+     ]
+    ]
+   }
+  },
+  "both": {
+   "seconds": 61.2,
+   "scan": {
+    "hz": 9.09,
+    "max_gap": 0.474,
+    "gaps_over": 0
+   },
+   "joints": {
+    "hz": 19.32,
+    "max_gap": 0.304,
+    "gaps_over": 0
+   },
+   "color": {
+    "hz": 8.19,
+    "max_gap": 0.36,
+    "gaps_over": 0,
+    "kb": 95.5,
+    "delay_med": 0.794,
+    "delay_max": 0.909
+   },
+   "ping": {
+    "avg": 566.0,
+    "p95": 619.0,
+    "max": 669.0,
+    "lost": 299,
+    "n": 589
+   },
+   "rx_mbit": {
+    "avg": 18.01,
+    "max": 20.03
+   },
+   "detect": {
+    "n": 48,
+    "avg": 1.27,
+    "max": 2.06,
+    "capture_avg": 0.96,
+    "capture_max": 1.72,
+    "faults": {}
+   },
+   "pi_top": {
+    "load": "2.56, 2.24, 1.73",
+    "procs": [
+     [
+      "realsense2_came",
+      112.9
+     ],
+     [
+      "python3",
+      26.7
+     ],
+     [
+      "ros2_control_no",
+      22.8
+     ],
+     [
+      "kworker/u17:3-uvcvideo",
+      4.0
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,3 @@
+16:20:17 /estop 발행 (도메인 31)
+구독자를 못 찾음: 그래도 10번 보낸다. hardware_state_machine이 없으면 Pi real_estop.sh → bringup tmux Ctrl+C
+보냄. 대시보드·/hw/state가 FAULT(H07)인지 본다.

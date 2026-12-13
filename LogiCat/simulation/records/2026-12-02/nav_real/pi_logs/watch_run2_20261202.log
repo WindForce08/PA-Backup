@@ -1,0 +1,7 @@
+   16s | -                      | odom (+0.01,+1.28, +65°) path 0.00 m | near 0.47 m | bat 11.23 V | goals 0 repl 0 ok 0 fail 0 recov 0 | cm 0 miss 0 tf 0 | cpu 89% 59°C
+   31s | exploration_started    | odom (+0.14,+0.80, -78°) path 0.61 m | near 0.59 m | bat 11.17 V | goals 7 repl 3 ok 0 fail 0 recov 0 | cm 0 miss 0 tf 0 | cpu 71% 58°C
+      BATTERY LOW: 11.17 V < 11.20 V; plan to stop and save the map
+   46s | exploration_complete   | odom (+0.16,+0.34,-119°) path 1.09 m | near 0.41 m | bat 11.23 V | goals 9 repl 4 ok 0 fail 0 recov 0 | cm 0 miss 0 tf 0 | cpu 58% 57°C
+      explore: [explore-1] [WARN] [1796191578.363729986] [explore_node]: No frontiers found, stopping.
+      explore: [explore-1] [INFO] [1796191578.364032020] [explore_node]: Exploration stopped.
+WATCH END: exploration_complete; odom path 1.09 m

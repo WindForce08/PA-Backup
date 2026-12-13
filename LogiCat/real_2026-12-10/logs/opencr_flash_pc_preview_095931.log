@@ -1,0 +1,10 @@
+# 2026-12-10 09:59:31 opencr_flash_pc.sh preview
+== PC 직렬 장치
+ls: '/dev/ttyACM*'에 접근할 수 없음: 그런 파일이나 디렉터리가 없습니다
+ls: '/dev/ttyUSB*'에 접근할 수 없음: 그런 파일이나 디렉터리가 없습니다
+== OpenCR 후보: 
+== 쓰는 프로세스
+  (없으면 빈 줄)
+== 펌웨어
+3cdd69c7c50a7dc945192b28391d5a88  turtlebot3_manipulation.opencr
+  기대 md5 3cdd69c7c50a7dc945192b28391d5a88

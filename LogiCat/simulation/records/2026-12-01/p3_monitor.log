@@ -1,0 +1,4 @@
+sim    1.2 s  wall     1 s  true (0.62, 0.56)  path 0.0 m  map free 0.0 m2 known 7.6 m2  status exploration_complete
+END: exploration_complete; sim 1.2 s, wall 1 s, path 0.0 m
+status log: [(-3.5, 'exploration_started'), (-3.5, 'exploration_complete')]
+map->world t=(0.612, 0.554) yaw=8.65 deg

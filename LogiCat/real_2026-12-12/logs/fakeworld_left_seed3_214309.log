@@ -1,0 +1,13 @@
+
+===== p3_random (log /tmp/mission_flow_p3_random__y14jg84/mission.log)
+  seed 3, start (0.55, 0.55, 0.0)
+  bin 0 (2.22, 0.50): plastic, AprilTag 31
+  bin 1 (2.22, 1.00): paper, AprilTag 32
+  bin 2 (2.22, 1.50): can, AprilTag 30
+  object can    (0.95, 1.16) standing
+  object bottle (1.14, 1.50) lying, long axis 115 deg
+  object carton (0.54, 1.20) standing
+[FAIL] /hw/start not available
+
+===== summary
+FAIL p3_random: None, placed None/3, home None, drove into None (None recorded), held at a box None steps

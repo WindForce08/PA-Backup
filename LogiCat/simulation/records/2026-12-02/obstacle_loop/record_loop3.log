@@ -1,0 +1,23 @@
+recording to /home/pa31/GIT/LogiCat/simulation/records/2026-12-02/obstacle_loop/bags/loop3  (Ctrl+C to stop)
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796208218.388900331] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796208218.389040197] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1796208218.391993330] [rosbag2_recorder]: Starting recording to '/home/pa31/GIT/LogiCat/simulation/records/2026-12-02/obstacle_loop/bags/loop3'
+[WARN] [1796208218.392020780] [rosbag2_recorder]: No input serialization format specified, using default rmw serialization format: 'cdr'.
+[INFO] [1796208218.392913141] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796208218.392923702] [rosbag2_recorder]: Recording...
+[INFO] [1796208218.393265629] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1796208218.550372271] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1796208218.550882008] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1796208218.554525640] [rosbag2_recorder]: Subscribed to topic '/scan'
+[INFO] [1796208218.786059090] [rosbag2_recorder]: Subscribed to topic '/odom'
+[INFO] [1796208218.793071880] [rosbag2_recorder]: Subscribed to topic '/battery_state'
+[INFO] [1796208238.809486649] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_nav'
+[INFO] [1796208239.780551623] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_smoothed'
+[INFO] [1796208239.953877562] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1796208241.012426151] [rosbag2_recorder]: Subscribed to topic '/plan'
+[INFO] [1796208241.267373699] [rosbag2_recorder]: Subscribed to topic '/collision_monitor_state'
+[INFO] [1796208554.668190051] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1796208554.671144290] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796208554.675276089] [rosbag2_recorder]: Recording stopped
+[WARN] [1796208554.675298238] [rosbag2_recorder]: Number of messages lost on the transport layer: 239
+[INFO] [1796208554.676828979] [rosbag2_recorder]: Event publisher thread: Exited

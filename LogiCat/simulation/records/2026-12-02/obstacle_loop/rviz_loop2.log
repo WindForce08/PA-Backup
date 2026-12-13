@@ -1,0 +1,124 @@
+[INFO] [1796207400.098981212] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796207400.099075550] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1796207400.114129094] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796207400.214606474] [rviz]: Subscribing to: /mobile_base/sensors/bumper_pointcloud
+[INFO] [1796207400.221840993] [rviz]: Subscribing to: /local_costmap/voxel_marked_cloud
+[INFO] [1796207400.222474142] [rviz]: Subscribing to: /local_costmap/voxel_marked_cloud
+[INFO] [1796207400.255932554] [rviz]: Subscribing to: /global_costmap/voxel_marked_cloud
+[INFO] [1796207400.305716021] [rviz]: Subscribing to: /global_costmap/voxel_marked_cloud
+[INFO] [1796207400.328899613] [rviz]: Subscribing to: /mobile_base/sensors/bumper_pointcloud
+[INFO] [1796207400.360931325] [rviz]: Subscribing to: /local_costmap/voxel_marked_cloud
+[INFO] [1796207400.370305659] [rviz]: Subscribing to: /global_costmap/voxel_marked_cloud
+[INFO] [1796207400.514448889] [nav2_rviz_selector_node]: Trying to load plugins...
+[INFO] [1796207400.627400921] [rviz2]: Trying to create a map of size 76 x 86 using 1 swatches
+[INFO] [1796207401.036850430] [rviz2]: Trying to create a map of size 76 x 87 using 1 swatches
+[INFO] [1796207401.539995667] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207402.546081703] [nav2_rviz_selector_node]: planner_server service not available
+[INFO] [1796207403.551244935] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207404.555419366] [nav2_rviz_selector_node]: smoother_server service not available
+[INFO] [1796207405.559847857] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207406.565652922] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207406.567801218] [nav2_rviz_selector_node]: Failed to load plugins. Retrying...
+[INFO] [1796207406.567839809] [nav2_rviz_selector_node]: Trying to load plugins...
+[INFO] [1796207407.023467985] [rviz2]: Trying to create a map of size 77 x 87 using 1 swatches
+[INFO] [1796207407.572015477] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207408.578285709] [nav2_rviz_selector_node]: planner_server service not available
+[INFO] [1796207409.582919687] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207410.589314966] [nav2_rviz_selector_node]: smoother_server service not available
+[INFO] [1796207411.595276594] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207412.619357937] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207412.621004578] [nav2_rviz_selector_node]: Failed to load plugins. Retrying...
+[INFO] [1796207412.621029537] [nav2_rviz_selector_node]: Trying to load plugins...
+[INFO] [1796207413.624041322] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207414.628610349] [nav2_rviz_selector_node]: planner_server service not available
+[INFO] [1796207415.634192325] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207416.641030334] [nav2_rviz_selector_node]: smoother_server service not available
+[INFO] [1796207417.645527451] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207418.651193638] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207418.653155202] [nav2_rviz_selector_node]: Failed to load plugins. Retrying...
+[INFO] [1796207418.653178337] [nav2_rviz_selector_node]: Trying to load plugins...
+[INFO] [1796207419.656894776] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207420.661191485] [nav2_rviz_selector_node]: planner_server service not available
+[INFO] [1796207421.666753364] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207422.675597227] [nav2_rviz_selector_node]: smoother_server service not available
+[INFO] [1796207422.891894001] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796207419.378 for reason 'discarding message because the queue is full'
+[INFO] [1796207423.685533089] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207424.693168073] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207424.697456443] [nav2_rviz_selector_node]: Failed to load plugins. Retrying...
+[INFO] [1796207424.697480258] [nav2_rviz_selector_node]: Trying to load plugins...
+[INFO] [1796207425.702276985] [nav2_rviz_selector_node]: controller_server service not available
+[INFO] [1796207447.105359751] [nav2_rviz_docking_panel_node]: Loading dock plugins
+[INFO] [1796207447.918087975] [rviz2]: Trying to create a map of size 100 x 100 using 1 swatches
+[INFO] [1796207449.422242632] [rviz2]: Trying to create a map of size 77 x 87 using 1 swatches
+[INFO] [1796207453.037567841] [rviz2]: Trying to create a map of size 78 x 88 using 1 swatches
+[INFO] [1796207453.549074420] [rviz2]: Trying to create a map of size 78 x 88 using 1 swatches
+[INFO] [1796207479.022025046] [rviz2]: Trying to create a map of size 79 x 88 using 1 swatches
+[INFO] [1796207479.405960545] [rviz2]: Trying to create a map of size 79 x 88 using 1 swatches
+[INFO] [1796207480.045334972] [rviz2]: Trying to create a map of size 80 x 89 using 1 swatches
+[INFO] [1796207482.254074599] [rviz2]: Trying to create a map of size 80 x 89 using 1 swatches
+[INFO] [1796207485.037967335] [rviz2]: Trying to create a map of size 80 x 90 using 1 swatches
+[INFO] [1796207485.421465998] [rviz2]: Trying to create a map of size 80 x 90 using 1 swatches
+[INFO] [1796207493.037766379] [rviz2]: Trying to create a map of size 79 x 89 using 1 swatches
+[INFO] [1796207494.413834513] [rviz2]: Trying to create a map of size 79 x 89 using 1 swatches
+[INFO] [1796207665.038128293] [rviz2]: Trying to create a map of size 79 x 90 using 1 swatches
+[INFO] [1796208099.021341433] [rviz2]: Trying to create a map of size 79 x 91 using 1 swatches
+[INFO] [1796208105.055315309] [rviz2]: Trying to create a map of size 79 x 90 using 1 swatches
+[INFO] [1796208122.473034188] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208121.276 for reason 'discarding message because the queue is full'
+[INFO] [1796208125.064766139] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208123.968 for reason 'discarding message because the queue is full'
+[INFO] [1796208127.656498074] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208126.559 for reason 'discarding message because the queue is full'
+[INFO] [1796208130.248132953] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208129.150 for reason 'discarding message because the queue is full'
+[INFO] [1796208132.840776478] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208131.743 for reason 'discarding message because the queue is full'
+[INFO] [1796208135.432757566] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208134.337 for reason 'discarding message because the queue is full'
+[INFO] [1796208138.024350294] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208136.930 for reason 'discarding message because the queue is full'
+[INFO] [1796208140.616836364] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208139.523 for reason 'discarding message because the queue is full'
+[INFO] [1796208143.208342038] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208142.116 for reason 'discarding message because the queue is full'
+[INFO] [1796208145.800372466] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208144.709 for reason 'discarding message because the queue is full'
+[INFO] [1796208148.392731176] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208147.301 for reason 'discarding message because the queue is full'
+[INFO] [1796208150.984084679] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208149.891 for reason 'discarding message because the queue is full'
+[INFO] [1796208153.576130265] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208152.481 for reason 'discarding message because the queue is full'
+[INFO] [1796208156.168070492] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208155.072 for reason 'discarding message because the queue is full'
+[INFO] [1796208158.760118428] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208157.666 for reason 'discarding message because the queue is full'
+[INFO] [1796208161.353123769] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208160.261 for reason 'discarding message because the queue is full'
+[INFO] [1796208163.944694419] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208162.853 for reason 'discarding message because the queue is full'
+[INFO] [1796208166.536572668] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208165.445 for reason 'discarding message because the queue is full'
+[INFO] [1796208169.128198481] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208168.035 for reason 'discarding message because the queue is full'
+[INFO] [1796208171.720610638] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208170.627 for reason 'discarding message because the queue is full'
+[INFO] [1796208174.312929344] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208173.219 for reason 'discarding message because the queue is full'
+[INFO] [1796208176.904377102] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208175.812 for reason 'discarding message because the queue is full'
+[INFO] [1796208179.496744250] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208178.404 for reason 'discarding message because the queue is full'
+[INFO] [1796208182.087920437] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208180.996 for reason 'discarding message because the queue is full'
+[INFO] [1796208184.680733394] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208183.488 for reason 'discarding message because the queue is full'
+[INFO] [1796208187.272083440] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208186.179 for reason 'discarding message because the queue is full'
+[INFO] [1796208189.865041399] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208188.771 for reason 'discarding message because the queue is full'
+[INFO] [1796208192.457080329] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208191.361 for reason 'discarding message because the queue is full'
+[INFO] [1796208195.048162994] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208193.953 for reason 'discarding message because the queue is full'
+[INFO] [1796208197.736245443] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208196.445 for reason 'discarding message because the queue is full'
+[INFO] [1796208200.329223798] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208199.235 for reason 'discarding message because the queue is full'
+[INFO] [1796208202.921031837] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208201.824 for reason 'discarding message because the queue is full'
+[INFO] [1796208205.512156273] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208204.412 for reason 'discarding message because the queue is full'
+[INFO] [1796208208.104497324] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208207.002 for reason 'discarding message because the queue is full'
+[INFO] [1796208210.696765311] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208209.594 for reason 'discarding message because the queue is full'
+[INFO] [1796208213.288800139] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208212.188 for reason 'discarding message because the queue is full'
+[INFO] [1796208215.976684896] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208214.781 for reason 'discarding message because the queue is full'
+[INFO] [1796208218.516349505] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208217.374 for reason 'discarding message because the queue is full'
+[INFO] [1796208221.044710002] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208219.965 for reason 'discarding message because the queue is full'
+[INFO] [1796208222.585042064] [rviz2]: Trying to create a map of size 78 x 89 using 1 swatches
+[INFO] [1796208224.601347288] [rviz2]: Trying to create a map of size 80 x 89 using 1 swatches
+[INFO] [1796208232.377760784] [rviz]: Message Filter dropping message: frame 'base_scan' at time 1796208222.355 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1796208258.589865605] [rviz2]: Trying to create a map of size 80 x 90 using 1 swatches
+[INFO] [1796208259.628167130] [rviz2]: Trying to create a map of size 81 x 90 using 1 swatches
+[INFO] [1796208293.610998572] [rviz2]: Trying to create a map of size 80 x 90 using 1 swatches
+[INFO] [1796208294.586154988] [rviz2]: Trying to create a map of size 81 x 90 using 1 swatches
+[INFO] [1796208296.602318199] [rviz2]: Trying to create a map of size 81 x 91 using 1 swatches
+[INFO] [1796208309.610714702] [rviz2]: Trying to create a map of size 81 x 92 using 1 swatches
+[INFO] [1796208313.593707022] [rviz2]: Trying to create a map of size 81 x 93 using 1 swatches
+[INFO] [1796208319.609551764] [rviz2]: Trying to create a map of size 82 x 93 using 1 swatches
+[INFO] [1796208327.610106692] [rviz2]: Trying to create a map of size 81 x 92 using 1 swatches
+[INFO] [1796208405.611112412] [rviz2]: Trying to create a map of size 82 x 92 using 1 swatches
+[INFO] [1796208408.601207207] [rviz2]: Trying to create a map of size 81 x 92 using 1 swatches
+[INFO] [1796208767.610145277] [rviz2]: Trying to create a map of size 82 x 93 using 1 swatches
+[INFO] [1796208825.610862130] [rviz2]: Trying to create a map of size 82 x 92 using 1 swatches
+[INFO] [1796209354.750088962] [rclcpp]: signal_handler(signum=2)
+[ERROR] [1796209354.750530364] [nav2_rviz_selector_node]: Failed to get parameter 'planner_plugins' from server 'planner_server'
+terminate called after throwing an instance of 'rclcpp::exceptions::RCLError'
+  what():  could not create client: rcl node's context is invalid, at ./src/rcl/node.c:409

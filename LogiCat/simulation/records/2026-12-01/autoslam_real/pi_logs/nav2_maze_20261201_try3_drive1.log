@@ -1,0 +1,528 @@
+[INFO] [launch]: All log files can be found below /home/windforce08/.ros/log/2026-12-01-20-52-14-336431-windforce08-rbp4-6214
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [6269]
+[component_container-1] [INFO] [1796125940.024831600] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libcontroller_server_core.so
+[component_container-1] [INFO] [1796125940.056532197] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container-1] [INFO] [1796125940.056651551] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container-1] [INFO] [1796125940.143444775] [controller_server]: 
+[component_container-1] 	controller_server lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125940.168410214] [controller_server]: Creating controller server
+[component_container-1] [INFO] [1796125940.223818531] [local_costmap.local_costmap]: 
+[component_container-1] 	local_costmap lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125940.225487737] [local_costmap.local_costmap]: Creating Costmap
+[component_container-1] [INFO] [1796125940.227254018] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libnav2_lifecycle_manager_core.so
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+[component_container-1] [INFO] [1796125940.232611918] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container-1] [INFO] [1796125940.232752457] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container-1] [INFO] [1796125940.276103253] [lifecycle_manager_nav2]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_nav2' in container '/nav2_container'
+[component_container-1] [INFO] [1796125940.278251132] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libsmoother_server_core.so
+[component_container-1] [INFO] [1796125940.278688952] [lifecycle_manager_nav2]: [34m[1mCreating and initializing lifecycle publishers[0m[0m
+[component_container-1] [INFO] [1796125940.284802343] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container-1] [INFO] [1796125940.284932474] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container-1] [INFO] [1796125940.290071816] [lifecycle_manager_nav2]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[component_container-1] [INFO] [1796125940.384751360] [smoother_server]: 
+[component_container-1] 	smoother_server lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125940.391071216] [smoother_server]: Creating smoother server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+[component_container-1] [INFO] [1796125940.398624254] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libplanner_server_core.so
+[component_container-1] [INFO] [1796125940.402082167] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container-1] [INFO] [1796125940.402198910] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container-1] [INFO] [1796125940.465201858] [planner_server]: 
+[component_container-1] 	planner_server lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125940.471446528] [planner_server]: Creating
+[component_container-1] [INFO] [1796125940.541007520] [global_costmap.global_costmap]: 
+[component_container-1] 	global_costmap lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+[component_container-1] [INFO] [1796125940.542579095] [global_costmap.global_costmap]: Creating Costmap
+[component_container-1] [INFO] [1796125940.550751733] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libroute_server_core.so
+[component_container-1] [INFO] [1796125940.558586645] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[component_container-1] [INFO] [1796125940.558725295] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[component_container-1] [INFO] [1796125940.625056821] [route_server]: 
+[component_container-1] 	route_server lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/route_server' in container '/nav2_container'
+[component_container-1] [INFO] [1796125940.633157107] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libbehavior_server_core.so
+[component_container-1] [INFO] [1796125940.638619230] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container-1] [INFO] [1796125940.638877493] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container-1] [INFO] [1796125940.717240576] [behavior_server]: 
+[component_container-1] 	behavior_server lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+[component_container-1] [INFO] [1796125940.734768256] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libbt_navigator_core.so
+[component_container-1] [INFO] [1796125940.748178219] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container-1] [INFO] [1796125940.748297683] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container-1] [INFO] [1796125940.825427917] [bt_navigator]: 
+[component_container-1] 	bt_navigator lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125940.831991702] [bt_navigator]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+[component_container-1] [INFO] [1796125940.838083315] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libwaypoint_follower_core.so
+[component_container-1] [INFO] [1796125940.842959338] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container-1] [INFO] [1796125940.843088766] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container-1] [INFO] [1796125940.918272809] [waypoint_follower]: 
+[component_container-1] 	waypoint_follower lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125940.924711111] [waypoint_follower]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+[component_container-1] [INFO] [1796125940.935045054] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libvelocity_smoother_core.so
+[component_container-1] [INFO] [1796125940.939137994] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container-1] [INFO] [1796125940.939254533] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container-1] [INFO] [1796125941.014845229] [velocity_smoother]: 
+[component_container-1] 	velocity_smoother lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+[component_container-1] [INFO] [1796125941.023507392] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libcollision_monitor_core.so
+[component_container-1] [INFO] [1796125941.035780711] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container-1] [INFO] [1796125941.035907194] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container-1] [INFO] [1796125941.129231851] [collision_monitor]: 
+[component_container-1] 	collision_monitor lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'
+[component_container-1] [INFO] [1796125941.138289853] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libopennav_docking_core.so
+[component_container-1] [INFO] [1796125941.147933546] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[component_container-1] [INFO] [1796125941.148052400] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[component_container-1] [INFO] [1796125941.274638951] [docking_server]: 
+[component_container-1] 	docking_server lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125941.275433627] [docking_server]: Creating docking_server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/docking_server' in container '/nav2_container'
+[component_container-1] [INFO] [1796125941.282126803] [nav2_container]: Load Library: /opt/ros/lyrical/lib/libopennav_following_core.so
+[component_container-1] [INFO] [1796125941.288975758] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<opennav_following::FollowingServer>
+[component_container-1] [INFO] [1796125941.289096204] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<opennav_following::FollowingServer>
+[component_container-1] [INFO] [1796125941.380377632] [lifecycle_manager_nav2]: [34m[1mCreating and initializing lifecycle service servers[0m[0m
+[component_container-1] [INFO] [1796125941.390798576] [following_server]: 
+[component_container-1] 	following_server lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125941.391230508] [following_server]: Creating following_server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/following_server' in container '/nav2_container'
+[component_container-1] [INFO] [1796125941.434686676] [lifecycle_manager_nav2]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container-1] [INFO] [1796125941.434840586] [lifecycle_manager_nav2]: [34m[1mConfiguring controller_server[0m[0m
+[component_container-1] [INFO] [1796125941.435820246] [controller_server]: Configuring controller interface
+[component_container-1] [INFO] [1796125941.435985563] [local_costmap.local_costmap]: Configuring
+[component_container-1] [INFO] [1796125941.465617801] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[component_container-1] [INFO] [1796125941.476523158] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[component_container-1] [INFO] [1796125941.491394491] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[component_container-1] [INFO] [1796125941.491502733] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[component_container-1] [INFO] [1796125941.492305965] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[component_container-1] [INFO] [1796125941.492398410] [local_costmap.local_costmap]: Using costmap filter "keepout_filter"
+[component_container-1] [INFO] [1796125941.508472795] [local_costmap.local_costmap]: Initialized costmap filter "keepout_filter"
+[component_container-1] [INFO] [1796125941.674596373] [controller_server]: Controller frequency set to 20.0000Hz
+[component_container-1] [INFO] [1796125941.674739227] [controller_server]: getting progress checker plugins..
+[component_container-1] [INFO] [1796125941.674978082] [controller_server]: getting goal checker plugins..
+[component_container-1] [INFO] [1796125941.675112602] [controller_server]: getting controller plugins..
+[component_container-1] [INFO] [1796125941.675320253] [controller_server]: getting path handler plugins..
+[component_container-1] [INFO] [1796125941.680485780] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[component_container-1] [INFO] [1796125941.680610504] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[component_container-1] [INFO] [1796125941.684895112] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[component_container-1] [INFO] [1796125941.685167042] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[component_container-1] [INFO] [1796125941.688301395] [controller_server]: Created path handler : PathHandler of type nav2_controller::FeasiblePathHandler
+[component_container-1] [INFO] [1796125941.688437119] [controller_server]: Controller Server has PathHandler  path handlers available.
+[component_container-1] [INFO] [1796125941.692353890] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[component_container-1] [INFO] [1796125941.699143622] [controller_server]: Loaded motion model plugin: mppi::DiffDriveMotionModel
+[component_container-1] [INFO] [1796125941.699283865] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[component_container-1] [INFO] [1796125941.704381613] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[component_container-1] [INFO] [1796125941.704491466] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[component_container-1] [WARN] [1796125941.705466775] [controller_server]: Inconsistent configuration in collision checking. Please verify the robot's shape settings in both the costmap and the cost critic.
+[component_container-1] [INFO] [1796125941.705554572] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on circular cost.
+[component_container-1] [INFO] [1796125941.705602128] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[component_container-1] [INFO] [1796125941.706124116] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[component_container-1] [INFO] [1796125941.706214506] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[component_container-1] [INFO] [1796125941.707384725] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[component_container-1] [INFO] [1796125941.707586283] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[component_container-1] [INFO] [1796125941.708400700] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[component_container-1] [INFO] [1796125941.708496349] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[component_container-1] [INFO] [1796125941.709138357] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[component_container-1] [INFO] [1796125941.709924460] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[component_container-1] [INFO] [1796125941.710017387] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[component_container-1] [INFO] [1796125941.710571468] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[component_container-1] [INFO] [1796125941.710682654] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[component_container-1] [INFO] [1796125941.715708606] [controller_server]: Loaded trajectory validator plugin: mppi::DefaultOptimalTrajectoryValidator
+[component_container-1] [INFO] [1796125941.724491603] [controller_server]: Optimizer reset
+[component_container-1] [INFO] [1796125941.746972345] [MPPIController]: Configured MPPI Controller: FollowPath
+[component_container-1] [INFO] [1796125941.747058365] [controller_server]: Controller Server has FollowPath  controllers available.
+[component_container-1] [INFO] [1796125941.841708835] [lifecycle_manager_nav2]: [34m[1mConfiguring smoother_server[0m[0m
+[component_container-1] [INFO] [1796125941.842537845] [smoother_server]: Configuring smoother server
+[component_container-1] [INFO] [1796125941.882328931] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[component_container-1] [INFO] [1796125941.883860524] [smoother_server]: Created smoother : route_smoother of type nav2_smoother::SimpleSmoother
+[component_container-1] [INFO] [1796125941.885978680] [smoother_server]: Smoother Server has simple_smoother route_smoother  smoothers available.
+[component_container-1] [INFO] [1796125941.942798366] [lifecycle_manager_nav2]: [34m[1mConfiguring planner_server[0m[0m
+[component_container-1] [INFO] [1796125941.943707025] [planner_server]: Configuring
+[component_container-1] [INFO] [1796125941.943877935] [global_costmap.global_costmap]: Configuring
+[component_container-1] [INFO] [1796125941.976649027] [global_costmap.global_costmap]: Using plugin "static_layer"
+[component_container-1] [INFO] [1796125941.980128273] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[component_container-1] [INFO] [1796125941.988747399] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[component_container-1] [INFO] [1796125941.988890512] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[component_container-1] [INFO] [1796125941.990242473] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[component_container-1] [INFO] [1796125942.002647367] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[component_container-1] [INFO] [1796125942.002802332] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[component_container-1] [INFO] [1796125942.003603139] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[component_container-1] [INFO] [1796125942.003714973] [global_costmap.global_costmap]: Using costmap filter "keepout_filter"
+[component_container-1] [INFO] [1796125942.013728264] [global_costmap.global_costmap]: Initialized costmap filter "keepout_filter"
+[component_container-1] [INFO] [1796125942.013968526] [global_costmap.global_costmap]: Using costmap filter "speed_filter"
+[component_container-1] [INFO] [1796125942.025824636] [global_costmap.global_costmap]: Initialized costmap filter "speed_filter"
+[component_container-1] [INFO] [1796125942.164798045] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 115 X 126 at 0.020000 m/pix
+[component_container-1] [INFO] [1796125942.167706081] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[component_container-1] [INFO] [1796125942.167858435] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[component_container-1] [INFO] [1796125942.168564351] [planner_server]: Planner Server has GridBased  planners available.
+[component_container-1] [INFO] [1796125942.274052622] [lifecycle_manager_nav2]: [34m[1mConfiguring route_server[0m[0m
+[component_container-1] [INFO] [1796125942.275608864] [route_server]: Configuring
+[component_container-1] [INFO] [1796125942.444653275] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[component_container-1] [INFO] [1796125942.444826499] [route_server]: Configuring geojson graph file loader
+[component_container-1] [INFO] [1796125942.444998242] [route_server]: No graph file provided to load yet.
+[component_container-1] [INFO] [1796125942.453946242] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[component_container-1] [INFO] [1796125942.454076262] [route_server]: Configuring distance scorer.
+[component_container-1] [INFO] [1796125942.454642084] [route_server]: Created edge cost function plugin CostmapScorer of type nav2_route::CostmapScorer
+[component_container-1] [INFO] [1796125942.454786715] [route_server]: Configuring costmap scorer.
+[component_container-1] [INFO] [1796125942.465029768] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[component_container-1] [INFO] [1796125942.465161177] [route_server]: Configuring Adjust speed limit operation.
+[component_container-1] [INFO] [1796125942.470242573] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[component_container-1] [INFO] [1796125942.470536040] [route_server]: Configuring Rerouting service operation.
+[component_container-1] [INFO] [1796125942.477001361] [route_server]: Created route operation CollisionMonitor of type nav2_route::CollisionMonitor
+[component_container-1] [INFO] [1796125942.477370551] [route_server]: Using costmap topic: local_costmap/costmap_raw instead of server costmap topic: global_costmap/costmap_raw for CollisionMonitor.
+[component_container-1] [INFO] [1796125942.495753630] [lifecycle_manager_nav2]: [34m[1mConfiguring behavior_server[0m[0m
+[component_container-1] [INFO] [1796125942.497216204] [behavior_server]: Configuring
+[component_container-1] [INFO] [1796125942.514572216] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[component_container-1] [INFO] [1796125942.519439183] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[component_container-1] [INFO] [1796125942.523568438] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[component_container-1] [INFO] [1796125942.527746694] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[component_container-1] [INFO] [1796125942.533984716] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[component_container-1] [INFO] [1796125942.554167429] [behavior_server]: Configuring spin
+[component_container-1] [INFO] [1796125942.614563067] [behavior_server]: Configuring backup
+[component_container-1] [INFO] [1796125942.670702818] [behavior_server]: Configuring drive_on_heading
+[component_container-1] [INFO] [1796125942.726502936] [behavior_server]: Configuring assisted_teleop
+[component_container-1] [INFO] [1796125942.788902377] [behavior_server]: Configuring wait
+[component_container-1] [INFO] [1796125942.841284674] [lifecycle_manager_nav2]: [34m[1mConfiguring velocity_smoother[0m[0m
+[component_container-1] [INFO] [1796125942.843781353] [velocity_smoother]: Configuring velocity smoother
+[component_container-1] [INFO] [1796125942.868469937] [lifecycle_manager_nav2]: [34m[1mConfiguring collision_monitor[0m[0m
+[component_container-1] [INFO] [1796125942.870023882] [collision_monitor]: Configuring
+[component_container-1] [INFO] [1796125942.885460222] [collision_monitor]: [scan]: Creating Scan
+[component_container-1] [INFO] [1796125942.885770411] [collision_monitor]: [robot_body]: Creating ExclusionZone
+[component_container-1] [INFO] [1796125942.934224512] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[component_container-1] [INFO] [1796125942.934530793] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[component_container-1] [INFO] [1796125942.937887131] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[component_container-1] [INFO] [1796125942.994696021] [collision_monitor]: Collision monitor is enabled at startup.
+[component_container-1] [INFO] [1796125942.996772380] [lifecycle_manager_nav2]: [34m[1mConfiguring bt_navigator[0m[0m
+[component_container-1] [INFO] [1796125942.999094927] [bt_navigator]: Configuring
+[component_container-1] [INFO] [1796125943.028121787] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[component_container-1] [INFO] [1796125943.035732845] [bt_navigator]: Error_code parameters were set to: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose route spin smoother undock_robot wait
+[component_container-1] [INFO] [1796125943.158947780] [bt_navigator_navigate_to_pose_rclcpp_node]: 
+[component_container-1] 	bt_navigator_navigate_to_pose_rclcpp_node lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125943.516254025] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[component_container-1] [INFO] [1796125943.526005239] [bt_navigator]: Error_code parameters were set to: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose route spin smoother undock_robot wait
+[component_container-1] [INFO] [1796125943.650953547] [bt_navigator_navigate_through_poses_rclcpp_node]: 
+[component_container-1] 	bt_navigator_navigate_through_poses_rclcpp_node lifecycle node launched. 
+[component_container-1] 	Waiting on external lifecycle transitions to activate
+[component_container-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container-1] [INFO] [1796125943.707932865] [lifecycle_manager_nav2]: [34m[1mConfiguring waypoint_follower[0m[0m
+[component_container-1] [INFO] [1796125943.709018749] [waypoint_follower]: Configuring
+[component_container-1] [INFO] [1796125943.870734217] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[component_container-1] [INFO] [1796125943.877380744] [lifecycle_manager_nav2]: [34m[1mConfiguring docking_server[0m[0m
+[component_container-1] [INFO] [1796125943.881103420] [docking_server]: Configuring docking_server
+[component_container-1] [INFO] [1796125943.889769027] [docking_server]: Controller frequency set to 50.0000Hz
+[component_container-1] [INFO] [1796125944.037507785] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[component_container-1] [WARN] [1796125944.086833267] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[component_container-1] [INFO] [1796125944.087177253] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[component_container-1] [INFO] [1796125944.100825292] [lifecycle_manager_nav2]: [34m[1mConfiguring following_server[0m[0m
+[component_container-1] [INFO] [1796125944.102944541] [following_server]: Configuring following_server
+[component_container-1] [INFO] [1796125944.105108031] [following_server]: Controller frequency set to 50.0000Hz
+[component_container-1] [INFO] [1796125944.203712790] [lifecycle_manager_nav2]: [34m[1mActivating controller_server[0m[0m
+[component_container-1] [INFO] [1796125944.204500393] [controller_server]: Activating
+[component_container-1] [INFO] [1796125944.204629246] [local_costmap.local_costmap]: Activating
+[component_container-1] [INFO] [1796125944.204693506] [local_costmap.local_costmap]: Checking transform
+[component_container-1] [INFO] [1796125944.205135364] [local_costmap.local_costmap]: start
+[component_container-1] [INFO] [1796125944.213449467] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/keepout_costmap_filter_info" topic for filter info...
+[component_container-1] [INFO] [1796125944.424634641] [MPPIController]: Activated MPPI Controller: FollowPath
+[component_container-1] [INFO] [1796125944.428351761] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125944.703313448] [lifecycle_manager_nav2]: Server controller_server connected with bond.
+[component_container-1] [INFO] [1796125944.703468228] [lifecycle_manager_nav2]: [34m[1mActivating smoother_server[0m[0m
+[component_container-1] [INFO] [1796125944.704436648] [smoother_server]: Activating
+[component_container-1] [INFO] [1796125944.704575872] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125944.971383291] [lifecycle_manager_nav2]: Server smoother_server connected with bond.
+[component_container-1] [INFO] [1796125944.971717073] [lifecycle_manager_nav2]: [34m[1mActivating planner_server[0m[0m
+[component_container-1] [INFO] [1796125944.972633918] [planner_server]: Activating
+[component_container-1] [INFO] [1796125944.972980274] [global_costmap.global_costmap]: Activating
+[component_container-1] [INFO] [1796125944.973074442] [global_costmap.global_costmap]: Checking transform
+[component_container-1] [INFO] [1796125944.973567318] [global_costmap.global_costmap]: start
+[component_container-1] [INFO] [1796125944.981322007] [global_costmap.global_costmap]: KeepoutFilter: Subscribing to "/keepout_costmap_filter_info" topic for filter info...
+[component_container-1] [INFO] [1796125944.987533399] [global_costmap.global_costmap]: SpeedFilter: Subscribing to "/speed_costmap_filter_info" topic for filter info...
+[component_container-1] [INFO] [1796125945.999901396] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[component_container-1] [INFO] [1796125946.014865823] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125946.285128711] [lifecycle_manager_nav2]: Server planner_server connected with bond.
+[component_container-1] [INFO] [1796125946.285262731] [lifecycle_manager_nav2]: [34m[1mActivating route_server[0m[0m
+[component_container-1] [INFO] [1796125946.286146020] [route_server]: Activating
+[component_container-1] [INFO] [1796125946.287437240] [route_server]: Creating bond (route_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125946.552496971] [lifecycle_manager_nav2]: Server route_server connected with bond.
+[component_container-1] [INFO] [1796125946.552759696] [lifecycle_manager_nav2]: [34m[1mActivating behavior_server[0m[0m
+[component_container-1] [INFO] [1796125946.555492156] [behavior_server]: Activating
+[component_container-1] [INFO] [1796125946.555582213] [behavior_server]: Activating spin
+[component_container-1] [INFO] [1796125946.555646806] [behavior_server]: Activating backup
+[component_container-1] [INFO] [1796125946.555728363] [behavior_server]: Activating drive_on_heading
+[component_container-1] [INFO] [1796125946.555764030] [behavior_server]: Activating assisted_teleop
+[component_container-1] [INFO] [1796125946.555798049] [behavior_server]: Activating wait
+[component_container-1] [INFO] [1796125946.555835420] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125946.823407293] [lifecycle_manager_nav2]: Server behavior_server connected with bond.
+[component_container-1] [INFO] [1796125946.823581980] [lifecycle_manager_nav2]: [34m[1mActivating velocity_smoother[0m[0m
+[component_container-1] [INFO] [1796125946.824559974] [velocity_smoother]: Activating
+[component_container-1] [INFO] [1796125946.824835329] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[component_container-1] [INFO] [1796125947.097132613] [lifecycle_manager_nav2]: Server velocity_smoother connected with bond.
+[component_container-1] [INFO] [1796125947.097272633] [lifecycle_manager_nav2]: [34m[1mActivating collision_monitor[0m[0m
+[component_container-1] [INFO] [1796125947.098788134] [collision_monitor]: Activating
+[component_container-1] [ERROR] [1796125947.099561754] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796125947.099176 but the latest data is at time 1796125947.096301, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [WARN] [1796125947.099860239] [collision_monitor]: [robot_body]: cannot transform 'odom' -> 'base_footprint'; not excluding any points
+[component_container-1] [INFO] [1796125947.100051020] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[component_container-1] [INFO] [1796125947.369626825] [lifecycle_manager_nav2]: Server collision_monitor connected with bond.
+[component_container-1] [INFO] [1796125947.369761216] [lifecycle_manager_nav2]: [34m[1mActivating bt_navigator[0m[0m
+[component_container-1] [INFO] [1796125947.370632449] [bt_navigator]: Activating
+[component_container-1] [WARN] [1796125947.379044238] [bt_navigator]: Skipping conflicting BT XML files, multiple files have the same ID. Please set unique behavior tree IDs. This may affect loading of subtrees. Files not loaded: /opt/ros/lyrical/share/nav2_bt_navigator/behavior_trees/navigate_to_pose_w_replanning_and_recovery.xml
+[component_container-1] [INFO] [1796125947.656805738] [bt_navigator]: Created BT from ID: NavigateToPoseWReplanningAndRecovery
+[component_container-1] [INFO] [1796125948.025375920] [bt_navigator]: Created BT from ID: NavigateThroughPosesWReplanningAndRecovery
+[component_container-1] [INFO] [1796125948.032883142] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[component_container-1] [INFO] [1796125948.303422460] [lifecycle_manager_nav2]: Server bt_navigator connected with bond.
+[component_container-1] [INFO] [1796125948.303545480] [lifecycle_manager_nav2]: [34m[1mActivating waypoint_follower[0m[0m
+[component_container-1] [INFO] [1796125948.304405620] [waypoint_follower]: Activating
+[component_container-1] [INFO] [1796125948.304493584] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[component_container-1] [INFO] [1796125948.580157799] [lifecycle_manager_nav2]: Server waypoint_follower connected with bond.
+[component_container-1] [INFO] [1796125948.580276837] [lifecycle_manager_nav2]: [34m[1mActivating docking_server[0m[0m
+[component_container-1] [INFO] [1796125948.581386795] [docking_server]: Activating docking_server
+[component_container-1] [INFO] [1796125948.653050740] [docking_server]: Creating bond (docking_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125948.934707121] [lifecycle_manager_nav2]: Server docking_server connected with bond.
+[component_container-1] [INFO] [1796125948.934894938] [lifecycle_manager_nav2]: [34m[1mActivating following_server[0m[0m
+[component_container-1] [INFO] [1796125948.935858154] [following_server]: Activating following_server
+[component_container-1] [INFO] [1796125948.955462878] [following_server]: Creating bond (following_server) to lifecycle manager.
+[component_container-1] [INFO] [1796125949.251631606] [lifecycle_manager_nav2]: Server following_server connected with bond.
+[component_container-1] [INFO] [1796125949.251829627] [lifecycle_manager_nav2]: [34m[1mManaged nodes are active[0m[0m
+[component_container-1] [INFO] [1796125949.252040723] [lifecycle_manager_nav2]: [34m[1mCreating bond timer...[0m[0m
+[component_container-1] [INFO] [1796126360.975747488] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 126 at 0.020000 m/pix
+[component_container-1] [INFO] [1796126419.953987425] [bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (0.40, -0.00)
+[component_container-1] [INFO] [1796126419.971862286] [planner_server]: Computing path to goal.
+[component_container-1] [WARN] [1796126420.004005887] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[component_container-1] [WARN] [1796126420.004842843] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[component_container-1] [WARN] [1796126420.005010953] [controller_server]: No path handler was specified in parameter 'current_path_handler'. Server will use only plugin loaded PathHandler . This warning will appear once.
+[component_container-1] [INFO] [1796126420.007863282] [controller_server]: Received a goal, begin computing control effort.
+[component_container-1] [ERROR] [1796126420.113098535] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.112880 but the latest data is at time 1796126420.099598, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [WARN] [1796126420.114191360] [collision_monitor]: [robot_body]: cannot transform 'odom' -> 'base_footprint'; not excluding any points
+[component_container-1] [ERROR] [1796126420.177541939] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.177318 but the latest data is at time 1796126420.161231, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126420.206451010] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.205559 but the latest data is at time 1796126420.202749, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126420.259346912] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.259130 but the latest data is at time 1796126420.251343, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [WARN] [1796126420.262842477] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 18.4409 Hz.
+[component_container-1] [ERROR] [1796126420.319359443] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.319185 but the latest data is at time 1796126420.313227, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126420.365372454] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.363393 but the latest data is at time 1796126420.356406, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126420.442746054] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.442550 but the latest data is at time 1796126420.436229, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126420.479245676] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.478966 but the latest data is at time 1796126420.468075, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126420.549353388] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.549214 but the latest data is at time 1796126420.541347, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126420.591945037] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.587793 but the latest data is at time 1796126420.579698, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126420.629702002] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.629474 but the latest data is at time 1796126420.616245, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126420.662796206] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.662463 but the latest data is at time 1796126420.651943, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126420.747377620] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.745915 but the latest data is at time 1796126420.733922, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126420.811330232] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.811135 but the latest data is at time 1796126420.803775, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126420.856871784] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.856444 but the latest data is at time 1796126420.846293, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126420.890922925] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.890699 but the latest data is at time 1796126420.876453, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126420.927349067] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.927093 but the latest data is at time 1796126420.917347, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126420.971049374] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126420.970829 but the latest data is at time 1796126420.961211, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.037414504] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.037179 but the latest data is at time 1796126421.029412, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.094070673] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.093419 but the latest data is at time 1796126421.081031, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.149524055] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.149312 but the latest data is at time 1796126421.141766, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.199098409] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.198885 but the latest data is at time 1796126421.181890, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.256178389] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.255970 but the latest data is at time 1796126421.243999, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.293387191] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.291233 but the latest data is at time 1796126421.283906, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.355424040] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.351701 but the latest data is at time 1796126421.341328, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.381359578] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.381154 but the latest data is at time 1796126421.366240, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.420881418] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.420155 but the latest data is at time 1796126421.411236, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.495800240] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.495569 but the latest data is at time 1796126421.486365, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.520607510] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.520365 but the latest data is at time 1796126421.508912, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.569009076] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.568774 but the latest data is at time 1796126421.561373, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.611042526] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.610845 but the latest data is at time 1796126421.601219, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.648568177] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.648175 but the latest data is at time 1796126421.641347, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.704221558] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.703906 but the latest data is at time 1796126421.693237, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.747401424] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.747234 but the latest data is at time 1796126421.736238, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.838589509] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.838366 but the latest data is at time 1796126421.821349, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.880968882] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.876557 but the latest data is at time 1796126421.861422, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.943119378] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.942931 but the latest data is at time 1796126421.936335, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126421.969626930] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126421.968100 but the latest data is at time 1796126421.961255, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [INFO] [1796126421.974805964] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 128 at 0.020000 m/pix
+[component_container-1] [WARN] [1796126421.974929963] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-1] Map origin: (-0, -1) | Resolution: 0
+[component_container-1] [INFO] [1796126421.977910440] [controller_server]: Reached the goal!
+[component_container-1] [INFO] [1796126421.983725746] [controller_server]: Optimizer reset
+[component_container-1] [ERROR] [1796126422.010363464] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.009522 but the latest data is at time 1796126421.998840, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [INFO] [1796126422.011704102] [bt_navigator]: Goal succeeded
+[component_container-1] [ERROR] [1796126422.047498267] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.047279 but the latest data is at time 1796126422.039903, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.087532676] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.087351 but the latest data is at time 1796126422.081276, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.177723435] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.177363 but the latest data is at time 1796126422.162378, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [WARN] [1796126422.177898841] [collision_monitor]: [robot_body]: cannot transform 'odom' -> 'base_footprint'; not excluding any points
+[component_container-1] [ERROR] [1796126422.210175682] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.210000 but the latest data is at time 1796126422.202922, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.257502164] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.257298 but the latest data is at time 1796126422.251355, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.287918149] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.287603 but the latest data is at time 1796126422.284960, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.357351533] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.357131 but the latest data is at time 1796126422.351362, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.437342316] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.437162 but the latest data is at time 1796126422.428060, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.479918169] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.479678 but the latest data is at time 1796126422.467909, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.512643265] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.512366 but the latest data is at time 1796126422.509070, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.599140386] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.593835 but the latest data is at time 1796126422.580939, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.626772115] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.626382 but the latest data is at time 1796126422.616222, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.667737962] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.667475 but the latest data is at time 1796126422.661263, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.711131419] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.710392 but the latest data is at time 1796126422.693104, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.789281698] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.788981 but the latest data is at time 1796126422.776237, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.858487787] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.858193 but the latest data is at time 1796126422.851276, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.886848362] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.886466 but the latest data is at time 1796126422.877363, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126422.930541206] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.930050 but the latest data is at time 1796126422.921246, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [INFO] [1796126422.974680121] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 130 at 0.020000 m/pix
+[component_container-1] [ERROR] [1796126422.976927270] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126422.976636 but the latest data is at time 1796126422.962126, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126423.011484297] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126423.011269 but the latest data is at time 1796126423.001253, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [INFO] [1796126424.973893902] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 131 at 0.020000 m/pix
+[component_container-1] [WARN] [1796126424.974015642] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-1] Map origin: (-1, -1) | Resolution: 0
+[component_container-1] [INFO] [1796126430.973888524] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 131 at 0.020000 m/pix
+[component_container-1] [WARN] [1796126430.974010968] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-1] Map origin: (-1, -1) | Resolution: 0
+[component_container-1] [INFO] [1796126436.973906331] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 131 at 0.020000 m/pix
+[component_container-1] [WARN] [1796126436.974083348] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-1] Map origin: (-0, -1) | Resolution: 0
+[component_container-1] [INFO] [1796126453.974060226] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 131 at 0.020000 m/pix
+[component_container-1] [WARN] [1796126453.974717888] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-1] Map origin: (-1, -1) | Resolution: 0
+[component_container-1] [INFO] [1796126473.973888557] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 131 at 0.020000 m/pix
+[component_container-1] [WARN] [1796126473.974023482] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-1] Map origin: (-1, -1) | Resolution: 0
+[component_container-1] [INFO] [1796126490.973935484] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 131 at 0.020000 m/pix
+[component_container-1] [WARN] [1796126490.974140371] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-1] Map origin: (-1, -1) | Resolution: 0
+[component_container-1] [INFO] [1796126507.973903466] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 131 at 0.020000 m/pix
+[component_container-1] [WARN] [1796126507.974034317] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-1] Map origin: (-1, -1) | Resolution: 0
+[component_container-1] [INFO] [1796126523.973897371] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 131 at 0.020000 m/pix
+[component_container-1] [WARN] [1796126523.974046795] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-1] Map origin: (-1, -1) | Resolution: 0
+[component_container-1] [INFO] [1796126532.299802773] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796126531.996 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container-1] [INFO] [1796126543.973957347] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 131 at 0.020000 m/pix
+[component_container-1] [WARN] [1796126543.974120290] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-1] Map origin: (-1, -1) | Resolution: 0
+[component_container-1] [INFO] [1796126557.422963117] [global_costmap.global_costmap]: Message Filter dropping message: frame 'base_scan' at time 1796126557.121 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container-1] [INFO] [1796126561.973885724] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 131 at 0.020000 m/pix
+[component_container-1] [WARN] [1796126561.973998334] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-1] Map origin: (-1, -1) | Resolution: 0
+[component_container-1] [INFO] [1796126579.973884991] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 131 at 0.020000 m/pix
+[component_container-1] [WARN] [1796126579.974025156] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-1] Map origin: (-1, -1) | Resolution: 0
+[component_container-1] [INFO] [1796126595.973890900] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 131 at 0.020000 m/pix
+[component_container-1] [WARN] [1796126595.974026103] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-1] Map origin: (-1, -1) | Resolution: 0
+[component_container-1] [INFO] [1796126613.973859555] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 131 at 0.020000 m/pix
+[component_container-1] [WARN] [1796126613.973992109] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-1] Map origin: (-1, -1) | Resolution: 0
+[component_container-1] [INFO] [1796126632.973900628] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 116 X 131 at 0.020000 m/pix
+[component_container-1] [WARN] [1796126632.974153959] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[component_container-1] Map origin: (-1, -1) | Resolution: 0
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [component_container-1]: sending signal 'SIGINT' to process[component_container-1]
+[component_container-1] [INFO] [1796126638.057113359] [rclcpp]: signal_handler(signum=2)
+[component_container-1] [INFO] [1796126638.057319820] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[component_container-1] [INFO] [1796126638.057599465] [controller_server]: Deactivating
+[component_container-1] [INFO] [1796126638.057825204] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[component_container-1] [INFO] [1796126638.057939555] [local_costmap.local_costmap]: Deactivating
+[component_container-1] [INFO] [1796126638.205583499] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[component_container-1] [ERROR] [1796126638.236513008] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126638.236351 but the latest data is at time 1796126638.229158, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [WARN] [1796126638.236637303] [collision_monitor]: [robot_body]: cannot transform 'odom' -> 'base_footprint'; not excluding any points
+[component_container-1] [INFO] [1796126638.252274991] [lifecycle_manager_nav2]: [34m[1mHave not received a heartbeat from controller_server.[0m[0m
+[component_container-1] [ERROR] [1796126638.252419471] [lifecycle_manager_nav2]: CRITICAL FAILURE: SERVER controller_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[component_container-1] [INFO] [1796126638.252739487] [lifecycle_manager_nav2]: [34m[1mTerminating bond timer...[0m[0m
+[component_container-1] [INFO] [1796126638.252838560] [lifecycle_manager_nav2]: [34m[1mResetting managed nodes...[0m[0m
+[component_container-1] [INFO] [1796126638.252893022] [lifecycle_manager_nav2]: [34m[1mDeactivating following_server[0m[0m
+[component_container-1] [INFO] [1796126638.253922013] [following_server]: Deactivating following_server
+[component_container-1] [INFO] [1796126638.268103826] [following_server]: Destroying bond (following_server) to lifecycle manager.
+[component_container-1] [INFO] [1796126638.313590422] [controller_server]: Cleaning up
+[component_container-1] [ERROR] [1796126638.317506941] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126638.317320 but the latest data is at time 1796126638.310482, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [INFO] [1796126638.329989529] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[component_container-1] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[component_container-1]          at line 127 in ./src/class_loader.cpp
+[component_container-1] [INFO] [1796126638.333586755] [local_costmap.local_costmap]: Cleaning up
+[component_container-1] [ERROR] [1796126638.359637698] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126638.359442 but the latest data is at time 1796126638.351470, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [INFO] [1796126638.404716594] [lifecycle_manager_nav2]: [34m[1mDeactivating docking_server[0m[0m
+[component_container-1] [INFO] [1796126638.408088267] [docking_server]: Deactivating docking_server
+[component_container-1] [ERROR] [1796126638.419264015] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126638.419044 but the latest data is at time 1796126638.412310, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126638.468477799] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126638.468155 but the latest data is at time 1796126638.453357, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126638.496940645] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126638.496705 but the latest data is at time 1796126638.493277, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [INFO] [1796126638.516793665] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[component_container-1] [ERROR] [1796126638.547303974] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126638.547099 but the latest data is at time 1796126638.534210, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [INFO] [1796126638.581400861] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[component_container-1] [INFO] [1796126638.581538860] [lifecycle_manager_nav2]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_nav2)
+[component_container-1] [ERROR] [1796126638.586379963] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126638.586257 but the latest data is at time 1796126638.576263, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [INFO] [1796126638.639222232] [lifecycle_manager_nav2]: [34m[1mDeactivating waypoint_follower[0m[0m
+[component_container-1] [INFO] [1796126638.640363295] [waypoint_follower]: Deactivating
+[component_container-1] [INFO] [1796126638.640475813] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[component_container-1] [ERROR] [1796126638.648636552] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126638.648201 but the latest data is at time 1796126638.636236, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126638.686314332] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126638.686137 but the latest data is at time 1796126638.677207, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [INFO] [1796126638.761356802] [lifecycle_manager_nav2]: [34m[1mDeactivating bt_navigator[0m[0m
+[component_container-1] [INFO] [1796126638.762505198] [bt_navigator]: Deactivating
+[component_container-1] [INFO] [1796126638.762625716] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[component_container-1] [ERROR] [1796126638.767171044] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126638.766964 but the latest data is at time 1796126638.758202, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126638.806457142] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126638.806273 but the latest data is at time 1796126638.801229, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126638.867141875] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126638.866918 but the latest data is at time 1796126638.861273, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [INFO] [1796126638.885646851] [lifecycle_manager_nav2]: [34m[1mDeactivating collision_monitor[0m[0m
+[component_container-1] [ERROR] [1796126638.926986986] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126638.926820 but the latest data is at time 1796126638.921406, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [ERROR] [1796126638.968643433] [getTransform]: Failed to get "odom"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 1796126638.968493 but the latest data is at time 1796126638.962237, when looking up transform from frame [odom] to frame [base_footprint]
+[component_container-1] [INFO] [1796126638.969053188] [collision_monitor]: Deactivating
+[component_container-1] [INFO] [1796126638.969266686] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[component_container-1] [INFO] [1796126639.089344701] [lifecycle_manager_nav2]: [34m[1mDeactivating velocity_smoother[0m[0m
+[component_container-1] [INFO] [1796126639.090230137] [velocity_smoother]: Deactivating
+[component_container-1] [INFO] [1796126639.090406802] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[component_container-1] [INFO] [1796126639.209532066] [lifecycle_manager_nav2]: [34m[1mDeactivating behavior_server[0m[0m
+[component_container-1] [INFO] [1796126639.210551686] [behavior_server]: Deactivating
+[component_container-1] [INFO] [1796126639.210695556] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[component_container-1] [INFO] [1796126639.331100604] [lifecycle_manager_nav2]: [34m[1mDeactivating route_server[0m[0m
+[component_container-1] [INFO] [1796126639.332809200] [route_server]: Deactivating
+[component_container-1] [INFO] [1796126639.333051382] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[component_container-1] [INFO] [1796126639.454714494] [lifecycle_manager_nav2]: [34m[1mDeactivating planner_server[0m[0m
+[component_container-1] [INFO] [1796126639.455783206] [planner_server]: Deactivating
+[component_container-1] [INFO] [1796126639.455976537] [global_costmap.global_costmap]: Deactivating
+[component_container-1] [INFO] [1796126639.974181559] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[component_container-1] [INFO] [1796126639.982491871] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[component_container-1] [INFO] [1796126640.103851930] [lifecycle_manager_nav2]: [34m[1mDeactivating smoother_server[0m[0m
+[component_container-1] [INFO] [1796126640.105143603] [smoother_server]: Deactivating
+[component_container-1] [INFO] [1796126640.106417924] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[component_container-1] [INFO] [1796126640.226345903] [lifecycle_manager_nav2]: [34m[1mDeactivating controller_server[0m[0m
+[component_container-1] [WARN] [1796126640.258397402] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[component_container-1] [WARN] [1796126640.259751630] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[component_container-1] [ERROR] [1796126640.259854777] [controller_server]: Unable to start transition 4 (deactivate) from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:377
+[component_container-1] [ERROR] [1796126640.261079581] [lifecycle_manager_nav2]: Failed to change state for node: controller_server
+[component_container-1] [INFO] [1796126640.261225283] [lifecycle_manager_nav2]: [34m[1mCleaning up following_server[0m[0m
+[component_container-1] [INFO] [1796126640.261941684] [following_server]: Cleaning up following_server
+[component_container-1] [INFO] [1796126640.308918748] [lifecycle_manager_nav2]: [34m[1mCleaning up docking_server[0m[0m
+[component_container-1] [INFO] [1796126640.309507150] [docking_server]: Cleaning up docking_server
+[component_container-1] [INFO] [1796126640.407858126] [lifecycle_manager_nav2]: [34m[1mCleaning up waypoint_follower[0m[0m
+[component_container-1] [INFO] [1796126640.409497240] [waypoint_follower]: Cleaning up
+[component_container-1] [INFO] [1796126640.487852938] [lifecycle_manager_nav2]: [34m[1mCleaning up bt_navigator[0m[0m
+[component_container-1] [INFO] [1796126640.488583932] [bt_navigator]: Cleaning up
+[component_container-1] [INFO] [1796126640.656022451] [bt_navigator_navigate_to_pose_rclcpp_node]: Destroying
+[ERROR] [component_container-1]: process[component_container-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [component_container-1]: sending signal 'SIGTERM' to process[component_container-1]
+[ERROR] [component_container-1]: process[component_container-1] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+[INFO] [component_container-1]: sending signal 'SIGKILL' to process[component_container-1]
+[ERROR] [component_container-1]: process has died [pid 6269, exit code -9, cmd '/opt/ros/lyrical/lib/rclcpp_components/component_container --isolated --executor-type single-threaded --ros-args --log-level info --ros-args -r __node:=nav2_container -r __ns:=/ --params-file /tmp/launch_params_pfwtcyre --params-file /tmp/launch_params_s6cys0_m -r /tf:=tf -r /tf_static:=tf_static'].
+Exception ignored while calling deallocator <function Executor.__del__ at 0xffff903428d0>:
+Traceback (most recent call last):
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 348, in __del__
+    self._sigint_gc.destroy()
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/signals.py", line 70, in destroy
+    with self.handle:
+rclpy._rclpy_pybind11.InvalidHandle: cannot use Destroyable because destruction was requested

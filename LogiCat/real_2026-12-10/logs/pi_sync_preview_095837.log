@@ -1,0 +1,11 @@
+# 2026-12-10 09:58:37 pi_sync.sh preview REF=origin/main (22c077c) PI_IP=local  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_preview_095837.log
+== Pi src 판 기록
+  .from_commit_sync: 22c077c Merge pull request #22 from JunmyeongPark/learning/robot-run-mine-rest (pi_sync 2026-12-10 09:58:37)
+  yawcomp_localization_kit/.from_commit: c613710 kit
+== 바뀔 파일 (새 판 22c077c 기준, -c 내용 비교)
+  내용이 바뀌거나 새로 생기는 파일 0 개 (권한만 바뀌는 것은 뺌). 패키지별:
+  전체 목록: /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_files_22c077c.txt
+== Pi 에만 있는 파일 (지우지 않음, 참고)
+  1 개. 패키지별:
+         1 (맨위파일)
+== 바뀌는 패키지의 Pi 빌드 여부 (COLCON_IGNORE·install)

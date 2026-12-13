@@ -1,0 +1,4 @@
+  phase: detect  (gripper +nan)
+result: success False, fault F20 detection: no whole carton with probability >= 0.6, gripper -0.0100 m; 지금 -0.0100
+terminate called without an active exception
+timeout: 감시 중인 명령에서 코어 덤프

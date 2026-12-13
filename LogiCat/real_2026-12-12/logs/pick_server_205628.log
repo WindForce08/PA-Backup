@@ -1,0 +1,66 @@
+[INFO] [1797076590.033594041] [pick_server]: /execute_pick ready: image /camera/relay/color/image_raw/compressed, 10 Hz x 5 pieces, joint1 held + relative
+[INFO] [1797076776.523656061] [pick_server]: execute_pick: gripper closed for detection: -0.0100 m
+[INFO] [1797076779.934872745] [pick_server]:   [0] unknown 0.00 ?  base (+0.104, +0.040) bbox [np.int32(282), np.int32(283), np.int32(339), np.int32(389)]
+[INFO] [1797076779.935102618] [pick_server]:   [1] carton 0.59 lying  base (+0.167, +0.130) bbox [np.int32(177), np.int32(317), np.int32(242), np.int32(432)]
+[INFO] [1797076779.935295464] [pick_server]:   [2] unknown 0.51 lying  base (+0.230, +0.060) bbox [np.int32(253), np.int32(256), np.int32(338), np.int32(334)]
+[INFO] [1797076779.935480082] [pick_server]:   [3] bottle 0.59 standing  base (+0.280, +0.057) bbox [np.int32(250), np.int32(91), np.int32(332), np.int32(285)]
+[INFO] [1797076779.935658259] [pick_server]:   [4] unknown 0.00 ?  base (+0.119, +0.012) bbox [np.int32(361), np.int32(284), np.int32(385), np.int32(307)]
+[INFO] [1797076779.935837609] [pick_server]:   [5] carton 0.53 standing  base (+0.239, +0.009) bbox [np.int32(322), np.int32(184), np.int32(399), np.int32(326)]
+[INFO] [1797076779.936015733] [pick_server]:   [6] can 0.46 standing  base (+0.248, +0.021) bbox [np.int32(307), np.int32(166), np.int32(377), np.int32(313)]
+[INFO] [1797076779.946242845] [pick_server]: execute_pick: nothing in sight (behind the jaw?): scanning (1/2): joint1 -0.300, joints 2-4 [-0.45, -1.07, 1.98]
+[INFO] [1797076784.698336449] [pick_server]:   [0] carton 0.56 lying  base (+0.192, +0.035) bbox [np.int32(181), np.int32(304), np.int32(278), np.int32(419)]
+[INFO] [1797076784.698581545] [pick_server]:   [1] unknown 0.50 lying  base (+0.254, +0.021) bbox [np.int32(173), np.int32(241), np.int32(276), np.int32(352)]
+[INFO] [1797076784.699319844] [pick_server]: execute_pick: nothing in sight (behind the jaw?): scanning (2/2): joint1 -0.300, joints 2-4 [-0.42, -0.8, 2.02]
+[INFO] [1797076789.634907408] [pick_server]:   [0] can 0.61 lying  base (+0.203, +0.092) bbox [np.int32(36), np.int32(125), np.int32(230), np.int32(302)]
+[INFO] [1797076789.635129613] [pick_server]:   [1] carton 0.58 standing partial  base (+0.049, +0.035) bbox [np.int32(185), np.int32(334), np.int32(329), np.int32(453)]
+[INFO] [1797076789.635301781] [pick_server]:   [2] carton 0.53 lying  base (+0.193, +0.049) bbox [np.int32(121), np.int32(118), np.int32(270), np.int32(302)]
+[INFO] [1797076789.635934040] [pick_server]:   [1] skipped: the robot's own body (base x 0.05 m)
+[INFO] [1797076789.636327639] [pick_server]: execute_pick: >>> target [0] can 0.61 (detected lying), joint1 +0.315 rad, range 0.297 m
+[INFO] [1797076789.636576334] [pick_server]: execute_pick: 'pick up the standing can', joint1 +0.315 rad, range 0.297 m, grip current 90
+[INFO] [1797076800.052870415] [pick_server]: execute_pick: stopped: converged after 67 steps in 6.6 s (10.2 Hz), chunk latency median 168 ms (server), 171 ms (request -> answer)
+[INFO] [1797076800.199759760] [pick_server]: execute_pick: range ok: TCP 0.297 m, object 0.297 m
+[INFO] [1797076801.952074267] [pick_server]: execute_pick: grip (90 raw): gripper -0.0050 m -> HOLDING
+[INFO] [1797076805.099419068] [pick_server]: execute_pick: holding (-0.0050 m) after converged
+[INFO] [1797077027.499947134] [pick_server]: execute_pick: gripper closed for detection: -0.0100 m
+[INFO] [1797077039.411130615] [pick_server]:   [0] can 0.99 standing  base (+0.268, +0.030) bbox [np.int32(292), np.int32(138), np.int32(367), np.int32(304)]
+[INFO] [1797077039.411471952] [pick_server]: execute_pick: >>> target [0] can 0.99 (detected standing), joint1 +0.087 rad, range 0.350 m
+[INFO] [1797077039.411712663] [pick_server]: execute_pick: 'pick up the standing can', joint1 +0.087 rad, range 0.350 m, grip current 90
+[INFO] [1797077049.166298746] [pick_server]: execute_pick: stopped: settled after 62 steps in 6.1 s (10.2 Hz), chunk latency median 159 ms (server), 162 ms (request -> answer)
+[INFO] [1797077049.287403872] [pick_server]: execute_pick: range ok: TCP 0.337 m, object 0.350 m
+[INFO] [1797077051.078834383] [pick_server]: execute_pick: grip (90 raw): gripper 0.0041 m -> HOLDING
+[INFO] [1797077054.199320352] [pick_server]: execute_pick: holding (0.0041 m) after settled
+[INFO] [1797077393.329471076] [pick_server]: execute_pick: gripper closed for detection: -0.0100 m
+[INFO] [1797077398.253396211] [pick_server]:   [0] can 0.96 lying  base (+0.257, +0.033) bbox [np.int32(269), np.int32(191), np.int32(381), np.int32(342)]
+[INFO] [1797077398.253661845] [pick_server]: execute_pick: >>> target [0] can 0.96 (detected lying), joint1 +0.098 rad, range 0.338 m
+[INFO] [1797077398.253829012] [pick_server]: execute_pick: 'pick up the lying can', joint1 +0.098 rad, range 0.338 m, grip current 90
+[INFO] [1797077408.922696064] [pick_server]: execute_pick: stopped: converged after 72 steps in 7.1 s (10.1 Hz), chunk latency median 162 ms (server), 166 ms (request -> answer)
+[INFO] [1797077409.039424052] [pick_server]: execute_pick: push skipped: TCP 0.284 m, object 0.338 m, out of reach
+[INFO] [1797077410.829754112] [pick_server]: execute_pick: grip (90 raw): gripper 0.0047 m -> HOLDING
+[INFO] [1797077413.765723828] [pick_server]: execute_pick: holding (0.0047 m) after converged
+[INFO] [1797077963.109865345] [pick_server]: execute_pick: gripper closed for detection: -0.0100 m
+[INFO] [1797077969.618909014] [pick_server]:   [0] carton 0.92 standing  base (+0.269, +0.038) bbox [np.int32(276), np.int32(148), np.int32(361), np.int32(295)]
+[INFO] [1797077969.619128154] [pick_server]:   [1] can 0.96 standing partial  base (+0.215, -0.152) bbox [np.int32(522), np.int32(188), np.int32(640), np.int32(338)]
+[INFO] [1797077969.619431382] [pick_server]:   [1] skipped: partial (cut by the image edge or the gripper mask)
+[INFO] [1797077969.619614860] [pick_server]: execute_pick: >>> target [0] carton 0.92 (detected standing), joint1 +0.109 rad, range 0.351 m
+[INFO] [1797077969.619836367] [pick_server]: execute_pick: 'pick up the standing carton', joint1 +0.109 rad, range 0.351 m, grip current 90
+[WARN] [1797077973.350179861] [pick_server]: execute_pick: F90 approach stopped: no_image
+[INFO] [1797078085.086294368] [pick_server]: execute_pick: gripper closed for detection: -0.0100 m
+[INFO] [1797078087.676646569] [pick_server]:   [0] carton 0.93 standing  base (+0.269, +0.037) bbox [np.int32(279), np.int32(145), np.int32(364), np.int32(293)]
+[INFO] [1797078087.676859398] [pick_server]:   [1] can 0.98 standing partial  base (+0.218, -0.150) bbox [np.int32(520), np.int32(183), np.int32(640), np.int32(333)]
+[INFO] [1797078087.677160285] [pick_server]:   [1] skipped: partial (cut by the image edge or the gripper mask)
+[INFO] [1797078087.677343270] [pick_server]: execute_pick: >>> target [0] carton 0.93 (detected standing), joint1 +0.107 rad, range 0.351 m
+[INFO] [1797078087.677560866] [pick_server]: execute_pick: 'pick up the standing carton', joint1 +0.107 rad, range 0.351 m, grip current 90
+[INFO] [1797078098.294315064] [pick_server]: execute_pick: stopped: settled after 70 steps in 6.9 s (10.1 Hz), chunk latency median 168 ms (server), 171 ms (request -> answer)
+[INFO] [1797078098.467174844] [pick_server]: execute_pick: range ok: TCP 0.348 m, object 0.351 m
+[INFO] [1797078100.350934105] [pick_server]: execute_pick: grip (90 raw): gripper 0.0051 m -> HOLDING
+[INFO] [1797078103.463494680] [pick_server]: execute_pick: holding (0.0051 m) after settled
+[INFO] [1797078663.101253722] [pick_server]: execute_pick: gripper closed for detection: -0.0100 m
+[INFO] [1797078664.844637322] [pick_server]:   [0] bottle 0.89 standing  base (+0.259, +0.040) bbox [np.int32(277), np.int32(115), np.int32(350), np.int32(304)]
+[INFO] [1797078664.844844156] [pick_server]:   [1] can 0.98 standing  base (+0.423, -0.038) bbox [np.int32(370), np.int32(7), np.int32(439), np.int32(158)]
+[INFO] [1797078664.845011171] [pick_server]:   [2] carton 0.94 standing  base (+0.432, +0.166) bbox [np.int32(141), np.int32(26), np.int32(229), np.int32(164)]
+[INFO] [1797078664.845521111] [pick_server]: execute_pick: >>> target [0] bottle 0.89 (detected standing), joint1 +0.118 rad, range 0.342 m
+[INFO] [1797078664.845755327] [pick_server]: execute_pick: 'pick up the standing bottle', joint1 +0.118 rad, range 0.342 m, grip current 90
+[INFO] [1797078674.949343660] [pick_server]: execute_pick: stopped: settled after 65 steps in 6.4 s (10.2 Hz), chunk latency median 169 ms (server), 172 ms (request -> answer)
+[INFO] [1797078675.096631159] [pick_server]: execute_pick: range ok: TCP 0.328 m, object 0.342 m
+[INFO] [1797078676.807506626] [pick_server]: execute_pick: grip (90 raw): gripper -0.0042 m -> HOLDING
+[INFO] [1797078679.798544127] [pick_server]: execute_pick: holding (-0.0042 m) after settled

@@ -1,0 +1,20 @@
+[INFO] [launch]: All log files can be found below /home/pa31/.ros/log/2026-12-03-20-39-04-831588-pa31-Legion-Pro-5-16IAX10-919073
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mission_node-1]: process started with pid [919099]
+[mission_node-1] [INFO] [1796297944.947470535] [hardware_state_machine]: up: 2 topic watches, battery off, localization on, camera off, 9 cancel targets
+[mission_node-1] [INFO] [1796297944.952529504] [planning_master]: target_planner: 1 viewpoints, 3 bins from the config
+[mission_node-1] [WARN] [1796297947.587736891] [hardware_state_machine]: start refused: no map -> odom yet
+[mission_node-1] [INFO] [1796297948.608132991] [hardware_state_machine]: IDLE -> RUN (/hw/start)
+[mission_node-1] [INFO] [1796297948.681747757] [planning_master]: WAIT -> SEARCH [W3] start or resume
+[mission_node-1] [INFO] [1796297948.681813179] [planning_master]: search: 5 steps
+[mission_node-1] [ERROR] [1796297949.248399599] [hardware_state_machine]: RUN -> FAULT: H06 map -> odom age 0.53 s
+[mission_node-1] [INFO] [1796297949.281758943] [planning_master]: SEARCH -> WAIT [G1] hardware left RUN
+[mission_node-1] [INFO] [1796297950.336385024] [hardware_state_machine]: FAULT -> IDLE (/hw/reset)
+[mission_node-1] [WARN] [1796297951.360370141] [hardware_state_machine]: emergency stop received
+[mission_node-1] [ERROR] [1796297951.447827583] [hardware_state_machine]: IDLE -> FAULT: H07 estop received
+[mission_node-1] [INFO] [1796297951.516173810] [hardware_state_machine]: FAULT -> IDLE (/hw/reset)
+[mission_node-1] [ERROR] [1796297952.047866948] [hardware_state_machine]: IDLE -> FAULT: H05 /joint_states silent 0.53 s; H05 joint_state_broadcaster inactive
+[mission_node-1] [WARN] [1796297953.562750593] [hardware_state_machine]: reset refused: H05 /joint_states silent 2.05 s; H05 joint_state_broadcaster inactive
+[mission_node-1] [INFO] [1796297956.156571626] [hardware_state_machine]: FAULT -> IDLE (/hw/reset)
+[mission_node-1] [INFO] [1796297956.320574998] [rclcpp]: signal_handler(signum=2)
+[INFO] [mission_node-1]: process has finished cleanly [pid 919099]

@@ -1,0 +1,6 @@
+# 2026-12-09 15:23:03 estop_na.sh preview
+md5 04dc034 판: 9dd76822589b76063a58a117dc50596b
+md5 Pi 지금: 7dab12b69dc56321af0a6575a270be0b   (07e77e4 판은 7dab12b6…)
+diff: /home/pa31/GIT/LogiCat/real_2026-12-09/s1/logs/estop_na_152303.diff (40 줄)
+-- rsync 미리 보기
+<fcsT...... real_estop.sh

@@ -1,0 +1,982 @@
+[INFO] [launch]: All log files can be found below /home/pa31/.ros/log/2026-12-10-19-52-34-565433-pa31-Legion-Pro-5-16IAX10-307885
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mission_node-1]: process started with pid [307890]
+[INFO] [detect_server-2]: process started with pid [307891]
+[INFO] [control_master-3]: process started with pid [307892]
+[mission_node-1] [INFO] [1796899954.654329799] [hardware_state_machine]: up: 3 topic watches, battery on, localization on, camera off, 3 cancel targets
+[mission_node-1] [INFO] [1796899954.660040159] [planning_master]: grid 0.030 m, drive padding 0.190 m, rotate padding 0.280 m (measure them), LiDAR cells cleared after 3 passes
+[mission_node-1] [INFO] [1796899954.664369625] [planning_master]: target_planner: 2 viewpoints, 3 bins from the config, 3 tag ids
+[mission_node-1] [INFO] [1796899954.665091570] [planning_master]: room to turn: off, objects closer than 0.333 m are moved out first
+[detect_server-2] [INFO] [1796899955.136341078] [detect_server]: /detect ready: color /camera/color/image_raw/compressed, depth /camera/aligned_depth_to_color/image_raw/compressedDepth, info /camera/color/camera_info, compressed True, image qos reliable, images on_demand (linger 5.0 s), jaw mask on, tag size 0.048 m
+[control_master-3] [INFO] [1796899955.146904715] [control_master]: control_master: PP fixed L_d 0.12, NORMAL 0.20 / APPROACH 0.04 / REVERSE 0.05 m/s, pose map -> base_footprint, pick_method dwell
+[mission_node-1] [INFO] [1796900010.791836422] [hardware_state_machine]: IDLE -> RUN [H1] (/hw/start)
+[mission_node-1] [INFO] [1796900010.876037694] [planning_master]: home pose (0.99, -0.46, 179 deg)
+[mission_node-1] [INFO] [1796900010.876121729] [planning_master]: WAIT -> SEARCH [W3] start: scan in place
+[mission_node-1] [INFO] [1796900010.879667651] [planning_master]: search: 8 steps, bins too
+[control_master-3] [INFO] [1796900013.097356816] [control_master]: arm goal 529883113: SUCCEEDED  
+[detect_server-2] [INFO] [1796900013.681455809] [detect_server]: camera subscribed
+[detect_server-2] /home/pa31/GIT/LogiCat/install/logicat_perception/lib/python3.12/site-packages/logicat_perception/detect_server.py:69: RuntimeWarning: All-NaN slice encountered
+[detect_server-2]   med = np.nan_to_num(np.nanmedian(D, axis=0), nan=0.0)
+[detect_server-2] [INFO] [1796900014.686769201] [detect_server]:   obj 0: cylinder standing d46 L136 mm fit 0.40, xyz (-0.101, 0.095, 0.508) m, height 0.129 m, 11409 px, edge False
+[detect_server-2] [INFO] [1796900014.687005551] [detect_server]:   obj 1: unknown shape, xyz (-0.248, 0.017, 0.547) m, height 0.087 m, 8120 px, edge True
+[detect_server-2] [INFO] [1796900014.691405263] [detect_server]: detect: 2 (can, unknown), camera 0.204 m, inliers 64%, 1009 ms
+[mission_node-1] [INFO] [1796900014.776031663] [planning_master]: object 1: can at (0.54, -0.28)
+[mission_node-1] [INFO] [1796900014.776094803] [planning_master]: object 2: unknown at (0.55, -0.11) (class not decided)
+[control_master-3] [INFO] [1796900015.857219038] [control_master]: arm goal 529883114: SUCCEEDED  
+[detect_server-2] [INFO] [1796900017.288880017] [detect_server]: detect: 0 (-), camera 0.459 m, inliers 81%, 910 ms
+[control_master-3] [INFO] [1796900018.497135143] [control_master]: arm goal 529883115: SUCCEEDED  
+[detect_server-2] [INFO] [1796900020.089639883] [detect_server]: detect: 0 (-), camera 0.459 m, inliers 99%, 913 ms
+[control_master-3] [INFO] [1796900021.257288223] [control_master]: arm goal 529883116: SUCCEEDED  
+[detect_server-2] [INFO] [1796900022.672594625] [detect_server]:   obj 0: box 136x55x34 mm fit 0.82, xyz (-0.317, -0.245, 0.694) m, height 0.034 m, 3901 px, edge True
+[detect_server-2] [INFO] [1796900022.680027426] [detect_server]: detect: 1 (carton), camera 0.459 m, inliers 98%, 902 ms
+[mission_node-1] [INFO] [1796900022.776826464] [planning_master]: object 3: carton at (0.69, -1.07) (class not decided)
+[control_master-3] [INFO] [1796900023.877255375] [control_master]: arm goal 529883117: SUCCEEDED  
+[detect_server-2] [INFO] [1796900025.455635871] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 99%, 877 ms
+[control_master-3] [INFO] [1796900028.517298729] [control_master]: arm goal 529883118: SUCCEEDED  
+[detect_server-2] [INFO] [1796900030.021488286] [detect_server]:   obj 0: unknown shape, xyz (-0.134, -0.270, 0.951) m, height 0.238 m, 50578 px, edge True
+[detect_server-2] [INFO] [1796900030.021692037] [detect_server]:   obj 1: unknown shape, xyz (-0.475, -0.296, 1.003) m, height 0.208 m, 8406 px, edge True
+[detect_server-2] [INFO] [1796900030.025846575] [detect_server]: detect: 2 (unknown, unknown), camera 0.364 m, inliers 54%, 947 ms
+[mission_node-1] [INFO] [1796900030.076601406] [planning_master]: object 4: unknown at (0.12, -0.07) (class not decided)
+[mission_node-1] [INFO] [1796900030.076642832] [planning_master]: object 5: unknown at (-0.11, -0.33) (class not decided)
+[control_master-3] [INFO] [1796900031.217227573] [control_master]: arm goal 529883119: SUCCEEDED  
+[detect_server-2] [INFO] [1796900032.718325025] [detect_server]:   obj 0: unknown shape, xyz (0.296, -0.230, 0.812) m, height 0.206 m, 25086 px, edge True
+[detect_server-2] [INFO] [1796900032.718595456] [detect_server]:   obj 1: unknown shape, xyz (-0.535, -0.504, 1.332) m, height 0.144 m, 11853 px, edge True
+[detect_server-2] [INFO] [1796900032.718780162] [detect_server]:   obj 2: unknown shape, xyz (0.140, -0.385, 1.094) m, height 0.152 m, 7289 px, edge True
+[detect_server-2] [INFO] [1796900032.723369305] [detect_server]: detect: 3 (unknown, unknown, unknown), camera 0.362 m, inliers 75%, 945 ms
+[mission_node-1] [INFO] [1796900032.777293146] [planning_master]: object 6: unknown at (0.20, -0.17) (class not decided)
+[mission_node-1] [INFO] [1796900032.777335075] [planning_master]: object 7: unknown at (-0.41, -0.98) (class not decided)
+[control_master-3] [INFO] [1796900033.837208538] [control_master]: arm goal 529883120: SUCCEEDED  
+[detect_server-2] [INFO] [1796900035.455191266] [detect_server]:   obj 0: unknown shape, xyz (-0.479, -0.526, 1.346) m, height 0.104 m, 7458 px, edge True
+[detect_server-2] [INFO] [1796900035.455402437] [detect_server]:   obj 1: unknown shape, xyz (0.179, -0.461, 1.232) m, height 0.095 m, 3692 px, edge True
+[detect_server-2] [INFO] [1796900035.455554035] [detect_server]:   obj 2: box 135x45x36 mm fit 0.79, xyz (-0.317, -0.010, 0.647) m, height 0.036 m, 2872 px, edge True
+[detect_server-2] [INFO] [1796900035.455700090] [detect_server]:   obj 3: unknown shape, xyz (0.603, -0.580, 1.423) m, height 0.058 m, 2784 px, edge True
+[detect_server-2] [INFO] [1796900035.461226081] [detect_server]: detect: 4 (unknown, unknown, carton, unknown), camera 0.360 m, inliers 89%, 982 ms
+[mission_node-1] [INFO] [1796900035.476972662] [planning_master]: object 8: unknown at (0.01, -1.62) (class not decided)
+[mission_node-1] [INFO] [1796900035.477014472] [planning_master]: object 9: unknown at (-0.19, -0.98) (class not decided)
+[mission_node-1] [INFO] [1796900035.477027885] [planning_master]: object 10: unknown at (-0.58, -0.71) (class not decided)
+[control_master-3] [INFO] [1796900038.577396594] [control_master]: arm goal 529883121: SUCCEEDED  
+[mission_node-1] [INFO] [1796900038.677427682] [planning_master]: SEARCH -> PATH_PLANNING [S11] objects recorded, on along the route
+[mission_node-1] [INFO] [1796900038.682782478] [planning_master]: arm 0.18 rad off the drive pose: move it there before driving
+[control_master-3] [INFO] [1796900039.777428146] [control_master]: arm goal 529883122: SUCCEEDED  
+[mission_node-1] [INFO] [1796900039.876192479] [planning_master]: A*: no path to (0.45, -0.25): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900039.877391021] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P9] no path, object 1 blocks the way: pick it
+[mission_node-1] [INFO] [1796900039.885020219] [planning_master]: A*: 14 poses, 0.39 m (0.1 ms)
+[mission_node-1] [INFO] [1796900039.976938254] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796900039.985294097] [planning_master]: track: follow 14 poses, APPROACH for the last part
+[detect_server-2] [INFO] [1796900040.396835949] [detect_server]: detect: 0 (-), camera 0.457 m, inliers 99%, 318 ms
+[detect_server-2] [INFO] [1796900045.622615742] [detect_server]: camera unsubscribed (idle)
+[control_master-3] [INFO] [1796900048.377269325] [control_master]: track goal 529883113: SUCCEEDED  
+[mission_node-1] [INFO] [1796900048.477296349] [planning_master]: PATH_TRACKING -> PICK [K2] arrived at the object
+[control_master-3] [INFO] [1796900050.997239044] [control_master]: arm goal 529883123: SUCCEEDED  
+[detect_server-2] [INFO] [1796900051.681140538] [detect_server]: camera subscribed
+[detect_server-2] [INFO] [1796900052.695627998] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 100%, 1014 ms
+[mission_node-1] [INFO] [1796900052.776674403] [planning_master]: pick check failed: not within 0.100000 m of the expected place
+[mission_node-1] [INFO] [1796900052.776809410] [planning_master]: object 1 not found at pick: look again within 0.25 m of (0.54, -0.28)
+[mission_node-1] [INFO] [1796900052.776943519] [planning_master]: coverage: object 1 may lie within 0.25 m of (0.54, -0.28): 179 seen cells forgotten
+[mission_node-1] [INFO] [1796900052.776954098] [planning_master]: PICK -> SEARCH [C3] object not where expected
+[mission_node-1] [INFO] [1796900052.780830557] [planning_master]: search: 8 steps, bins too
+[control_master-3] [INFO] [1796900054.617158381] [control_master]: arm goal 529883124: SUCCEEDED  
+[detect_server-2] [INFO] [1796900056.137799587] [detect_server]:   obj 0: unknown shape, xyz (0.013, 0.081, 0.411) m, height 0.076 m, 317 px, edge False
+[detect_server-2] [INFO] [1796900056.144162513] [detect_server]: detect: 1 (unknown), camera 0.461 m, inliers 90%, 965 ms
+[mission_node-1] [INFO] [1796900056.176272163] [planning_master]: object 11: unknown at (0.74, -0.25) (class not decided)
+[control_master-3] [INFO] [1796900057.277268761] [control_master]: arm goal 529883125: SUCCEEDED  
+[detect_server-2] [INFO] [1796900058.858980079] [detect_server]: detect: 0 (-), camera 0.459 m, inliers 99%, 763 ms
+[control_master-3] [INFO] [1796900060.057280212] [control_master]: arm goal 529883126: SUCCEEDED  
+[detect_server-2] [INFO] [1796900061.009728256] [detect_server]: detect: 0 (-), camera 0.459 m, inliers 100%, 264 ms
+[control_master-3] [INFO] [1796900062.237260827] [control_master]: arm goal 529883127: SUCCEEDED  
+[detect_server-2] [INFO] [1796900063.671195856] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 99%, 792 ms
+[control_master-3] [INFO] [1796900064.897110422] [control_master]: arm goal 529883128: SUCCEEDED  
+[detect_server-2] [INFO] [1796900066.374560789] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 100%, 896 ms
+[control_master-3] [INFO] [1796900069.517262555] [control_master]: arm goal 529883129: SUCCEEDED  
+[detect_server-2] [INFO] [1796900071.071271829] [detect_server]:   obj 0: unknown shape, xyz (0.032, -0.287, 0.901) m, height 0.204 m, 85140 px, edge True
+[detect_server-2] [INFO] [1796900071.074990679] [detect_server]: detect: 1 (unknown), camera 0.364 m, inliers 57%, 738 ms
+[mission_node-1] [INFO] [1796900071.176815610] [planning_master]: object 12: unknown at (0.39, 0.47) (class not decided)
+[control_master-3] [INFO] [1796900072.277194897] [control_master]: arm goal 529883130: SUCCEEDED  
+[detect_server-2] [INFO] [1796900073.737505314] [detect_server]:   obj 0: unknown shape, xyz (-0.112, -0.325, 0.945) m, height 0.174 m, 68321 px, edge True
+[detect_server-2] [INFO] [1796900073.742426564] [detect_server]: detect: 1 (unknown), camera 0.360 m, inliers 63%, 863 ms
+[mission_node-1] [INFO] [1796900073.776806198] [planning_master]: object 13: unknown at (-0.15, 0.11) (class not decided)
+[control_master-3] [INFO] [1796900074.877284857] [control_master]: arm goal 529883131: SUCCEEDED  
+[detect_server-2] [INFO] [1796900076.410052182] [detect_server]:   obj 0: unknown shape, xyz (0.158, -0.373, 1.064) m, height 0.140 m, 54944 px, edge True
+[detect_server-2] [INFO] [1796900076.414224983] [detect_server]: detect: 1 (unknown), camera 0.358 m, inliers 71%, 818 ms
+[mission_node-1] [INFO] [1796900076.475759518] [planning_master]: object 14: unknown at (-0.39, -0.12) (class not decided)
+[control_master-3] [INFO] [1796900079.597165573] [control_master]: arm goal 529883132: SUCCEEDED  
+[mission_node-1] [INFO] [1796900079.677371048] [planning_master]: SEARCH -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900079.686003582] [planning_master]: A*: 8 poses, 0.23 m (0.1 ms)
+[mission_node-1] [INFO] [1796900079.777346915] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796900079.786709032] [planning_master]: track: follow 8 poses, APPROACH for the last part
+[detect_server-2] [INFO] [1796900081.622277670] [detect_server]: camera unsubscribed (idle)
+[control_master-3] [INFO] [1796900083.397250619] [control_master]: track goal 529883114: SUCCEEDED  
+[mission_node-1] [INFO] [1796900083.477171111] [planning_master]: PATH_TRACKING -> SEARCH [K1] arrived to look again
+[mission_node-1] [INFO] [1796900083.482461139] [planning_master]: search: 3 steps, bins too
+[control_master-3] [INFO] [1796900084.637262786] [control_master]: arm goal 529883133: SUCCEEDED  
+[detect_server-2] [INFO] [1796900085.278995883] [detect_server]: camera subscribed
+[detect_server-2] [INFO] [1796900086.265963770] [detect_server]:   obj 0: unknown shape, xyz (0.112, -0.134, 0.481) m, height 0.231 m, 33571 px, edge True
+[detect_server-2] [INFO] [1796900086.271541150] [detect_server]: detect: 1 (unknown), camera 0.460 m, inliers 81%, 992 ms
+[mission_node-1] [INFO] [1796900086.276658655] [planning_master]: object 15: unknown at (0.99, -0.21) (class not decided)
+[control_master-3] [INFO] [1796900087.397251031] [control_master]: arm goal 529883134: SUCCEEDED  
+[detect_server-2] [INFO] [1796900088.823855752] [detect_server]:   obj 0: unknown shape, xyz (0.161, -0.092, 0.424) m, height 0.249 m, 24635 px, edge True
+[detect_server-2] [INFO] [1796900088.829020305] [detect_server]: detect: 1 (unknown), camera 0.460 m, inliers 86%, 851 ms
+[mission_node-1] [INFO] [1796900088.877351293] [planning_master]: object 16: unknown at (0.92, -0.22) (class not decided)
+[control_master-3] [INFO] [1796900090.057280478] [control_master]: arm goal 529883135: SUCCEEDED  
+[detect_server-2] [INFO] [1796900091.602130365] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 99%, 923 ms
+[control_master-3] [INFO] [1796900092.817290272] [control_master]: arm goal 529883136: SUCCEEDED  
+[mission_node-1] [INFO] [1796900092.877464047] [planning_master]: SEARCH -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900092.885769279] [planning_master]: A*: 9 poses, 0.27 m (0.1 ms)
+[mission_node-1] [INFO] [1796900092.976798253] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796900092.984995139] [planning_master]: track: follow 9 poses, APPROACH for the last part
+[control_master-3] [INFO] [1796900093.817033440] [control_master]: track goal 529883115: SUCCEEDED  
+[mission_node-1] [INFO] [1796900093.876849440] [planning_master]: PATH_TRACKING -> SEARCH [K1] arrived to look again
+[mission_node-1] [INFO] [1796900093.880929249] [planning_master]: search: 3 steps, bins too
+[control_master-3] [INFO] [1796900094.977321233] [control_master]: arm goal 529883137: SUCCEEDED  
+[detect_server-2] [INFO] [1796900096.536838388] [detect_server]:   obj 0: unknown shape, xyz (0.156, -0.110, 0.437) m, height 0.240 m, 31700 px, edge True
+[detect_server-2] [INFO] [1796900096.542251391] [detect_server]: detect: 1 (unknown), camera 0.460 m, inliers 83%, 963 ms
+[control_master-3] [INFO] [1796900097.697215283] [control_master]: arm goal 529883138: SUCCEEDED  
+[detect_server-2] [INFO] [1796900099.276933978] [detect_server]:   obj 0: unknown shape, xyz (0.196, -0.033, 0.435) m, height 0.181 m, 7067 px, edge True
+[detect_server-2] [INFO] [1796900099.282328680] [detect_server]: detect: 1 (unknown), camera 0.460 m, inliers 96%, 904 ms
+[control_master-3] [INFO] [1796900100.637243686] [control_master]: arm goal 529883139: SUCCEEDED  
+[detect_server-2] [INFO] [1796900102.186268676] [detect_server]: detect: 0 (-), camera 0.459 m, inliers 99%, 907 ms
+[control_master-3] [INFO] [1796900103.377221475] [control_master]: arm goal 529883140: SUCCEEDED  
+[mission_node-1] [WARN] [1796900103.477493982] [planning_master]: object 11 (unknown) unreachable: class unclear
+[mission_node-1] [INFO] [1796900103.477543670] [planning_master]: SEARCH -> PATH_PLANNING [S11] objects recorded, on along the route
+[mission_node-1] [INFO] [1796900103.482324048] [planning_master]: A*: no path to (0.45, -1.05): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900103.595959545] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] no path, viewpoint skipped, no viewpoint left, explore a frontier
+[mission_node-1] [INFO] [1796900103.601048055] [planning_master]: A*: 9 poses, 0.30 m (0.0 ms)
+[mission_node-1] [INFO] [1796900103.676804807] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796900103.681177827] [planning_master]: track: follow 9 poses
+[detect_server-2] [INFO] [1796900104.186478704] [detect_server]:   obj 0: unknown shape, xyz (0.198, -0.033, 0.436) m, height 0.180 m, 6736 px, edge True
+[detect_server-2] [INFO] [1796900104.186696880] [detect_server]:   obj 1: unknown shape, xyz (0.012, 0.080, 0.410) m, height 0.075 m, 319 px, edge False
+[detect_server-2] [INFO] [1796900104.191027995] [detect_server]: detect: 2 (unknown, unknown), camera 0.460 m, inliers 96%, 412 ms
+[detect_server-2] [INFO] [1796900104.980857554] [detect_server]: detect: 0 (-), camera 0.459 m, inliers 99%, 201 ms
+[mission_node-1] [WARN] [1796900105.277415060] [planning_master]: path blocked ahead (pose 3 of 9): stop and replan
+[mission_node-1] [INFO] [1796900105.277579537] [planning_master]: PATH_TRACKING -> PATH_PLANNING [K14] path blocked ahead, replan
+[mission_node-1] [INFO] [1796900105.282427091] [planning_master]: A*: 9 poses, 0.30 m (0.0 ms)
+[control_master-3] [INFO] [1796900105.297362672] [control_master]: track goal 529883116: CANCELED  stopped by goal 529883117
+[control_master-3] [INFO] [1796900105.297569685] [control_master]: track goal 529883117: SUCCEEDED  stopped
+[mission_node-1] [WARN] [1796900105.378371177] [planning_master]: frontier goal (0.46, -0.54) unreachable: skipped
+[mission_node-1] [INFO] [1796900105.391516221] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] path collides with the footprint, viewpoint skipped, no viewpoint left, explore a frontier
+[mission_node-1] [INFO] [1796900105.396178681] [planning_master]: A*: no path to (0.52, -0.24): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900105.477057760] [planning_master]: frontier goal (0.52, -0.24) unreachable: skipped
+[mission_node-1] [INFO] [1796900105.489091941] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] no path, viewpoint skipped, no viewpoint left, explore a frontier
+[mission_node-1] [INFO] [1796900105.493471743] [planning_master]: A*: 10 poses, 0.30 m (0.1 ms)
+[mission_node-1] [WARN] [1796900105.578243485] [planning_master]: frontier goal (0.79, -0.66) unreachable: skipped
+[mission_node-1] [INFO] [1796900105.592676949] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] path collides with the footprint, viewpoint skipped, no viewpoint left, explore a frontier
+[mission_node-1] [INFO] [1796900105.597262479] [planning_master]: A*: no path to (0.73, -0.00): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900105.676913494] [planning_master]: frontier goal (0.73, -0.00) unreachable: skipped
+[mission_node-1] [INFO] [1796900105.687752349] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] no path, viewpoint skipped, no viewpoint left, explore a frontier
+[mission_node-1] [INFO] [1796900105.692196702] [planning_master]: A*: 20 poses, 0.70 m (0.1 ms)
+[mission_node-1] [WARN] [1796900105.778150877] [planning_master]: frontier goal (1.03, -0.96) unreachable: skipped
+[mission_node-1] [INFO] [1796900105.792440111] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] path collides with the footprint, viewpoint skipped, no viewpoint left, explore a frontier
+[mission_node-1] [INFO] [1796900105.797358246] [planning_master]: A*: 13 poses, 0.39 m (0.1 ms)
+[mission_node-1] [WARN] [1796900105.877132889] [planning_master]: frontier goal (1.06, -0.48) unreachable: skipped
+[mission_node-1] [INFO] [1796900105.883160993] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P4] path collides with the footprint, viewpoint skipped, no viewpoint left, bins not read yet, to the front of bin 0
+[mission_node-1] [INFO] [1796900105.887285391] [planning_master]: A*: no path to (0.87, -1.01): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900105.977213150] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P4] no path, bin front skipped, to the front of bin 1
+[mission_node-1] [INFO] [1796900105.981356304] [planning_master]: A*: 21 poses, 0.73 m (0.1 ms)
+[mission_node-1] [INFO] [1796900106.076696978] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796900106.080729621] [planning_master]: track: follow 21 poses
+[detect_server-2] [INFO] [1796900106.390136185] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 99%, 211 ms
+[detect_server-2] [INFO] [1796900107.404015650] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 99%, 224 ms
+[detect_server-2] [INFO] [1796900108.367799236] [detect_server]: detect: 0 (-), camera 0.461 m, inliers 99%, 90 ms
+[detect_server-2] [INFO] [1796900109.412044220] [detect_server]: detect: 0 (-), camera 0.463 m, inliers 99%, 134 ms
+[detect_server-2] [INFO] [1796900110.460708917] [detect_server]: detect: 0 (-), camera 0.462 m, inliers 99%, 181 ms
+[detect_server-2] [INFO] [1796900111.612905787] [detect_server]:   obj 0: box 124x55x39 mm fit 0.98, xyz (0.209, -0.178, 0.630) m, height 0.039 m, 5613 px, edge False
+[detect_server-2] [INFO] [1796900111.614373361] [detect_server]: detect: 1 (carton), camera 0.460 m, inliers 96%, 235 ms
+[mission_node-1] [WARN] [1796900111.677595762] [planning_master]: object 3 (carton) seen again 0.72 m away (conf 0.88 >= 0.74): moved
+[control_master-3] [INFO] [1796900111.837522901] [control_master]: track goal 529883118: SUCCEEDED  
+[mission_node-1] [INFO] [1796900111.876882629] [planning_master]: PATH_TRACKING -> SEARCH [K4] arrived at the viewpoint
+[mission_node-1] [INFO] [1796900111.881255563] [planning_master]: search: 1 steps, bins too
+[control_master-3] [INFO] [1796900114.937360792] [control_master]: arm goal 529883141: SUCCEEDED  
+[detect_server-2] [INFO] [1796900116.617837073] [detect_server]:   obj 0: unknown shape, xyz (-0.000, -0.309, 0.925) m, height 0.196 m, 68420 px, edge True
+[detect_server-2] [INFO] [1796900116.618073110] [detect_server]:   obj 1: cylinder lying d60 L172 mm fit 0.46, xyz (0.152, -0.126, 0.814) m, height 0.066 m, 3307 px, edge False
+[detect_server-2] [INFO] [1796900116.618261072] [detect_server]:   obj 2: cylinder lying d60 L81 mm fit 0.56, xyz (0.231, -0.143, 0.836) m, height 0.069 m, 720 px, edge False
+[detect_server-2] [INFO] [1796900116.618442559] [detect_server]:   obj 3: cylinder lying d44 L70 mm fit 0.72, xyz (-0.406, -0.203, 0.985) m, height 0.033 m, 463 px, edge False
+[detect_server-2] [INFO] [1796900116.622095408] [detect_server]: detect: 5 (unknown, bottle, unknown, unknown, bin_tag), camera 0.358 m, inliers 57%, 1043 ms
+[mission_node-1] [INFO] [1796900116.677253624] [planning_master]: object 17: unknown at (0.77, -1.66) (class not decided)
+[mission_node-1] [INFO] [1796900116.677299228] [planning_master]: object 18: bottle at (0.56, -1.54)
+[mission_node-1] [INFO] [1796900116.677307332] [planning_master]: object 19: unknown at (0.50, -1.59) (class not decided)
+[mission_node-1] [INFO] [1796900116.677314037] [planning_master]: object 20: unknown at (1.15, -1.50) (class not decided)
+[mission_node-1] [INFO] [1796900116.677338834] [planning_master]: bin 1: tag 31 -> plastic at (0.54, -1.72)
+[control_master-3] [INFO] [1796900119.717182285] [control_master]: arm goal 529883142: SUCCEEDED  
+[mission_node-1] [INFO] [1796900119.777862438] [planning_master]: SEARCH -> PATH_PLANNING [S15] route used up, bins not read yet, to the front of bin 2
+[mission_node-1] [INFO] [1796900119.782878042] [planning_master]: arm 0.17 rad off the drive pose: move it there before driving
+[control_master-3] [INFO] [1796900120.877329658] [control_master]: arm goal 529883143: SUCCEEDED  
+[mission_node-1] [INFO] [1796900120.977378368] [planning_master]: A*: no path to (-0.05, -1.01): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900120.978756022] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P9] no path, object 3 blocks the way: pick it
+[mission_node-1] [INFO] [1796900120.988310048] [planning_master]: A*: 9 poses, 0.28 m (0.0 ms)
+[mission_node-1] [INFO] [1796900121.077650391] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796900121.087465868] [planning_master]: track: follow 9 poses, APPROACH for the last part
+[detect_server-2] [INFO] [1796900121.793579645] [detect_server]: camera unsubscribed (idle)
+[control_master-3] [INFO] [1796900131.777210551] [control_master]: track goal 529883119: SUCCEEDED  
+[mission_node-1] [INFO] [1796900131.876458220] [planning_master]: PATH_TRACKING -> PICK [K2] arrived at the object
+[control_master-3] [INFO] [1796900134.277112063] [control_master]: arm goal 529883144: SUCCEEDED  
+[detect_server-2] [INFO] [1796900134.908839402] [detect_server]: camera subscribed
+[detect_server-2] [INFO] [1796900135.899725671] [detect_server]:   obj 0: unknown shape, xyz (0.011, -0.116, 0.460) m, height 0.221 m, 9697 px, edge True
+[detect_server-2] [INFO] [1796900135.900240695] [detect_server]: detect: 1 (unknown), camera 0.456 m, inliers 94%, 991 ms
+[mission_node-1] [INFO] [1796900135.977127410] [planning_master]: pick check failed: not within 0.100000 m of the expected place
+[mission_node-1] [INFO] [1796900135.977221014] [planning_master]: object 3 not found at pick: look again within 0.25 m of (-0.01, -0.96)
+[mission_node-1] [INFO] [1796900135.977346645] [planning_master]: coverage: object 3 may lie within 0.25 m of (-0.01, -0.96): 147 seen cells forgotten
+[mission_node-1] [INFO] [1796900135.977357441] [planning_master]: PICK -> SEARCH [C3] object not where expected
+[mission_node-1] [INFO] [1796900135.981582292] [planning_master]: search: 8 steps, bins too
+[control_master-3] [INFO] [1796900137.897150521] [control_master]: arm goal 529883145: SUCCEEDED  
+[detect_server-2] [INFO] [1796900139.387166816] [detect_server]: detect: 0 (-), camera 0.459 m, inliers 99%, 908 ms
+[control_master-3] [INFO] [1796900140.637301424] [control_master]: arm goal 529883146: SUCCEEDED  
+[detect_server-2] [INFO] [1796900142.357470984] [detect_server]:   obj 0: unknown shape, xyz (-0.182, -0.057, 0.426) m, height 0.233 m, 11940 px, edge True
+[detect_server-2] [INFO] [1796900142.357713812] [detect_server]:   obj 1: box 48x101x40 mm fit 0.99, xyz (-0.083, 0.086, 0.472) m, height 0.040 m, 6822 px, edge False
+[detect_server-2] [INFO] [1796900142.357900039] [detect_server]:   obj 2: unknown shape, xyz (-0.208, -0.140, 0.482) m, height 0.216 m, 3747 px, edge True
+[detect_server-2] [INFO] [1796900142.363408130] [detect_server]: detect: 3 (unknown, carton, unknown), camera 0.457 m, inliers 86%, 1084 ms
+[mission_node-1] [WARN] [1796900142.377317784] [planning_master]: object 3 (carton) seen again 0.05 m away (conf 0.89 >= 0.88): moved
+[mission_node-1] [INFO] [1796900142.377389744] [planning_master]: object 21: unknown at (-0.27, -1.01) (class not decided)
+[control_master-3] [INFO] [1796900143.477297203] [control_master]: arm goal 529883147: SUCCEEDED  
+[detect_server-2] [INFO] [1796900145.082151524] [detect_server]:   obj 0: unknown shape, xyz (0.011, -0.117, 0.461) m, height 0.219 m, 9470 px, edge True
+[detect_server-2] [INFO] [1796900145.087937530] [detect_server]: detect: 1 (unknown), camera 0.456 m, inliers 94%, 1009 ms
+[control_master-3] [INFO] [1796900146.317210918] [control_master]: arm goal 529883148: SUCCEEDED  
+[detect_server-2] [INFO] [1796900147.848882260] [detect_server]:   obj 0: unknown shape, xyz (0.214, -0.062, 0.471) m, height 0.171 m, 7523 px, edge True
+[detect_server-2] [INFO] [1796900147.849082428] [detect_server]:   obj 1: cylinder lying d60 L115 mm fit 0.64, xyz (-0.244, -0.247, 0.688) m, height 0.057 m, 2785 px, edge False
+[detect_server-2] [INFO] [1796900147.849231972] [detect_server]:   obj 2: cylinder lying d44 L42 mm fit 0.99, xyz (0.154, 0.055, 0.481) m, height 0.039 m, 2112 px, edge True
+[detect_server-2] [INFO] [1796900147.849377483] [detect_server]:   obj 3: cylinder lying d44 L172 mm fit 0.60, xyz (-0.283, -0.286, 0.725) m, height 0.042 m, 705 px, edge True
+[detect_server-2] [INFO] [1796900147.854714778] [detect_server]: detect: 4 (unknown, unknown, unknown, bottle), camera 0.455 m, inliers 92%, 976 ms
+[mission_node-1] [INFO] [1796900147.877752056] [planning_master]: object 22: unknown at (-0.01, -1.52) (class not decided)
+[mission_node-1] [INFO] [1796900147.877785786] [planning_master]: object 23: unknown at (-0.07, -0.98) (class not decided)
+[control_master-3] [INFO] [1796900148.997125344] [control_master]: arm goal 529883149: SUCCEEDED  
+[detect_server-2] [INFO] [1796900150.606426856] [detect_server]: detect: 0 (-), camera 0.456 m, inliers 99%, 1027 ms
+[control_master-3] [INFO] [1796900153.697369691] [control_master]: arm goal 529883150: SUCCEEDED  
+[detect_server-2] [INFO] [1796900155.342748908] [detect_server]:   obj 0: unknown shape, xyz (-0.036, 0.007, 0.677) m, height 0.308 m, 63077 px, edge True -> dropped (> max_object_height)
+[detect_server-2] [INFO] [1796900155.342950637] [detect_server]:   obj 1: unknown shape, xyz (-0.226, -0.020, 0.454) m, height 0.319 m, 5990 px, edge True -> dropped (> max_object_height)
+[detect_server-2] [INFO] [1796900155.345770543] [detect_server]: detect: 0 (-), camera 0.698 m, inliers 62%, 966 ms
+[control_master-3] [INFO] [1796900156.637162328] [control_master]: arm goal 529883151: SUCCEEDED  
+[detect_server-2] [INFO] [1796900158.352933082] [detect_server]:   obj 0: unknown shape, xyz (-0.170, 0.013, 0.675) m, height 0.415 m, 43996 px, edge True -> dropped (> max_object_height)
+[detect_server-2] [INFO] [1796900158.353164728] [detect_server]:   obj 1: unknown shape, xyz (0.175, -0.011, 0.682) m, height 0.265 m, 18502 px, edge True -> dropped (> max_object_height)
+[detect_server-2] [INFO] [1796900158.353340243] [detect_server]:   obj 2: unknown shape, xyz (0.092, -0.193, 0.694) m, height 0.048 m, 3557 px, edge True
+[detect_server-2] [INFO] [1796900158.353513839] [detect_server]:   obj 3: unknown shape, xyz (0.011, 0.046, 0.408) m, height 0.422 m, 419 px, edge False -> dropped (> max_object_height)
+[detect_server-2] [INFO] [1796900158.356517039] [detect_server]: detect: 1 (unknown), camera 0.716 m, inliers 49%, 1178 ms
+[mission_node-1] [INFO] [1796900158.377243075] [planning_master]: object 24: unknown at (0.25, -1.11) (class not decided)
+[control_master-3] [INFO] [1796900159.517281190] [control_master]: arm goal 529883152: SUCCEEDED  
+[detect_server-2] [INFO] [1796900161.230332654] [detect_server]:   obj 0: unknown shape, xyz (-0.048, -0.259, 0.803) m, height 0.207 m, 90493 px, edge True
+[detect_server-2] [INFO] [1796900161.230533895] [detect_server]:   obj 1: cylinder standing d56 L148 mm fit 0.63, xyz (-0.303, -0.078, 0.662) m, height 0.143 m, 1493 px, edge True
+[detect_server-2] [INFO] [1796900161.230686411] [detect_server]:   obj 2: cylinder standing d58 L90 mm fit 0.95, xyz (-0.345, -0.075, 0.714) m, height 0.086 m, 745 px, edge True
+[detect_server-2] [INFO] [1796900161.233985212] [detect_server]: detect: 4 (unknown, bottle, bottle, bin_tag), camera 0.351 m, inliers 49%, 1056 ms
+[mission_node-1] [INFO] [1796900161.276086080] [planning_master]: object 25: unknown at (-0.33, -1.59) (class not decided)
+[mission_node-1] [INFO] [1796900161.276131352] [planning_master]: object 26: bottle at (0.01, -1.66) (class not decided)
+[mission_node-1] [INFO] [1796900161.276141982] [planning_master]: bin 2: tag 30 -> can at (-0.09, -1.75)
+[control_master-3] [INFO] [1796900164.357326092] [control_master]: arm goal 529883153: SUCCEEDED  
+[mission_node-1] [INFO] [1796900164.376616267] [planning_master]: SEARCH -> PATH_PLANNING [S15] route used up, bins not read yet, to the front of bin 0
+[mission_node-1] [INFO] [1796900164.380700936] [planning_master]: arm 0.18 rad off the drive pose: move it there before driving
+[control_master-3] [INFO] [1796900165.477327292] [control_master]: arm goal 529883154: SUCCEEDED  
+[mission_node-1] [INFO] [1796900165.576358976] [planning_master]: A*: 27 poses, 0.86 m (0.2 ms)
+[mission_node-1] [INFO] [1796900165.576431145] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796900165.579872639] [planning_master]: track: follow 27 poses
+[detect_server-2] [INFO] [1796900166.009496485] [detect_server]:   obj 0: unknown shape, xyz (0.013, -0.131, 0.469) m, height 0.186 m, 7404 px, edge True
+[detect_server-2] [INFO] [1796900166.009688339] [detect_server]:   obj 1: cylinder lying d44 L83 mm fit 0.96, xyz (0.030, 0.013, 0.492) m, height 0.040 m, 3490 px, edge True
+[detect_server-2] [INFO] [1796900166.011413943] [detect_server]: detect: 2 (unknown, unknown), camera 0.452 m, inliers 93%, 333 ms
+[detect_server-2] [INFO] [1796900167.107147353] [detect_server]:   obj 0: unknown shape, xyz (-0.152, -0.090, 0.403) m, height 0.267 m, 17719 px, edge True -> dropped (> max_object_height)
+[detect_server-2] [INFO] [1796900167.107346320] [detect_server]:   obj 1: cylinder lying d44 L88 mm fit 0.99, xyz (-0.073, 0.086, 0.471) m, height 0.040 m, 5880 px, edge False
+[detect_server-2] [INFO] [1796900167.108663234] [detect_server]: detect: 1 (unknown), camera 0.457 m, inliers 86%, 320 ms
+[detect_server-2] [INFO] [1796900167.908768930] [detect_server]:   obj 0: cylinder lying d60 L89 mm fit 1.00, xyz (-0.326, -0.276, 0.711) m, height 0.052 m, 1836 px, edge True
+[detect_server-2] [INFO] [1796900167.908962459] [detect_server]:   obj 1: unknown shape, xyz (-0.112, 0.118, 0.430) m, height 0.041 m, 1639 px, edge False
+[detect_server-2] [INFO] [1796900167.910413339] [detect_server]: detect: 2 (unknown, unknown), camera 0.460 m, inliers 98%, 130 ms
+[mission_node-1] [INFO] [1796900167.978065421] [planning_master]: object 27: unknown at (-0.55, -0.76) (class not decided)
+[detect_server-2] [INFO] [1796900168.894816446] [detect_server]: detect: 0 (-), camera 0.461 m, inliers 99%, 106 ms
+[detect_server-2] [INFO] [1796900170.189009045] [detect_server]: detect: 0 (-), camera 0.462 m, inliers 99%, 409 ms
+[detect_server-2] [INFO] [1796900170.838186691] [detect_server]: detect: 0 (-), camera 0.461 m, inliers 99%, 58 ms
+[detect_server-2] [INFO] [1796900172.086060005] [detect_server]:   obj 0: box 115x62x35 mm fit 0.76, xyz (0.206, -0.166, 0.628) m, height 0.035 m, 4830 px, edge False
+[detect_server-2] [INFO] [1796900172.087533523] [detect_server]: detect: 1 (carton), camera 0.460 m, inliers 97%, 172 ms
+[mission_node-1] [WARN] [1796900172.178508900] [planning_master]: object 3 (carton) seen again 0.84 m away with lower confidence: ignored
+[detect_server-2] [INFO] [1796900173.094288847] [detect_server]:   obj 0: box 113x56x34 mm fit 0.70, xyz (-0.058, -0.071, 0.580) m, height 0.035 m, 5338 px, edge False
+[detect_server-2] [INFO] [1796900173.096172086] [detect_server]: detect: 1 (carton), camera 0.458 m, inliers 96%, 216 ms
+[mission_node-1] [WARN] [1796900173.177405141] [planning_master]: object 3 (carton) seen again 0.85 m away with lower confidence: ignored
+[detect_server-2] [INFO] [1796900174.297777821] [detect_server]:   obj 0: cylinder lying d44 L47 mm fit 0.60, xyz (-0.083, 0.084, 0.471) m, height 0.035 m, 3955 px, edge False
+[detect_server-2] [INFO] [1796900174.298023849] [detect_server]:   obj 1: cylinder lying d60 L136 mm fit 0.52, xyz (0.270, -0.254, 0.675) m, height 0.059 m, 3128 px, edge True
+[detect_server-2] [INFO] [1796900174.298225865] [detect_server]:   obj 2: cylinder standing d52 L106 mm fit 0.93, xyz (0.292, -0.237, 0.635) m, height 0.105 m, 894 px, edge True
+[detect_server-2] [INFO] [1796900174.300065803] [detect_server]: detect: 3 (unknown, can, bottle), camera 0.459 m, inliers 95%, 256 ms
+[mission_node-1] [INFO] [1796900174.377599023] [planning_master]: object 28: unknown at (0.80, -1.03) (class not decided)
+[mission_node-1] [INFO] [1796900174.377634880] [planning_master]: object 29: can at (0.90, -1.55) (class not decided)
+[mission_node-1] [INFO] [1796900174.377643707] [planning_master]: object 30: bottle at (0.85, -1.55) (class not decided)
+[mission_node-1] [WARN] [1796900175.178060818] [planning_master]: path blocked ahead (pose 22 of 27): stop and replan
+[mission_node-1] [INFO] [1796900175.178408656] [planning_master]: PATH_TRACKING -> PATH_PLANNING [K14] path blocked ahead, replan
+[mission_node-1] [INFO] [1796900175.183990644] [planning_master]: A*: no path to (0.87, -1.01): goal inside the drive padding (0.0 ms)
+[control_master-3] [INFO] [1796900175.197509356] [control_master]: track goal 529883120: CANCELED  stopped by goal 529883121
+[control_master-3] [INFO] [1796900175.197654644] [control_master]: track goal 529883121: SUCCEEDED  stopped
+[detect_server-2] [WARN] [1796900175.201641479] [detect_server.action_server]: publish_feedback() called on a goal handle not in executing state, ignoring
+[detect_server-2] [WARN] [1796900175.208774729] [detect_server.action_server]: publish_feedback() called on a goal handle not in executing state, ignoring
+[detect_server-2] [INFO] [1796900175.211761076] [detect_server]: detect: 0 (-), camera 0.459 m, inliers 100%, 132 ms
+[mission_node-1] [INFO] [1796900175.278553984] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P4] no path, bin front skipped, to the front of bin 0
+[mission_node-1] [INFO] [1796900175.283338010] [planning_master]: A*: no path to (0.87, -1.01): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900175.378303575] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P4] no path, bin front skipped, to the front of bin 0
+[mission_node-1] [INFO] [1796900175.383326688] [planning_master]: A*: no path to (0.87, -1.01): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900175.478884399] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S17] bin tags not read in front of the bins, look at bin 0 once more from farther
+[mission_node-1] [INFO] [1796900175.483611330] [planning_master]: A*: no path to (0.87, -0.91): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900175.579006301] [planning_master]: bin 0: paper inferred from the other two tags (its front could not be reached)
+[mission_node-1] [INFO] [1796900175.579303646] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S18] object to pick
+[mission_node-1] [INFO] [1796900175.589414010] [planning_master]: A*: 11 poses, 0.32 m (0.0 ms)
+[mission_node-1] [INFO] [1796900175.677507183] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900175.687129455] [planning_master]: A*: 11 poses, 0.38 m (0.1 ms)
+[mission_node-1] [INFO] [1796900175.777737124] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900175.787553835] [planning_master]: A*: 14 poses, 0.43 m (0.1 ms)
+[mission_node-1] [INFO] [1796900175.877480061] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900175.887306620] [planning_master]: A*: no path to (0.35, -1.35): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900175.977524926] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900175.987326251] [planning_master]: A*: no path to (0.83, -1.44): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900176.077411640] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900176.086953531] [planning_master]: A*: no path to (0.29, -1.48): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900176.177501970] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900176.187115256] [planning_master]: A*: no path to (0.84, -1.59): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900176.277552309] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900176.287360332] [planning_master]: A*: no path to (0.51, -1.81): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900176.379774094] [planning_master]: object 18 (bottle) unreachable: no path
+[mission_node-1] [INFO] [1796900176.380010092] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P3] object to pick
+[mission_node-1] [INFO] [1796900176.389936847] [planning_master]: A*: no path to (0.22, -1.00): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900176.477406968] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900176.487293499] [planning_master]: A*: 19 poses, 0.65 m (0.1 ms)
+[mission_node-1] [INFO] [1796900176.577684194] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796900176.587153342] [planning_master]: track: follow 19 poses, APPROACH for the last part
+[detect_server-2] [INFO] [1796900176.911730789] [detect_server]: detect: 0 (-), camera 0.459 m, inliers 99%, 218 ms
+[detect_server-2] [INFO] [1796900177.860687302] [detect_server]: detect: 0 (-), camera 0.459 m, inliers 100%, 81 ms
+[detect_server-2] [INFO] [1796900178.890282380] [detect_server]: detect: 0 (-), camera 0.461 m, inliers 99%, 111 ms
+[detect_server-2] [INFO] [1796900180.022557655] [detect_server]: detect: 0 (-), camera 0.461 m, inliers 99%, 144 ms
+[detect_server-2] [INFO] [1796900181.124151603] [detect_server]: detect: 0 (-), camera 0.461 m, inliers 99%, 244 ms
+[detect_server-2] [INFO] [1796900182.252362752] [detect_server]:   obj 0: box 59x128x40 mm fit 1.00, xyz (-0.218, -0.192, 0.658) m, height 0.040 m, 5439 px, edge False
+[detect_server-2] [INFO] [1796900182.252885867] [detect_server]: detect: 1 (carton), camera 0.460 m, inliers 96%, 211 ms
+[mission_node-1] [WARN] [1796900182.277806883] [planning_master]: object 3 (carton) seen again 0.05 m away (conf 0.90 >= 0.89): moved
+[detect_server-2] [INFO] [1796900187.622922121] [detect_server]: camera unsubscribed (idle)
+[control_master-3] [INFO] [1796900190.357202138] [control_master]: track goal 529883122: SUCCEEDED  
+[mission_node-1] [INFO] [1796900190.377495590] [planning_master]: PATH_TRACKING -> PICK [K2] arrived at the object
+[control_master-3] [INFO] [1796900192.997226393] [control_master]: arm goal 529883155: SUCCEEDED  
+[detect_server-2] [INFO] [1796900193.586384473] [detect_server]: camera subscribed
+[detect_server-2] [INFO] [1796900194.825448922] [detect_server]:   obj 0: unknown shape, xyz (0.018, -0.084, 0.401) m, height 0.257 m, 12912 px, edge True -> dropped (> max_object_height)
+[detect_server-2] [INFO] [1796900194.825690123] [detect_server]:   obj 1: cylinder lying d44 L43 mm fit 0.99, xyz (0.137, 0.071, 0.472) m, height 0.040 m, 1518 px, edge True
+[detect_server-2] [INFO] [1796900194.826187312] [detect_server]: detect: 1 (unknown), camera 0.456 m, inliers 90%, 1239 ms
+[mission_node-1] [INFO] [1796900194.876224262] [planning_master]: pick check failed: seen as unknown
+[mission_node-1] [INFO] [1796900194.876454101] [planning_master]: PICK -> PATH_PLANNING [C6] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900194.884153868] [planning_master]: A*: 9 poses, 0.28 m (0.1 ms)
+[mission_node-1] [INFO] [1796900194.976233159] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900194.983777202] [planning_master]: A*: no path to (0.10, -1.04): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900195.076223932] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900195.084155204] [planning_master]: A*: 13 poses, 0.37 m (0.1 ms)
+[mission_node-1] [INFO] [1796900195.176374868] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796900195.184617819] [planning_master]: track: follow 13 poses, APPROACH for the last part
+[detect_server-2] [INFO] [1796900195.569886375] [detect_server]:   obj 0: unknown shape, xyz (0.017, -0.083, 0.401) m, height 0.258 m, 12460 px, edge True -> dropped (> max_object_height)
+[detect_server-2] [INFO] [1796900195.570326426] [detect_server]: detect: 0 (-), camera 0.456 m, inliers 90%, 292 ms
+[detect_server-2] [INFO] [1796900196.566155046] [detect_server]:   obj 0: unknown shape, xyz (-0.077, -0.072, 0.373) m, height 0.277 m, 15393 px, edge True -> dropped (> max_object_height)
+[detect_server-2] [INFO] [1796900196.566597260] [detect_server]: detect: 0 (-), camera 0.457 m, inliers 89%, 288 ms
+[detect_server-2] [INFO] [1796900197.515429544] [detect_server]:   obj 0: box 51x113x42 mm fit 0.98, xyz (-0.086, 0.100, 0.462) m, height 0.042 m, 7886 px, edge False
+[detect_server-2] [INFO] [1796900197.515655051] [detect_server]:   obj 1: cylinder lying d60 L125 mm fit 0.85, xyz (-0.296, -0.253, 0.688) m, height 0.067 m, 3653 px, edge True
+[detect_server-2] [INFO] [1796900197.516203624] [detect_server]: detect: 2 (carton, can), camera 0.460 m, inliers 94%, 237 ms
+[detect_server-2] [INFO] [1796900198.620776767] [detect_server]: detect: 0 (-), camera 0.461 m, inliers 99%, 241 ms
+[control_master-3] [INFO] [1796900202.397460262] [control_master]: track goal 529883123: SUCCEEDED  
+[mission_node-1] [INFO] [1796900202.478045856] [planning_master]: PATH_TRACKING -> SEARCH [K1] arrived to look again
+[mission_node-1] [INFO] [1796900202.483392870] [planning_master]: search: 3 steps
+[control_master-3] [INFO] [1796900203.617080552] [control_master]: arm goal 529883156: SUCCEEDED  
+[detect_server-2] [INFO] [1796900203.622130399] [detect_server]: camera unsubscribed (idle)
+[detect_server-2] [INFO] [1796900204.281709542] [detect_server]: camera subscribed
+[detect_server-2] [INFO] [1796900205.381217284] [detect_server]:   obj 0: unknown shape, xyz (0.143, -0.093, 0.411) m, height 0.254 m, 43575 px, edge True -> dropped (> max_object_height)
+[detect_server-2] [INFO] [1796900205.381648149] [detect_server]: detect: 0 (-), camera 0.457 m, inliers 76%, 1100 ms
+[control_master-3] [INFO] [1796900206.597209637] [control_master]: arm goal 529883157: SUCCEEDED  
+[detect_server-2] [INFO] [1796900208.244643916] [detect_server]:   obj 0: unknown shape, xyz (0.170, -0.037, 0.405) m, height 0.228 m, 13997 px, edge True
+[detect_server-2] [INFO] [1796900208.245082923] [detect_server]: detect: 1 (unknown), camera 0.458 m, inliers 91%, 966 ms
+[control_master-3] [INFO] [1796900209.417231782] [control_master]: arm goal 529883158: SUCCEEDED  
+[detect_server-2] [INFO] [1796900210.994849266] [detect_server]: detect: 0 (-), camera 0.458 m, inliers 99%, 917 ms
+[control_master-3] [INFO] [1796900212.297313502] [control_master]: arm goal 529883159: SUCCEEDED  
+[mission_node-1] [INFO] [1796900212.377904276] [planning_master]: SEARCH -> PATH_PLANNING [S1] object to pick
+[mission_node-1] [INFO] [1796900212.388697006] [planning_master]: A*: 12 poses, 0.38 m (0.1 ms)
+[mission_node-1] [INFO] [1796900212.479048259] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796900212.489465227] [planning_master]: track: follow 12 poses, APPROACH for the last part
+[detect_server-2] [INFO] [1796900212.939593214] [detect_server]:   obj 0: unknown shape, xyz (0.172, -0.034, 0.409) m, height 0.218 m, 12726 px, edge True
+[detect_server-2] [INFO] [1796900212.939825247] [detect_server]:   obj 1: unknown shape, xyz (0.013, 0.077, 0.410) m, height 0.078 m, 423 px, edge False
+[detect_server-2] [INFO] [1796900212.940245394] [detect_server]: detect: 2 (unknown, unknown), camera 0.458 m, inliers 92%, 253 ms
+[mission_node-1] [INFO] [1796900212.977952491] [planning_master]: object 31: unknown at (0.02, -0.94) (class not decided)
+[detect_server-2] [INFO] [1796900213.875639329] [detect_server]:   obj 0: unknown shape, xyz (0.141, -0.101, 0.425) m, height 0.250 m, 42024 px, edge True
+[detect_server-2] [INFO] [1796900213.876186289] [detect_server]: detect: 1 (unknown), camera 0.457 m, inliers 77%, 214 ms
+[mission_node-1] [INFO] [1796900213.977635067] [planning_master]: object 32: unknown at (-0.21, -1.03) (class not decided)
+[mission_node-1] [WARN] [1796900213.977686997] [planning_master]: path blocked ahead (pose 3 of 12): stop and replan
+[mission_node-1] [INFO] [1796900213.977769455] [planning_master]: PATH_TRACKING -> PATH_PLANNING [K14] path blocked ahead, replan
+[mission_node-1] [INFO] [1796900213.987608622] [planning_master]: A*: 12 poses, 0.38 m (0.1 ms)
+[control_master-3] [INFO] [1796900213.997277497] [control_master]: track goal 529883124: CANCELED  stopped by goal 529883125
+[control_master-3] [INFO] [1796900213.997469291] [control_master]: track goal 529883125: SUCCEEDED  stopped
+[mission_node-1] [INFO] [1796900214.078245720] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900214.088528930] [planning_master]: A*: no path to (0.15, -1.01): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900214.177623350] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900214.187065823] [planning_master]: A*: 14 poses, 0.45 m (0.1 ms)
+[mission_node-1] [INFO] [1796900214.277225773] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900214.286638055] [planning_master]: A*: no path to (0.05, -1.12): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900214.377599904] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900214.387179761] [planning_master]: A*: no path to (-0.33, -1.06): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900214.479604548] [planning_master]: object 3 (carton) unreachable: no path
+[mission_node-1] [INFO] [1796900214.480064700] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900214.490177505] [planning_master]: A*: no path to (-0.01, -0.67): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900214.577422593] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900214.587185140] [planning_master]: A*: no path to (-0.15, -0.72): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900214.677684255] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900214.688254863] [planning_master]: A*: 9 poses, 0.30 m (0.1 ms)
+[mission_node-1] [INFO] [1796900214.776400262] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900214.784234211] [planning_master]: A*: no path to (-0.24, -0.84): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900214.877427988] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900214.888904416] [planning_master]: A*: 12 poses, 0.37 m (0.1 ms)
+[mission_node-1] [INFO] [1796900214.977408015] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900214.986873372] [planning_master]: A*: no path to (-0.26, -0.99): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900215.077841553] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900215.088349550] [planning_master]: A*: no path to (0.29, -0.90): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900215.177465061] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900215.187094154] [planning_master]: A*: no path to (0.07, -1.22): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900215.278249024] [planning_master]: object 31 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900215.278669303] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900215.288764704] [planning_master]: A*: no path to (0.03, -0.72): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900215.377596916] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900215.387653566] [planning_master]: A*: no path to (-0.11, -0.71): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900215.477570707] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900215.487542621] [planning_master]: A*: no path to (0.15, -0.80): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900215.576628280] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900215.584972645] [planning_master]: A*: no path to (-0.24, -0.77): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900215.677422592] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900215.687450789] [planning_master]: A*: no path to (0.22, -0.93): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900215.777730659] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900215.788351709] [planning_master]: A*: no path to (-0.32, -0.90): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900215.876210118] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900215.883999186] [planning_master]: A*: no path to (0.21, -1.07): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900215.976384267] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900215.984169078] [planning_master]: A*: no path to (-0.14, -1.25): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900216.078322027] [planning_master]: object 23 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900216.078647789] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900216.089213690] [planning_master]: A*: no path to (0.01, -0.80): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900216.177507634] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900216.187102381] [planning_master]: A*: no path to (-0.12, -0.74): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900216.277748044] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900216.288944019] [planning_master]: A*: no path to (0.10, -0.91): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900216.377358550] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900216.386870201] [planning_master]: A*: no path to (-0.27, -0.77): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900216.477791756] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900216.487465931] [planning_master]: A*: no path to (0.13, -1.05): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900216.577512497] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900216.587143022] [planning_master]: A*: no path to (-0.38, -0.86): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900216.677356776] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900216.687340096] [planning_master]: A*: no path to (0.08, -1.18): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900216.777409201] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900216.787564322] [planning_master]: A*: no path to (-0.31, -1.25): no path on the drive grid (0.5 ms)
+[mission_node-1] [WARN] [1796900216.879602932] [planning_master]: object 9 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900216.879884519] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900216.889310717] [planning_master]: A*: no path to (-0.02, -0.82): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900216.977440527] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900216.987019819] [planning_master]: A*: no path to (-0.15, -0.76): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900217.077502541] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900217.087147123] [planning_master]: A*: no path to (0.06, -0.95): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900217.177467308] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900217.187695971] [planning_master]: A*: no path to (-0.30, -0.76): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900217.277306777] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900217.286677180] [planning_master]: A*: no path to (0.06, -1.09): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900217.377229672] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900217.386422110] [planning_master]: A*: no path to (-0.42, -0.84): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900217.476211138] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900217.484592495] [planning_master]: A*: no path to (-0.00, -1.22): no path on the drive grid (0.5 ms)
+[mission_node-1] [INFO] [1796900217.576328887] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900217.583792893] [planning_master]: A*: no path to (-0.40, -1.24): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900217.679780067] [planning_master]: object 32 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900217.680057071] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900217.690206569] [planning_master]: A*: no path to (-0.05, -0.84): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900217.777320688] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900217.787127666] [planning_master]: A*: no path to (-0.17, -0.75): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900217.877263074] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900217.886835405] [planning_master]: A*: no path to (0.00, -0.97): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900217.977360134] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900217.986649203] [planning_master]: A*: no path to (-0.31, -0.73): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900218.076145398] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900218.083233264] [planning_master]: A*: no path to (-0.01, -1.12): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900218.177462064] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900218.186559542] [planning_master]: A*: no path to (-0.45, -0.79): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900218.277265470] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900218.286494610] [planning_master]: A*: no path to (-0.10, -1.23): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900218.377457567] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900218.386861704] [planning_master]: A*: no path to (-0.49, -1.19): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900218.479730589] [planning_master]: object 21 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900218.479911763] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900218.488772467] [planning_master]: A*: no path to (0.07, -0.90): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900218.577249043] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900218.586577497] [planning_master]: A*: no path to (-0.01, -1.02): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900218.677108841] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900218.686395582] [planning_master]: A*: no path to (0.20, -0.84): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900218.776385473] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900218.784477570] [planning_master]: A*: no path to (-0.03, -1.16): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900218.877220468] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900218.886489402] [planning_master]: A*: 17 poses, 0.57 m (0.1 ms)
+[mission_node-1] [INFO] [1796900218.977365399] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900218.986428988] [planning_master]: A*: no path to (0.04, -1.29): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900219.077096699] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900219.086661577] [planning_master]: A*: 21 poses, 0.72 m (0.1 ms)
+[detect_server-2] [INFO] [1796900219.121471139] [detect_server]: camera unsubscribed (idle)
+[mission_node-1] [INFO] [1796900219.176087241] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900219.183562268] [planning_master]: A*: 31 poses, 1.05 m (0.1 ms)
+[mission_node-1] [WARN] [1796900219.278435418] [planning_master]: object 24 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900219.278602864] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900219.286501750] [planning_master]: A*: no path to (-0.15, -0.87): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900219.376107161] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900219.384179784] [planning_master]: A*: no path to (-0.25, -0.76): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900219.477187340] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900219.486490111] [planning_master]: A*: no path to (-0.13, -1.01): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900219.577100013] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900219.586083901] [planning_master]: A*: no path to (-0.38, -0.71): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900219.677089938] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900219.686059221] [planning_master]: A*: no path to (-0.18, -1.15): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900219.776029593] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900219.783917624] [planning_master]: A*: no path to (-0.53, -0.73): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900219.877289064] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900219.886354578] [planning_master]: A*: no path to (-0.29, -1.24): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900219.977336171] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900219.986231185] [planning_master]: A*: no path to (-0.66, -1.10): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900220.079515659] [planning_master]: object 7 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900220.079962237] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900220.090081206] [planning_master]: A*: 14 poses, 0.44 m (0.1 ms)
+[mission_node-1] [INFO] [1796900220.177564980] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900220.187147164] [planning_master]: A*: 14 poses, 0.44 m (0.1 ms)
+[mission_node-1] [INFO] [1796900220.277112819] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900220.286884537] [planning_master]: A*: 17 poses, 0.51 m (0.1 ms)
+[mission_node-1] [INFO] [1796900220.378718818] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900220.388978950] [planning_master]: A*: 16 poses, 0.48 m (0.1 ms)
+[mission_node-1] [INFO] [1796900220.477197691] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900220.488013037] [planning_master]: A*: 21 poses, 0.66 m (0.1 ms)
+[mission_node-1] [INFO] [1796900220.577165760] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900220.586400482] [planning_master]: A*: no path to (0.15, -0.26): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900220.677079595] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900220.686020056] [planning_master]: A*: no path to (-0.40, -0.38): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900220.777212376] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900220.786549263] [planning_master]: A*: no path to (-0.18, -0.04): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900220.878370253] [planning_master]: object 5 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900220.878589009] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900220.888113720] [planning_master]: A*: no path to (-0.27, -0.77): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900220.977536270] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900220.986888252] [planning_master]: A*: 20 poses, 0.57 m (0.1 ms)
+[mission_node-1] [INFO] [1796900221.077340840] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900221.087583573] [planning_master]: A*: no path to (-0.32, -0.91): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900221.177253687] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900221.186260485] [planning_master]: A*: no path to (-0.38, -0.52): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900221.277523055] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900221.288147375] [planning_master]: A*: no path to (-0.44, -1.00): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900221.377295767] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900221.387105278] [planning_master]: A*: no path to (-0.52, -0.46): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900221.477244031] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900221.486365816] [planning_master]: A*: no path to (-0.58, -1.02): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900221.577294885] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900221.586614820] [planning_master]: A*: no path to (-0.83, -0.71): goal outside the map (0.0 ms)
+[mission_node-1] [WARN] [1796900221.679537318] [planning_master]: object 27 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900221.679750834] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900221.688854120] [planning_master]: A*: no path to (-0.31, -0.76): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900221.777248618] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900221.787322482] [planning_master]: A*: 21 poses, 0.60 m (0.1 ms)
+[mission_node-1] [INFO] [1796900221.877275808] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900221.886899647] [planning_master]: A*: no path to (-0.36, -0.89): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900221.977525699] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900221.986868131] [planning_master]: A*: no path to (-0.41, -0.49): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900222.077209650] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900222.086800037] [planning_master]: A*: no path to (-0.48, -0.97): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900222.177371123] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900222.186366415] [planning_master]: A*: no path to (-0.54, -0.44): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900222.277318619] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900222.286409633] [planning_master]: A*: no path to (-0.62, -0.99): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900222.377410104] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900222.387292400] [planning_master]: A*: no path to (-0.86, -0.68): goal outside the map (0.0 ms)
+[mission_node-1] [WARN] [1796900222.478986260] [planning_master]: object 10 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900222.479292454] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900222.487797763] [planning_master]: A*: 16 poses, 0.54 m (0.1 ms)
+[mission_node-1] [INFO] [1796900222.577648927] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796900222.587564493] [planning_master]: track: follow 16 poses, APPROACH for the last part
+[detect_server-2] [INFO] [1796900222.680867765] [detect_server]: camera subscribed
+[detect_server-2] [INFO] [1796900223.123770325] [detect_server]:   obj 0: unknown shape, xyz (-0.084, -0.111, 0.460) m, height 0.287 m, 74700 px, edge True -> dropped (> max_object_height)
+[detect_server-2] [INFO] [1796900223.123992047] [detect_server]:   obj 1: cylinder lying d44 L48 mm fit 1.00, xyz (-0.074, 0.114, 0.452) m, height 0.041 m, 2317 px, edge False
+[detect_server-2] [INFO] [1796900223.124467505] [detect_server]: detect: 1 (unknown), camera 0.458 m, inliers 56%, 443 ms
+[mission_node-1] [INFO] [1796900223.177390145] [planning_master]: object 33: unknown at (-0.10, -0.95) (class not decided)
+[detect_server-2] [INFO] [1796900223.840194802] [detect_server]:   obj 0: unknown shape, xyz (-0.175, -0.139, 0.506) m, height 0.226 m, 64887 px, edge True
+[detect_server-2] [INFO] [1796900223.840608205] [detect_server]: detect: 1 (unknown), camera 0.459 m, inliers 66%, 161 ms
+[detect_server-2] [INFO] [1796900224.904025128] [detect_server]:   obj 0: unknown shape, xyz (-0.250, -0.217, 0.620) m, height 0.123 m, 18452 px, edge True
+[detect_server-2] [INFO] [1796900224.904304628] [detect_server]:   obj 1: unknown shape, xyz (0.012, 0.081, 0.412) m, height 0.072 m, 309 px, edge False
+[detect_server-2] [INFO] [1796900224.904840613] [detect_server]: detect: 2 (unknown, unknown), camera 0.459 m, inliers 90%, 225 ms
+[mission_node-1] [INFO] [1796900224.977810249] [planning_master]: object 34: unknown at (-0.13, -0.75) (class not decided)
+[mission_node-1] [WARN] [1796900225.678091487] [planning_master]: path blocked ahead (pose 2 of 16): stop and replan
+[mission_node-1] [INFO] [1796900225.678204252] [planning_master]: PATH_TRACKING -> PATH_PLANNING [K14] path blocked ahead, replan
+[mission_node-1] [INFO] [1796900225.690970965] [planning_master]: A*: 18 poses, 0.59 m (0.1 ms)
+[control_master-3] [INFO] [1796900225.697287546] [control_master]: track goal 529883126: CANCELED  stopped by goal 529883127
+[control_master-3] [INFO] [1796900225.697471454] [control_master]: track goal 529883127: SUCCEEDED  stopped
+[mission_node-1] [INFO] [1796900225.778235446] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900225.789403964] [planning_master]: A*: 18 poses, 0.61 m (0.1 ms)
+[mission_node-1] [INFO] [1796900225.878002066] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900225.888831709] [planning_master]: A*: no path to (-0.01, -0.35): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900225.978132363] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900225.988767718] [planning_master]: A*: 20 poses, 0.71 m (0.1 ms)
+[mission_node-1] [INFO] [1796900226.077504498] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900226.086935833] [planning_master]: A*: no path to (-0.07, -0.22): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900226.178234057] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900226.190120773] [planning_master]: A*: 20 poses, 0.70 m (0.1 ms)
+[mission_node-1] [INFO] [1796900226.276432019] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900226.285299641] [planning_master]: A*: no path to (-0.06, -0.08): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900226.376339300] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900226.384851664] [planning_master]: A*: no path to (0.30, 0.09): no path on the drive grid (0.4 ms)
+[mission_node-1] [WARN] [1796900226.478873267] [planning_master]: object 6 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900226.479157202] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900226.489080651] [planning_master]: A*: no path to (0.13, -0.85): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900226.577474778] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900226.589096509] [planning_master]: A*: 10 poses, 0.32 m (0.1 ms)
+[mission_node-1] [INFO] [1796900226.677640046] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900226.687708843] [planning_master]: A*: no path to (0.04, -0.96): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900226.778102591] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900226.789333228] [planning_master]: A*: 12 poses, 0.38 m (0.1 ms)
+[mission_node-1] [INFO] [1796900226.876353542] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900226.884204280] [planning_master]: A*: no path to (-0.08, -1.02): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900226.976475487] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900226.984962828] [planning_master]: A*: no path to (-0.05, -0.48): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900227.077546089] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900227.087277720] [planning_master]: A*: no path to (-0.22, -1.01): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900227.177901161] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900227.187521766] [planning_master]: A*: no path to (-0.40, -0.66): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900227.278400527] [planning_master]: object 34 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900227.278875231] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900227.288772697] [planning_master]: A*: no path to (0.02, -0.69): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900227.377420089] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900227.387047083] [planning_master]: A*: no path to (-0.12, -0.67): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900227.477590709] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900227.488176691] [planning_master]: A*: no path to (0.13, -0.78): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900227.577504188] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900227.587237282] [planning_master]: A*: no path to (-0.26, -0.72): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900227.678276965] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900227.688986099] [planning_master]: A*: no path to (0.18, -0.92): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900227.777213000] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900227.786835751] [planning_master]: A*: no path to (-0.35, -0.84): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900227.877774657] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900227.888472473] [planning_master]: A*: no path to (0.16, -1.05): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900227.976433397] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900227.984402840] [planning_master]: A*: no path to (-0.20, -1.21): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900228.080103923] [planning_master]: object 33 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900228.080373286] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900228.089822128] [planning_master]: A*: no path to (0.06, -0.34): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900228.177527869] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900228.187882837] [planning_master]: A*: no path to (0.21, -0.33): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900228.276467624] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900228.285403496] [planning_master]: A*: no path to (-0.07, -0.28): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900228.376632489] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900228.384674981] [planning_master]: A*: no path to (0.33, -0.25): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900228.477054671] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900228.487149485] [planning_master]: A*: no path to (-0.15, -0.16): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900228.576869432] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900228.585876876] [planning_master]: A*: no path to (0.39, -0.12): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900228.677983199] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900228.687677874] [planning_master]: A*: no path to (-0.16, -0.02): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900228.776712082] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900228.786426876] [planning_master]: A*: no path to (0.17, 0.21): no path on the drive grid (0.5 ms)
+[mission_node-1] [WARN] [1796900228.877925656] [planning_master]: object 4 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900228.878103150] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900228.887205804] [planning_master]: A*: no path to (-0.25, -0.36): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900228.977758523] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900228.988687259] [planning_master]: A*: no path to (-0.15, -0.25): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900229.076751330] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900229.086135104] [planning_master]: A*: no path to (-0.39, -0.40): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900229.178117359] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900229.188601746] [planning_master]: A*: no path to (-0.11, -0.11): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900229.277907440] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900229.288277895] [planning_master]: A*: no path to (-0.53, -0.37): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900229.377425123] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900229.386404165] [planning_master]: A*: no path to (-0.15, 0.03): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900229.476062001] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900229.483328251] [planning_master]: A*: no path to (-0.63, -0.27): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900229.577836583] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900229.587732863] [planning_master]: A*: no path to (-0.54, 0.12): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900229.679899460] [planning_master]: object 14 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900229.680053449] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900229.689788623] [planning_master]: A*: no path to (-0.01, -1.24): no path on the drive grid (0.4 ms)
+[mission_node-1] [INFO] [1796900229.777864044] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900229.789024425] [planning_master]: A*: no path to (-0.15, -1.28): no path on the drive grid (0.4 ms)
+[mission_node-1] [INFO] [1796900229.877241614] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900229.886513869] [planning_master]: A*: no path to (0.13, -1.28): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900229.978183624] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900229.988024839] [planning_master]: A*: no path to (-0.25, -1.38): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900230.077362879] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900230.086607838] [planning_master]: A*: no path to (0.23, -1.38): goal inside the drive padding (0.0 ms)
+[detect_server-2] [INFO] [1796900230.148597182] [detect_server]: camera unsubscribed (idle)
+[mission_node-1] [INFO] [1796900230.177270833] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900230.186523670] [planning_master]: A*: no path to (-0.29, -1.52): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900230.277369858] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900230.287693883] [planning_master]: A*: no path to (0.27, -1.52): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900230.377287804] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900230.386547085] [planning_master]: A*: no path to (-0.02, -1.80): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900230.479719074] [planning_master]: object 22 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900230.479984402] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900230.489478142] [planning_master]: A*: no path to (0.36, -0.32): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900230.577857064] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900230.588715131] [planning_master]: A*: 22 poses, 0.77 m (0.1 ms)
+[mission_node-1] [INFO] [1796900230.677271473] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900230.687051555] [planning_master]: A*: no path to (0.28, -0.20): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900230.778127310] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900230.789072824] [planning_master]: A*: no path to (0.64, -0.37): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900230.877569487] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900230.887851584] [planning_master]: A*: no path to (0.27, -0.06): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900230.977822613] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900230.987298157] [planning_master]: A*: no path to (0.76, -0.29): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900231.077235668] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900231.087774129] [planning_master]: A*: 33 poses, 1.21 m (0.2 ms)
+[mission_node-1] [INFO] [1796900231.177428925] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900231.188314271] [planning_master]: A*: 34 poses, 1.28 m (0.1 ms)
+[mission_node-1] [WARN] [1796900231.279903683] [planning_master]: object 2 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900231.280420372] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900231.292193259] [planning_master]: A*: 23 poses, 0.73 m (0.1 ms)
+[mission_node-1] [INFO] [1796900231.377811901] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900231.388995564] [planning_master]: A*: 23 poses, 0.73 m (0.1 ms)
+[mission_node-1] [INFO] [1796900231.478031891] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900231.488457705] [planning_master]: A*: 25 poses, 0.75 m (0.1 ms)
+[mission_node-1] [INFO] [1796900231.578397310] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900231.590158281] [planning_master]: A*: 28 poses, 0.97 m (0.1 ms)
+[mission_node-1] [INFO] [1796900231.677844321] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900231.687444254] [planning_master]: A*: 29 poses, 0.86 m (0.1 ms)
+[mission_node-1] [INFO] [1796900231.777428715] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900231.787211597] [planning_master]: A*: 31 poses, 1.10 m (0.1 ms)
+[mission_node-1] [INFO] [1796900231.877303466] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900231.886999107] [planning_master]: A*: 34 poses, 1.02 m (0.1 ms)
+[mission_node-1] [INFO] [1796900231.977141452] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900231.986745020] [planning_master]: A*: 40 poses, 1.33 m (0.1 ms)
+[mission_node-1] [WARN] [1796900232.078468613] [planning_master]: object 28 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900232.078800731] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900232.088323302] [planning_master]: A*: no path to (0.00, -1.32): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900232.176282421] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900232.184240408] [planning_master]: A*: no path to (-0.14, -1.36): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900232.276928876] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900232.286484302] [planning_master]: A*: no path to (0.14, -1.36): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900232.377366304] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900232.386722174] [planning_master]: A*: no path to (-0.24, -1.46): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900232.477483289] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900232.487099025] [planning_master]: A*: no path to (0.25, -1.46): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900232.577506244] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900232.588185949] [planning_master]: A*: no path to (-0.28, -1.60): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900232.677367009] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900232.687496894] [planning_master]: A*: no path to (0.28, -1.60): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900232.777767324] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900232.787186516] [planning_master]: A*: no path to (0.00, -1.88): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900232.879819174] [planning_master]: object 8 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900232.879974420] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900232.889032415] [planning_master]: A*: no path to (-0.10, -0.16): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900232.977299418] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900232.987071669] [planning_master]: A*: no path to (0.03, -0.10): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900233.078487964] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900233.089990953] [planning_master]: A*: no path to (-0.25, -0.15): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900233.176864182] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900233.185447992] [planning_master]: A*: no path to (0.11, 0.02): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900233.276754198] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900233.285639589] [planning_master]: A*: no path to (-0.37, -0.07): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900233.377346567] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900233.386642680] [planning_master]: A*: no path to (0.12, 0.16): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900233.477442607] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900233.486991237] [planning_master]: A*: no path to (-0.43, 0.06): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900233.577123997] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900233.586257623] [planning_master]: A*: no path to (-0.20, 0.39): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900233.678787632] [planning_master]: object 13 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900233.678981044] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900233.689383318] [planning_master]: A*: no path to (-0.23, -1.33): no path on the drive grid (0.4 ms)
+[mission_node-1] [INFO] [1796900233.777969184] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900233.788542899] [planning_master]: A*: no path to (-0.37, -1.31): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900233.877548439] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900233.887344698] [planning_master]: A*: no path to (-0.11, -1.42): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900233.977146247] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900233.986638318] [planning_master]: A*: no path to (-0.51, -1.37): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900234.076200787] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900234.083945046] [planning_master]: A*: no path to (-0.06, -1.55): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900234.176332505] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900234.184141550] [planning_master]: A*: no path to (-0.59, -1.49): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900234.276917909] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900234.285968941] [planning_master]: A*: no path to (-0.07, -1.69): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900234.377536633] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900234.387107779] [planning_master]: A*: no path to (-0.43, -1.85): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900234.480354502] [planning_master]: object 25 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900234.480722895] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900234.490646242] [planning_master]: A*: no path to (0.00, -1.38): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900234.576474107] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900234.584619936] [planning_master]: A*: no path to (-0.14, -1.42): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900234.676213187] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900234.684314214] [planning_master]: A*: no path to (0.14, -1.41): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900234.778374362] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900234.789700795] [planning_master]: A*: no path to (-0.24, -1.52): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900234.876325061] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900234.884141798] [planning_master]: A*: no path to (0.25, -1.51): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900234.976557796] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900234.984327623] [planning_master]: A*: no path to (-0.27, -1.66): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900235.077526778] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900235.087232428] [planning_master]: A*: no path to (0.29, -1.65): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900235.176449585] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900235.184716366] [planning_master]: A*: no path to (0.01, -1.94): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900235.278613159] [planning_master]: object 26 (bottle) unreachable: no path
+[mission_node-1] [INFO] [1796900235.278828334] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900235.286981637] [planning_master]: A*: 35 poses, 1.17 m (0.2 ms)
+[mission_node-1] [INFO] [1796900235.377628344] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900235.387143116] [planning_master]: A*: no path to (0.26, -1.45): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900235.477762267] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900235.487784602] [planning_master]: A*: no path to (0.50, -1.31): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900235.577793548] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900235.588479197] [planning_master]: A*: no path to (0.22, -1.60): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900235.676393287] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900235.684040791] [planning_master]: A*: no path to (0.64, -1.34): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900235.777094345] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900235.786502187] [planning_master]: A*: no path to (0.26, -1.74): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900235.876992120] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900235.886285707] [planning_master]: A*: no path to (0.74, -1.44): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900235.978533579] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900235.989659134] [planning_master]: A*: no path to (0.65, -1.83): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900236.080918165] [planning_master]: object 19 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900236.081198144] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900236.090921150] [planning_master]: A*: no path to (0.69, -0.37): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900236.176521338] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900236.184945153] [planning_master]: A*: no path to (0.79, -0.47): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900236.276247471] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900236.284249520] [planning_master]: A*: no path to (0.65, -0.23): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900236.376752142] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900236.384943193] [planning_master]: A*: 36 poses, 1.15 m (0.2 ms)
+[mission_node-1] [INFO] [1796900236.477606187] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900236.487579143] [planning_master]: A*: no path to (0.69, -0.09): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900236.578193021] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900236.589623392] [planning_master]: A*: 41 poses, 1.31 m (0.1 ms)
+[mission_node-1] [INFO] [1796900236.677489736] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900236.687823951] [planning_master]: A*: no path to (0.80, 0.01): no path on the drive grid (0.4 ms)
+[mission_node-1] [INFO] [1796900236.778146717] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900236.789340293] [planning_master]: A*: no path to (1.18, -0.10): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900236.881074062] [planning_master]: object 16 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900236.881342576] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900236.892578362] [planning_master]: A*: no path to (0.72, -0.35): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900236.978456506] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900236.990164137] [planning_master]: A*: no path to (0.82, -0.45): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900237.078524135] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900237.090365892] [planning_master]: A*: no path to (0.69, -0.21): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900237.178150583] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900237.189293432] [planning_master]: A*: 37 poses, 1.19 m (0.2 ms)
+[mission_node-1] [INFO] [1796900237.277760841] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900237.287597780] [planning_master]: A*: no path to (0.72, -0.07): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900237.377594909] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900237.387334524] [planning_master]: A*: no path to (1.11, -0.45): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900237.477668398] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900237.488033911] [planning_master]: A*: no path to (0.83, 0.04): no path on the drive grid (0.5 ms)
+[mission_node-1] [INFO] [1796900237.576971810] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900237.585968503] [planning_master]: A*: no path to (1.21, -0.07): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900237.677560159] [planning_master]: object 15 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900237.677746805] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900237.685411134] [planning_master]: A*: no path to (0.65, -1.36): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900237.778099384] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900237.789499303] [planning_master]: A*: no path to (0.58, -1.48): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900237.877693334] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900237.887698681] [planning_master]: A*: 34 poses, 1.18 m (0.1 ms)
+[mission_node-1] [INFO] [1796900237.976605753] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900237.984853005] [planning_master]: A*: no path to (0.59, -1.63): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900238.078095583] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900238.089497777] [planning_master]: A*: 40 poses, 1.34 m (0.2 ms)
+[mission_node-1] [INFO] [1796900238.177567165] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900238.187399928] [planning_master]: A*: no path to (0.66, -1.75): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900238.278004333] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900238.288494699] [planning_master]: A*: no path to (1.04, -1.34): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900238.378116920] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900238.388637835] [planning_master]: A*: no path to (1.06, -1.74): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900238.480667672] [planning_master]: object 30 (bottle) unreachable: no path
+[mission_node-1] [INFO] [1796900238.480950966] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900238.492339923] [planning_master]: A*: no path to (0.59, -1.45): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900238.577706176] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900238.588771048] [planning_master]: A*: no path to (0.51, -1.57): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900238.677554912] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900238.687654830] [planning_master]: A*: no path to (0.72, -1.38): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900238.777957903] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900238.788908658] [planning_master]: A*: no path to (0.50, -1.71): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900238.877682702] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900238.887462773] [planning_master]: A*: no path to (0.87, -1.39): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900238.977996795] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900238.987723337] [planning_master]: A*: no path to (0.56, -1.84): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900239.077730838] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900239.087487390] [planning_master]: A*: no path to (0.99, -1.48): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900239.177587335] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900239.187424658] [planning_master]: A*: no path to (0.95, -1.87): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900239.280244374] [planning_master]: object 17 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900239.280508115] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900239.290087534] [planning_master]: A*: no path to (0.69, -1.36): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900239.377613967] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900239.387414107] [planning_master]: A*: no path to (0.62, -1.49): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900239.477639997] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900239.488742245] [planning_master]: A*: 35 poses, 1.22 m (0.1 ms)
+[mission_node-1] [INFO] [1796900239.577596878] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900239.587374023] [planning_master]: A*: no path to (0.63, -1.64): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900239.677515541] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900239.687578571] [planning_master]: A*: 40 poses, 1.37 m (0.2 ms)
+[mission_node-1] [INFO] [1796900239.777641622] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900239.787267630] [planning_master]: A*: no path to (0.71, -1.76): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900239.877632557] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900239.887296039] [planning_master]: A*: no path to (1.08, -1.34): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900239.976412714] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900239.983912212] [planning_master]: A*: no path to (1.11, -1.74): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900240.078963600] [planning_master]: object 29 (can) unreachable: no path
+[mission_node-1] [INFO] [1796900240.079303416] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900240.088056444] [planning_master]: A*: no path to (0.31, 0.21): no path on the drive grid (0.5 ms)
+[mission_node-1] [INFO] [1796900240.177813409] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900240.188148088] [planning_master]: A*: no path to (0.45, 0.20): no path on the drive grid (0.4 ms)
+[mission_node-1] [INFO] [1796900240.277587713] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900240.287684578] [planning_master]: A*: no path to (0.19, 0.28): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900240.377392780] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900240.387651524] [planning_master]: A*: no path to (0.58, 0.27): no path on the drive grid (0.4 ms)
+[mission_node-1] [INFO] [1796900240.477341088] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900240.487087299] [planning_master]: A*: no path to (0.12, 0.41): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900240.577497039] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900240.587173572] [planning_master]: A*: no path to (0.66, 0.39): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900240.677687999] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900240.687710480] [planning_master]: A*: no path to (0.13, 0.56): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900240.777447877] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900240.786869627] [planning_master]: A*: no path to (0.48, 0.74): goal outside the map (0.0 ms)
+[mission_node-1] [WARN] [1796900240.880263610] [planning_master]: object 12 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900240.880568799] [planning_master]: PATH_PLANNING -> PATH_PLANNING [S3] class unclear, look again from closer
+[mission_node-1] [INFO] [1796900240.890071911] [planning_master]: A*: no path to (0.92, -1.35): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900240.976640159] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900240.984914380] [planning_master]: A*: no path to (0.87, -1.49): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900241.076613741] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900241.085136637] [planning_master]: A*: 43 poses, 1.45 m (0.2 ms)
+[mission_node-1] [INFO] [1796900241.177496758] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] path collides with the footprint, next approach direction
+[mission_node-1] [INFO] [1796900241.187149569] [planning_master]: A*: no path to (0.90, -1.63): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900241.277768822] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900241.287688456] [planning_master]: A*: no path to (1.17, -1.22): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900241.377447951] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900241.386996948] [planning_master]: A*: no path to (1.00, -1.74): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900241.477599401] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900241.487013365] [planning_master]: A*: no path to (1.31, -1.27): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900241.577352055] [planning_master]: PATH_PLANNING -> PATH_PLANNING [P2] no path, next approach direction
+[mission_node-1] [INFO] [1796900241.586736693] [planning_master]: A*: no path to (1.39, -1.66): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900241.680221954] [planning_master]: object 20 (unknown) unreachable: no path
+[mission_node-1] [INFO] [1796900241.695571314] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] nothing usable here, no viewpoint left, explore a frontier
+[mission_node-1] [INFO] [1796900241.700301142] [planning_master]: A*: no path to (-0.08, -0.63): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900241.778284775] [planning_master]: frontier goal (-0.08, -0.63) unreachable: skipped
+[mission_node-1] [INFO] [1796900241.795214376] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] no path, viewpoint skipped, no viewpoint left, explore a frontier
+[mission_node-1] [INFO] [1796900241.800216956] [planning_master]: A*: no path to (0.07, -1.08): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900241.878136016] [planning_master]: frontier goal (0.07, -1.08) unreachable: skipped
+[mission_node-1] [INFO] [1796900241.895864568] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] no path, viewpoint skipped, no viewpoint left, explore a frontier
+[mission_node-1] [INFO] [1796900241.901106445] [planning_master]: A*: no path to (0.49, -1.05): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900241.978284854] [planning_master]: frontier goal (0.49, -1.05) unreachable: skipped
+[mission_node-1] [INFO] [1796900241.995510783] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E1] no path, viewpoint skipped, no viewpoint left, explore a frontier
+[mission_node-1] [INFO] [1796900242.000457335] [planning_master]: A*: no path to (0.70, -1.35): goal inside the drive padding (0.0 ms)
+[mission_node-1] [WARN] [1796900242.078591800] [planning_master]: frontier goal (0.70, -1.35) unreachable: skipped
+[mission_node-1] [INFO] [1796900242.086043756] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E2] no path, viewpoint skipped, no viewpoint left, back to the start
+[mission_node-1] [INFO] [1796900242.090787458] [planning_master]: A*: no path to (0.99, -0.46): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900242.177614305] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E5] no path, unstick and plan home again
+[mission_node-1] [INFO] [1796900242.182453862] [planning_master]: unstick: spin -34 deg
+[control_master-3] [INFO] [1796900243.717230329] [control_master]: track goal 529883128: SUCCEEDED  
+[mission_node-1] [INFO] [1796900243.777928996] [planning_master]: A*: no path to (0.99, -0.46): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900243.778000024] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E5] no path, unstick and plan home again
+[mission_node-1] [INFO] [1796900243.783868882] [planning_master]: unstick: spin -34 deg
+[control_master-3] [INFO] [1796900245.177203297] [control_master]: track goal 529883129: SUCCEEDED  
+[mission_node-1] [INFO] [1796900245.278627613] [planning_master]: A*: no path to (0.99, -0.46): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900245.278712225] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E5] no path, unstick and plan home again
+[mission_node-1] [INFO] [1796900245.284345938] [planning_master]: unstick: spin 34 deg
+[control_master-3] [INFO] [1796900246.977284830] [control_master]: track goal 529883130: SUCCEEDED  
+[mission_node-1] [INFO] [1796900247.076918381] [planning_master]: A*: no path to (0.99, -0.46): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900247.077002386] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E5] no path, unstick and plan home again
+[mission_node-1] [INFO] [1796900247.081596458] [planning_master]: unstick: spin -34 deg
+[control_master-3] [INFO] [1796900248.697159365] [control_master]: track goal 529883131: SUCCEEDED  
+[mission_node-1] [INFO] [1796900248.777953419] [planning_master]: A*: no path to (0.99, -0.46): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900248.778018314] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E5] no path, unstick and plan home again
+[mission_node-1] [INFO] [1796900248.783275348] [planning_master]: unstick: spin 34 deg
+[control_master-3] [INFO] [1796900250.557332313] [control_master]: track goal 529883132: SUCCEEDED  
+[mission_node-1] [INFO] [1796900250.576762685] [planning_master]: A*: no path to (0.99, -0.46): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900250.576829907] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E5] no path, unstick and plan home again
+[mission_node-1] [INFO] [1796900250.581495827] [planning_master]: unstick: spin -34 deg
+[control_master-3] [INFO] [1796900252.277330118] [control_master]: track goal 529883133: SUCCEEDED  
+[mission_node-1] [INFO] [1796900252.378912972] [planning_master]: A*: no path to (0.99, -0.46): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900252.378992345] [planning_master]: PATH_PLANNING -> PATH_PLANNING [E5] no path, unstick and plan home again
+[mission_node-1] [INFO] [1796900252.385846744] [planning_master]: unstick: spin 34 deg
+[control_master-3] [INFO] [1796900254.197142023] [control_master]: track goal 529883134: SUCCEEDED  
+[mission_node-1] [INFO] [1796900254.278024499] [planning_master]: A*: no path to (0.99, -0.46): goal inside the drive padding (0.0 ms)
+[mission_node-1] [INFO] [1796900254.278094723] [planning_master]: PATH_PLANNING -> DONE [E4] no path, start pose unreachable, done here
+[mission_node-1] [INFO] [1796900254.283263281] [planning_master]: mission done: placed 0 of 1, 33 objects found
+[control_master-3] [INFO] [1796900255.457284485] [control_master]: arm goal 529883160: SUCCEEDED  
+[mission_node-1] [INFO] [1796900403.070377999] [rclcpp]: signal_handler(signum=2)
+[INFO] [detect_server-2]: process has finished cleanly [pid 307891]
+[INFO] [control_master-3]: process has finished cleanly [pid 307892]
+[INFO] [mission_node-1]: process has finished cleanly [pid 307890]

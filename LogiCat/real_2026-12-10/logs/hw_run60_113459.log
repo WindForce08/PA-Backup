@@ -1,0 +1,10 @@
+std_srvs.srv.Trigger_Response(success=True, message='RUN')
+10 s: state: 1 faults: [] warnings: [] battery_voltage: 12.020000457763672 
+20 s: state: 1 faults: [] warnings: [] battery_voltage: 12.020000457763672 
+30 s: state: 1 faults: [] warnings: [] battery_voltage: 12.020000457763672 
+40 s: state: 1 faults: [] warnings: [] battery_voltage: 12.020000457763672 
+50 s: state: 1 faults: [] warnings: [] battery_voltage: 12.020000457763672 
+60 s: state: 1 faults: [] warnings: [] battery_voltage: 12.020000457763672 
+std_srvs.srv.Trigger_Response(success=True, message='IDLE')
+== events
+reason: /hw/stop

@@ -1,0 +1,7 @@
+image: p3_3cm_slow_200hz_b.map.pgm
+mode: trinary
+resolution: 0.030
+origin: [-0.774, -0.732, 0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

@@ -1,0 +1,27 @@
+[INFO] [1796106886.095661007] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796106886.095757781] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1796106886.141457789] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796106886.234559811] [rviz]: Subscribing to: /mobile_base/sensors/bumper_pointcloud
+[INFO] [1796106886.241069626] [rviz]: Subscribing to: /local_costmap/voxel_marked_cloud
+[INFO] [1796106886.241874364] [rviz]: Subscribing to: /local_costmap/voxel_marked_cloud
+[INFO] [1796106886.253344300] [rviz]: Subscribing to: /global_costmap/voxel_marked_cloud
+[INFO] [1796106886.254381838] [rviz]: Subscribing to: /global_costmap/voxel_marked_cloud
+[INFO] [1796106886.274220298] [rviz]: Subscribing to: /mobile_base/sensors/bumper_pointcloud
+[INFO] [1796106886.277046033] [rviz]: Subscribing to: /local_costmap/voxel_marked_cloud
+[INFO] [1796106886.280407155] [rviz]: Subscribing to: /global_costmap/voxel_marked_cloud
+[INFO] [1796106886.332549854] [nav2_rviz_selector_node]: Trying to load plugins...
+[INFO] [1796106886.770463317] [rviz2]: Trying to create a map of size 103 x 140 using 1 swatches
+[INFO] [1796106886.899770642] [rviz2]: Trying to create a map of size 60 x 60 using 1 swatches
+[INFO] [1796106886.900083755] [rviz2]: Trying to create a map of size 86 x 81 using 1 swatches
+[INFO] [1796106886.900407837] [nav2_rviz_docking_panel_node]: Loading dock plugins
+[INFO] [1796106886.931795663] [rviz2]: Trying to create a map of size 103 x 140 using 1 swatches
+[INFO] [1796106896.843193292] [rviz]: Message Filter dropping message: frame 'odom' at time 128.117 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1796106916.147700087] [rviz2]: Trying to create a map of size 104 x 140 using 1 swatches
+[INFO] [1796106918.101605066] [rviz2]: Trying to create a map of size 104 x 140 using 1 swatches
+[INFO] [1796107979.144730506] [rviz2]: Trying to create a map of size 116 x 140 using 1 swatches
+[INFO] [1796107980.489702937] [rviz2]: Trying to create a map of size 116 x 140 using 1 swatches
+[INFO] [1796108195.161690168] [rviz2]: Trying to create a map of size 121 x 142 using 1 swatches
+[INFO] [1796108196.730173769] [rviz2]: Trying to create a map of size 121 x 142 using 1 swatches
+[INFO] [1796108644.153567461] [rviz2]: Trying to create a map of size 116 x 145 using 1 swatches
+[INFO] [1796108645.944988463] [rviz2]: Trying to create a map of size 116 x 145 using 1 swatches
+[ros2run]: Segmentation fault

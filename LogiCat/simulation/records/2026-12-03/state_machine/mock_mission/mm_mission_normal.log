@@ -1,0 +1,64 @@
+[INFO] [launch]: All log files can be found below /home/pa31/.ros/log/2026-12-03-20-32-12-738040-pa31-Legion-Pro-5-16IAX10-908614
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mission_node-1]: process started with pid [908618]
+[mission_node-1] [INFO] [1796297532.821228594] [hardware_state_machine]: up: 2 topic watches, battery off, localization on, camera off, 9 cancel targets
+[mission_node-1] [INFO] [1796297532.826178451] [planning_master]: target_planner: 1 viewpoints, 3 bins from the config
+[mission_node-1] [INFO] [1796297538.504837136] [hardware_state_machine]: IDLE -> RUN (/hw/start)
+[mission_node-1] [INFO] [1796297538.549602499] [planning_master]: WAIT -> SEARCH [W3] start or resume
+[mission_node-1] [INFO] [1796297538.549652369] [planning_master]: search: 5 steps
+[mission_node-1] [INFO] [1796297540.304007233] [planning_master]: object 1: bottle at (0.70, -0.55)
+[mission_node-1] [INFO] [1796297543.761088309] [planning_master]: object 2: can at (0.80, 0.25)
+[mission_node-1] [INFO] [1796297548.349629737] [planning_master]: SEARCH -> PATH_PLANNING [S1] object to pick
+[mission_node-1] [INFO] [1796297548.449622412] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796297548.449692625] [planning_master]: follow path (14 poses) with FollowPath / general_goal_checker / progress_checker
+[mission_node-1] [INFO] [1796297549.771898833] [planning_master]: follow path (14 poses) with Approach / precise_goal_checker / approach_progress_checker
+[mission_node-1] [INFO] [1796297552.749544397] [planning_master]: PATH_TRACKING -> PICK [K2] arrived at the object
+[mission_node-1] [INFO] [1796297554.603133073] [planning_master]: pick can at x 0.160, y -0.000 m
+[mission_node-1] [INFO] [1796297557.049585017] [planning_master]: PICK -> PATH_TRACKING [C7] picked, retreat
+[mission_node-1] [INFO] [1796297557.649654810] [planning_master]: PATH_TRACKING -> PATH_PLANNING [K5] retreated, to the bin
+[mission_node-1] [INFO] [1796297557.749553162] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796297557.749637371] [planning_master]: follow path (19 poses) with FollowPath / general_goal_checker / progress_checker
+[mission_node-1] [INFO] [1796297559.911562709] [planning_master]: follow path (19 poses) with Approach / precise_goal_checker / approach_progress_checker
+[mission_node-1] [INFO] [1796297564.249637215] [planning_master]: PATH_TRACKING -> PLACE [K3] arrived at the bin
+[mission_node-1] [INFO] [1796297564.249744158] [planning_master]: place can into the can bin at x 0.250, y 0.000 m
+[mission_node-1] [INFO] [1796297566.649560761] [planning_master]: PLACE -> PATH_TRACKING [L3] placed, retreat
+[mission_node-1] [INFO] [1796297567.249648201] [planning_master]: PATH_TRACKING -> PATH_PLANNING [K5] retreated, next object
+[mission_node-1] [INFO] [1796297567.349568403] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796297567.349632210] [planning_master]: follow path (12 poses) with FollowPath / general_goal_checker / progress_checker
+[mission_node-1] [INFO] [1796297569.658074581] [planning_master]: follow path (12 poses) with Approach / precise_goal_checker / approach_progress_checker
+[mission_node-1] [INFO] [1796297572.049656048] [planning_master]: PATH_TRACKING -> PICK [K2] arrived at the object
+[mission_node-1] [INFO] [1796297573.852588845] [planning_master]: pick bottle at x 0.160, y -0.000 m
+[mission_node-1] [INFO] [1796297576.349615352] [planning_master]: PICK -> PATH_TRACKING [C7] picked, retreat
+[mission_node-1] [INFO] [1796297576.949650876] [planning_master]: PATH_TRACKING -> PATH_PLANNING [K5] retreated, to the bin
+[mission_node-1] [INFO] [1796297577.049575594] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796297577.049627684] [planning_master]: follow path (20 poses) with FollowPath / general_goal_checker / progress_checker
+[mission_node-1] [INFO] [1796297580.963161420] [planning_master]: follow path (20 poses) with Approach / precise_goal_checker / approach_progress_checker
+[mission_node-1] [INFO] [1796297586.249565460] [planning_master]: PATH_TRACKING -> PLACE [K3] arrived at the bin
+[mission_node-1] [INFO] [1796297586.249655682] [planning_master]: place bottle into the plastic bin at x 0.250, y -0.000 m
+[mission_node-1] [INFO] [1796297588.649661275] [planning_master]: PLACE -> PATH_TRACKING [L3] placed, retreat
+[mission_node-1] [INFO] [1796297589.249591032] [planning_master]: PATH_TRACKING -> SEARCH [K5] retreated, search
+[mission_node-1] [INFO] [1796297589.249633822] [planning_master]: search: 5 steps
+[mission_node-1] [INFO] [1796297599.049569941] [planning_master]: SEARCH -> PATH_PLANNING [S5] nothing found, next viewpoint
+[mission_node-1] [INFO] [1796297599.149550542] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796297599.149612590] [planning_master]: follow path (24 poses) with FollowPath / general_goal_checker / progress_checker
+[mission_node-1] [INFO] [1796297605.649617638] [planning_master]: PATH_TRACKING -> SEARCH [K4] arrived at the viewpoint
+[mission_node-1] [INFO] [1796297605.649659580] [planning_master]: search: 5 steps
+[mission_node-1] [INFO] [1796297610.809116783] [planning_master]: object 3: carton at (-0.30, 1.30)
+[mission_node-1] [INFO] [1796297615.249664358] [planning_master]: SEARCH -> PATH_PLANNING [S1] object to pick
+[mission_node-1] [INFO] [1796297615.349554913] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796297615.349608667] [planning_master]: follow path (13 poses) with FollowPath / general_goal_checker / progress_checker
+[mission_node-1] [INFO] [1796297616.555999052] [planning_master]: follow path (13 poses) with Approach / precise_goal_checker / approach_progress_checker
+[mission_node-1] [INFO] [1796297619.249562160] [planning_master]: PATH_TRACKING -> PICK [K2] arrived at the object
+[mission_node-1] [INFO] [1796297621.052786066] [planning_master]: pick carton at x 0.160, y -0.000 m
+[mission_node-1] [INFO] [1796297623.449550228] [planning_master]: PICK -> PATH_TRACKING [C7] picked, retreat
+[mission_node-1] [INFO] [1796297624.049624124] [planning_master]: PATH_TRACKING -> PATH_PLANNING [K5] retreated, to the bin
+[mission_node-1] [INFO] [1796297624.149564695] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796297624.149618235] [planning_master]: follow path (44 poses) with FollowPath / general_goal_checker / progress_checker
+[mission_node-1] [INFO] [1796297631.627204012] [planning_master]: follow path (44 poses) with Approach / precise_goal_checker / approach_progress_checker
+[mission_node-1] [INFO] [1796297643.349563152] [planning_master]: PATH_TRACKING -> PLACE [K3] arrived at the bin
+[mission_node-1] [INFO] [1796297643.349636646] [planning_master]: place carton into the paper bin at x 0.250, y 0.000 m
+[mission_node-1] [INFO] [1796297645.749555861] [planning_master]: PLACE -> PATH_TRACKING [L4] placed, retreat
+[mission_node-1] [INFO] [1796297646.349604573] [planning_master]: PATH_TRACKING -> DONE [K5] retreated, goal reached
+[mission_node-1] [INFO] [1796297646.349863941] [planning_master]: mission done: placed 3 of 3, 3 objects found
+[mission_node-1] [ERROR] [1796297646.922049964] [hardware_state_machine]: RUN -> FAULT: H06 map -> odom age 0.52 s
+[mission_node-1] [WARN] [1796297646.950732881] [planning_master]: DONE: arm to drive pose failed: /arm_controller/follow_joint_trajectory goal canceled by someone else

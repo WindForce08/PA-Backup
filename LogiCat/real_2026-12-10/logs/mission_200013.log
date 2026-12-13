@@ -1,0 +1,70 @@
+[INFO] [launch]: All log files can be found below /home/pa31/.ros/log/2026-12-10-20-00-13-273405-pa31-Legion-Pro-5-16IAX10-312016
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mission_node-1]: process started with pid [312020]
+[INFO] [detect_server-2]: process started with pid [312021]
+[INFO] [control_master-3]: process started with pid [312022]
+[mission_node-1] [INFO] [1796900413.713605169] [hardware_state_machine]: up: 3 topic watches, battery on, localization on, camera off, 3 cancel targets
+[mission_node-1] [INFO] [1796900413.720625399] [planning_master]: grid 0.030 m, drive padding 0.190 m, rotate padding 0.280 m (measure them), LiDAR cells cleared after 3 passes
+[mission_node-1] [INFO] [1796900413.725264062] [planning_master]: target_planner: 2 viewpoints, 3 bins from the config, 3 tag ids
+[mission_node-1] [INFO] [1796900413.725976558] [planning_master]: room to turn: off, objects closer than 0.333 m are moved out first
+[detect_server-2] [INFO] [1796900413.869285023] [detect_server]: /detect ready: color /camera/color/image_raw/compressed, depth /camera/aligned_depth_to_color/image_raw/compressedDepth, info /camera/color/camera_info, compressed True, image qos reliable, images on_demand (linger 5.0 s), jaw mask on, tag size 0.048 m
+[control_master-3] [INFO] [1796900413.900542298] [control_master]: control_master: PP fixed L_d 0.12, NORMAL 0.20 / APPROACH 0.04 / REVERSE 0.05 m/s, pose map -> base_footprint, pick_method dwell
+[mission_node-1] [INFO] [1796900446.377039048] [hardware_state_machine]: IDLE -> RUN [H1] (/hw/start)
+[mission_node-1] [INFO] [1796900446.437264488] [planning_master]: home pose (0.03, -0.77, 41 deg)
+[mission_node-1] [INFO] [1796900446.437355602] [planning_master]: WAIT -> SEARCH [W3] start: scan in place
+[mission_node-1] [INFO] [1796900446.440744674] [planning_master]: search: 8 steps, bins too
+[control_master-3] [INFO] [1796900448.510528884] [control_master]: arm goal 530342174: SUCCEEDED  
+[detect_server-2] [INFO] [1796900449.141008062] [detect_server]: camera subscribed
+[detect_server-2] /home/pa31/GIT/LogiCat/install/logicat_perception/lib/python3.12/site-packages/logicat_perception/detect_server.py:69: RuntimeWarning: All-NaN slice encountered
+[detect_server-2]   med = np.nan_to_num(np.nanmedian(D, axis=0), nan=0.0)
+[detect_server-2] [INFO] [1796900450.199832305] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 99%, 1058 ms
+[control_master-3] [INFO] [1796900451.370412471] [control_master]: arm goal 530342175: SUCCEEDED  
+[detect_server-2] [INFO] [1796900452.859202631] [detect_server]: detect: 0 (-), camera 0.461 m, inliers 99%, 920 ms
+[control_master-3] [INFO] [1796900454.030503315] [control_master]: arm goal 530342176: SUCCEEDED  
+[detect_server-2] [INFO] [1796900455.533994070] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 100%, 895 ms
+[control_master-3] [INFO] [1796900456.750699764] [control_master]: arm goal 530342177: SUCCEEDED  
+[detect_server-2] [INFO] [1796900458.261727897] [detect_server]:   obj 0: cylinder lying d44 L113 mm fit 0.86, xyz (-0.311, -0.282, 0.705) m, height 0.045 m, 2850 px, edge True
+[detect_server-2] [INFO] [1796900458.268739959] [detect_server]: detect: 1 (unknown), camera 0.460 m, inliers 98%, 929 ms
+[mission_node-1] [INFO] [1796900458.338065847] [planning_master]: object 1: unknown at (-0.14, -0.09) (class not decided)
+[control_master-3] [INFO] [1796900459.470387892] [control_master]: arm goal 530342178: SUCCEEDED  
+[detect_server-2] [INFO] [1796900461.109587199] [detect_server]: detect: 0 (-), camera 0.458 m, inliers 99%, 748 ms
+[control_master-3] [INFO] [1796900464.230649942] [control_master]: arm goal 530342179: SUCCEEDED  
+[detect_server-2] [INFO] [1796900465.639962858] [detect_server]:   obj 0: unknown shape, xyz (-0.035, -0.430, 1.199) m, height 0.170 m, 48290 px, edge True
+[detect_server-2] [INFO] [1796900465.640191811] [detect_server]:   obj 1: box 58x133x35 mm fit 0.83, xyz (0.283, -0.070, 0.746) m, height 0.034 m, 2723 px, edge False
+[detect_server-2] [INFO] [1796900465.645013464] [detect_server]: detect: 2 (unknown, carton), camera 0.365 m, inliers 73%, 906 ms
+[mission_node-1] [INFO] [1796900465.736345992] [planning_master]: object 2: unknown at (1.25, -0.50) (class not decided)
+[mission_node-1] [INFO] [1796900465.736389650] [planning_master]: object 3: carton at (0.74, -0.92)
+[control_master-3] [INFO] [1796900466.830523524] [control_master]: arm goal 530342180: SUCCEEDED  
+[detect_server-2] [INFO] [1796900468.378808627] [detect_server]:   obj 0: unknown shape, xyz (0.370, -0.438, 1.183) m, height 0.141 m, 14795 px, edge True
+[detect_server-2] [INFO] [1796900468.379001147] [detect_server]:   obj 1: unknown shape, xyz (-0.539, -0.494, 1.293) m, height 0.133 m, 9816 px, edge True
+[detect_server-2] [INFO] [1796900468.382709842] [detect_server]: detect: 2 (unknown, unknown), camera 0.363 m, inliers 86%, 999 ms
+[mission_node-1] [INFO] [1796900468.437309248] [planning_master]: object 4: unknown at (1.17, -0.22) (class not decided)
+[mission_node-1] [INFO] [1796900468.437341474] [planning_master]: object 5: unknown at (0.67, 0.54) (class not decided)
+[control_master-3] [INFO] [1796900469.630497452] [control_master]: arm goal 530342181: SUCCEEDED  
+[detect_server-2] [INFO] [1796900471.164454868] [detect_server]:   obj 0: unknown shape, xyz (-0.265, -0.451, 1.185) m, height 0.191 m, 26588 px, edge True
+[detect_server-2] [INFO] [1796900471.164688603] [detect_server]:   obj 1: unknown shape, xyz (-0.310, -0.102, 0.681) m, height 0.122 m, 15244 px, edge True
+[detect_server-2] [INFO] [1796900471.169889899] [detect_server]: detect: 2 (unknown, unknown), camera 0.360 m, inliers 77%, 931 ms
+[mission_node-1] [INFO] [1796900471.237507637] [planning_master]: object 6: unknown at (0.11, 0.51) (class not decided)
+[control_master-3] [INFO] [1796900474.330560940] [control_master]: arm goal 530342182: SUCCEEDED  
+[mission_node-1] [INFO] [1796900474.337376141] [planning_master]: SEARCH -> PATH_PLANNING [S11] objects recorded, on along the route
+[mission_node-1] [INFO] [1796900474.340971312] [planning_master]: arm 0.18 rad off the drive pose: move it there before driving
+[control_master-3] [INFO] [1796900475.450636002] [control_master]: arm goal 530342183: SUCCEEDED  
+[mission_node-1] [INFO] [1796900475.537633137] [planning_master]: A*: 19 poses, 0.70 m (0.3 ms)
+[mission_node-1] [INFO] [1796900475.537724442] [planning_master]: PATH_PLANNING -> PATH_TRACKING [P1] path found
+[mission_node-1] [INFO] [1796900475.541430960] [planning_master]: track: follow 19 poses
+[detect_server-2] [INFO] [1796900475.864334121] [detect_server]: detect: 0 (-), camera 0.457 m, inliers 99%, 225 ms
+[detect_server-2] [INFO] [1796900476.829196375] [detect_server]: detect: 0 (-), camera 0.459 m, inliers 99%, 89 ms
+[detect_server-2] [INFO] [1796900478.086449310] [detect_server]:   obj 0: unknown shape, xyz (-0.309, -0.185, 0.621) m, height 0.095 m, 7269 px, edge True
+[detect_server-2] [INFO] [1796900478.087887521] [detect_server]: detect: 1 (unknown), camera 0.458 m, inliers 96%, 249 ms
+[mission_node-1] [INFO] [1796900478.137948374] [planning_master]: object 7: unknown at (-0.05, 0.02) (class not decided)
+[detect_server-2] [INFO] [1796900479.028479358] [detect_server]: detect: 0 (-), camera 0.460 m, inliers 99%, 189 ms
+[detect_server-2] [INFO] [1796900480.007679105] [detect_server]: detect: 0 (-), camera 0.461 m, inliers 99%, 167 ms
+[mission_node-1] [ERROR] [1796900480.714463140] [hardware_state_machine]: RUN -> FAULT: H04 battery 10.99 V
+[mission_node-1] [INFO] [1796900480.736707222] [planning_master]: PATH_TRACKING -> WAIT [G1] hardware left RUN
+[control_master-3] [INFO] [1796900480.750491895] [control_master]: track goal 530342174: CANCELED  stopped by goal 530342175
+[control_master-3] [INFO] [1796900480.750641134] [control_master]: track goal 530342175: SUCCEEDED  stopped
+[detect_server-2] [INFO] [1796900485.355692314] [detect_server]: camera unsubscribed (idle)
+[mission_node-1] [INFO] [1796900513.713619962] [rclcpp]: signal_handler(signum=2)
+[INFO] [detect_server-2]: process has finished cleanly [pid 312021]
+[INFO] [control_master-3]: process has finished cleanly [pid 312022]
+[INFO] [mission_node-1]: process has finished cleanly [pid 312020]

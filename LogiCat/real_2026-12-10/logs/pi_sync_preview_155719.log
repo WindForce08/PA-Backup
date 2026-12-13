@@ -1,0 +1,17 @@
+# 2026-12-11 15:57:19 pi_sync.sh preview REF=origin/main (1e57e1b) PI_IP=10.2.150.157  로그 /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_preview_155719.log
+맞출 폴더 (Pi 에 있는 것만): logicat_interfaces logicat_mission tools turtlebot3_manipulation_bringup turtlebot3_manipulation_description turtlebot3_manipulation_hardware vendor yawcomp_localization_kit
+== Pi src 판 기록
+  .from_commit_sync: 28c8404 Merge origin/main (1e57e1b PR #39 #40 #42 #43 #44) into planning/sm-followups (pi_sync 2026-12-11 14:44:34)
+  yawcomp_localization_kit/.from_commit: c613710
+== 바뀔 파일 (새 판 1e57e1b 기준, -c 내용 비교)
+  내용이 바뀌거나 새로 생기는 파일 24 개 (권한만 바뀌는 것은 뺌). 패키지별:
+        20 logicat_mission
+         3 yawcomp_localization_kit
+         1 turtlebot3_manipulation_description
+  전체 목록: /home/pa31/GIT/LogiCat/real_2026-12-10/logs/pi_sync_files_1e57e1b.txt
+== Pi 에만 있는 파일 (지우지 않음, 참고)
+  0 개. 패키지별:
+== 바뀌는 패키지의 Pi 빌드 여부 (COLCON_IGNORE·install)
+   logicat_mission: install 있음  
+   turtlebot3_manipulation_description: install 있음  
+   yawcomp_localization_kit: 패키지 아님
