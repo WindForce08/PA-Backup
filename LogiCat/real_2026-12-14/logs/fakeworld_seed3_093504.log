@@ -1,0 +1,40 @@
+
+===== p3_random (log /tmp/mission_flow_p3_random_3lt6ksd4/mission.log)
+  seed 3, start (0.55, 0.55, 0.0)
+  bin 0 (2.22, 0.50): plastic, AprilTag 31
+  bin 1 (2.22, 1.00): paper, AprilTag 32
+  bin 2 (2.22, 1.50): can, AprilTag 30
+  object can    (0.95, 1.16) standing
+  object bottle (1.14, 1.50) lying, long axis 115 deg
+  object carton (0.54, 1.20) standing
+Exception in thread Thread-1 (spin):
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+    self.run()
+  File "/usr/lib/python3.12/threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 403, in spin
+    self._spin_once_impl()
+  File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 1099, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 983, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/executors.py", line 861, in _wait_for_ready_callbacks
+    wait_set = _rclpy.WaitSet(
+               ^^^^^^^^^^^^^^^
+rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:110
+Traceback (most recent call last):
+  File "/home/pa31/GIT/LogiCat/src/logicat_mission/test/mission_flow_world.py", line 1559, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/pa31/GIT/LogiCat/src/logicat_mission/test/mission_flow_world.py", line 1541, in main
+    results = [run('p3_random', a.timeout, env, dict(spec, **opts), a.hold)]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pa31/GIT/LogiCat/src/logicat_mission/test/mission_flow_world.py", line 1422, in run
+    if not w.hw_start.wait_for_service(timeout_sec=10.0):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.12/site-packages/rclpy/client.py", line 285, in wait_for_service
+    time.sleep(sleep_time)
+KeyboardInterrupt
