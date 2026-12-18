@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>handmade_slam</name>
+  <version>0.1.0</version>
+  <description>slam_toolbox 로 2D 지도를 만드는 패키지 (Gazebo 의 TurtleBot3 Waffle Pi 또는 실물 /scan)</description>
+  <maintainer email="hsj38038@gmail.com">WindForce08</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>slam_toolbox</exec_depend>      <!-- 2D SLAM (/scan + odom TF → /map, map→odom TF) -->
+  <exec_depend>nav2_map_server</exec_depend>   <!-- map_saver_cli : 지도를 pgm + yaml 로 저장 -->
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>lifecycle_msgs</exec_depend>    <!-- slam_toolbox 는 lifecycle 노드 -->
+  <exec_depend>handmade_gazebo</exec_depend>   <!-- sim_slam.launch.py 가 시뮬레이터를 같이 띄움 -->
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

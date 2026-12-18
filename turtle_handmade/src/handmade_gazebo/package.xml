@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>handmade_gazebo</name>
+  <version>0.1.0</version>
+  <description>TurtleBot3 Waffle Pi 를 Gazebo(gz sim)의 turtlebot3_world 에 띄우고 ROS 2 와 연결하는 패키지.
+    models/, urdf/, worlds/, config/turtlebot3_waffle_pi_bridge.yaml 은 ROBOTIS turtlebot3_simulations 2.3.7 (Apache-2.0, LICENSE.turtlebot3) 에서 가져옴</description>
+  <maintainer email="hsj38038@gmail.com">WindForce08</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- 빌드 도구: CMakeLists.txt 로 설치 규칙만 정함 (컴파일할 C++ 없음) -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- 실행할 때 필요한 패키지 -->
+  <exec_depend>robot_state_publisher</exec_depend>  <!-- URDF + /joint_states → /tf -->
+  <exec_depend>ros_gz_sim</exec_depend>             <!-- gz sim 실행, 로봇 스폰(create) -->
+  <exec_depend>ros_gz_bridge</exec_depend>          <!-- gz 토픽 ↔ ROS 토픽 -->
+  <exec_depend>ros_gz_image</exec_depend>           <!-- 카메라 영상 /camera/image_raw -->
+  <exec_depend>rclpy</exec_depend>                  <!-- teleop_key.py -->
+
+  <!-- 브리지가 주고받는 메시지 타입 -->
+  <exec_depend>geometry_msgs</exec_depend>   <!-- /cmd_vel (TwistStamped) -->
+  <exec_depend>nav_msgs</exec_depend>        <!-- /odom -->
+  <exec_depend>sensor_msgs</exec_depend>     <!-- /scan, /imu, /joint_states, /camera/* -->
+  <exec_depend>tf2_msgs</exec_depend>        <!-- /tf -->
+  <exec_depend>rosgraph_msgs</exec_depend>   <!-- /clock -->
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
