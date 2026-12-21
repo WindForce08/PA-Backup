@@ -1,0 +1,11 @@
+keyboard_teleop:
+  ros__parameters:
+    stamped: true              # true: TwistStamped (bringup default), false: Twist
+    frame_id: base_footprint
+
+    linear_step: 0.01          # m/s per key press
+    angular_step: 0.1          # rad/s per key press
+    max_linear_vel: 0.26       # m/s  (same as bringup base_driver)
+    max_angular_vel: 1.82      # rad/s
+
+    publish_rate: 10.0         # Hz, keeps the base driver's 0.5 s timeout alive

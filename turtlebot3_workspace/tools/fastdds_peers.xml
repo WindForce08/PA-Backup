@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Fast DDS profile for talking between PC and Pi over Wi-Fi with ROS_STATIC_PEERS.
+  With static peers Fast DDS only announces to the first few participant ports
+  (default 4) of each peer host. Widen it so every node on the other host is reached.
+  Use: export FASTDDS_DEFAULT_PROFILES_FILE=<this file>   (tools/pc_env.bash does this)
+-->
+<profiles xmlns="http://www.eprosima.com">
+  <transport_descriptors>
+    <transport_descriptor>
+      <transport_id>shm</transport_id>
+      <type>SHM</type>
+    </transport_descriptor>
+    <transport_descriptor>
+      <transport_id>udp_peers</transport_id>
+      <type>UDPv4</type>
+      <maxInitialPeersRange>20</maxInitialPeersRange>
+    </transport_descriptor>
+  </transport_descriptors>
+  <participant profile_name="tb3_wifi_peers" is_default_profile="true">
+    <rtps>
+      <userTransports>
+        <transport_id>shm</transport_id>
+        <transport_id>udp_peers</transport_id>
+      </userTransports>
+      <useBuiltinTransports>false</useBuiltinTransports>
+    </rtps>
+  </participant>
+</profiles>

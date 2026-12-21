@@ -1,0 +1,29 @@
+base_driver:
+  ros__parameters:
+    # Hardware: fake (PC only) | opencr (firmware/opencr_base over USB)
+    hardware: fake
+    port: /dev/ttyACM0
+    baud: 115200
+    # Flip a wheel when it turns the wrong way. This robot (2026-12-21 driving test):
+    # both motors turn forward on +velocity, firmware assumes right is mirrored -> flip right.
+    left_wheel_reversed: false
+    right_wheel_reversed: true
+
+    # TurtleBot3 Waffle Pi geometry (urdf/turtlebot3_waffle_pi.urdf)
+    wheel_radius: 0.033        # m
+    wheel_separation: 0.288    # m (wheel joints at y = +-0.144)
+
+    # Command limits
+    max_linear_vel: 0.26       # m/s
+    max_angular_vel: 1.82      # rad/s
+    cmd_timeout: 0.5           # s, stop when no /cmd_vel for this long
+    use_stamped_cmd_vel: true  # true: TwistStamped, false: Twist
+
+    # Output
+    publish_rate: 30.0         # Hz
+    publish_tf: true           # odom -> base_footprint
+    odom_frame: odom
+    base_frame: base_footprint
+    imu_frame: imu_link
+    left_wheel_joint: wheel_left_joint
+    right_wheel_joint: wheel_right_joint
