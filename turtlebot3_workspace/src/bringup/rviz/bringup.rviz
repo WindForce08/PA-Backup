@@ -10,6 +10,20 @@ Visualization Manager:
       Reference Frame: <Fixed Frame>
       Cell Size: 0.5
       Plane Cell Count: 20
+    # SLAM map from cartographer_occupancy_grid_node, re-sent every publish_period_sec
+    # (no /map without SLAM: warning only; Volatile matches any publisher)
+    - Class: rviz_default_plugins/Map
+      Name: Map
+      Enabled: true
+      Topic:
+        Value: /map
+        Depth: 1
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+      Color Scheme: map
+      Alpha: 0.7
+      Draw Behind: true
     - Class: rviz_default_plugins/RobotModel
       Name: RobotModel
       Enabled: true
@@ -19,7 +33,22 @@ Visualization Manager:
     - Class: rviz_default_plugins/TF
       Name: TF
       Enabled: true
-      Show Names: true
+      Show Names: false
+    # LDS-03 lidar (coin_d4_driver publishes best effort)
+    - Class: rviz_default_plugins/LaserScan
+      Name: LaserScan
+      Enabled: true
+      Topic:
+        Value: /scan
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+      Style: Flat Squares
+      Size (m): 0.03
+      Color Transformer: FlatColor
+      Color: 255; 0; 0
+      Decay Time: 0
     - Class: rviz_default_plugins/Odometry
       Name: Odometry
       Enabled: true
@@ -27,6 +56,7 @@ Visualization Manager:
         Value: /odom
       Keep: 50
   Global Options:
+    # odom works with bringup alone; with SLAM you can switch to map in the Displays panel
     Fixed Frame: odom
     Frame Rate: 30
   Tools:
@@ -35,9 +65,9 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 1.5
-      Pitch: 0.6
-      Yaw: 0.8
+      Distance: 8
+      Pitch: 1.2
+      Yaw: 3.14
       Focal Point:
         X: 0
         Y: 0

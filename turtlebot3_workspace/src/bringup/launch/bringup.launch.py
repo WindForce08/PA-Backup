@@ -5,6 +5,7 @@ Usage:
   ros2 launch bringup bringup.launch.py rviz:=true
   ros2 launch bringup bringup.launch.py params_file:=/path/to/my.yaml
   ros2 launch bringup bringup.launch.py hardware:=opencr port:=/dev/ttyACM0
+  ros2 launch bringup bringup.launch.py lidar:=true lidar_port:=/dev/ttyUSB0
 """
 
 from launch import LaunchDescription
@@ -24,6 +25,9 @@ def generate_launch_description():
     rviz = LaunchConfiguration('rviz')
     hardware = LaunchConfiguration('hardware')
     port = LaunchConfiguration('port')
+    lidar = LaunchConfiguration('lidar')
+    lidar_port = LaunchConfiguration('lidar_port')
+    lidar_params_file = LaunchConfiguration('lidar_params_file')
 
     return LaunchDescription([
         DeclareLaunchArgument(
@@ -42,6 +46,16 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'port', default_value='/dev/ttyACM0',
             description='OpenCR USB serial port (hardware:=opencr)'),
+        DeclareLaunchArgument(
+            'lidar', default_value='false',
+            description='Start the LDS-03 lidar driver (needs ros-lyrical-coin-d4-driver)'),
+        DeclareLaunchArgument(
+            'lidar_port', default_value='/dev/ttyUSB0',
+            description='Lidar USB serial port'),
+        DeclareLaunchArgument(
+            'lidar_params_file',
+            default_value=PathJoinSubstitution([pkg_share, 'config', 'lidar.yaml']),
+            description='Parameter file for the lidar driver'),
 
         # 1) Robot description + static TF
         IncludeLaunchDescription(
@@ -63,7 +77,23 @@ def generate_launch_description():
             }],
         ),
 
-        # 3) Sensors: add the lidar / IMU / camera driver nodes for your hardware here.
+        # 3) Sensors
+        # Lidar LDS-03 (COIN-D4): official driver -> /scan in base_scan
+        Node(
+            package='coin_d4_driver',
+            executable='single_coin_d4_node',
+            name='lidar',
+            output='screen',
+            parameters=[lidar_params_file, {
+                'use_sim_time': use_sim_time,
+                'port': lidar_port,
+            }],
+            # the driver stops its motor and serial threads on exit: give it time
+            sigterm_timeout='15',
+            sigkill_timeout='15',
+            condition=IfCondition(lidar),
+        ),
+        # Camera driver: not yet.
 
         # 4) Visualization
         Node(

@@ -1,0 +1,11 @@
+# LDS-03 (COIN-D4) lidar: official coin_d4_driver (single_coin_d4_node)
+# Install on the robot Pi: sudo apt install ros-lyrical-coin-d4-driver
+lidar:
+  ros__parameters:
+    port: /dev/ttyUSB0       # OpenCR is /dev/ttyACM0, so the USB lidar is ttyUSB0
+    baudrate: 230400
+    version: 4
+    frame_id: base_scan      # urdf scan_joint
+    topic_name: scan         # cartographer / nav input
+    reverse: false
+    warmup_time: 5           # s, motor spin-up before publishing

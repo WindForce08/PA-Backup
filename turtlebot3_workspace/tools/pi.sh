@@ -6,7 +6,8 @@
 #   tools/pi.sh preview         what sync would change (read only, rsync dry run)
 #   tools/pi.sh sync            copy src/ to the Pi workspace (never deletes Pi files)
 #   tools/pi.sh build [PKG..]   colcon build on the Pi (default: bringup)
-#   tools/pi.sh start [ARGS..]  start bringup in tmux "tb3_bringup" (hardware:=opencr)
+#   tools/pi.sh start [ARGS..]  start bringup in tmux "tb3_bringup" (hardware:=opencr lidar:=true;
+#                               ARGS override them, e.g. lidar:=false)
 #   tools/pi.sh log             show the last bringup output (read only)
 #   tools/pi.sh stop            Ctrl-C the bringup tmux window (the node stops the wheels)
 #
@@ -94,7 +95,7 @@ case "$cmd" in
     inner="source /opt/ros/lyrical/setup.bash && source $PI_WS/install/setup.bash && \
 export ROS_DOMAIN_ID=$TB3_DOMAIN ROS_STATIC_PEERS=$peer RMW_IMPLEMENTATION=rmw_fastrtps_cpp && \
 unset ROS_AUTOMATIC_DISCOVERY_RANGE ROS_LOCALHOST_ONLY && \
-ros2 launch bringup bringup.launch.py hardware:=opencr port:=$OPENCR_PORT $* 2>&1 | tee $log"
+ros2 launch bringup bringup.launch.py hardware:=opencr port:=$OPENCR_PORT lidar:=true $* 2>&1 | tee $log"
     remote "tmux new-session -d -s $TMUX_SESSION $(printf %q "bash --norc --noprofile -c $(printf %q "$inner")")"
     echo "started on $PI_ADDR (domain $TB3_DOMAIN, peer $peer). Watch: tools/pi.sh log"
     ;;

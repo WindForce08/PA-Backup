@@ -55,7 +55,7 @@ ros2 run teleop keyboard_teleop
 tools/pi.sh find        # Pi 주소 찾기
 tools/pi.sh sync        # src/ 를 Pi 로 복사
 tools/pi.sh build       # Pi 에서 빌드
-tools/pi.sh start       # Pi 의 tmux 세션 tb3_bringup 에서 hardware:=opencr 로 실행
+tools/pi.sh start       # Pi 의 tmux 세션 tb3_bringup 에서 hardware:=opencr lidar:=true 로 실행 (라이다 빼기: lidar:=false)
 tools/pi.sh log         # 실행 로그 보기
 
 source tools/pc_env.bash          # PC 터미널: 도메인 57, Pi 주소, DDS 설정
@@ -160,5 +160,5 @@ PC 와 USB 직렬로 한 줄짜리 ASCII 메시지를 주고받는다.
 
 ## 아직 없는 것
 
-- 라이다(LDS), 카메라 드라이버 노드 (`bringup.launch.py` 의 3번 자리)
+- 카메라 드라이버 노드 (`bringup.launch.py` 의 3번 자리). 라이다는 `lidar:=true` 로 공식 `coin_d4_driver` 를 띄움 (Pi 에 `ros-lyrical-coin-d4-driver` 설치 필요)
 - SLAM·내비게이션
