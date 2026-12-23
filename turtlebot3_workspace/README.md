@@ -88,6 +88,7 @@ tools/pi.sh stop        # 끝낼 때 (Ctrl-C → 바퀴 정지, 토크 끔)
 | 발행 | `/odom` | `Odometry` | 30 Hz, 바퀴 엔코더로 계산 |
 | 발행 | `/joint_states` | `JointState` | `wheel_left_joint`, `wheel_right_joint` |
 | 발행 | `/imu` | `Imu` | `hardware:=opencr` 일 때만 |
+| 발행 | `/battery_state` | `BatteryState` | `hardware:=opencr` 일 때만, 1 Hz, 전압만 (나머지 NaN), 배터리 없으면 `present: false` |
 | TF | `odom → base_footprint` | | `publish_tf: true` |
 
 ### 주요 설정 ([config/base_driver.yaml](src/bringup/config/base_driver.yaml))
@@ -99,6 +100,7 @@ tools/pi.sh stop        # 끝낼 때 (Ctrl-C → 바퀴 정지, 토크 끔)
 | `max_linear_vel` | 0.26 m/s | |
 | `max_angular_vel` | 1.82 rad/s | |
 | `cmd_timeout` | 0.5 s | 이 시간 동안 `/cmd_vel` 이 없으면 정지 |
+| `sound` | true | bringup 연결 때 올라가는 "삐빅", 종료 때 내려가는 음 (OpenCR 부저) |
 | `left_wheel_reversed` / `right_wheel_reversed` | false / true | 2026-12-21 주행 시험으로 맞춘 값 |
 
 전진·회전 방향이 반대로 나오면 바퀴 반전 값 두 개를 바꾸고 다시 빌드한다.
@@ -130,12 +132,15 @@ PC 와 USB 직렬로 한 줄짜리 ASCII 메시지를 주고받는다.
 | | `T <0\|1>` | 토크 끔 / 켬 |
 | | `Z` | 바퀴 위치 0 으로 |
 | | `?` | 상태 요청 |
+| | `K <1\|2>` | 알림음: 1 = 연결 (올라가는 "삐빅"), 2 = 종료 (내려가는 음) |
 | OpenCR → PC | `S <ms> <위치 2> <속도 2> <쿼터니언 4> <자이로 3> <가속도 3>` | 상태, 50 Hz |
+| | `B <전압> <none\|ok\|low\|critical>` | 배터리 (약 3초 평균), 1 Hz |
 | | `I <글>` / `E <글>` | 정보 / 오류 |
 
 - 0.5 초 동안 `V` 가 오지 않으면 바퀴를 세운다
 - 모터가 안 보이면 1 초마다 다시 찾는다 (배터리를 나중에 켜도 됨)
 - 켜진 뒤 약 6 초 동안 IMU 를 보정하므로 로봇을 움직이지 않는다
+- 배터리 감시 (2026-12-23): 10.5 V 밑이면 `low` 로 1분마다 짧게 "삑" 한 번, 9.9 V 밑이면 `critical` 로 10초마다 "삑삑". 0.3 V 더 올라가야 풀린다. 5 V 밑(USB 전원만)은 `none` 으로 울리지 않는다. 기준값·소리는 펌웨어 앞쪽 `BATT_`·`BEEP_` 상수
 
 컴파일·업로드는 PC 에서 한다 (Pi 에서는 업로더가 돌지 않는다). 명령은 [실행_명령어.md 9절](실행_명령어.md#9-opencr-펌웨어-올리기-pc-에서만).
 

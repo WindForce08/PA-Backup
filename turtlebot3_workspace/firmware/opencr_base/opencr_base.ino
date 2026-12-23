@@ -7,14 +7,27 @@
 //   T <0|1>                        토크를 끄거나(0) 켭니다(1).
 //   Z                              현재 바퀴 위치를 0으로 설정합니다.
 //   ?                              모터 연결 및 토크 상태를 요청합니다.
+//   K <1|2>                        알림음: 1 = bringup 연결 ("삐빅" 올라가는 두 음), 2 = bringup 종료 (내려가는 두 음).
+//                                  응답은 없습니다 (2026-12-23 추가).
 //
 // OpenCR -> PC 응답 형식입니다.
 //   S <ms> <lpos> <rpos> <lvel> <rvel> <qw> <qx> <qy> <qz> <gx> <gy> <gz> <ax> <ay> <az>
 //       바퀴 위치[rad], 바퀴 속도[rad/s], IMU 방향 쿼터니언, 자이로[rad/s], 가속도[m/s^2]를 STATE_HZ 주기로 보냅니다.
+//   B <volts> <none|ok|low|critical>
+//       배터리 전압(약 3초 평균, V)과 단계를 1초마다 보냅니다 (2026-12-23 추가).
 //   I <text>                       상태 정보 메시지입니다.
 //   E <text>                       오류 메시지입니다.
 //
 // 안전 기능: CMD_TIMEOUT_MS 동안 V 명령이 들어오지 않으면 바퀴를 정지시킵니다.
+//
+// 배터리 감시 (2026-12-23 추가)
+//   공식 TurtleBot3 펌웨어에는 저전압 경고음이 있었지만, 이 펌웨어로 바꾸면서 없어졌습니다.
+//   그래서 배터리가 바닥나도 아무 신호가 없었습니다. 직접 다시 만들었습니다.
+//   - 0.1초마다 전압을 재고 약 3초에 걸쳐 평균합니다 (모터가 순간적으로 전류를 많이 써서 생기는 짧은 전압 강하는 무시).
+//   - 단계: none (5 V 미만 = 배터리 없이 USB 전원만), ok, low (BATT_LOW_V 미만), critical (BATT_CRITICAL_V 미만).
+//     단계에서 벗어날 때는 BATT_HYST_V 만큼 더 올라가야 해서, 경계에서 오락가락하지 않습니다.
+//   - 경고음은 시끄럽지 않게 짧은 "삑" 소리만 냅니다. low 는 1분마다 한 번, critical 은 10초마다 두 번.
+//     단계에 처음 들어갈 때 바로 한 번 울리고, none 과 ok 에서는 울리지 않습니다.
 //
 // RC-100 리모컨 (2026-12-22 추가)
 //   수신 모듈(BT-210 또는 ZIG-110)을 OpenCR의 UART 커넥터에 꽂으면 Serial2(57600 bps)로 패킷이 들어옵니다.
@@ -113,6 +126,38 @@ const uint16_t RC_BTN_3 = 1 << 6;              // 속도 3단계
 // 원인은 BT-410 을 CAN 커넥터에 꽂은 것이었습니다 (LED 는 켜지지만 데이터 0바이트). UART 커넥터로 옮겨 해결, 끔.
 #define RC_DEBUG 1   // 12-22 누르고 있는 동안 패킷이 반복되는지 확인하려고 다시 켬
 
+// 배터리 감시 설정입니다 (2026-12-23 추가). 배터리는 3셀 리튬 폴리머(11.1 V, 완충 12.6 V)입니다.
+// 3셀이므로 셀당 3.5 V = 10.5 V, 3.3 V = 9.9 V 입니다.
+const float BATT_LOW_V = 10.5f;                // 이 밑이면 low: 곧 충전해야 합니다.
+const float BATT_CRITICAL_V = 9.9f;            // 이 밑이면 critical: 바로 멈추고 충전해야 합니다 (더 쓰면 배터리가 상합니다).
+const float BATT_HYST_V = 0.3f;                // 단계에서 벗어나려면 기준보다 이만큼 더 높아야 합니다.
+const float BATT_ABSENT_V = 5.0f;              // 이 밑이면 배터리가 없는 것(USB 전원만)으로 봅니다.
+// 측정값 보정: 테스터로 잰 전압과 B 줄의 값이 다르면 그 차이(테스터 - B 줄)를 넣습니다.
+const float BATT_CAL_OFFSET_V = 0.0f;
+const uint32_t BATT_SAMPLE_MS = 100;           // 전압을 재는 간격입니다.
+const float BATT_AVG_S = 3.0f;                 // 평균 시간(초)입니다. 길수록 순간 강하에 덜 반응합니다.
+const uint32_t BATT_REPORT_MS = 1000;          // B 줄을 보내는 간격입니다.
+
+// 부저 소리 설정입니다. 소리 크기는 바꿀 수 없어서 짧게 울리는 것으로 덜 시끄럽게 합니다.
+// 소리는 음 몇 개의 묶음(Note 배열)이고, play_sound() 로 시작하면 loop() 에서 차례로 울립니다.
+struct Note
+{
+  unsigned int hz;   // 음 높이(Hz)입니다.
+  uint32_t ms;       // 음 길이(ms)입니다.
+  uint32_t gap_ms;   // 다음 음까지 쉬는 시간(ms)입니다.
+};
+const bool BATT_BEEP = true;                   // false 로 두면 배터리 경고음 없이 B 줄만 보냅니다.
+const unsigned int BEEP_HZ = 1000;             // 배터리 경고음 높이(Hz)입니다. 낮을수록 덜 날카롭습니다.
+const uint32_t BEEP_MS = 60;                   // "삑" 한 번의 길이입니다.
+const uint32_t BEEP_GAP_MS = 150;              // 두 번 울릴 때 사이 간격입니다.
+const uint32_t BEEP_LOW_EVERY_MS = 60000;      // low 일 때 1분마다 한 번 울립니다.
+const uint32_t BEEP_CRITICAL_EVERY_MS = 10000; // critical 일 때 10초마다 두 번 울립니다.
+const Note SOUND_BATT_LOW[] = {{BEEP_HZ, BEEP_MS, 0}};
+const Note SOUND_BATT_CRITICAL[] = {{BEEP_HZ, BEEP_MS, BEEP_GAP_MS}, {BEEP_HZ, BEEP_MS, 0}};
+// bringup 알림음입니다 (K 명령). 도(C6) 와 솔(G6) 두 음을 짧게 이어서 냅니다.
+const Note SOUND_CONNECT[] = {{1047, 50, 20}, {1568, 70, 0}};     // 연결: "삐빅" 올라가는 음
+const Note SOUND_DISCONNECT[] = {{1568, 50, 20}, {1047, 70, 0}};  // 종료: 내려가는 음
+
 // ---------------------------------------------------------------------------
 const float RAD_S_PER_RAW = VEL_UNIT_RPM * 2.0f * PI / 60.0f;  // 원시 속도 1단위를 rad/s로 바꾸는 계수입니다.
 const float RAD_PER_TICK = 2.0f * PI / TICKS_PER_REV;          // 엔코더 틱 1개를 라디안으로 바꾸는 계수입니다.
@@ -149,6 +194,21 @@ float rc_linear = 0.0f;          // 리모컨 목표 직진 속도(m/s)입니다
 float rc_angular = 0.0f;         // 리모컨 목표 회전 속도(rad/s)입니다.
 int rc_gear = RC_GEAR_DEFAULT;   // 지금 속도 단계 (0 = 1단계, 1 = 2단계, 2 = 3단계) 입니다.
 bool rc_driving = false;         // 리모컨이 바퀴를 움직이는 중인지 나타냅니다 (상태가 바뀔 때 I 메시지를 보냅니다).
+
+enum BattLevel { BATT_NONE, BATT_OK, BATT_LOW, BATT_CRITICAL };
+const char * const BATT_NAMES[] = {"none", "ok", "low", "critical"};
+float batt_volts = 0.0f;         // 평균한 배터리 전압(V)입니다. none 일 때는 마지막으로 잰 값입니다.
+bool batt_have_avg = false;      // 평균을 시작했는지 나타냅니다 (배터리를 새로 연결하면 처음부터 다시 평균합니다).
+BattLevel batt_level = BATT_NONE;
+uint32_t batt_last_sample_ms = 0;
+uint32_t batt_last_report_ms = 0;
+uint32_t beep_last_alarm_ms = 0; // 마지막으로 배터리 경고음을 시작한 시각입니다.
+
+const uint8_t SOUND_MAX_NOTES = 4;
+Note sound_notes[SOUND_MAX_NOTES];  // 지금 울리는 소리의 음들입니다.
+uint8_t sound_len = 0;              // 음 개수입니다.
+uint8_t sound_pos = 0;              // 다음에 울릴 음의 번호입니다 (sound_len 이면 끝).
+uint32_t sound_next_ms = 0;         // 다음 음을 울릴 시각입니다.
 
 // ---------------------------------------------------------------------------
 // 모터 설정과 속도 제어 함수입니다.
@@ -234,7 +294,11 @@ void print_status()
   Serial.print(" rc=");                         // 리모컨이 지금 바퀴를 움직이는지 함께 알려 줍니다.
   Serial.print(rc_driving ? "driving" : "idle");
   Serial.print(" gear=");                       // 리모컨 속도 단계 (1~3) 입니다.
-  Serial.println(rc_gear + 1);
+  Serial.print(rc_gear + 1);
+  Serial.print(" battery=");                    // 배터리 전압과 단계입니다 (예: battery=11.62V/ok).
+  Serial.print(batt_volts, 2);
+  Serial.print("V/");
+  Serial.println(BATT_NAMES[batt_level]);
 }
 
 void handle_line(char * line)
@@ -285,6 +349,18 @@ void handle_line(char * line)
       // 요청한 상태를 출력합니다.
       print_status();
       break;
+    case 'K': {
+      // bringup 알림음입니다 (K 1 = 연결, K 2 = 종료).
+      const long n = strtol(line + 1, nullptr, 10);
+      if (n == 1) {
+        play_sound(SOUND_CONNECT, 2, millis());
+      } else if (n == 2) {
+        play_sound(SOUND_DISCONNECT, 2, millis());
+      } else {
+        Serial.println("E bad K");
+      }
+      break;
+    }
     default:
       // 정의되지 않은 명령에는 오류를 응답합니다.
       Serial.println("E unknown command");
@@ -455,6 +531,104 @@ void rc_wheel_command(float & left, float & right)
 }
 
 // ---------------------------------------------------------------------------
+// 부저 소리와 배터리 감시 함수입니다 (2026-12-23 추가).
+// ---------------------------------------------------------------------------
+
+// 소리 하나(음 n개)를 시작합니다. 울리는 중인 소리가 있으면 새 소리로 바뀝니다.
+void play_sound(const Note * notes, uint8_t n, uint32_t now)
+{
+  sound_len = min(n, SOUND_MAX_NOTES);
+  for (uint8_t i = 0; i < sound_len; i++) {
+    sound_notes[i] = notes[i];
+  }
+  sound_pos = 0;
+  sound_next_ms = now;
+}
+
+// 차례가 된 음을 울립니다. tone() 은 기다리지 않고 바로 돌아오므로 바퀴 제어를 막지 않습니다.
+void update_sound(uint32_t now)
+{
+  if (sound_pos >= sound_len || (int32_t)(now - sound_next_ms) < 0) {
+    return;
+  }
+  const Note & note = sound_notes[sound_pos++];
+  tone(BDPIN_BUZZER, note.hz, note.ms);
+  sound_next_ms = now + note.ms + note.gap_ms;
+}
+
+// 평균 전압으로 다음 단계를 정합니다.
+// 내려갈 때는 기준 바로 밑에서 바뀌고, 다시 올라올 때는 기준 + BATT_HYST_V 를 넘어야 바뀝니다.
+// (멈추면 전압이 조금 회복되므로, 경계에서 low/ok 가 오락가락하지 않게 합니다.)
+BattLevel next_batt_level(BattLevel cur, float v)
+{
+  if (v < BATT_CRITICAL_V) return BATT_CRITICAL;
+  if (cur == BATT_CRITICAL && v < BATT_CRITICAL_V + BATT_HYST_V) return BATT_CRITICAL;
+  if (v < BATT_LOW_V) return BATT_LOW;
+  if ((cur == BATT_LOW || cur == BATT_CRITICAL) && v < BATT_LOW_V + BATT_HYST_V) return BATT_LOW;
+  return BATT_OK;
+}
+
+// 배터리 경고음을 시작합니다: low 는 "삑" 한 번, critical 은 두 번.
+void start_alarm(uint32_t now)
+{
+  beep_last_alarm_ms = now;
+  if (!BATT_BEEP) {
+    return;
+  }
+  if (batt_level == BATT_CRITICAL) {
+    play_sound(SOUND_BATT_CRITICAL, 2, now);
+  } else {
+    play_sound(SOUND_BATT_LOW, 1, now);
+  }
+}
+
+// 전압을 재서 평균하고, 단계가 나빠지면 바로 한 번 울리고, 정해진 간격으로 다시 울리고, B 줄을 보냅니다.
+void update_battery(uint32_t now)
+{
+  if (now - batt_last_sample_ms >= BATT_SAMPLE_MS) {
+    batt_last_sample_ms = now;
+    const float v = getPowerInVoltage() + BATT_CAL_OFFSET_V;  // OpenCR 보드 코어의 전원 입력 전압 함수입니다.
+    BattLevel level;
+    if (v < BATT_ABSENT_V) {
+      // 배터리 없이 USB 전원만 있는 경우입니다. 다시 연결하면 평균을 처음부터 다시 합니다.
+      batt_have_avg = false;
+      batt_volts = v;
+      level = BATT_NONE;
+    } else {
+      if (!batt_have_avg) {
+        batt_volts = v;
+        batt_have_avg = true;
+      } else {
+        // 지수 이동 평균: 매번 차이의 (간격 / 평균 시간) 만큼만 따라갑니다 (약 BATT_AVG_S 초 평균).
+        batt_volts += (v - batt_volts) * (BATT_SAMPLE_MS / 1000.0f / BATT_AVG_S);
+      }
+      level = next_batt_level(batt_level, batt_volts);
+    }
+    if (level != batt_level) {
+      const bool worse = level > batt_level && level >= BATT_LOW;  // none < ok < low < critical 순서입니다.
+      batt_level = level;
+      if (worse) {
+        start_alarm(now);   // 새로 나빠진 단계에 들어가면 바로 알립니다.
+      }
+    }
+  }
+
+  if ((batt_level == BATT_LOW && now - beep_last_alarm_ms >= BEEP_LOW_EVERY_MS) ||
+    (batt_level == BATT_CRITICAL && now - beep_last_alarm_ms >= BEEP_CRITICAL_EVERY_MS))
+  {
+    start_alarm(now);
+  }
+
+  if (now - batt_last_report_ms >= BATT_REPORT_MS) {
+    batt_last_report_ms = now;
+    Serial.print("B ");
+    Serial.print(batt_volts, 2);
+    Serial.print(' ');
+    Serial.println(BATT_NAMES[batt_level]);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 바퀴와 IMU 상태를 PC에 보고하는 함수입니다.
 // ---------------------------------------------------------------------------
 void send_state(uint32_t now)
@@ -524,6 +698,8 @@ void loop()
   rc_debug_poll(now);  // 진단용: 받은 바이트를 1초마다 알려 줍니다.
 #endif
   imu.update();   // IMU 센서 값을 갱신합니다.
+  update_battery(now);  // 배터리 전압을 재고, 낮으면 짧게 울리고, 1초마다 B 줄을 보냅니다.
+  update_sound(now);    // 울리는 중인 소리(배터리 경고, bringup 알림음)의 다음 음을 냅니다.
 
   // 모터가 발견되지 않은 상태라면 1초마다 다시 연결을 확인합니다.
   if (!motors_ok && now - last_probe_ms >= 1000) {

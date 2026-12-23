@@ -9,6 +9,7 @@
 #include "geometry_msgs/msg/twist_stamped.hpp"
 #include "nav_msgs/msg/odometry.hpp"
 #include "rclcpp/rclcpp.hpp"
+#include "sensor_msgs/msg/battery_state.hpp"
 #include "sensor_msgs/msg/imu.hpp"
 #include "sensor_msgs/msg/joint_state.hpp"
 #include "tf2_ros/transform_broadcaster.hpp"
@@ -24,6 +25,11 @@ namespace bringup
 // hardware parameter:
 //   fake   - no hardware: wheels follow the command exactly (PC only)
 //   opencr - firmware/opencr_base on OpenCR over USB serial
+//
+// With opencr it also publishes /battery_state from the firmware's "B <volts> <level>"
+// line (1 Hz) and logs when the level changes (ok / low / critical / none).
+// With sound: true the OpenCR buzzer chirps up when the driver connects and
+// down when it shuts down ("K 1" / "K 2").
 class BaseDriverNode : public rclcpp::Node
 {
 public:
@@ -47,6 +53,7 @@ private:
   void write_hardware(double left_wheel_vel, double right_wheel_vel);
   bool read_hardware(double dt, WheelState & wheels);
   bool parse_state_line(const std::string & line);
+  bool parse_battery_line(const std::string & line);
 
   void update_odometry(const WheelState & wheels);
   void publish_odometry(const rclcpp::Time & stamp, double v, double w);
@@ -71,6 +78,7 @@ private:
   std::string right_wheel_joint_;
   double left_wheel_sign_;    // +1 or -1: flips the wheel's command and reading
   double right_wheel_sign_;
+  bool sound_;                // connect / shutdown chirps on the OpenCR buzzer
 
   // Command state
   double cmd_left_ = 0.0;   // rad/s
@@ -85,6 +93,7 @@ private:
   double imu_gyro_[3] = {0.0, 0.0, 0.0};        // rad/s
   double imu_accel_[3] = {0.0, 0.0, 0.0};       // m/s^2
   bool hw_state_received_ = false;
+  std::string battery_level_;   // last level from the firmware ("" until the first B line)
   rclcpp::Time last_hw_state_time_;
 
   // Odometry state
@@ -103,6 +112,7 @@ private:
   rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr odom_pub_;
   rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr joint_pub_;
   rclcpp::Publisher<sensor_msgs::msg::Imu>::SharedPtr imu_pub_;
+  rclcpp::Publisher<sensor_msgs::msg::BatteryState>::SharedPtr battery_pub_;
   std::unique_ptr<tf2_ros::TransformBroadcaster> tf_broadcaster_;
   rclcpp::TimerBase::SharedPtr timer_;
 };

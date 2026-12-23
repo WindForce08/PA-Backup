@@ -4,6 +4,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdio>
+#include <limits>
 #include <sstream>
 
 #include "geometry_msgs/msg/transform_stamped.hpp"
@@ -33,6 +34,7 @@ BaseDriverNode::BaseDriverNode(const rclcpp::NodeOptions & options)
   left_wheel_sign_ = declare_parameter("left_wheel_reversed", false) ? -1.0 : 1.0;
   right_wheel_sign_ = declare_parameter("right_wheel_reversed", false) ? -1.0 : 1.0;
   const bool use_stamped = declare_parameter("use_stamped_cmd_vel", true);
+  sound_ = declare_parameter("sound", true);
 
   if (hardware_ != "fake" && hardware_ != "opencr") {
     RCLCPP_WARN(get_logger(), "unknown hardware '%s', using fake", hardware_.c_str());
@@ -57,6 +59,7 @@ BaseDriverNode::BaseDriverNode(const rclcpp::NodeOptions & options)
   joint_pub_ = create_publisher<sensor_msgs::msg::JointState>("joint_states", 10);
   if (hardware_ == "opencr") {
     imu_pub_ = create_publisher<sensor_msgs::msg::Imu>("imu", 10);
+    battery_pub_ = create_publisher<sensor_msgs::msg::BatteryState>("battery_state", 10);
   }
   tf_broadcaster_ = std::make_unique<tf2_ros::TransformBroadcaster>(*this);
 
@@ -81,6 +84,9 @@ BaseDriverNode::~BaseDriverNode()
 {
   if (serial_.is_open()) {
     serial_.write_line("V 0 0");
+    if (sound_) {
+      serial_.write_line("K 2");   // falling chirp: bringup is shutting down
+    }
     serial_.write_line("T 0");
   }
 }
@@ -145,6 +151,9 @@ bool BaseDriverNode::open_hardware()
   RCLCPP_INFO(get_logger(), "opened %s", port_.c_str());
   serial_.write_line("?");   // firmware answers "I status motors=... torque=..."
   serial_.write_line("T 1");
+  if (sound_) {
+    serial_.write_line("K 1");   // rising chirp: bringup is connected
+  }
   return true;
 }
 
@@ -184,6 +193,8 @@ bool BaseDriverNode::read_hardware(double dt, WheelState & wheels)
         hw_state_received_ = true;
         last_hw_state_time_ = now();
       }
+    } else if (line.rfind("B ", 0) == 0) {
+      parse_battery_line(line);
     } else if (line.rfind("E ", 0) == 0) {
       RCLCPP_ERROR(get_logger(), "opencr: %s", line.c_str() + 2);
     } else if (line.rfind("I ", 0) == 0) {
@@ -224,6 +235,51 @@ bool BaseDriverNode::parse_state_line(const std::string & line)
   std::copy(q, q + 4, imu_quat_);
   std::copy(g, g + 3, imu_gyro_);
   std::copy(a, a + 3, imu_accel_);
+  return true;
+}
+
+bool BaseDriverNode::parse_battery_line(const std::string & line)
+{
+  // B <volts> <none|ok|low|critical>
+  // The firmware averages the voltage over about 3 s and decides the level itself
+  // (thresholds in firmware/opencr_base), so this node only reports it.
+  std::istringstream in(line.substr(2));
+  double volts;
+  std::string level;
+  if (!(in >> volts >> level)) {
+    return false;
+  }
+
+  if (level != battery_level_) {
+    if (level == "critical") {
+      RCLCPP_ERROR(get_logger(), "battery critical %.2f V: stop and charge now", volts);
+    } else if (level == "low") {
+      RCLCPP_WARN(get_logger(), "battery low %.2f V: charge soon", volts);
+    } else if (level == "none") {
+      RCLCPP_WARN(get_logger(), "no battery voltage (%.2f V): OpenCR is on USB power only", volts);
+    } else {
+      RCLCPP_INFO(get_logger(), "battery %s %.2f V", level.c_str(), volts);
+    }
+    battery_level_ = level;
+  }
+
+  // Only the voltage is measured. The rest stays NaN / unknown as the message asks.
+  const double nan = std::numeric_limits<double>::quiet_NaN();
+  sensor_msgs::msg::BatteryState msg;
+  msg.header.stamp = now();
+  msg.header.frame_id = base_frame_;
+  msg.voltage = volts;
+  msg.temperature = nan;
+  msg.current = nan;
+  msg.charge = nan;
+  msg.capacity = nan;
+  msg.design_capacity = nan;
+  msg.percentage = nan;
+  msg.power_supply_status = sensor_msgs::msg::BatteryState::POWER_SUPPLY_STATUS_UNKNOWN;
+  msg.power_supply_health = sensor_msgs::msg::BatteryState::POWER_SUPPLY_HEALTH_UNKNOWN;
+  msg.power_supply_technology = sensor_msgs::msg::BatteryState::POWER_SUPPLY_TECHNOLOGY_LIPO;
+  msg.present = level != "none";
+  battery_pub_->publish(msg);
   return true;
 }
 

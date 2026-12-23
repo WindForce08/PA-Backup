@@ -18,6 +18,7 @@ base_driver:
     max_angular_vel: 1.82      # rad/s
     cmd_timeout: 0.5           # s, stop when no /cmd_vel for this long
     use_stamped_cmd_vel: true  # true: TwistStamped, false: Twist
+    sound: true                # OpenCR buzzer: short rising chirp on connect, falling on shutdown
 
     # Output
     publish_rate: 30.0         # Hz
